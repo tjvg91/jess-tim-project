@@ -1,0 +1,207 @@
+[include [fldr]/client/[theclient]/[theyear]/notes/library.txt]
+
+
+
+
+
+
+
+
+
+
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+
+
+The church was originally founded or covenanted on (Sunday) March 14, 1982 [!]
+[/!]([math][format days_to_date %Y][math]{[date]}-{03/14/1982}[/math][/format][/math] years ago), as Cebu Reformed Baptist Assembly, 
+and initially met at 69 Arlington Pond, Cebu City. 
+This assembly was subsequently registered as Sovereign Grace Bible Church of Cebu Inc. on March 3, 1998, 
+which then moved to its present address in No. 53 P. Abella Street, Labangon, Cebu City, Cebu.
+
+
+<p>
+
+Due to compromised church name, and held back by non-compliance related to unresolved accounting treatment of a tax issue,
+the organization was re-incorporated to  
+R<small>EDEEMER'S</small> C<small>OVENANT</small> B<small>APTIST</small> C<small>HURCH OF</small> C<small>EBU</small>, I<small>NC</small>., 
+as a religious non-stock corporation, duly registered with the Securities and Exchange Commission 
+(<a href="https://www.sec.gov.ph/" target=_blank class="printable">SEC</a>), on January 22, 2019, under Certificate No. CN201961116.
+
+[!]===
+
+On January 22, 2019,
+the organization was re-incorporated to  
+R<small>EDEEMER'S</small> C<small>OVENANT</small> B<small>APTIST</small> C<small>HURCH OF</small> C<small>EBU</small>, I<small>NC</small>., 
+as a religious non-stock corporation, duly registered with the Securities and Exchange Commission 
+(<a href="https://www.sec.gov.ph/" target=_blank class="printable">SEC</a>), under Certificate No. CN201961116.
+
+
+===[/!]
+<p>
+Its principal place of business remains at &nbsp;<span class="fa">&#61505;</span> 
+No. 53 Pablo U. Abella Street, Labangon, Cebu City, Cebu, Region VII (Central Visayas), Philippines, 6000. 
+[<a href="https://psa.gov.ph/classification/psgc" target=_blank class="printable">Geographical Code: 0730600000</a>]
+ &nbsp; <span style="border-radius: 15px;padding:1px 6px;" class="top right bottom left"id="hide_map">[!]
+[/!]<a href="javascript:ReverseContentDisplay('hide_map'); ReverseContentDisplay('show_map');" class="printable">Show Map</a> <i class="fa">&#xf063;</i></span>
+
+
+
+<div id="show_map" style="display:none;">
+<div style="text-align:right; padding-right: 30px;">
+<a href="javascript:ReverseContentDisplay('hide_map'); ReverseContentDisplay('show_map');" class="printable">Hide Map</a></div>
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3925.452610062297!2d123.8748555740816!3d10.305615667703346!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33a99eaf2722b8eb%3A0x2d73caeb2abd0f43!2sRedeemer's%20Covenant%20Baptist%20Church%20of%20Cebu%20(formerly%20Sovereign%20Grace%20Bible%20Church)!5e0!3m2!1sen!2sph!4v1718089007717!5m2!1sen!2sph" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<p>
+The Corporation operates under the jurisdiction of <a href="https://www.bir.gov.ph/" target=_blank class="printable">BIR</a> 
+<a href="https://www.facebook.com/birgovph.rdo082" target=_blank class="printable">Revenue District Office No. 82 - Cebu City South</a>. 
+It holds a Certificate of Registration (COR/ BIR Form 2303) No. OCN-2RC0001609757 dated November 21, 2018, 
+and is assigned the Tax Identification Number (TIN) 010-182-268-0000.
+<p>
+
+Furthermore, the church organization is an independent, non-denominational local church, and has no affiliated entities: religious or otherwise. 
+While it only adheres to God's Word - the Scriptures, the church also subscribes to the 
+<a href="https://1689.com/" target=_blank class="printable">1689</a> London Baptist Confession of Faith 
+(with <a href="https://rcbcc.net/confession/" target=_blank class="printable">revisions</a>), 
+as an attempted if not close summary of the church's beliefs & practices.
+
+<p>
+
+As stated in its filed corporate by-laws the annual business meeting of the church corporation is to be conducted annually on the 2nd Saturday of February (Bylaws, Sec 1, Paragraph A). 
+As for the year 2025, the church's annual business meeting, took place on two saturdays:  February 15 & 22, 2025, both commencing at 2pm. 
+
+<p>
+
+
+[!]=== to global LIBRARY.TXT ==include [fldr]/inc/members_table.txt====[/!]
+
+[table name=active_cat&fields=seq,entryid,status][search table=allmembers&eqactivedatarq=yes&ledoadatarq=12/31/[theyear]&doatype=date][founditems]
+[index]	[entryid]	[status][/founditems]
+[/search][/table]
+
+<b><a href="member.tpl?[security]" class="printable">Membership</a>, 
+[search table=allmembers&eqactivedatarq=yes&ledoadatarq=12/31/[theyear]&doatype=date][numfound][/search] 
+([search table=active_cat&eqstatusdata=regular][numfound][/search] Regular, 
+[search table=active_cat&eqstatusdata=associate][numfound][/search] Associates, and  
+[search table=active_cat&eqstatusdata=suspended][numfound][/search] Suspended)
+</b> &nbsp; 
+[if "[confidential]"="yes"][then]
+<button class="noprint disallow">Export to Excel</button>
+[/then][else]
+<button onclick="exportTableToExcel('rcbcc_members')" class="noprint">Export to Excel</button>
+[/else][/if]
+
+<p>
+
+
+[!]========
+[search table=allmembers&eqactivedata=yes]
+<table border=1>
+[founditems]
+<tr><td>[index]</td><td>[surname],[firstname]</td><td>[status]</td><td>
+	[search db=[fldr]/client/[theclient]/members_log.db&eqentryiddata=[entryid]&act_datesort=1act_datetype=date]
+	[founditems]
+	[act_id]-[act_date]<br>
+	[/founditems]
+	[/search]
+</td></tr>
+
+[/founditems]
+</table>
+[/search]
+Regular in Good Standing / not in Good Standing<br>
+Associate in Good Standing / not in Good Standing
+
+=======[/!]
+
+
+
+
+
+[table name=mem_age&fields=seq,age_group,grad_bg,parameter]
+1	60+	2C3539	geagedatarq=60
+2	50s	46515A	rnagedatarq=50 59
+3	40s	606D76	rnagedatarq=40 49
+4	30s	7A8992	rnagedatarq=30 39
+5	-30	848484	lsagedatarq=30
+[/table]
+
+
+<style>
+@media screen {[search table=mem_age&neseqdata=[blank]&seqsort=1&seqtype=number][founditems]
+.bg_gradient[seq] {[showif "[t]"="d"]background-color:#[grad_bg];[/showif]}
+[/founditems][/search]}
+@media print {[search table=mem_age&neseqdata=[blank]&seqsort=1&seqtype=number][founditems]
+.bg_gradient[seq] {}
+[/founditems][/search]}
+</style>
+
+
+
+
+
+[search table=allmembers&eqactivedata=yes&dedoasort=1&doatype=date]
+<div style="display:none;">
+<table cellpadding=0 cellspacing=0 border=1 id="rcbcc_members">
+<tr><td>No.</td><td>Surname</td><td>Firstname / Middlename</td><td>Sex</td><td>Date of Acceptance</td></tr>
+[founditems]
+<tr><td>[index]</td><td>
+[surname]</td><td>[firstname][hideif [countchars][nick][/countchars]=0] "[nick]" [/hideif] [middle]</td><td>[uppercase][sex][/uppercase]</td><td>[doa]</td></tr>
+[/founditems]
+</table>
+</div>
+[/search]
+
+<center>
+[search table=mem_age&neseqdata=[blank]&seqsort=1&seqtype=number]
+<table cellpadding=4 cellspacing=0 border=0 class="top">
+[founditems]
+	[search table=allmembers&eqactivedatarq=yes&ledoadatarq=12/31/[theyear]&[parameter]&ded_agesort=1&d_agetype=number&doatype=date]
+<tr><td style="width:30px;" align=center [!]
+[/!]class="bg_gradient[seq] bottom[hideif "[t]"="d"] left right[/hideif]" title="[numfound]">[age_group]</td>
+	
+<td align=center class="bottom" style="display: flex;align-items: center;justify-content: center;flex-wrap: wrap;">
+
+	[founditems]
+	<img src="[fldr]/client/[theclient]/files/id_photo/[avatar]" width=32 style="border-radius:50%;margin:2px;[!]
+	[/!][showif [math]{[doa]}[/math]>[math]{12/31/([math][theyear]-1[/math])}[/math]]border:2px solid #4ed040;[/showif][!]
+	[/!][hideif "[status]"="regular"] filter:grayscale(100%) brightness(70%);[/hideif]" [!]
+	[/!]title="[if [countchars][nick][/countchars]=0][then][firstname][/then][else][nick][/else][/if], [age] ([bmon]/[bday]/[byear])[!]
+	[/!][showif [math]{[doa]}[/math]>[math]{12/31/([math][theyear]-1[/math])}[/math]], NEW[/showif][!]
+	[/!][hideif "[status]"="regular"], [status][/hideif]">
+	[/founditems]
+</td><td align=right class="bottom[hideif "[t]"="d"] left right[/hideif]">
+<small>[format .0f][math]([numfound]/[search table=allmembers&eqactivedata=yes][numfound][/search]*100)[/math][/format]%</small>
+
+</td>
+	[/search]
+
+
+
+</tr>
+[/founditems]
+</table>
+[/search]
+
+[table name=member_changes&fields=seq,entryid,action_id,act_date,change_id]
+[search db=[fldr]/client/[theclient]/members_log.db&rnact_datedata=01/01/[theyear] 12/31/[theyear]&act_datetype=date][!]
+[/!][founditems][seq]	[entryid]	[action_id]	[act_date]	[!]
+[/!][search db=[fldr]/client/[theclient]/members_act.db&eqaction_iddata=[action_id]][founditems][change][/founditems][/search]
+[/founditems][/search][/table]
+
+<div class="remarks" style="margin:5px;font-weight:bold;">
+<span style="border-radius:10px;padding:2px 8px;" class="top right bottom left"><i class="fa">&#xf067;</i> [!]
+[/!][search table=member_changes&eqchange_iddata=1&change_idtype=number][numfound] Addition[hideif [numfound]<2]s[/hideif][/search]</span>
+ &nbsp; [!]
+[/!]<span style="border-radius:10px;padding:2px 8px;" class="top right bottom left"><i class="fa">&#xf068;</i> [!]
+[/!][search table=member_changes&eqchange_iddata=2][numfound] Removal[hideif [numfound]<2]s[/hideif][/search]</span>
+</div>
+
+</center>
+
+
+
+
+
+
+</div>

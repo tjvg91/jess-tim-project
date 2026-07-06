@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73953144376	10/07/2024	12:19:36	T7 143			walk-in												
+2	73953144376	10/07/2024	12:19:58							Avocado Shake	10025	1	120						
+3	73953144376	10/07/2024	12:20:12							Cold Brew - Puti	10003	1	120						

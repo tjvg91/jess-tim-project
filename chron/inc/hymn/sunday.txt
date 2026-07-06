@@ -1,0 +1,69 @@
+		<table cellpadding=14 cellspacing=0 border=0>
+		<tr><td colspan=2 style="padding:2px;text-align:center;font-size:24px;">
+		[search db=hymn/data/sunday.db&eqsessiondata=1]
+		[format days_to_date %d %B, %Y][math]{[founditems][hymns_no][/founditems]}[/math][/format] 
+		[/search] &nbsp; <a href="[thispage]?[security]&sunday_hymns=yes" class="printable"><i class="fa">&#xf040;</i></a>
+		</td></tr>
+		<tr><td colspan=2 style="padding:0px;">&nbsp;</td></tr>
+		<tr><td class="left top bottom right" style="border-radius:5px 0px 0px 5px;">Adult Class</td>
+		<td class="top right bottom" style="border-radius:0px 5px 5px 0px;">
+			<table cellpadding=7 cellspacing=0 border=0>
+			[search db=hymn/data/sunday.db&eqsessiondata=2&seqsort=1&seqtype=number]
+			[founditems]
+			<tr><td align=center><a href="[thispage]?[security]&q=[hymns_no]" class="printable">[hymns_no]</a></td><td>
+				[search db=hymn/data/lyrics.db&eqhymndata=[hymns_no]][founditems]
+				[wording]
+				[/founditems][/search]
+			</td></tr>
+			[/founditems]
+			[/search]
+			</table>
+		</td></tr>
+		<tr><td colspan=2 style="padding:0px;">&nbsp;</td></tr>
+		<tr><td class="left top bottom right" style="border-radius:5px 0px 0px 5px;">Morning Worship</td>
+		<td class="top right bottom" style="border-radius:0px 5px 5px 0px;">
+			<table cellpadding=7 cellspacing=0 border=0>
+			[search db=hymn/data/sunday.db&eqsessiondata=3&seqsort=1&seqtype=number]
+			[founditems]
+			<tr><td align=center><a href="[thispage]?[security]&q=[hymns_no]" class="printable">[hymns_no]</a></td><td>
+				[search db=hymn/data/lyrics.db&eqhymndata=[hymns_no]][founditems]
+				[wording]
+				[/founditems][/search]
+			</td></tr>
+			[/founditems]
+			[/search]
+			</table>
+		</td></tr>
+		<tr><td colspan=2 style="padding:0px;">&nbsp;</td></tr>
+		<tr><td class="left top bottom right" style="border-radius:5px 0px 0px 5px;">Vesper Service</td>
+		<td class="top right bottom" style="border-radius:0px 5px 5px 0px;">
+			<table cellpadding=7 cellspacing=0 border=0>
+			[search db=hymn/data/sunday.db&eqsessiondata=4&seqsort=1&seqtype=number]
+			[founditems]
+			<tr><td align=center><a href="[thispage]?[security]&q=[hymns_no]" class="printable">[hymns_no]</a></td><td>
+				[search db=hymn/data/lyrics.db&eqhymndata=[hymns_no]][founditems]
+				[wording]
+				[/founditems][/search]
+			</td></tr>
+			[/founditems]
+			[/search]
+			</table>
+		</td></tr>
+		[hideif [search db=hymn/data/sunday.db&eqsessiondatarq=5&nehymns_nodatarq=[blank]][numfound][/search]=0]
+		<tr><td colspan=2 style="padding:0px;">&nbsp;</td></tr>
+		<tr><td class="left top bottom right" style="border-radius:5px 0px 0px 5px;">Lord's Supper</td>
+		<td class="top right bottom" style="border-radius:0px 5px 5px 0px;">
+			<table cellpadding=7 cellspacing=0 border=0>
+			[search db=hymn/data/sunday.db&eqsessiondata=5&seqsort=1&seqtype=number]
+			[founditems]
+			<tr><td align=center><a href="[thispage]?[security]&q=[hymns_no]" class="printable">[hymns_no]</a></td><td>
+				[search db=hymn/data/lyrics.db&eqhymndata=[hymns_no]][founditems]
+				[wording]
+				[/founditems][/search]
+			</td></tr>
+			[/founditems]
+			[/search]
+			</table>
+		</td></tr>
+		[/hideif]
+		</table>

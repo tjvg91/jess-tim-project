@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952447505	09/30/2024	13:11:45	T1 127			walk-in												
+2	73952447505	09/30/2024	13:12:07							The Negra	10051	1	200						
+3	73952447505	09/30/2024	13:12:16							Bintana Roast Beef, with rice or mash	10058	1	200						
+4	73952447505	09/30/2024	13:12:25							Bintana Burger	10046	2	130						
+5									y	Americano		3	150						
+6	73952447505	09/30/2024	13:12:55							Canned Soda	10029	2	80						
+7	73952447505	09/30/2024	13:26:27							Bottled Water	10028	4	50						

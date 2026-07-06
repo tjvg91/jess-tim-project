@@ -1,0 +1,19 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956859742	11/13/2024	16:35:42	G2			walk-in												
+2	73956859742	11/13/2024	16:45:45							Bintana Burger	10046	1	130						
+3	73956859742	11/13/2024	16:45:53							Spaghetti Filipina	10047	1	140						
+4	73956859742	11/13/2024	16:46:08							Binagoongang Pork	10052	1	210						
+5	73956859742	11/13/2024	16:46:33							Wings 	10057	1	280						
+6	73956859742	11/13/2024	16:46:49							Kare-kare Bowl	10063	1	320						
+7	73956859742	11/13/2024	16:46:59							Paksiw na Liempo	10053	1	210						
+8	73956859742	11/13/2024	16:47:08							Plain Rice	10041	1	25						
+9	73956859742	11/13/2024	16:47:40							Mango Shake	10022	4	120						
+10	73956859742	11/13/2024	16:47:57							Iced Calamansi	10019	1	120						
+11	73956859742	11/13/2024	17:46:19							Cheese Sticks	10068	2	80						
+12	73956859742	11/13/2024	17:48:08							Banana Cue ala Mode	10032	4	120						
+13	73956859742	11/13/2024	17:48:32							Sagada Beans via V60	10007	1	120						
+14	73956859742	11/13/2024	18:36:04							Banana Shake	10023	1	120						
+15	73956859742	11/13/2024	18:36:12							Cold Brew - Itom	10004	1	120						
+16	73956859742	11/13/2024	18:36:31							Iced Calamansi	10019	1	120						
+17	73956859742	11/13/2024	18:36:44							Grilled Cheese Sandwich, with Tomato	10071	4	90						
+18									y	Lola P.		1	100						

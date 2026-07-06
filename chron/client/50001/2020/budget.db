@@ -1,0 +1,71 @@
+seq	item	tag	exp	acct_id	side	amount
+1	Tithes		opex	100022	Cr	2542311.93
+2	VECO, JFM		opex	100035	Dr	114588.48
+3	Water, JFM		opex	100037	Dr	12612.8
+4	Telephone, internet		opex	100039	Dr	26478.01
+5	Building Maintenance		opex	100041	Dr	28000
+6	Cleaning Supplies		opex	100040	Dr	19000
+7	Janitorial		opex	100042	Dr	8500
+8	Genset		capex	100127	Dr	60000
+9	Scaffolding		capex	100131	Dr	5000
+10	Signage		capex	100123	Dr	15000
+11	Spoon-fork Sterilizer		capex	100121	Dr	9000
+12	Gate Repair		capex	100134	Dr	30000
+13	Ext Drive / Cloud hosting		capex	100132	Dr	5000
+14	Estate tax 		capex	100135	Dr	215000
+15	Realty Taxes, Permits & Licenses		opex	100074	Dr	5000
+16	External Auditor's Fee		opex	100075	Dr	20000
+17	Aircon Maintenance		opex	100043	Dr	15000
+18	Church Supply		opex	100046	Dr	15000
+19	LPG		opex	100085	Dr	20000
+20	Potable Water		opex	100045	Dr	7800
+21	Wine		opex	100044	Dr	1200
+22	Book Publication		opex	100055	Dr	25000
+23	Wire Transfer		opex	100136	Dr	400
+24	Checkbook		opex	100087	Dr	3000
+25	Library		opex	100054	Dr	5000
+26	Sal - JFM		opex	100025	Dr	300000
+27	Sal - PGC		opex	100026	Dr	300000
+28	Sal - JAM		opex	100027	Dr	120000
+29	Admin/Office assistance		opex	100091	Dr	79200
+30	Cellphone allowance		opex	100028	Dr	8800
+31	PhilAm Insurance		opex	100029	Dr	52305.6
+32	Philhealth Insurance		opex	100030	Dr	2400
+33	13th Month		opex	100031	Dr	60000
+34	Books		opex	100111	Dr	18000
+35	Books-JAM					
+36	Books-PGC					
+37	Honrariums, Token		opex	100048	Dr	9000
+38	Elders' Retreat		opex	100047	Dr	7150
+39	Annual Conference		opex	100050	Dr	70000
+40	Website maintenance		opex	100053	Dr	2700
+41	Modular 		opex	100049	Dr	65000
+42	Ormoc Fellowship		opex	100069	Dr	36000
+43	Travel: Ozamiz	Travel	opex	100058	Dr	10000
+44	Travel: Bay-bay/Allos (Eval, Cris) via OMC	Travel	opex	100059	Dr	4680
+45	Travel: Kanangga via OMC	Travel	opex	100060	Dr	1170
+46	Tarvel: Merida / Hilltopvia OMC	Travel	opex	100061	Dr	2340
+47	Travel: CDO / Gethsemane	Travel	opex	100062	Dr	17280
+48	Travel: Inopakan (Timmy)	Travel	opex	100063	Dr	4680
+49	Travel: Ormoc	Travel	opex	100064	Dr	18720
+50	Travel: Siargao (Alfred)	Travel	opex	100066	Dr	11118.83
+51	Travel: Surigao, Mabua (Ronald)	Travel	opex	100068	Dr	11118.83
+52	Tarvel: Surigao City (Dodo)	Travel	opex	100067	Dr	11118.8
+53	Baptism		opex	100070	Dr	4500
+54	Benevolence-Internal		opex	100084	Dr	30000
+55	Benevolence-External		opex	100083	Dr	25000
+56	Funerals		opex	100071	Dr	10000
+57	Evangelism		opex	100080	Dr	7000
+58	Weddings		opex	100089	Dr	1500
+59	Sportsfest (mini olympics)		opex	100073	Dr	2000
+60	Canopy (entrance)		capex	100015	Dr	90000
+61	Covered pathway		capex	100125	Dr	40000
+62	CR Repairs		capex	100092	Dr	30000
+63	Old Bldg - panels		capex	100126	Dr	30000
+64	repair, accordion door		capex	100128	Dr	5000
+65	New Aircon Unit		capex	100130	Dr	42000
+66	Fence, wall		capex	100014	Dr	255000
+67	Nursery video display		capex	100129	Dr	5000
+68	Transfer of Titles (2 lots)		capex	100133	Dr	400000
+69	Veco, Canada		Opex	100036	Dr	86479.25
+70	MCWD, Canada		opex	100038	Dr	38406.78

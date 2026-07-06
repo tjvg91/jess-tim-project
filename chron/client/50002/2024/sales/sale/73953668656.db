@@ -1,0 +1,10 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73953668656	10/12/2024	19:04:16	Joel			walk-in												
+2	73953668656	10/12/2024	19:04:40							Thick Bestek	10050	1	190						
+3	73953668656	10/12/2024	19:05:23							Binagoongang Pork	10052	1	210						
+4	73953668656	10/12/2024	19:05:32							Spicy Beef Caldereta	10062	1	230						
+5	73953668656	10/12/2024	19:05:45							Cheese Sticks	10068	1	80						
+6	73953668656	10/12/2024	19:05:54							Egg	10043	2	25						
+7	73953668656	10/12/2024	19:06:03							Plain Rice	10041	2	25						
+8	73953668656	10/12/2024	19:06:12							Four Seasons Glass	10013	1	60						
+9									y	Garlic Fried		1	25						

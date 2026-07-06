@@ -1,0 +1,263 @@
+[table name=history&fields=level,grade,syear,card,school][search db=[fldr]/client/[theclient]/school_levels.db&geseqdata=0&seqsort=1&seqtype=number][!]
+[/!][founditems][search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodatarq=[idno]&eqleveldatarq=[seq]&syearsort=1][showif [numfound]=0]
+[seq]	[grade]	none	none[/showif][showif [numfound]!0][founditems]
+[level]	[grade]	[syear]	[class]	[school][/founditems][/showif][/search][/founditems][/search]
+[/table]
+
+
+
+[!]===
+	[if "[framework]"="bec"][then]
+	BEC
+	<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]">K12</a>
+	[/then][else]
+	<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&framework=bec">BEC</a> K12
+	[/else][/if]
+	<br>
+====[/!]
+
+[if "[raw][framework][/raw]"="[framework]"][then]
+[text]framework=k12[/text]
+[/then][else]
+	[if "[framework]"="bec"][then]
+		[text]framework=bec[/text]
+	[/then][else]
+		[text]framework=k12[/text]
+	[/else][/if]
+[/else][/if]
+
+
+
+
+[search table=history&geleveldata=0&levelsort=1&leveltype=number]
+<table border=1 cellpadding=4 cellspacing=0 style="border-collapse:collapse;">
+<tr><th>GRADE</th><th>School Year</th></tr>
+[founditems]
+<tr[showif [ref_seq]=[index]] bgcolor=red[/showif]>[!][level][/!]<td>
+
+
+[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[level]]
+[founditems]
+
+
+[if "[card]"="none][then][interpret][[framework]][/interpret][/then][else]
+<a href="school_list.tpl?[security]&listing=all&what_sy=[syear]&what_grade=[level]" class="printable">[interpret][[framework]][/interpret]</a>
+[/else][/if]
+[/founditems][/search]
+
+
+</td><td[showif "[card]"="none"] align=right[/showif]>
+
+
+[if "[card]"="none"][then]
+
+	[if "[clf_late_enroll]"="y"][then]
+	<a href="[thispage]?[security]&idno=[idno]&level=[level]&school_action=[school_action]&school_subaction=late_enroll&ref_seq=[index]" [!]
+	[/!]title="late enroll" class="printable" style="text-decoration:none;"><span class="fa">&#xf067;</span> Enroll</a>
+	[/then][else]<span class="disallow"><span class="fa">&#xf067;</span> Enroll</span>[/else][/if]
+	[showif [ref_seq]=[index]]x[/showif]
+[/then]
+[else]
+	[if "[syear]"="accr"][then]
+	<a href="[thispage]?[security]&idno=[idno]&class=[card]&school_action=form137&school_subaction=edit_card&level=[level]" class="printable">Promoted</a>
+			[showif "[clf_enroll]"="y"]
+			[showif [search table=card&eqcarddata=[card].db][numfound][/search]=0]
+			<a href="[thispage]?[security]&idno=[idno]&class=[card]&school_action=[school_action]&unenroll=yes" title="Unenroll">[!]
+			[/!]<i class="fa" style="color:red;">&#xf00d;</i></a>
+			[/showif]
+			[/showif]
+	[/then][else]
+			<a href="[thispage]?[security]&idno=[idno]&class=[card]&school_action=form137&school_subaction=edit_card&level=[level]" class="printable">
+			<small>[syear]-[math][syear]+1[/math]</small></a>
+			
+			[showif "[clf_enroll]"="y"]
+			[showif [search table=card&eqcarddata=[card].db][numfound][/search]=0]
+			<a href="[thispage]?[security]&idno=[idno]&class=[card]&school_action=[school_action]&unenroll=yes" title="Unenroll">[!]
+			[/!]<i class="fa" style="color:red;">&#xf00d;</i></a>
+			[/showif]
+			[/showif]
+
+	[/else][/if]
+	
+	[hideif "[school]"="clf"]<i class="fa">&#xf015;</i>[/hideif]
+	
+[/else][/if]
+
+
+
+
+
+
+</td>
+
+[!]===========<td>
+[if "[card]"="none"][then][card][/then]
+[else]
+<a href="[thispage]?[security]&idno=[idno]&class=[card]&school_action=form137&school_subaction=edit_card">[card]</a>
+[/else][/if]
+</td>===========[/!]
+
+</tr>
+[/founditems]
+</table>
+[/search]
+
+
+[showif "role]"="author"]Actions[/showif]
+
+[showif "[school_subaction]"="late_enroll"]
+
+
+
+	[!]=============modal==============[/!]
+	<div style="z-index:3;display:block;padding-top:70px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	 <div style="width:600px;;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0 border=0><tr><td style="font-size:18px;" valign=center>Enrollment
+
+		
+		</td><td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action]" [!]
+        [/!]style="text-decoration:none;" class="printable">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+        
+        <div style="overflow:auto;height:250px;">
+
+
+			<table cellpadding=7 cellspacing=0 border=0><tr><td valign=top>
+				[search db=[fldr]/client/[theclient]/school_enroll.db&neclassdata=[blank]]
+				[!][max field=class]+1[/!]
+				[/search]
+				<form method=post action="[thispage]?[security]&idno=[idno][!]
+				[/!]&school_action=[school_action]&school_subaction=late_register&ref_seq=[index]">
+				<table cellpadding=7 cellspacing=0 border=1 style="border-collapse:collapse;">
+				<tr><td>ID No.</td><td>[idno]</td></tr>
+				<tr><td>Grade</td><td>
+
+
+<div id="dont_change">
+				[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[level]]
+				[founditems][k12][/founditems][/search] &nbsp; &nbsp; 
+(<a href="javascript:ReverseContentDisplay('dont_change'); ReverseContentDisplay('change_grade');" class="printable">Change</a>)
+
+</div>
+<div id="change_grade" style="display:none;">
+				<select name="level">
+				[search db=[fldr]/client/[theclient]/school_levels.db&neseqdata=[blank]&seqsort=1&seqtype=number]
+				[founditems]
+				<option value="[seq]"[showif [seq]=[level]] selected[/showif]>[k12]</option>
+				[/founditems]
+				[/search]
+				</select> &nbsp; <i class="fa">&#xf00d;</i> [!]
+[/!]<a href="javascript:ReverseContentDisplay('dont_change'); ReverseContentDisplay('change_grade');" class="printable">Close</a><br>
+</div>
+				
+				
+				
+				
+
+				</td></tr>
+				<tr><td>School Year *</td><td>
+			
+				[if "[raw][enroll_year][/raw]"="[enroll_year]"][then]
+
+				<input type="radio" name="r" id="radio1" onclick="enableTxtBox1()" required>
+					[!]=========
+					<select name="syear" required id="text1" disabled="disabled">
+					<option></option>
+					[loop start=[math][theyear]-20[/math]&end=[theyear]&advance=1]
+					[showif [search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodatarq=[idno]&eqsyeardatarq=[index]][numfound][/search]=0]
+					<option value="[index]">[index]-[math][index]+1[/math]</option>
+					[/showif]
+					[/loop]
+					</select>
+					====[/!]
+					<select name="syear" required id="text1" disabled="disabled">
+					[search db=[fldr]/client/[theclient]/calendar.db&nesyearsdata=[blank]&desyearssort=1&syearstype=number]
+					[founditems]
+						<option value="[syears]">[syears]-[math][syears]+1[/math]</option>
+					[/founditems]
+					[/search]
+					</select>
+
+		<span style="padding: 0px 20px;">
+		[if "[role]"="author"][then]
+		<a href="school_set.tpl?[security]&display_set=school_days" class="printable" style="text-decoration:none;">
+		<span style="padding:2px 7px;cursor:pointer;border-radius:15px;decoration:" class="top right bottom left">
+		<i class="fa">&#xf067;</i> Add School Year</span></a>
+		[/then][else]
+		<span style="padding:2px 7px;cursor:pointer;border-radius:15px;decoration:" class="top right bottom left">
+		<i class="fa">&#xf067;</i> Add School Year</span>
+		[/else][/if]
+		</span>
+
+        <input type="radio" name="r" id="radio2" onclick="enableTxtBox1()"[showif "[syear]"="accr"]checked="checked"[/showif]>
+     
+        <input type="hidden" name="syear" id="text2" disabled="disabled" Value="accr"> 
+		Accelerated
+
+				[/then][else]
+				<input type="hidden" name="syear" value="[enroll_year]">[enroll_year]
+				[/else][/if]
+				</td></tr>
+				<tr><td>School</td><td>
+				
+				[if "[raw][enroll_year][/raw]"="[enroll_year]"][then]
+				<input type="text" name="school" value="CLF" required size=50>
+				[/then][else]
+				<input type="hidden" name="school" value="CLF">CLF
+				[/else][/if]
+				
+				</td></tr>
+				<tr><td colspan=2><button>Register</button></td></tr>
+				</table>
+				</form>
+
+    <script>
+        function enableTxtBox1()
+        {
+            document.getElementById("text1").disabled = !document.getElementById("radio1").checked;
+            document.getElementById("text2").disabled = document.getElementById("radio1").checked;
+        }
+        function enableTxtBox()
+        {
+            if (document.getElementById("radio1").checked)
+            {
+                document.getElementById("text1").disabled = false;
+                document.getElementById("text2").disabled = true;
+            }
+            else if (document.getElementById("radio2").checked)
+            {
+                document.getElementById("text1").disabled = true;
+                document.getElementById("text2").disabled = false;
+            }
+        }
+    </script>	
+			</td></tr></table>
+		
+		</div>
+
+        </td></tr>
+        </table>
+        <br><br>
+	</div>
+	</center>
+	</div>
+
+[/showif]
+
+[showif "[school_subaction]"="late_register"]
+[table name=unsusedclass_id&fields=class][loop [search db=[fldr]/client/[theclient]/school_enroll.db&neclassdata=[blank]]start=[min field=class]&end=[max field=class][/search]]
+[showif [search db=[fldr]/client/[theclient]/school_enroll.db&eqclassdata=[index]][numfound][/search]=0][index][/showif][/loop][/table]
+[append db=[fldr]/client/[theclient]/school_enroll.db]class=[!]
+[/!][if [search table=unsusedclass_id&neclassdata=[blank]][numfound][/search]=0][then][!]
+[/!][search db=[fldr]/client/[theclient]/school_enroll.db&neclassdata=[blank]][math][max field=class]+1[/math][/search][!]
+[/!][/then][else][!]
+[/!][search table=unsusedclass_id&neclassdata=[blank]&classsort=1&classtype=number&max=1][!]
+[/!][founditems][class][/founditems][/search][!]
+[/!][/else][/if][!]
+[/!]&idno=[idno]&syear=[syear]&level=[level]&school=[school][/append]
+[redirect url=[url][thispage]?[security]&idno=[idno]&school_action=[school_action][/url]]
+[/showif]

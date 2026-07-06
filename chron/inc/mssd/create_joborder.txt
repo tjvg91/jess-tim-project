@@ -1,0 +1,271 @@
+	<div style="z-index:3;display:block;padding-top:60px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:100%;">
+	<div style="max-width:800px;padding-left:20px;padding-right:20px;" class="modal_bg">
+	<div style="overflow-x:auto;">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Create Job Order
+		[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]]
+		[founditems]Concode - [concode]
+		[/founditems][/search]
+		</td><td align=right><span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&ref_id=[ref_id]" [!]
+		[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+		</td></tr>
+		<tr><td colspan=2 style="padding:10px;" class="top">	
+		
+[!]=====section starts=============[/!]
+[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]][founditems]
+[concode] - [account_name]
+[/founditems][/search]
+
+[showif "[group]"!"comm"]
+[table name=production&fields=ref_id,group,jo_no,job][search db=[fldr]/client/[theclient]/db/replace.db&neconcodedata=[blank]]
+[founditems][ref_id]	[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]][founditems][group][/founditems][/search]	[jo_no]	[job]
+[/founditems][/search][/table]
+[table name=wells&fields=ref_id,jo_no][search table=production&eqgroupdata=prod][founditems]
+[ref_id]	[jo_no][/founditems][/search]
+[/table]
+[search table=wells&nejo_nodata=[blank]]
+[text]nextprod=[math][max field=jo_no]+1[/math][/text]
+[/search]
+[/showif]
+
+
+
+
+<form method="post" action="[thispage]?[security]&ref_id=[ref_id]&save_joborder=yes">
+
+[!]
+<input type="hidden" name="newsku" value="[search db=[fldr]/client/[theclient]/db/replace.db&neskudata=[blank]][math][max field=sku]+1[/math][/search]">
+[/!]
+
+<table border=1><tr><td valign=top>
+
+Remarks:<br>
+<script type="text/javascript">
+function add_sub(el)
+{
+   if (el.checked)
+   {
+	var total = el;
+	total.form.elements['remarks'].value+=el.value;
+    }
+else
+{
+var re=new RegExp('(.*)'+el.value+'(.*)$');
+	el.form.elements['remarks'].value=el.form.elements['type'].value.replace(re,'$1$2');
+		}
+}
+</script>	
+
+<div style="width:300px;height:90px;overflow:scroll;padding:5px;overflow-x: hidden;" class="top right bottom left">
+
+[hideif [search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]][numfound][/search]>1]
+<div style="background-color:#0652c5;">
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf006;</i>[!]
+[/!]&nbsp; First-time replacement</span></span>&nbsp;" [!]
+[/!]onclick="add_sub(this);">
+<i class='fa'>&#xf006;</i> &nbsp; First-time replacement<br>
+</div>
+[/hideif]
+
+[showif [search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&nesndata=[blank]&deins_datesort=1&ins_datetype=date&max=1][!]
+[/!][founditems][math]([currentyear]-[format days_to_date %Y][math]{[ins_date]}[/math][/format])-[!]
+[/!][search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[size]][founditems][term][/founditems][/search][/math][!]
+[/!][/founditems][/search]>-1]
+<div style="background-color:#d32f2f;">
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf274;</i>[!]
+[/!]&nbsp; Due for Preventive Maintenance</span></span>&nbsp;" [!]
+[/!]onclick="add_sub(this);">
+<i class='fa'>&#xf274;</i> &nbsp; Due for Preventive Maintenance<br>
+</div>
+[/showif]
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf0f6;</i> WORKORDER #</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf0f6;</i> &nbsp; WORKORDER #<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf0e5;</i> Complaint:</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf0e5;</i> &nbsp; Complaint:<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf088;</i> &nbsp; Low - zero Consumption </span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf088;</i> &nbsp; Low to zero Consumption<br>
+
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf265;</i> 1st replacement</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf265;</i> &nbsp; 1st replacement<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf24d;</i> in lieu of JO#</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf24d;</i> &nbsp; in lieu of JO#<br>
+
+
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf095;</i> Contact:</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>	&#xf095;</i> &nbsp; Contact: <br>
+
+
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf003;</i> Letter dated: [date]</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf003;</i> &nbsp;  Letter dated: [date]<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf065;</i> &nbsp; Meter resized</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf065;</i> &nbsp; Meter resized<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf0f6;</i> &nbsp; [!]
+[/!]SCID JO, METER RETRIEVED FOR FINAL CLOSURE OF ACCT</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf0f6;</i> &nbsp; <small>SCID JO, METER RETRIEVED FOR FINAL CLOSURE OF ACCT</small><br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf013;</i> &nbsp; Damaged Meter</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf013;</i> &nbsp; Damaged Meter<br>
+
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf201;</i> &nbsp; Rising bill consumption</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf201;</i> &nbsp; Rising bill consumption<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf0e3;</i> &nbsp; Reactivated/reconnected:</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf0e3;</i> &nbsp; Reactivated/reconnected:<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf127;</i> &nbsp; for DISCONNECTION</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf127;</i> &nbsp; for DISCONNECTION<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf043;</i> &nbsp; with other water source</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf043;</i> &nbsp; with other water source<br>
+
+
+	
+</div>
+
+<div style="background:green;">
+
+	<table border=1>
+	<tr><td>REF ID</td><td><input type="hidden" name="ref_id" value="[ref_id]">[ref_Id] = 
+
+	
+	[text]defaultsize=[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&nesndata=[blank]&deins_datesort=1&ins_datetype=date&max=1][!]
+	[/!][founditems][size][/founditems][/search][/text]
+	
+	<input type="hidden" name="defaultsize" value="[defaultsize]">[defaultsize]" [group]
+	</td></tr>
+	[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]]
+	[founditems]
+	<tr><td>Acct Name</td><td>
+	<input type="hidden" name="account_name" value="[account_name]">
+	<input type="hidden" name="concode" value="[concode]">[concode], 
+	[account_name]</td></tr>
+
+	<tr><td>Complaint</td><td>
+	
+	<select name="init_comp">
+	<option value=""></option>
+		[search db=[fldr]/client/[theclient]/db/complaint.db&necomp_nodata=[blank]&the_complaintsort=1]
+		[founditems]
+		<option value="[comp_no]"[!]
+		[/!][showif [search db=[fldr]/client/[theclient]/db/corr_comp.db&eqskudata=[sku]][founditems][init_comp][/founditems][/search]=[comp_no]][!]
+		[/!] selected[/showif]>[capitalize][the_complaint][/capitalize]</option>
+		[/founditems]
+		[/search]
+	</select>
+<a href="[thispage]?[security]&ref_id=[ref_id]&add_complaint=yes" class="printable">Manage</a>
+[!]===&add_complaint=yes displayed in 01_job_order.txt===[/!]
+
+
+	
+	</td></tr>
+	
+	[showif "[group]"!"comm"]
+	<tr><td>Next Non-Commercial JO</td><td>
+	[hideif "[subaction]"="editJO"]	
+	<input type="hidden" name="jo_no" value="[nextprod]" tabindex="1" class="choose">
+	<a href="[thispage]?ref_id=[ref_id]&action=create&subaction=editjo" class="printable">[nextprod]</a>[/hideif]
+	[showif "[subaction]"="editjo"]<input type="text" name="jo_no" value="[nextprod]">[/showif]</td></tr>
+	[/showif]
+
+	[showif "[group]"="comm"]
+	<tr><td>JO No.*</td><td>
+	[search db=[fldr]/client/[theclient]/db/replace.db]
+	[founditems]
+	[group][/founditems][/search]
+	<input type="text" id="meter_jo" name="jo_no" value="" required autofocus tabindex="2" class="choose">
+	
+	<span id="charCount" style="color:#ccc;">0</span>/10
+<script>
+    const textArea = document.getElementById('meter_jo');
+    const charDisplay = document.getElementById('charCount');
+
+    // 'input' captures typing, pasting, and deleting in real-time
+    textArea.addEventListener('input', () => {
+        const length = textArea.value.length;
+        charDisplay.textContent = length;
+        
+        // Optional: Change color if it gets too long
+        charDisplay.style.color = length > 10 ? '#FFEB3B' : '#ccc';
+    });
+</script>
+	</td></tr>
+	[/showif]	
+	
+	
+	[/founditems][/search]
+	
+	<tr><td>JO Date </td><td><input type="text" name="jo_date" value="[date]" id="datepicker" placeholder="JO Date"></td></tr>
+
+	<tr><td>JO* </td><td>
+	
+	[text]due=[showif [search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&nesndata=[blank]&deins_datesort=1&ins_datetype=date&max=1][!]
+	[/!][founditems][math]([format days_to_date %Y][math]{[date]}[/math][/format]-[format days_to_date %Y][math]{[ins_date]}[/math][/format])-[!]
+	[/!][search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[size]][founditems][term][/founditems][/search][/math][!]
+	[/!][/founditems][/search]>-1]yes[/showif][/text]
+	
+
+	<select name="job" required tabindex="3" class="choose">
+	<option value=""></option>
+	<option value="corr"[hideif "[due]"="yes"] selected[/hideif]>CORRECTIVE</option>
+	<option value="prev"[showif "[due]"="yes"] selected[/showif]>PREVENTIVE</option>
+	</select>
+	
+
+	
+	
+	[showif "[due]"="yes"]
+	<i style="font-size:24px" class="fa">&#xf00c;</i> 
+	<span style="background-color:#000;color:#fff; padding;7px;font-family:sans-serif; font-size:12px">Due in [thisyear]</span>
+	[/showif]	
+	</td></tr>
+	</table>
+</div>
+
+
+
+</td><td valign=top>
+<input type="text" name="remarks1" placeholder="Last Reading Data" value="" autocomplete="off"><br>
+<textarea name="remarks" rows=8 cols=40 class="choose" tabindex="4">[!]
+[/!][!]<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf073;</i>&nbsp; JO Created : [date]</span></span>[/!][!]
+[/!]</textarea>
+</td></tr>
+
+<tr><td colspan=2>
+	<table border=0 cellpadding=0 cellspaicng=0>
+	<tr><td>
+		<button style="cursor:pointer;">Create JO</button>
+	</td>
+</form>
+	<td><a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]"><button style="cursor:pointer;">Cancel</button></a>
+	</td></tr>
+	</table>
+</td></tr>
+</table>
+	
+	
+
+	
+
+
+
+[!]=====section ends================[/!]
+
+		</td></tr></table>
+	</div>
+	</div>
+	</div>
+	</center>
+	</div>

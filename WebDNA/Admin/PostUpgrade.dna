@@ -1,0 +1,202 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"
+        "http://www.w3.org/MarkUp/Wilbur/HTML32.dtd">
+<!--
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+        "http://www.w3.org/tr/html4/loose.dtd">
+-->
+<!--HAS_WEBDNA_TAGS-->
+<!--[protect admin]-->
+<!--
+[showif |[raw][WebDNA_Not_Configured][/raw]||^|[WebDNA_Not_Configured]|]
+	[text]WebDNA_Not_Configured=Welcome[/text]
+[/showif]
+-->
+[include file=[showif [url][platform][/url]^[url]Windows[/url]]../../../wwwroot[/showif]/WebCatalog/incs/admn_head.inc&WebDNA_Not_Configured=Post Upgrade]
+
+[ShowIf [lookup db=../Users.db&value=UPDATEDONE&lookInField=user&returnField=user&notFound=]!UPDATEDONE]
+[!]
+
+<h3>If you can see this text, then your web server is not configured properly, or you are not viewing this page through your web server.  You can solve this problem yourself right now.</h3>
+<OL>
+<LI>Make sure your web server has a suffix mapping set up for ".dna" files to use WebDNA.  Refer to your web server documentation for details on how to set up a suffix mapping
+<LI>On a Windows web server, make sure you shut down and then restart your web server software after installing WebDNA, and make sure either WebDNA Standalone program is running (DBServer.exe) or the WebCat Service is installed and running in the Services Control Panel
+<LI>In your web browser window, look at the "Location" textbox and make sure that the URL begins with "http://".  If it begins with "file://" then you are <span style="font-weight:700;">not</span> using your web server, and you should proceed to step 4.
+<LI>Use your web browser to go to the URL http://www.<span style="font-weight:700;">&lt;your server&gt;</span>.com/WebCatalog
+</OL>
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+[/!]
+
+WebDNA encrypts passwords in the Users.db database.  You are seeing this message because WebDNA has determined that the passwords in Users.db have not been encrypted yet.  In order to ensure that your administration pages and [raw][Protect][/raw] tags work, it is necessary to encrypt the passwords now, by clicking the link below.  Only the passwords will be encrypted -- the other fields will remain unchanged.<br /><br />
+If you want to make a backup copy of your original Users.db file, you should do that now before clicking this link.<br />
+<h3><a href="update_users.dna[showif [passthru]=T]?username=[url][username][/url]&password=[url][password][/url][/showif]">Encrypt Passwords in Users.db Now</a></h3>
+[/ShowIf]
+
+[ShowIf [lookup db=../Users.db&value=UPDATEDONE&lookInField=user&returnField=user&notFound=]=UPDATEDONE]
+	[!] ** SiteBuilder Admin ** [/!]
+
+[!] Decide if we need to pass username/password through every link [/!]
+[text]passthru=[FileInfo file=^../AuthenticateChecker][Exists][/FileInfo][/text]
+
+
+[showif [action]=prev]
+
+New 'ErrorMessage.db' entries:<p>
+<pre>[raw]
+Name	Message
+SQLCONNECT	[param1] [param2]
+SQLEXECUTE	[param1]
+SQLRESULT	[param1]
+SQLINFO	[param1]
+[/raw]</pre>
+<hr>
+New 'WDNA_SandboxScripts.db' entries:<p>
+<pre>[raw]
+ID	SOURCE	ENABLED	SANDBOX	DESC
+convertimages	"[PathToImageMagick]convert" -size [thumbmax]x[thumbmax] "../photofile/original/[word]" -resize [thumbmax]x[thumbmax] +profile "*" "../photofile/Thumb/[word]"[unurl][line_ending][/unurl][!][/!]"[PathToImageMagick]convert" -size [normalmax]x[normalmax] "../photofile/original/[word]" -resize [normalmax]x[normalmax] +profile "*" "../photofile/[word]"[unurl][line_ending][/unurl]	T	_GLOBAL_	Needed for photo section of sitebuilder
+rotateimagecw	"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/Thumb/[currPhoto]" -rotate +90 +profile "*" "[REL_ROOT_DIR]photofile/Thumb/[currPhoto]"[unurl][line_ending][/unurl][!][/!]"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/[currPhoto]" -rotate +90 +profile "*" "[REL_ROOT_DIR]photofile/[currPhoto]"[unurl][line_ending][/unurl][!][/!]"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/original/[currPhoto]" -rotate +90 +profile "*" "[REL_ROOT_DIR]photofile/original/[currPhoto]"[unurl][line_ending][/unurl]	T	_GLOBAL_	Needed for photo section of sitebuilder
+rotateimageccw	"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/Thumb/[currPhoto]" -rotate -90 +profile "*" "[REL_ROOT_DIR]photofile/Thumb/[currPhoto]"[unurl][line_ending][/unurl][!][/!]"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/[currPhoto]" -rotate -90 +profile "*" "[REL_ROOT_DIR]photofile/[currPhoto]"[unurl][line_ending][/unurl][!][/!]"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/original/[currPhoto]" -rotate -90 +profile "*" "[REL_ROOT_DIR]photofile/original/[currPhoto]"[unurl][line_ending][/unurl]	T	_GLOBAL_	Needed for photo section of sitebuilder
+flipimage	"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/Thumb/[currPhoto]" -flip +profile "*" "[REL_ROOT_DIR]photofile/Thumb/[currPhoto]"[unurl][line_ending][/unurl][!][/!]"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/[currPhoto]" -flip +profile "*" "[REL_ROOT_DIR]photofile/[currPhoto]"[unurl][line_ending][/unurl][!][/!]"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/original/[currPhoto]" -flip +profile "*" "[REL_ROOT_DIR]photofile/original/[currPhoto]"[unurl][line_ending][/unurl][!]	T	_GLOBAL_	Needed for photo section of sitebuilder
+[/raw]</pre>
+Click <a href="[thisurl]?action=update">here</a> to add these new records to the databases shown.<br /> Note:  Records shown above will be added to the corresponding databases, only if they do not allready exist in that database.<p>
+[/showif]
+
+
+[showif [action]=update]
+
+[showif NotFound=[lookup db=ErrorMessages.db&lookinfield=Name&value=SQLCONNECT&returnfield=Message&notfound=NotFound]]
+Added 'SQLCONNECT' record to ErrorMessages.db<br />
+[Append db=ErrorMessages.db]Name=SQLCONNECT&Message=[raw][param1] [param2][/raw][/Append]<br />
+[/showif]
+
+[showif NotFound=[lookup db=ErrorMessages.db&lookinfield=Name&value=SQLEXECUTE&returnfield=Message&notfound=NotFound]]
+Added 'SQLEXECUTE' record to ErrorMessages.db<br />
+[Append db=ErrorMessages.db]Name=SQLEXECUTE&Message=[raw][param1][/raw][/Append]<br />
+[/showif]
+
+[showif NotFound=[lookup db=ErrorMessages.db&lookinfield=Name&value=SQLRESULT&returnfield=Message&notfound=NotFound]]
+Added 'SQLRESULT' record to ErrorMessages.db<br />
+[Append db=ErrorMessages.db]Name=SQLRESULT&Message=[raw][param1][/raw][/Append]<br />
+[/showif]
+
+[showif NotFound=[lookup db=ErrorMessages.db&lookinfield=Name&value=SQLINFO&returnfield=Message&notfound=NotFound]]
+Added 'SQLINFO' record to ErrorMessages.db<br />
+[Append db=ErrorMessages.db]Name=SQLINFO&Message=[raw][param1][/raw][/Append]<br />
+[/showif]
+
+[showif NotFound=[lookup db=WDNA_SandboxScripts.db&lookinfield=ID&value=convertimages&returnfield=ID&notfound=NotFound]]
+Added 'convertimages' record to WDNA_SandboxScripts.db<br />
+[Append db=WDNA_SandboxScripts.db]ID=convertimages&Source=[url][raw]"[PathToImageMagick]convert" -size [thumbmax]x[thumbmax] "../photofile/original/[word]" -resize [thumbmax]x[thumbmax] +profile "*" "../photofile/Thumb/[word]"[unurl][line_ending][/unurl][!]
+[/!]"[PathToImageMagick]convert" -size [normalmax]x[normalmax] "../photofile/original/[word]" -resize [normalmax]x[normalmax] +profile "*" "../photofile/[word]"[unurl][line_ending][/unurl][/raw][/url]&Enabled=T&SANDBOX=_GLOBAL_&DESC=Needed for photo section of sitebuilder[/Append]<br />
+[/showif]
+
+[showif NotFound=[lookup db=WDNA_SandboxScripts.db&lookinfield=ID&value=rotateimagecw&returnfield=ID&notfound=NotFound]]
+Added 'rotateimagecw' record to WDNA_SandboxScripts.db<br />
+[Append db=WDNA_SandboxScripts.db]ID=rotateimagecw&Source=[url][raw]"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/Thumb/[currPhoto]" -rotate +90 +profile "*" "[REL_ROOT_DIR]photofile/Thumb/[currPhoto]"[unurl][line_ending][/unurl][!]
+[/!]"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/[currPhoto]" -rotate +90 +profile "*" "[REL_ROOT_DIR]photofile/[currPhoto]"[unurl][line_ending][/unurl][!]
+[/!]"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/original/[currPhoto]" -rotate +90 +profile "*" "[REL_ROOT_DIR]photofile/original/[currPhoto]"[unurl][line_ending][/unurl][/raw][/url]&Enabled=T&SANDBOX=_GLOBAL_&DESC=Needed for photo section of sitebuilder[/Append]<br />
+[/showif]
+
+[showif NotFound=[lookup db=WDNA_SandboxScripts.db&lookinfield=ID&value=rotateimageccw&returnfield=ID&notfound=NotFound]]
+Added 'rotateimageccw' record to WDNA_SandboxScripts.db<br />
+[Append db=WDNA_SandboxScripts.db]ID=rotateimageccw&Source=[url][raw]"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/Thumb/[currPhoto]" -rotate -90 +profile "*" "[REL_ROOT_DIR]photofile/Thumb/[currPhoto]"[unurl][line_ending][/unurl][!]
+[/!]"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/[currPhoto]" -rotate -90 +profile "*" "[REL_ROOT_DIR]photofile/[currPhoto]"[unurl][line_ending][/unurl][!]
+[/!]"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/original/[currPhoto]" -rotate -90 +profile "*" "[REL_ROOT_DIR]photofile/original/[currPhoto]"[unurl][line_ending][/unurl][/raw][/url]&Enabled=T&SANDBOX=_GLOBAL_&DESC=Needed for photo section of sitebuilder[/Append]<br />
+[/showif]
+
+[showif NotFound=[lookup db=WDNA_SandboxScripts.db&lookinfield=ID&value=flipimage&returnfield=ID&notfound=NotFound]]
+Added 'flipimage' record to WDNA_SandboxScripts.db<br />
+[Append db=WDNA_SandboxScripts.db]ID=flipimage&Source=[url][raw]"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/Thumb/[currPhoto]" -flip +profile "*" "[REL_ROOT_DIR]photofile/Thumb/[currPhoto]"[unurl][line_ending][/unurl][!]
+[/!]"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/[currPhoto]" -flip +profile "*" "[REL_ROOT_DIR]photofile/[currPhoto]"[unurl][line_ending][/unurl][!]
+[/!]"[PathToImageMagick]convert" "[REL_ROOT_DIR]photofile/original/[currPhoto]" -flip +profile "*" "[REL_ROOT_DIR]photofile/original/[currPhoto]"[unurl][line_ending][/unurl][/raw][/url]&Enabled=T&SANDBOX=_GLOBAL_&DESC=Needed for photo section of sitebuilder[/Append]<br />
+[/showif]
+<hr>
+Update Completed!
+[/showif]
+
+[hideif prev,update^[action]]
+<form action="[thisurl]" method="POST" enctype="application/x-www-form-urlencoded">
+[showif [passthru]=T]
+<input type="hidden" name="username" value="[username]">
+<input type="hidden" name="password" value="[password]">
+[/showif]
+
+<table border="0" cellpadding="4" cellspacing="0" width="100%">
+	<tr class="pageHead">
+		<td>
+		<table cellpadding="4" cellspacing="0" border="0" width="100%">
+			<tr>
+				<td width="25%"> </td>
+		<th width="50%"><h3>Post Upgrade</h3></th>
+		<th width="25%">&nbsp;&nbsp;&nbsp;&nbsp;</th></tr>
+		</table>
+		</td>
+	</tr>
+	<tr>
+		<td>When you run the WebDNA installation program on top of an existing WebDNA install, the installer will
+leave the following system databases intact, and will not overwrite them:<p>
+
+Users.db<br />
+WebCatalog Prefs<br />
+StandardConversions.db<br />
+Browser Info.txt<br />
+Triggers.db<br />
+WDNA_Sandbox.db<br />
+WDNA_SandboxScripts.db<br />
+WDNA_ISP_Hosts.db<br />
+WDNA_ISP_Plans.db<br />
+WebMerchant\Stores.db<br />
+ErrorMessages.db<p>
+
+Usually, newer versions of WebDNA will contain new records for a few of these databases, but because the install process
+does not overwrite them, these new reocrds will not exist on your system.  Use the link below to preview and update your exisitng WebDNA
+system databases to include any new records introduced in this version of WebDNA.</td>
+	</tr>
+	<tr>
+		<td><br />
+		Click <a href="[thisurl]?action=prev">here</a> to preview records introduced in WebDNA version 6.0.<p>
+		</td>
+	</tr>
+	<tr>
+		<TD VALIGN="TOP">
+		</TD>
+	</tr>
+<tr><td></td></tr>
+</table>
+</form>
+[/hideif] [!] [action]=Save [/!]
+
+
+[/ShowIf] [!] ** UPDATE DONE ** [/!]
+
+[include file=[showif [url][platform][/url]^[url]Windows[/url]]../../../wwwroot[/showif]/WebCatalog/incs/admn_foot.inc]

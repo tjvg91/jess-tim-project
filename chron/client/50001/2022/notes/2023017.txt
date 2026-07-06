@@ -1,0 +1,9 @@
+This account consist of:
+<p>
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" class="content">
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td >Cancelled booking (Jan 6) @ <a href="https://www.facebook.com/LipayStaycationRental" class="printable" target=_blank>Lipay Vacation Home</a>
+</td><td align=right>5,000.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Elders-deacon meeting (Jan 14) @ CLF</td><td align=right>1,340.48</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top thick">Total</td><td align=right class="top thick">6,340.48</td></tr>
+</table>

@@ -1,0 +1,112 @@
+
+
+[showif "[forward_as_entry]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				Change Emp # ID</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]&themonth=[themonth]&display=[display]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+[!]===========start================[/!]
+
+[text]pla=[math][pl_gf]+[pl_bf]+[pl_tf][/math][/text]
+
+[table name=bs_entry&fields=sku,bs_ref,amount,side][search table=proformabs&nelinedata=[blank]&linesort=1&linetype=number][founditems]
+[math][index]+1[/math]	[search table=proformabs&eqacct_idData=[acct_id]][acct_id]	[!]
+[/!][math][founditems]+([amount])[/founditems][/math][showif [acct_id]=100020]+[pla][/showif]	[default_bal][/search][!]
+[/!][/founditems]
+[/search][/table]
+
+
+
+
+
+[if [search table=myyearfolder&eqyr_folderdata=[math][theyear]+1[/math]][numfound][/search]=0][then]
+	not available yet
+[/then][else]
+
+	<table width=90%><tr><td>
+	<pre>[search table=bs_entry&neamountdata=0&skusort=1&skutype=number][founditems]
+	[bs_ref]	[side]	[math][amount][/math][/founditems][/search]</pre>
+	
+	</td><td valign=center align=center>
+		[hideif "[post_as_beginning_balance]"="yes"]
+		<a href="[thispage]?[security]&theyear=[theyear]&themonth=[themonth]&display=[display]&post_as_beginning_balance=yes&forward_as_entry=yes">[!]
+		[/!]<button>Post this for [math][theyear]+1[/math]</button></a><br>
+		Warning: cannot be undone[/hideif]
+		
+		[showif "[post_as_beginning_balance]"="yes"]
+		[text]this_voucher=[search db=[fldr]/client/[theclient]/[math][theyear]+1[/math]/voucher.db&eqdocdata=jv][!]
+		[/!][if [numfound]=0][then][math][theyear]+1[/math]300001[/then][else][math][max field=doc_no]+1[/math][/else][/if][/search][/text]
+		
+		[!]=CREATE VOUCHER=[/!]
+		[append db=[fldr]/client/[theclient]/[math][theyear]+1[/math]/voucher.db][!]
+		[/!]seq=[math][search db=[fldr]/client/[theclient]/[math][theyear]+1[/math]/voucher.db&neseqdata=[blank]][max field=seq][/search]+1[/math][!]
+		[/!]&entry_date=01/01/[math][theyear]+1[/math]&doc=jv[!]
+		[/!]&doc_no=[this_voucher]&desc=beginning balance[/append]
+		
+		[!]=WRITE LEDGER=[/!]
+		[writefile [fldr]/client/[theclient]/[math][theyear]+1[/math]/ledger/[this_voucher].db]seq	particulars	amount	tag	taglink
+		[/writefile]
+		
+		[text]start_entry=[search db=[fldr]/client/[theclient]/[math][theyear]+1[/math]/journal_entry.db&neentrydata=[blank]][!]
+		[/!][if [numfound]=0][then]0[/then][else][max field=entry][/else][/if][/search][/text]
+		
+		[!]==JOURNALIZE=[/!]
+		[search table=bs_entry&neamountdata=0&skusort=1&skutype=number][founditems]
+		[append db=[fldr]/client/[theclient]/[math][theyear]+1[/math]/journal_entry.db][!]
+		[/!]entry=[math][index]+[start_entry][/math]&col=UTB&doc=jv&doc_no=[this_voucher]&acct_id=[bs_ref]&side=[side]&amount=[math][amount][/math][/append]
+		[/founditems][/search]
+		
+		posting...
+		<h3>IRREVERSIVELY POSTED in [math][theyear]+1[/math]</h3>
+		PROCEED TO  [math][theyear]+1[/math]? <p>
+		<a href="[thispage]?[security]&theyear=[math][theyear]+1[/math]&display=[display]">[!]
+		[/!]<button>Yes</button></a>
+		<a href="[thispage]?[security]&theyear=[theyear]&themonth=[themonth]&display=[display]">[!]
+		[/!]<button>No</button></a>
+		
+		
+		[/showif]
+	</td></tr></table>
+
+[/else][/if]
+
+
+
+
+	
+
+[!]===========
+
+
+
+[search table=bs_entry&neamountdata=0&skusort=1&skutype=number]
+<table border=1>
+[founditems]
+<tr><td>[bs_ref]</td><td>
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqAcct_idData=[bs_ref]][founditems][!]
+[/!][url][acct_title][/url]	[url][sub_ledger][/url][!]
+[/!][/founditems][/search]
+</td><td>[side]</td><td>[math][amount][/math]</td></tr>
+[/founditems]
+</table>
+[/search]
+
+
+
+
+end===================[/!]
+				</td></tr></table>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]

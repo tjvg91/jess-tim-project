@@ -1,0 +1,460 @@
+
+
+[showif "[action]"="edit_linkbank"]
+	<div style="z-index:3;display:block;padding-top:70px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="width:800px;;padding-left:20px;padding-right:20px;border:1px solid #000;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Edit Bank</td><td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]" [!]
+        [/!]style="text-decoration:none;color:#000;">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+        
+        <div style="overflow-y:auto;height:400px;width:780px;">
+        
+        <form method="post" action="[thispage]?[security]&theyear=[theyear]&coa_action=save_edit_bank_link"">
+        <input type="hidden" name="acct_id" value="[acct_id]">
+        [search db=[fldr]/client/[theclient]/cash.db&eqacct_iddata=[acct_id]]
+        <table>
+        [founditems]
+        <tr><td>Account Title</td><td>
+        [search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]
+		[founditems]
+		[acct_id] - [acct_title] [sub_ledger]
+		[/founditems]
+		[/search]
+		</td></tr>
+		<tr><td>Bank Name</td><td>
+		[search db=[fldr]/data/allbanks.db&nerefdata=[blank]&banksort=1]
+		<select name="bank_code">
+		<option></option>
+		[founditems]
+		<option value="[bank]"[showif "[bank]"="[bank_code]"] selected[/showif]>[bank_name]</option>
+		[/founditems]
+		</select>
+		[/search]
+		</td></tr>
+		<tr><td>Branch</td><td><input type="text" name="branch" value="[branch]"></td></tr>
+		<tr><td>Deposit Type</td><td><input type="text" name="prod_code" value="[prod_code]"> (Savings, Current, Time Deposit</td></tr>
+		<tr><td>Account No</td><td><input type="text" name="bank_acct_no" value="[bank_acct_no]"></td></tr>		
+		<tr><td>Currency</td><td>
+		<select name="bank_currency">
+		<option value="php"[showif "[bank_currency]"="php"] selected[/showif]>PHP</option>
+		<option value="usd"[showif "[bank_currency]"="usd"] selected[/showif]>USD</option>
+		</select>
+		</td></tr>
+        [/founditems]
+        <tr><td><button>Save</button></td></form>
+			<td><a href="[thispage]?[security]&theyear=[theyear]"><button>Cancel</button></a>
+			</td></tr>
+        </table>
+        [/search]
+        
+
+		</div>
+        </td></tr>
+        </table>
+        
+
+	</div>
+	</center>
+	</div>
+[/showif]
+
+[showif "[coa_action]"="save_edit_bank_link"]
+[replace db=[fldr]/client/[theclient]/cash.db&eqacct_iddata=[acct_id]][!]
+[/!]&bank_code=[bank_code]&branch=[branch]&prod_code=[prod_code]&bank_acct_no=[bank_acct_no]&bank_currency=[bank_currency][!]
+[/!][/replace] 
+[redirect url=[url][thispage]?[security]&theyear=[theyear][/url]]
+[/showif]
+
+[showif "[action]"="link_bank"]
+	<div style="z-index:3;display:block;padding-top:70px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="width:800px;;padding-left:20px;padding-right:20px;border:1px solid #000;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Show in Dashboard</td><td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]" [!]
+        [/!]style="text-decoration:none;" class="printable">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+        <div style="overflow-y:auto;height:400px;width:780px;">
+        
+        
+<div>
+  <button onclick="opencard('bank')">Bank</button>
+  <button onclick="opencard('wallet')">Wallet</button>
+  <button onclick="opencard('credit')">Credit</button>
+</div>
+
+<div id="bank" class="card">
+  <h2>Bank</h2>
+	    <table>
+		<form method="post" action="[thispage]?[security]&theyear=[theyear]&action=link_thisbank">
+		<tr><td>Account Title</td><td>
+		<input type="hidden" name="acct_id" value="[acct_id]">
+		[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]
+		[founditems]
+		[acct_id] - [acct_title] [sub_ledger]
+		[/founditems]
+		[/search]
+		</td></tr>
+		<tr><td>Bank</td><td>
+		[search db=[fldr]/data/allbanks.db&eqclassdata=bank&banksort=1]
+		<select name="bank_code">
+		<option></option>
+		[founditems]
+		<option value="[bank]">[bank_name]</option>
+		[/founditems]
+		</select>
+		[/search]
+		</td></tr>
+		<tr><td>Branch</td><td><input type="text" name="branch" value=""></td></tr>
+		<tr><td>Deposit Type</td><td><input type="text" name="prod_code" value=""> (Savings, Current, Time Deposit</td></tr>
+		<tr><td>Account No</td><td><input type="text" name="bank_acct_no" value=""></td></tr>
+		<tr><td>Currency</td><td>
+		<select name="bank_currency">
+		<option value="php">PHP</option>
+		<option value="usd">USD</option>
+		</select>
+		</td></tr>
+		<tr><td><button>Save</button></td></form>
+		<td><a href="[thispage]?[security]&theyear=[theyear]"><button>Cancel</button></a></td></tr>
+		</table>
+</div>
+
+
+<div id="wallet" class="card" style="display:none">
+  <h2>wallet</h2>
+  	    <table>
+		<form method="post" action="[thispage]?[security]&theyear=[theyear]&action=link_thisbank">
+		<tr><td>Account Title</td><td>
+		<input type="hidden" name="acct_id" value="[acct_id]">
+		[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]
+		[founditems]
+		[acct_id] - [acct_title] [sub_ledger]
+		[/founditems]
+		[/search]
+		</td></tr>
+		<tr><td>Bank</td><td>
+		[search db=[fldr]/data/allbanks.db&eqclassdata=digital&banksort=1]
+		<select name="bank_code">
+		<option></option>
+		[founditems]
+		<option value="[bank]">[bank_name]</option>
+		[/founditems]
+		</select>
+		[/search]
+		
+		</td></tr>
+
+		<tr><td>Branch</td><td><input type="hidden" name="branch" value=""></td></tr>
+		<tr><td>Deposit Type</td><td><input type="hidden" name="prod_code" value=""> (Savings, Current, Time Deposit</td></tr>
+		
+		<tr><td>Account No</td><td><input type="text" name="bank_acct_no" value=""></td></tr>
+		<tr><td>Currency</td><td>
+		<select name="bank_currency">
+		<option value="php">PHP</option>
+		<option value="usd">USD</option>
+		</select>
+		</td></tr>
+		<tr><td><button>Save</button></td></form>
+		<td><a href="[thispage]?[security]&theyear=[theyear]"><button>Cancel</button></a></td></tr>
+		
+		</table>
+</div>
+
+
+
+<div id="credit" class="card" style="display:none">
+  <h2>credit</h2>
+  
+    	 <table>
+		<form method="post" action="[thispage]?[security]&theyear=[theyear]&action=link_thisbank">
+		<tr><td>Account Title</td><td>
+		<input type="hidden" name="acct_id" value="[acct_id]">
+		[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]
+		[founditems]
+		[acct_id] - [acct_title] [sub_ledger]
+		[/founditems]
+		[/search]
+		</td></tr>
+		<tr><td>Bank</td><td>
+
+		
+
+		[search db=[fldr]/data/allbanks.db&eqclassdata=credit&banksort=1]
+		<select name="bank_code">
+		<option></option>
+		[founditems]
+		<option value="[bank]">[bank_name]</option>
+		[/founditems]
+		</select>
+		[/search]
+		
+		</td></tr>
+		<tr><td>Branch</td><td><input type="hidden" name="branch" value=""></td></tr>
+		<tr><td>Deposit Type</td><td><input type="hidden" name="prod_code" value=""> (Savings, Current, Time Deposit</td></tr>
+		
+		<tr><td>Account No</td><td><input type="text" name="bank_acct_no" value=""></td></tr>
+		<tr><td>Currency</td><td>
+		<select name="bank_currency">
+		<option value="php">PHP</option>
+		<option value="usd">USD</option>
+		</select>
+		</td></tr>
+		<tr><td><button>Save</button></td></form>
+		<td><a href="[thispage]?[security]&theyear=[theyear]"><button>Cancel</button></a></td></tr>
+		
+		</table>
+  
+  
+  
+  
+  
+</div>
+
+<script>
+function opencard(cardName) {
+  var i;
+  var x = document.getElementsByClassName("card");
+  for (i = 0; i < x.length; i++) {
+    x[i].style.display = "none";  
+  }
+  document.getElementById(cardName).style.display = "block";  
+}
+</script>
+        
+		</div>
+        </td></tr>
+        </table>
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+
+[showif "[action]"="link_thisbank"]
+
+
+[append db=[fldr]/client/[theclient]/cash.db]ref=[search db=[fldr]/client/[theclient]/cash.db&nerefdata=[blank]][!]
+[/!][if [numfound]=0][then]1[/then][else][math][max field=ref]+1[/math][/else][/if][/search]&acct_id=[acct_id][!]
+[/!]&bank_code=[bank_code]&branch=[branch]&prod_code=[prod_code]&bank_acct_no=[bank_acct_no]&bank_currency=[bank_currency][!]
+[/!][/append]
+[redirect url=[url][thispage]?[security]&theyear=[theyear][/url]]
+
+
+
+[/showif]
+
+
+[showif "[coa_action]"="hide_acct"]
+[flushcache] 
+[flushdatabases]
+[append db=[fldr]/client/[theclient]/[theyear]/hide.db]hide=[hide_acct_id][/append]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&thisacct_id=[thisacct_id][/url]]
+[/showif]
+
+[showif "[coa_action]"="unhide_acct"]
+[delete db=[fldr]/client/[theclient]/[theyear]/hide.db&eqhidedata=[unhide_acct_id]]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&thisacct_id=[thisacct_id][/url]]
+[/showif]
+
+[showif "[coa_action]"="rewrite"]
+[wait]
+[writefile [fldr]/client/[theclient]/acct_chart.db]line	acct_id	tag	acct_title	sub_ledger	default_bal	classification
+[search db=[fldr]/client/[theclient]/acct_chart.db&nelinedata=[blank]&linesort=1&linetype=number][founditems][!]
+[/!][index]	[acct_id]	[tag]	[acct_title]	[sub_ledger]	[default_bal]	[classification]
+[/founditems][/search][/writefile]
+[flushdatabases][flushcache]
+[/wait]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&thisacct_id=[thisacct_id][/url]]
+[/showif]
+
+[showif "[coa_action]"="saveedit"]
+
+[replace db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id_edit]][!]
+[/!]acct_title=[url][acct_title][/url]&sub_ledger=[url][sub_ledger][/url]&exp_monit=[exp_monit]&tag=[lowercase][tag][/lowercase]&default_bal=[default_bal]&classification=[lowercase][classification][/lowercase][!]
+[/!][/replace]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&thisacct_id=[thisacct_id]&target_line=[target_line]#[target_line][/url]]
+[/showif]
+
+[showif "[coa_action]"="moveup"]
+LINE AFFECTED=[UPLINE] (upline) 
+[thisacct_id]
+<br>
+[search db=[fldr]/client/[theclient]/acct_chart.db&nelinedata=0&linesort=1]
+
+[founditems]
+[line] - [acct_id] - [acct_title] 
+
+
+	[showif [line]=[math][upline]-1[/math]]
+	([line] becomes [math][line]+1[/math]) = 
+	*Replace db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]
+	line=[math][line]+1[/math]
+	[/Replace*
+
+	[/showif]
+	
+	[showif [line]=[upline]]
+	([line] becomes = [math][line]-1[/math])
+	*Replace db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]
+	line=[math][line]-1[/math]
+	[/Replace*
+	
+
+	
+	[/showif]
+<br>
+[/founditems]
+
+
+
+[replacefounditems][!]
+[/!]line=[if [line]=[upline]][then][math][upline]-1[/math][!]
+[/!][/then][else][!]
+[/!][showif [line]=[math][upline]-1[/math]][upline][/showif][!]
+[/!][showif [line]>[upline]][line][/showif][showif [line]<[math][upline]-1[/math]][line][/showif][!]
+[/!][/else][/if][!]
+[/!][/replacefounditems] 
+
+
+[/search]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&thisacct_id=[thisacct_id][/url]]
+[/showif]
+
+[showif "[coa_action]"="movedown"]
+LINE AFFECTED=downline=[downLINE]<br>
+[search db=[fldr]/client/[theclient]/acct_chart.db&nelinedata=0&linesort=1]
+	[founditems]
+	[line] - [acct_id] - [acct_title] 
+	[showif [line]=[math][downline]+1[/math]]
+	([line] becomes [math][line]-1[/math]) 
+	*Replace db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]
+	line=[math][line]-1[/math]
+	[/Replace*
+	[/showif]
+	[showif [line]=[downline]]
+	([line] becomes [math][line]+1[/math]) 
+	*Replace db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]
+	line=[math][line]+1[/math]
+	[/Replace*
+	[/showif]
+	<br>
+	[/founditems]
+
+[replacefounditems][!]
+[/!]line=[if [line]=[downline]][then][math][downline]+1[/math][!]
+[/!][/then][else][!]
+[/!][showif [line]=[math][downline]+1[/math]][downline][/showif][!]
+[/!][showif [line]<[downline]][line][/showif][showif [line]>[math][downline]+1[/math]][line][/showif][!]
+[/!][/else][/if][!]
+[/!][/replacefounditems]
+
+[/search]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&thisacct_id=[thisacct_id][/url]]
+
+
+[/showif]
+
+
+
+
+
+[showif "[coa_action]"="insert"]
+[!]====append replace the database file:<br>===[/!]
+
+
+
+[showif [theline]>1]
+	
+		[!]===
+		for display only, as actual append happens only after REPLACE====
+		[search db=[fldr]/client/[theclient]/acct_chart.db&nelineData=0&lineSort=1&lineType=num&max=[math][theline]-1[/math]]
+		[founditems]
+		[line] - [acct_id] - [acct_title] [line] remain as is [line]<br>
+		[/founditems]
+		*append db=[fldr]/client/[theclient]/acct_chart.db]line=[theline]&acct_title=[acct_title][!]
+		[/!]&acct_id=[math][search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]][max field=acct_id][/search]+1[/math][!]
+		[/!][hideif [countchars][sub_ledger][/countchars]=0]&sub_ledger=[sub_ledger][/hideif][!]
+		[/!]&tag=[tag][!]
+		[/!]&default_bal=[default_bal][!]
+		[/!]&classification=[classification][!]
+		[/!][/append*
+		[theline]	- New Entry append as new line# [theline] 
+		<br>
+		[/search]
+		=========[/!]
+	
+	[search db=[fldr]/client/[theclient]/acct_chart.db&nelineData=0&lineSort=1&lineType=num&startat=[theline]]
+	[founditems]
+		[!]===
+		*Replace db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]line=[math][line]+1[/math][/Replace*
+		[math][line]+1[/math] - [acct_id] - [acct_title] replace [line] as [math][line]+1[/math]<br>
+		===[/!]
+	
+	[replace db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]line=[math][line]+1[/math][/replace]1
+	
+	[/founditems]
+	[/search]
+	
+
+	[append db=[fldr]/client/[theclient]/acct_chart.db]line=[theline]&acct_title=[url][acct_title][/url][!]
+	[/!]&acct_id=[math][search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]][max field=acct_id][/search]+1[/math][!]
+	[/!][hideif [countchars][sub_ledger][/countchars]=0]&sub_ledger=[sub_ledger][/hideif][!]
+	[/!]&tag=[tag][!]
+	[/!]&default_bal=[default_bal][!]
+	[/!]&classification=[classification][!]
+	[/!][/append]
+
+	[!]===reload......[/!]
+	[redirect url=[url][thispage]?[security]&theyear=[theyear][/url]]
+	
+
+[/showif]
+
+
+[showif [theline]=1]
+		[!]=====actual append shd happen only after replace=====
+		*append db=[fldr]/client/[theclient]/acct_chart.db]line=[theline]&acct_title=[acct_title][!]
+		[/!]&acct_id=[math][search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]][max field=acct_id][/search]+1[/math][!]
+		[/!][hideif [countchars][sub_ledger][/countchars]=0]&sub_ledger=[sub_ledger][/hideif][!]
+		[/!]&tag=[tag][!]
+		[/!]&default_bal=[default_bal][!]
+		[/!]&classification=[classification][!]
+		[/!][/append*
+		1	- New Entry<br>
+		======================[/!]
+		
+	[search db=[fldr]/client/[theclient]/acct_chart.db&nelineData=0&lineSort=1&lineType=num&startat=[theline]]
+	[founditems]
+		[!]========
+		[line] - *Replace db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]line=[math][line]+1[/math][/Replace* 
+		[acct_id] - [acct_title] [line] as [math][line]+1[/math]<br>
+		==========[/!]
+	[replace db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]line=[math][line]+1[/math][/replace]
+	[/founditems]
+	[/search]
+	
+	[flushcache] 
+	[flushdatabases]
+
+		[append db=[fldr]/client/[theclient]/acct_chart.db]line=[theline]&acct_title=[acct_title][!]
+		[/!]&acct_id=[math][search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]][max field=acct_id][/search]+1[/math][!]
+		[/!][hideif [countchars][sub_ledger][/countchars]=0]&sub_ledger=[sub_ledger][/hideif][!]
+		[/!]&tag=[tag][!]
+		[/!]&default_bal=[default_bal][!]
+		[/!]&classification=[classification][!]
+		[/!][/append]
+
+	[!]===reload....[/!]
+	[redirect url=[url][thispage]?[security]&theyear=[theyear][/url]]
+[/showif]
+
+[/showif]
+

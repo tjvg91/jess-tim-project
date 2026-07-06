@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950345727	09/09/2024	12:42:07	T5 176			walk-in												
+2	73950345727	09/09/2024	12:42:38							Bintana Roast Beef, with rice or mash	10058	1	200						
+3	73950345727	09/09/2024	12:42:45							The Basic Porkchop	10049	1	190						
+4	73950345727	09/09/2024	12:42:55							Yakult - Lemon Shake	10020	1	120						

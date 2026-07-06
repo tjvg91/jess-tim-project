@@ -1,0 +1,556 @@
+
+
+
+
+<table><tr><td valign=top width=500>
+
+
+
+
+<table border=0 cellpadding=0 cellspacing=0><tr><td valign=top width=250 class="left top right bottom">
+
+
+[include [fldr]/id_photo/id_pic_dir.txt]
+<table border=0 cellpadding=7 cellspacing=0>
+[search db=[fldr]/data/client_u.db&eqclient_iddata=[theclient]]
+<tr><td valign=top align=center>
+<div style="border-radius:50%;width:25px;padding:7px;font-size:9px;" class="top left right bottom">[numfound]<br>user[showif [numfound]>1]s[/showif]</div>
+</td><td>
+
+
+[founditems]
+
+
+
+
+<span  style="position: relative;display: inline-block;">
+<img style="width:40px;border-radius:50%;"src="[fldr]/id_photo/[!]
+[/!][search table=id_pic&bwfilenamedata=[uid]][!]
+[/!][if [numfound]=0][then][!]
+[/!][if [search db="[fldr]/data/uid.db&equiddata=[uid]][founditems][sex][/founditems][/search]=][!]
+[/!][then]noavatar.jpg[/then][else][!]
+[/!][if "[search db="[fldr]/data/uid.db&equiddata=[uid]][founditems][sex][/founditems][/search]"="f"][then][!]
+	[/!]female.png[/then][else]male.png[/else][/if][!]
+	[/!][/else][/if][!]
+[/!][/then][else][!]
+[/!][founditems][filename][/founditems][/else][/if][!]
+[/!][/search]" [!]
+[/!]title="[search db=[fldr]/data/uid.db&equiddata=[uid]][founditems][capitalize][first_name][/capitalize][/founditems][/search]">
+[hideif [search table=uid_online&eqall_uidsdata=[uid]][numfound][/search]=0]
+<span style="position: absolute;bottom: 2px;right: 2px;border-radius: 50%;background-color: red;width:12px;height:12px;"></span>
+[/hideif]
+</span>
+
+[/founditems]
+</td></tr>
+[/search]
+</table>
+
+
+
+</td><td><img src="[fldr]/img/indent.gif" width="7" height="1" border="0">
+</td><td valign=top class="left top right bottom">
+
+	
+		[hideif [search table=client_databases&eqclient_dbsdata=tuig.db][numfound][/search]=0]
+		[!]===table client_databases @ 002_profile.txt=====[/!]
+		
+		[search db=[fldr]/client/[theclient]/tuig.db&netuigdata=[blank]]
+	
+
+			<table cellpadding=7 cellspacing=0 width=260 border=0>
+			<tr><td><i class="fa">&#xf06e;</i>
+			Record[showif [numfound]>1]s[/showif] for audit</td>
+			<td align=right>
+			
+			[if "[role]"="author"][then]
+			<a href="[thispage]?[security]&manage_acctg_yr=yes" class="printable"><i class="fa">&#xf1de;</i></a>
+			[/then][else]<i class="fa">&#xf1de;</i>[/else][/if] &nbsp; 
+			<a href="[thispage]?[security]" class="printable" style="text-decoration:none;"><i class="fa">&#xf021;</i></a></td></tr>
+			<tr><td colspan=2>
+			
+			[if [numfound]=0][then]None[/then][else]
+			[founditems]
+			
+			
+			<button style="background:#444857;border:none;color:white;font-size:18px;text-decoration:none;[!]
+			[/!]padding:4px;border-radius:5px;"><i class="fa">&#xf274;</i> [tuig]</button>
+			
+
+			[/founditems]
+			[/else][/if]
+
+			</td></tr>
+			</table>
+
+		[/search]
+		[/hideif]
+	
+</td></tr></table>
+
+
+
+[showif "[manage_acctg_yr]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				Manage Accounting Years</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+				
+				[if "[acctgyear_limit]"="y"][then]
+					[search db=[fldr]/client/[theclient]/tuig.db&netuigdata=[blank]]
+					<table border=1 cellpadding=7 cellspacing=0>
+					[founditems]
+					<tr><td>[tuig]</td><td>
+					<a href="[thispage]?[security]&manage_acctg_yr=yes&delete_audit_year=yes&audit_year=[tuig]"><button>remove</button></a>
+					</td></tr>
+					[/founditems]
+					</table>
+					[/search]
+				[/then][else]
+					[search table=myyearfolder&neyr_folderdata=[blank]&deyr_foldersort=1&yr_foldertype=number]
+					<table border=1 cellpadding=7 cellspacing=0>
+					[founditems]
+					<tr><td>[yr_folder]</td><td>
+						[if [search db=[fldr]/client/[theclient]/tuig.db&eqtuigdata=[yr_folder]][numfound][/search]=0][then]
+						<a href="[thispage]?[security]&manage_acctg_yr=yes&allow_audit_year=yes&audit_year=[yr_folder]">[!]
+						[/!]<button>Open to Audit</button></a>
+						[/then][else]
+						<a href="[thispage]?[security]&manage_acctg_yr=yes&delete_audit_year=yes&audit_year=[yr_folder]"><button>remove</button></a>
+						[/else][/if]
+					</td></tr>
+					[/founditems]
+					</table>
+					[/search]
+				[/else][/if]
+				
+				</td></tr></table>
+				
+				[showif "[delete_audit_year]"="yes"]
+				deleting...
+				[delete db=[fldr]/client/[theclient]/tuig.db&eqtuigdata=[audit_year]]
+				[redirect url=[url][thispage]?[security]&manage_acctg_yr=yes[/url]]
+				[/showif]
+				
+				[showif "[allow_audit_year]"="yes"]
+				[append db=[fldr]/client/[theclient]/tuig.db]tuig=[audit_year][/append] 
+				[redirect url=[url][thispage]?[security]&manage_acctg_yr=yes[/url]]
+				[/showif]
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]
+
+<div style="padding:5px;"></div>
+
+
+
+
+
+
+[!]==================
+			<style>
+			.annual_report {
+				cursor:pointer;
+				width:480px;height:361px;
+				background-image:url("[fldr]/client/[theclient]/2023/cover.png");}
+			.annual_report:hover{background-image:url("[fldr]/client/[theclient]/2023/thumb.png");}
+			</style>
+			<div style="max-width:100%;padding:9px;" class="top right bottom left">
+			<center>
+			<a href="[fldr]/client/[theclient]/2023/infograph.png" target=_blank><div class="annual_report"></div></a>
+			</center>
+			</div>
+====================[/!]
+
+<div style="max-width:100%;padding:9px;" class="top right bottom left">
+<img src="[fldr]/client/[theclient]/2023/infograph.png" width=480>
+
+
+
+			[!]===
+			<img src="[fldr]/client/[theclient]/2023/cover.png" style="width:100%;height:auto;">
+			<iframe src="[fldr]/client/[theclient]/2023/svg.html" style="width:100%;height:auto;background:333;border:0;" name="reloader" title="2022 Annual Report"></iframe>
+			
+			===[/!]
+
+
+</div>
+
+
+
+
+
+
+
+
+
+[!]======================================
+		
+		[table name=all_folder&fields=my_folder]
+		[listfiles path=[fldr]/client/[theclient]]
+		[showif "[isfolder]"="t"][filename][/showif]
+		[/listfiles]
+		[/table]
+		
+		[table name=disk_stat&fields=year,ledger,sub,other_db][!]
+		[/!][search table=all_folder&nemy_folderdata=[blank]][founditems][!]
+		[/!][hideif "[my_folder]"="files"][!]
+		[/!][hideif "[my_folder]"="custom"]
+		[my_folder]	[!]
+			[/!][math][listfiles path=[fldr]/client/[theclient]/[my_folder]/ledger/]+[Size][/listfiles][/math]	[!]
+			[/!][math][listfiles path=[fldr]/client/[theclient]/[my_folder]/sub/]+[Size][/listfiles][/math]	[!]
+			[/!][math][listfiles path=[fldr]/client/[theclient]/[my_folder]/]+[Size][/listfiles][/math][!]
+			[/!][!]
+			[/!][/hideif][/hideif]
+		[/founditems][/search][/table]
+		
+		[!]=======================
+		[search table=disk_stat&neyeardata=[blank]]
+		<table border=1>
+		[founditems]
+		<tr><td>[year]</td><td>[ledger]</td><td>[sub]</td><td>[other_db]</td></tr>
+		[/founditems]
+		</table>
+		[/search]
+		photos=[math][listfiles path=[fldr]/client/[theclient]/files/id_photo/]+[size][/listfiles][/math]<br>
+		files folder=[math][listfiles path=[fldr]/client/[theclient]/files/]+[size][/listfiles][/math]<br>
+		main files=[math][listfiles path=[fldr]/client/[theclient]/]+[size][/listfiles][/math]
+		=======================[/!]
+		
+		
+		[text]yr2020=[format .0f][search table=disk_stat&eqyeardata=2020][math]([founditems][ledger]+[sub]+[other_db][/founditems])*0.00000095367432[/math][/search][/format][/text]
+		[text]yr2021=[format .0f][search table=disk_stat&eqyeardata=2021][math]([founditems][ledger]+[sub]+[other_db][/founditems])*0.00000095367432[/math][/search][/format][/text]
+		[text]yr2022=[format .0f][search table=disk_stat&eqyeardata=2022][math]([founditems][ledger]+[sub]+[other_db][/founditems])*0.00000095367432[/math][/search][/format][/text]
+		[text]other=[format .0f][math]([!]
+		[/!][listfiles path=[fldr]/client/[theclient]/files/id_photo/]+[size][/listfiles]+[!]
+		[/!][listfiles path=[fldr]/client/[theclient]/files/]+[size][/listfiles]+[!]
+		[/!][listfiles path=[fldr]/client/[theclient]/]+[size][/listfiles][!]
+		[/!])*0.00000095367432[/math][/format][/text]
+		
+		[!]=========
+				[yr2020]<br>
+				[yr2021]<br>
+				[yr2022]<br>
+				[other]<br>
+		==========[/!]
+		
+		
+		
+		
+		<div style="padding:5px;"></div>
+		
+				[!]=====================chart_css=================[/!]
+		
+				<canvas id="myChart" style="max-width:500px;" class="left top right bottom"></canvas>
+				<script>
+				var xValues = ["2020", "2021", "2022", "Files",];
+				var yValues = [[yr2020], [yr2021], [yr2022], [other]];
+				var barColors = ["red", "green","blue","orange"];
+				new Chart("myChart", {
+				  type: "bar",
+				  data: {
+					labels: xValues,
+					datasets: [{
+					  backgroundColor: barColors,
+					  data: yValues
+					}]
+				  },
+				  options: {
+					legend: {display: false},
+					title: {
+					  display: true,
+					  text: "Disk Stats (mb)"
+					}
+				  }
+				});
+				</script>
+				
+				[!]=====================chart_css=================[/!]
+				
+==============================[/!]
+
+
+
+</td><td valign=top>
+
+
+
+
+[hideif [search table=client_databases&eqclient_dbsdata=members.db][numfound][/search]=0]
+[!]===table client_databases @ 002_profile.txt=====[/!]
+
+[hideif [search db=[fldr]/client/[theclient]/members.db&neentryiddata=[blank]][numfound][/search]=0]
+
+[text]regular=[search db=[fldr]/client/[theclient]/members.db&eqstatusdata=regular][numfound][/search][/text]
+[text]associate=[search db=[fldr]/client/[theclient]/members.db&eqstatusdata=associate][numfound][/search][/text]
+[text]suspended=[search db=[fldr]/client/[theclient]/members.db&eqstatusdata=suspended][numfound][/search][/text]
+
+[!]===
+	<fieldset style="padding: 2px;">
+	<legend align=left style="font-size:14px;">Church Membership</legend>
+	</fieldset>
+=====[/!]
+<div class="left top right bottom" style="padding:4px;">
+	<table cellpadding=2 cellspacing=0 border=0 width=300>
+	<tr>
+	<td>
+	<div class="member_shadow">
+	<div class="member_count">[regular]</div>
+	<div class="member_type">Regular</div>
+	</div>
+	</td><td>
+	<div class="member_shadow">
+	<div class="member_count">[associate]</div>
+	<div class="member_type">Associate</div>
+	</div>
+	</td><td>
+	<div class="member_shadow">
+	<div class="member_count">[suspended]</div>
+	<div class="member_type">Suspended</div>
+	</div>
+	</td><td>
+	<div class="member_shadow">
+	<div class="member_count">[math][regular]+[associate]+[suspended][/math]</div>
+	<div class="member_type">Active</div>
+	</div>
+	</td>
+	[!]===	
+===[/!]
+	</table>
+</div>
+[/hideif]
+[/hideif]
+
+
+<div style="padding:5px;"></div>
+
+
+<div style="overflow-y:auto;height:400px;width:308px;;border:1px solid #ddd;">
+
+[hideif [search table=client_databases&eqclient_dbsdata=members.db][numfound][/search]=0]
+[!]===table client_databases @ 002_profile.txt=====[/!]
+[include [fldr]/inc/members_bday.txt]
+[/hideif]
+</div>
+
+
+
+[!]=======================================
+<style>
+.container {
+  width: 100%;
+  background-color: #ddd;
+}
+.skills {
+  text-align: right;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  color: white;
+}
+.html {width: 90%; background-color: #04AA6D;}
+.css {width: 80%; background-color: #2196F3;}
+.js {width: 65%; background-color: #f44336;}
+.php {width: 60%; background-color: #808080;}
+</style>
+<div style="padding:5px;"></div>
+Working Capital<br>
+<div class="container">
+  <div class="skills html">90%</div>
+</div>
+<div style="padding:5px;"></div>
+Cash<br>
+<div class="container">
+  <div class="skills css">80%</div>
+</div>
+<div style="padding:5px;"></div>
+Non-Current Assets<br>
+<div class="container">
+  <div class="skills js">65%</div>
+</div>
+<div style="padding:5px;"></div>
+Liabilities<br>
+<div class="container">
+  <div class="skills php">60%</div>
+</div>
+====================================[/!]
+
+
+
+[!]===============cash balance=========
+
+<p>
+[text]cash_beginning=[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&eqsectiondata=beg_bal][!]
+[/!][if [numfound]=0][then][!]
+[/!][search table=cib&neacct_iddata=[blank]][!]
+[/!][math][founditems]+[math][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr&eqcoldatarq=utb][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr&eqcoldatarq=utb][!]
+[/!][founditems]-[amount][/founditems][/search][!]
+[/!][/math][/founditems][/math][!]
+[/!][/search][!]
+[/!][/then][else][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/else][/if][!]
+[/!][/search][/text]
+
+[format thousands 0.2f][cash_beginning][/format]
+
+<br>
+
+<table border=1>
+[search db=[fldr]/client/[theclient]/cash.db&neacct_iddata=[blank]]
+<tr><td>Total Cash AVailable</td><td align=right>
+[format thousands 0.2f]
+[math][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][hideif [numfound]=0][founditems]+[amount][/founditems][/hideif][/search][!]
+[/!][/founditems][/math]
+[/format]
+</td></tr>
+<tr><td>Less: Cash outflows</td><td align=right>[format thousands 0.2f]
+[math][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+[/!][hideif [numfound]=0][founditems]+[amount][/founditems][/hideif][/search][!]
+[/!][/founditems][/math][/format]
+</td></tr>
+<tr><td>Cash Balance</td><td align=right>[format thousands 0.2f]
+[math]([math][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][hideif [numfound]=0][founditems]+[amount][/founditems][/hideif][/search][!]
+[/!][/founditems][/math])-([math][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+[/!][hideif [numfound]=0][founditems]+[amount][/founditems][/hideif][/search][!]
+[/!][/founditems][/math])[/math][/format]
+</td></tr>
+
+[/search]
+</table>
+=============cash balance====================[/!]
+
+</td><td valign=top>
+
+
+		<div style="border:1px solid [if "[t]"="d"][then]#ccc[/then][else]#000[/else][/if];padding:7px;border-radius:5px;" class="form_bg">
+		[!]1f427c background-color:#0d0f11;[/!]
+		<script src="https://coinmill.com/frame.js"></script>
+		<script>
+		var currency_round=true;
+		var currency_decimalSeparator='.';
+		var currency_thousandsSeparator=',';
+		var currency_thousandsSeparatorMin=3;
+		</script>
+		<table width=100% cellpadding=0 cellspacing=0 style="">[!]#223A5c;background:#363636;[/!]<tr><td valign=top>
+			<table border=0 cellpadding=10 cellspacing=0>
+			<tr><td>1.00 USD</td><td>=</td><td><script>currency_show_conversion(1,"USD","PHP");</script> PHP</td></tr>
+			<tr><td>1.00 AUD</td><td>=</td><td><script>currency_show_conversion(1,"AUD","PHP");</script> PHP</td></tr>
+			<tr><td>1.00 EUR</td><td>=</td><td><script>currency_show_conversion(1,"EUR","PHP");</script> PHP</td></tr>
+			<tr><td>1.00 HKD</td><td>=</td><td><script>currency_show_conversion(1,"HKD","PHP");</script> PHP</td></tr>
+
+			</table>
+		</td><td valign=top>
+			<table border=0 cellpadding=10 cellspacing=0>
+			<tr><td>1.00 SGD</td><td>=</td><td><script>currency_show_conversion(1,"SGD","PHP");</script> PHP</td></tr>
+			<tr><td>1.00 JPY</td><td>=</td><td><script>currency_show_conversion(1,"JPY","PHP");</script> PHP</td></tr>
+			<tr><td>1.00 GBP</td><td>=</td><td><script>currency_show_conversion(1,"GBP","PHP");</script> PHP</td></tr>
+			</table>
+		</td></tr></table>
+		<small>Currency data courtesy <a href="https://coinmill.com/" style="color:[theme_link];" target=_blank>coinmill.com</a></small>
+		</div>
+		
+		
+		<div style="padding:5px;"></div>
+
+
+[table name=banklogo&fields=filename][listfiles path=[fldr]/img/bank/]
+[filename]
+[/listfiles][/table]
+
+
+
+[search db=[fldr]/client/[theclient]/acct_chart.db&waacct_titledata=cash in bank&linesort=1&linetype=number]
+[table name=all_the_banks&fields=coa_rank,acct_id,bank_code,amount][founditems]
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems][line][/founditems][/search]	[!]
+[/!][acct_id]	[!]
+[/!][search db=[fldr]/client/[theclient]/cash.db&eqacct_iddata=[acct_id]][founditems][!]
+[/!][bank_code][/founditems][/search]	[!]===
+[acct_title]-[sub_ledger]===[/!][!]
+
+	[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=[acct_id]][!]
+	[/!][math]([founditems][!]
+	[/!][showif "[side]"="dr"]+[amount][/showif][!]
+	[/!][/founditems])[/math][!]
+	[/!][math]([founditems][!]
+	[/!][showif "[side]"="cr"]-[amount][/showif][!]
+	[/!][/founditems])[/math][!]
+	[/!][/search][/math]
+[/founditems][/table]
+[/search]
+
+
+<div style="overflow-y:auto;height:380px;width:400px;" class="left top bottom right">
+
+[search table=all_the_banks&gramountdatarq=0&nebank_codedatarq=[blank]&coa_ranksort=1&coa_ranktype=number]
+<table border=0 cellpadding=14 cellspacing=0>
+[founditems]
+<tr>
+<td>
+			<div class="modal_bg" style="border:1px solid #000;width:350px;box-shadow: #[if "[t]"="d"][then]000[/then][else]A59DA5[/else][/if] 0px 2px 14px;text-align:left;">
+			<table width=100% style="padding:20px;"><tr>
+			<td style="width:40px;" align=center valign=center>[!]
+	
+					[/!][search table=banklogo&wofilenamedata=[bank_code]][!]
+					[/!][if [numfound]=0][then]<div style="background:#fff;padding-left:2px;padding-top:4px;padding-right:2px;padding-bottom:4px">[!]
+					[/!]<i class="fa" style="font-size:24px; color:#000;">&#xf19c;</i></div>[/then][else][!]
+					[/!][founditems][!]
+					[/!]<div style="background:#fff;padding-left:2px;padding-top:4px;padding-right:2px;">[!]
+					[/!]<img src="[fldr]/img/bank/[filename]" width="32" height="32"></div>[/founditems][!]
+					[/!][/else][/if][!]
+					[/!][/search][!]
+			[/!]</td>
+			<td><b>[bank_code]</b><br><span style="font-size:10px;">
+			[showif "[class]"="bank"][capitalize][branch][/capitalize] Branch<br>[/showif]
+			[search db=[fldr]/client/[theclient]/cash.db&eqacct_iddata=[acct_id]][founditems][bank_acct_no][/founditems][/search]
+			</span>
+			</td>
+			<td style="font-size:24px;text-align:right;width:160px;">
+
+
+			<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" style="text-decoration:none;" class="printable">[!]
+			[/!][format thousands .2f][!]
+			[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+			[/!][if [numfound]=0][then]+0[/then][else][!]
+			[/!]([founditems]+[amount][/founditems])[/else][/if][/search]-[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+			[/!][if [numfound]=0][then]0[/then][else][!]
+			[/!]([founditems]+[amount][/founditems])[/else][/if][/search][/math][!]
+			[/!][/format]</a>
+
+
+			</td></tr></table>
+			</div>
+</td>
+</tr>
+
+[/founditems]
+</table>
+[/search]
+	
+</div>
+
+
+[include [fldr]/inc/coa_action.txt]
+</td></tr>
+</table>
+

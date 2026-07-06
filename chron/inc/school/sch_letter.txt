@@ -1,0 +1,817 @@
+
+
+
+
+
+<table><tr><td valign=top class="noprint">
+
+<h1>Letter of Request (Form 137)</h1>
+[search db=[fldr]/client/[theclient]/form137_req.db&eqidnodata=[idno]&req_datesort=1&req_datetype=date]
+
+
+
+[!]======left start======[/!]
+[if [numfound]=0][then]
+<h1>Select School <i class="fa">&#xf061;</i></h1>
+	<div>
+	[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]]
+	[founditems]
+
+	<a href="https://lis.deped.gov.ph/learner/search/dialog?lrn=[lrn]" title="Get Deped LIS" target=_blank class="printable">
+	<span style="font-family: courier;">[lrn]</span></a> 
+	<b><span style="color:#0348fb;">Dep</span><span style="color:#e11c38;">ED</span></b> &nbsp;<i class="fa">&#xf14c;</i>
+	
+	[showif [countchars][lrn][/countchars]=0]
+	<a href="https://lis.deped.gov.ph/learner/search/dialog/searchname?[!]
+	[/!]search%5Blast_name%5D=[url][lastname][/url]&search%5Bfirst_name%5D=[url][firstname][/url]&submit=" class="printable" target=_blank>Get LRN</a>
+	[/showif]
+
+	[/founditems][/search]
+	</div>
+	<p>
+[/then][else]
+	<div style="padding:20px;">
+	[founditems]
+	<div style="box-shadow: #[if "[t]"="d"][then]000[/then][else]A59DA5[/else][/if] 0px 2px 14px;width:350px;" class="left top right bottom">
+	<div style="padding:17px;">
+	<table width=100%><tr><td><i class="fa">&#xf003;</i> 
+	<a href="[thispage]?[security]&school_action=[school_action]&idno=[idno]&thisindex=[index]&thisreq=[req]&letter_out=yes" class="printable">
+	Notice # [index], [req_date]</a> 
+	
+	&nbsp; &nbsp; 
+	[search db=[fldr]/client/[theclient]/school_names.db&eqschool_iddata=[school_id]]
+		[founditems]
+		<a href="https://mail.google.com/mail/u/0/#inbox?compose=new&to=[s_email]" [!]
+		[/!]target=_blank class="printable" title="Gmail">[!]
+	[/!]<i class="fa">&#xf1d9;</i></a>
+		[/founditems][/search]
+	</td><td align=right>
+	
+	[if "[clf_request]"="y"][then]
+	<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&form137_edit=yes&thisreq=[req]" class="printable"><i class="fa">&#xf040;</i></a>
+[/then][else]
+<span class="disallow"><i class="fa">&#xf040;</i></span>
+[/else][/if]
+
+
+	</td></tr></table>
+	</div></div>
+	<div style="padding:12px;"></div>
+	[/founditems]
+	</div>
+[/else][/if]
+[!]======left end========[/!]
+[/search]
+
+
+<div style="padding-left:22px;">
+
+[if  [search db=[fldr]/client/[theclient]/form137_req.db&eqidnodata=[idno]][numfound][/search]=0][then]
+	[if "[clf_request]"="y"][then]
+	<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&make_letter=yes" class="printable">
+	<button style="padding:7px;cursor:pointer;"><i class="fa">&#xf15c;</i> Make Letter</button></a>
+	[/then][else]
+	<button style="padding:7px;" class="disallow"><i class="fa">&#xf15c;</i> Make Letter</button>
+	[/else][/if]
+[/then][else]
+	[if "[clf_request]"="y"][then]
+	<a href="[thispage]?[security]&school_action=[school_action]&idno=[idno]&add_letter=yes"><button style="padding:7px;cursor:pointer;"><i class="fa">	&#xf067;</i> Add Request Letter</button></a>
+
+	<a href="[thispage]?[security]&school_action=[school_action]&idno=[idno]&add_school=yes"><button style="padding:7px;cursor:pointer;"><i class="fa">&#xf067;</i>  Add a School</button></a>
+
+
+
+
+<a href="[thispage]?[security]&school_action=[school_action]&idno=[idno]&edit_school=yes&theschool_id=[!]
+[/!][search db=[fldr]/client/[theclient]/form137_req.db&eqidnodata=[idno]&school_idsumm=t][founditems][school_id][/founditems][/search]">[!]
+[/!]<button style="padding:7px;cursor:pointer;" title="Edit School"><i class="fa">&#xf040;</i> [!]
+[/!][search db=[fldr]/client/[theclient]/form137_req.db&eqidnodata=[idno]&school_idsumm=t][founditems][school_id][/founditems][/search]</button></a>
+
+
+	[/then][else]
+	<button style="padding:7px;" class="disallow"><i class="fa">&#xf067;</i> Add Request Letter</button>
+	[/else][/if]
+
+[/else][/if]
+
+<div style=padding:10px;"></div>
+<a href="school_list.tpl?[security]&listing=req_letter"><button style="padding:7px;cursor:pointer;">[theyear] Lists of Students w/ Letters</button></a>
+</div>
+
+
+
+
+
+
+
+
+
+</td><td valign=top>
+
+
+
+
+
+
+
+[hideif "[letter_out]"="yes"]
+
+<div style="width:715px;">
+<h1>Addressee: List of Schools</h1>
+<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td>
+<input type="text" id="myInput" onkeyup="myFunction()" placeholder="Search for School Name" style="padding:7px;width:400px;"></td><td>
+<a href="https://ebeis.deped.gov.ph/beis/reports_info/masterlist" target=_blank class="printable">EBEIS</a> <i class="fa">&#xf14c;</i> 
+</td><td align=center>
+
+[if "[clf_request]"="y"][then]
+<a href="[thispage]?[security]&school_action=[school_action]&idno=[idno]&add_school=yes"><button style="padding:7px;cursor:pointer;">Add a School</button></a>
+[/then][else]
+<button style="padding:7px;" class="disallow">Add a School</button>
+[/else][/if]
+
+</td></tr></table>
+<div style="padding:7px;"></div>
+			[search db=[fldr]/client/[theclient]/school_names.db&nerefdata=[blank]]
+			<table cellpadding=2 cellspacing=0 border=1 style="border-collapse:collapse;" id="myTable" width=100%>
+			[founditems]
+			<tr><td valign=top>[school_id]</td><td valign=top>[school_name]</td><td valign=top>[address]</td><td valign=top>
+			[hideif [countchars][school_head][/countchars]=0][school_head], [position][/hideif]
+
+			[hideif [countchars][s_email][/countchars]=0][s_email]<br>[/hideif]	
+			[hideif [countchars][tel_no][/countchars]=0][tel_no]<br>[/hideif]	
+			
+			
+			[hideif [countchars][website][/countchars]=0]
+			<a href="[website]" target=_blank class="printable">[website]</a>[/hideif]
+			[hideif [countchars][facebook][/countchars]=0]
+			<a href="[facebook]" target=_blank class="printable">[facebook]</a>[/hideif]
+			</td><td width=80 align=center valign=top>
+			
+			
+			<div style="padding-top:5px;">
+			
+			[if "[clf_request]"="y"][then]
+			<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&edit_school=yes&theschool_id=[school_id]" class="printable">[!]
+			[/!]<button class="fa" style="cursor:pointer;">&#xf040;</button></a>
+			[/then][else]
+			<button class="fa">&#xf040;</button>
+			[/else][/if]
+			[showif [search db=[fldr]/client/[theclient]/form137_req.db&eqidnodata=[idno]][numfound][/search]=0]
+			<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&make_letter=yes&theschool_id=[school_id]" class="printable">[!]
+			[/!]<button class="fa" style="cursor:pointer;">&#xf0f6;</button></a>[/showif]
+			</div>
+			</td></tr>
+			[/founditems]
+			</table>
+			[/search]
+<script>
+function myFunction() {
+  var input, filter, table, tr, td, i, txtValue;
+  input = document.getElementById("myInput");
+  filter = input.value.toUpperCase();
+  table = document.getElementById("myTable");
+  tr = table.getElementsByTagName("tr");
+  for (i = 0; i < tr.length; i++) {
+    td = tr[i].getElementsByTagName("td")[1];
+    if (td) {
+      txtValue = td.textContent || td.innerText;
+      if (txtValue.toUpperCase().indexOf(filter) > -1) {
+        tr[i].style.display = "";
+      } else {
+        tr[i].style.display = "none";
+      }
+    }       
+  }
+}
+</script>
+
+</div>
+
+[/hideif]
+
+
+[showif "[letter_out]"="yes"]
+
+
+<div class="noprint">
+<table cellpadding=7 cellspacing=0 border=0 width=100% class="left top right bottom"><tr>
+<td align=right width=50 style="padding-right:7px;" title="Click to Copy / Select">Email<br>Subject</td>
+<td title="Click to Copy / Select">
+	<input type="text" value="F137 Request: [!]
+	[/!][search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]][!]
+	[/!][founditems][capitalize][lastname] [firstname][/capitalize][!]
+	[/!][/founditems][/search]" 
+	style="width: 250px;padding:10px;text-align:center;" onClick="return fieldtoclipboard.copyfield(event, this)"/>
+	</td><td align=right>
+	[if "[clf_request]"="y"][then]
+	<a href="#" onclick="CopyToClipboard('letter_req');return false;"><button style="cursor:pointer;padding:10px;" title="Copy to clipboard">[!]
+	[/!]<i class="fa">&#xf0c5;</i> Copy Request Letter to Clipboard for <i class="fa">&#xf0e0;</i> Gmail</button></a>
+	[/then][else]
+	<button style="padding:7px;" class="disallow">Copy Request Letter to Clipboard for Gmail</button>
+	[/else][/if]
+	
+<script language="javascript" type="text/javascript">
+<!--
+/****************************************************
+     Author: Eric King
+     Url: http://redrival.com/eak/index.shtml
+     http://www.dynamicdrive.com/dynamicindex8/popwin.htm
+     This script is free to use as long as this info is left in
+     Featured on Dynamic Drive script library (http://www.dynamicdrive.com)
+****************************************************/
+var win=null;
+function NewWindow(mypage,myname,w,h,scroll,pos){
+if(pos=="random"){LeftPosition=(screen.width)?Math.floor(Math.random()*(screen.width-w)):100;TopPosition=(screen.height)?Math.floor(Math.random()*((screen.height-h)-75)):100;}
+if(pos=="center"){LeftPosition=(screen.width)?(screen.width-w)/2:100;TopPosition=(screen.height)?(screen.height-h)/2:100;}
+else if((pos!="center" && pos!="random") || pos==null){LeftPosition=0;TopPosition=20}
+settings='width='+w+',height='+h+',top='+TopPosition+',left='+LeftPosition+',scrollbars='+scroll+',location=no,directories=no,status=no,menubar=no,toolbar=no,resizable=no';
+win=window.open(mypage,myname,settings);}
+// -->
+</script>
+<a href="letter.htm?[security]&idno=[idno]&thisindex=[thisindex]&thisreq=[thisreq]" [!]
+[/!]onclick="NewWindow(this.href,'mywin','800','600','yes','center');return false" onfocus="this.blur()" class="printable" title="Show in seperate window">[!]
+[/!]<i class="fa" class="printable" style="font-size:18px;">&#xf14c;</i></a>
+	
+	</td></tr></table>
+</div>
+
+<div style="padding:5px;"></div>
+
+[!]========letter start=====[/!]
+<div class="noprint" style="box-shadow: #[if "[t]"="d"][then]000[/then][else]A59DA5[/else][/if] 0px 2px 14px;">
+<div  id="letter_req">
+<center>
+	<table cellpadding=0 cellspacing=0 border=0 style="width:715px;"><tr><td>
+	<div style="background:#fff;color:#000;width:715px;text-align:left;font-family:courier;background:#C5E8B7;border:1px solid #111;">
+	<div style="padding:15px;" class="noprint"></div>
+		<div style="padding:20px 40px 15px 40px;">
+		<table cellpadding=0 cellspacing=0 border=0><tr><td>
+		<img width="84" height="84" border="0" src="https://i.ibb.co/x7zDZGV/clf-logo.png" alt="CLF Logo">
+		[!]
+		https://jess-lucas-villa.imgbb.com/
+		JessLucasVillamor@gmail.com
+		[/!]
+		</td><td><div style="padding:4px;"></div></td><td style="font-family:sans-serif;font-size:14px;">
+		Child Learning Foundation, Inc.<br>
+		2nd Street Happy Valley Road, V. Rama Avenue,<br>
+		Cebu City, Cebu Philippines 6000<br>
+		Tel. No. 255-0523
+		</td></tr></table>
+		<hr>
+		</div>
+		[include [fldr]/inc/school/letter1.txt]
+
+	</div>
+	</td></tr></table>
+</center>
+
+</div[!]id=letter_req[/!]>
+</div>
+[!]========letter end=====[/!]
+
+<div class="printthis">
+<center>
+<div style="background:#fff;color:#000;width:738px;text-align:left;font-family:courier;font-size:14px;padding-left:20px;">
+<div style="padding:15px;" class="noprint"></div>
+	<div style="padding:0px 40px 15px 40px;">
+	<table cellpadding=0 cellspacing=0 border=0><tr><td>
+	<img src="[fldr]/client/[theclient]/files/logo.png"  width=70 height=84>
+	</td><td><div style="padding:7px;"></div></td><td style="font-family:sans-serif;font-size:14px;">
+	Child Learning Foundation, Inc.<br>
+	2nd Street Happy Valley Road, V. Rama Avenue,<br>
+	Cebu City, Cebu Philippines 6000<br>
+	Tel. No. 255-0523
+	</td></tr></table>
+	<hr>
+	</div>
+
+[include [fldr]/inc/school/letter1.txt]
+
+
+<div style="padding:0px 70px 0px 70px;"><i>Note: Please allow the bearer to hand carry the said form. Thank you.</i></div>
+</div>
+</center>
+</div>
+
+[/showif]
+
+
+<div class="noprint">
+<small>Note: Notice about allowing the bearer to hand carry form is available in the print version, which can also be seen if in a print preview mode.</small>
+</div>
+
+
+</td></tr></table>
+
+<div style="padding:20px;"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[showif "[add_letter]"="yes"]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	 <div style="width:800px;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Letter of Notice 
+		
+		</td><td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action]" [!]
+        [/!]style="text-decoration:none;" class="printable">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+        <div style="overflow:auto;height:300px;">
+		
+
+	<form method="post" action="[thispage]?[security]&idno=[idno]&school_action=[school_action]&append_req=yes">
+	<table border=1 cellpadding=5 cellspacing=0 style="border-collapse:collapse;">
+
+[if [search table=myrequests&eqreq_refdata=[thisreq]][!]
+[/!][founditems][req_ref][/founditems][/search]<2][then]
+	<tr><td>School Name*</td><td colspan=2>
+	<select name="the_school" required>
+	<option></option>
+	[search db=[fldr]/client/[theclient]/school_names.db&nerefdata=[blank]&school_namesort=1]
+	[founditems]
+	<option value="[school_id]">[school_name]</option>
+	[/founditems]
+	[/search]
+	</select>
+	</td></tr>
+	<tr><td>School Year / Grade*</td><td>
+	<select name="whatyear" required>
+	<option></option>
+	[loop start=1&end=10]
+	<option value="[math][theyear]-[index][/math]">
+	[math][theyear]-[index][/math]-[math][theyear]-[index]+1[/math]</option>
+	[/loop]
+	</select>
+	</td><td>
+	[search db=[fldr]/client/[theclient]/school_levels.db&neseqdata=[blank]&seqsort=1&seqtype=number]
+	<select name="whatgrade" required>
+	<option></option>
+	[founditems]
+	<option value="[seq]">[k12]</option>
+	[/founditems]
+	</select>
+	[/search]
+	</td></tr>
+[/then][else]
+	[search db=[fldr]/client/[theclient]/form137_req.db&eqidnodata=[idno]&idnosumm=t]
+	[founditems]
+	<tr><td>School Name*</td><td>[search db=[fldr]/client/[theclient]/school_names.db&eqschool_iddata=[school_id]]
+	[founditems][school_name][/founditems][/search]
+	<input type="hidden" name="the_school" value="[school_id]">
+	</td></tr>
+	<tr><td>School Year / Grade*</td><td>
+	[syear]-[math][syear]+1[/math] &nbsp;/&nbsp; 
+	[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[grade_id]][founditems][k12][/founditems][/search]
+	<input type="hidden" name="whatgrade" value="[grade_id]">
+	<input type="hidden" name="whatyear" value="[syear]">
+	
+	</td></tr>
+	[/founditems][/search]
+
+[/else][/if]	
+	
+	<tr><td>Date of Notice*</td><td colspan=2><input type="text" name="req_date" value="[date]" id="datepicker" required></td></tr>
+	<tr><td>School Teacher</td><td colspan=2><input type="text" name="teacher" value=""></td></tr>
+	</table>
+	<button>Save Letter of Request</button>
+	</form>
+
+		</div>
+        </td></tr>
+        </table>
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+[showif "[edit_school]"="yes"]
+<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+<center><div style="width:800px;padding-left:20px;padding-right:20px;" class="modal_bg">
+
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Edit School [theschool_id]</td><td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action]" [!]
+        [/!]style="text-decoration:none;" class="printable">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+        <div style="overflow:auto;height:380px;">
+		<table cellpadding=2 cellspacing=0 border=0>
+		<form method="post" action="[thispage]?[security]&idno=[idno]&school_action=[school_action]&save_school_edit=yes">
+		<tr><td>
+			<table cellpadding=10 cellspacing=0 border=2 style="border-collapse:collapse;">
+			[search db=[fldr]/client/[theclient]/school_names.db&eqschool_iddata=[theschool_id]][founditems]
+			<input type="hidden" name="ref" value="[ref]">
+			<tr><td>School Name</td><td style="padding:0px;"><input type="text" name="school_name" value="[school_name]" style="width:400px;padding:10px;border:0px;"></td></tr>
+			<tr><td>Address</td><td style="padding:0px;"><input type="text" name="address" value="[address]" style="width:400px;padding:10px;border:0px;"></td></tr>
+			<tr><td>Contact Person</td><td style="padding:0px;"><input type="text" name="school_head" value="[school_head]" style="width:400px;padding:10px;border:0px;"></td></tr>
+			<tr><td>Position</td><td style="padding:0px;"><input type="text" name="position" value="[position]" style="width:400px;padding:10px;border:0px;"></td></tr>
+			<tr><td>Email</td><td style="padding:0px;"><input type="text" name="s_email" value="[s_email]" style="width:400px;padding:10px;border:0px;"></td></tr>
+			<tr><td>Telephone No.</td><td style="padding:0px;"><input type="text" name="tel_no" value="[tel_no]" style="width:400px;padding:10px;border:0px;"></td></tr>
+			<tr><td>Cellphone No.</td><td style="padding:0px;"><input type="text" name="cellphone" value="[cellphone]" style="width:400px;padding:10px;border:0px;"></td></tr>
+			<tr><td>Website Address</td><td style="padding:0px;"><input type="text" name="website" value="[website]" style="width:400px;padding:10px;border:0px;"></td></tr>
+			<tr><td>Facebook Account</td><td style="padding:0px;"><input type="text" name="facebook" value="[facebook]" style="width:400px;padding:10px;border:0px;"></td></tr>
+			[/founditems]
+			[/search]
+			</table>
+		</td><td valign=bottom>
+		<button style="padding:10px;font-size:14px;cursor:pointer;">Save</button>
+		</td></tr>
+		</form></table>
+
+
+		</div>
+        </td></tr>
+        </table>
+
+</div></center>
+</div>
+[/showif]
+
+[showif "[save_school_edit]"="yes"]
+[replace db=[fldr]/client/[theclient]/school_names.db&eqrefdata=[ref]][!]
+[/!]school_name=[school_name]&address=[address]&school_head=[school_head]&position=[position]&s_registrar=[s_registrar][!]
+[/!]&s_email=[s_email]&tel_no=[tel_no]&cell_phone=[cell_phone]&website=[website]&facebook=[facebook]
+[/replace]
+school_id
+<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]">Loading...</a>
+[redirect url=[url][thispage]?[security]&idno=[idno]&school_action=[school_action][/url]]
+[/showif]
+
+
+[showif "[add_school]"="yes"]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	 <div style="width:800px;padding-left:20px;padding-right:20px;" class="modal_bg">
+	 
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Add a school</td><td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action]" [!]
+        [/!]style="text-decoration:none;" class="printable">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+        <div style="overflow:auto;height:300px;">
+
+			[showif [search db=[fldr]/client/[theclient]/school_names.db&eqschool_iddata=[school_id]][numfound][/search]=0]
+			<table border=1>
+			<form method="post" action="[thispage]?[security]&idno=[idno]&school_action=[school_action]&add_school=yes&saveadd_school=yes">
+			<tr><td valign=top>
+				<table border=1 cellpadding=4 cellspacing=0 style="border-collapse:collapse;">
+				<tr><td>School ID*</td><td><input type="text" name="school_id" value="" required> 
+				(<a href="https://ebeis.deped.gov.ph/beis/reports_info/masterlist" target=_blank class="printable">EBEIS</a> <i class="fa">&#xf14c;</i>)
+				</td></tr>
+				<tr><td>School Name*</td><td><input type="text" name="school_name" value="" required></td></tr>
+				<tr><td>Address*</td><td><input type="text" name="address" value="" required></td></tr>
+				<tr><td>Email</td><td><input type="text" name="s_email" value=""></td></tr>
+				<tr><td>Tel. No</td><td><input type="text" name="tel_no" value=""></td></tr>
+				</table>
+			</td><td valign=top>	
+				<table border=1 cellpadding=4 cellspacing=0 style="border-collapse:collapse;">
+				<tr><td>School Head</td><td><input type="text" name="school_head" value=""></td></tr>
+				<tr><td>Position</td><td><input type="text" name="position" value=""></td></tr>
+				<tr><td>Registrar</td><td><input type="text" name="s_registrar" value=""></td></tr>
+				<tr><td>Mobile No.</td><td><input type="text" name="cell_phone" value=""></td></tr>
+				<tr><td>Website</td><td><input type="text" name="website" value=""></td></tr>
+				<tr><td>Facebook</td><td><input type="text" name="facebook" value=""></td></tr>		
+				</table>
+			</td></tr>
+			<tr><td colspan=2 align=right><button>Save</button></td></tr>
+			</form>
+			</table>
+			[/showif]
+			[hideif [search db=[fldr]/client/[theclient]/school_names.db&eqschool_iddata=[school_id]][numfound][/search]=0]
+			 [search db=[fldr]/client/[theclient]/school_names.db&eqschool_iddata=[school_id]]
+			<h1>[founditems][school_id] - [school_name][/founditems] already exists</h1>
+			[/search]
+			[/hideif]
+		</div>
+        </td></tr>
+        </table>
+
+	[showif "[saveadd_school]"="yes"]
+	
+	[if [search db=[fldr]/client/[theclient]/school_names.db&eqschool_iddata=[school_id]][numfound][/search]=0][then]
+	
+	[append db=[fldr]/client/[theclient]/school_names.db][!]
+	[/!]ref=[math][search db=[fldr]/client/[theclient]/school_names.db&nerefdata=[blank]][max field=ref][/search]+1[/math][!]
+	[/!]&school_id=[school_id][!]
+	[/!]&school_name=[school_name][!]
+	[/!]&address=[address][!]
+	[/!]&school_head=[school_head][!]
+	[/!]&position=[position][!]
+	[/!]&s_registrar=[s_registrar][!]
+	[/!]&s_email=[s_email][!]
+	[/!]&tel_no=[tel_no][!]
+	[/!]&cell_phone=[cell_phone][!]
+	[/!]&website=[website][!]
+	[/!]&facebook=[facebook][!]
+	[/!][/append]
+	[redirect url=[url][thispage]?[security]&idno=[idno]&school_action=[school_action][/url]]
+	<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]">Loading...</a>
+	[/then][else]
+		<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]">Exit</a>
+	[/else][/if]
+	
+	[/showif]
+
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+
+
+
+
+
+
+
+[!]================================================
+
+[showif "[modal_1]"="yes"]
+<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+<center><div style="width:800px;padding-left:20px;padding-right:20px;" class="modal_bg">
+
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Letter of Notice</td><td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action]" [!]
+        [/!]style="text-decoration:none;" class="printable">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+        <div style="overflow:auto;height:300px;">
+		
+		<h1><i class="fa" style="font-size:32px;color:red;">&#xf071;</i> &nbsp; Are you sure to unenroll?</h1>
+
+xxxx
+
+		</div>
+        </td></tr>
+        </table>
+
+</div></center>
+</div>
+[/showif]
+==============================================================[/!]
+
+[showif "[make_letter]"="yes"]
+<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+<center><div style="width:800px;padding-left:20px;padding-right:20px;" class="modal_bg">
+
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Letter of Notice</td><td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action]" [!]
+        [/!]style="text-decoration:none;" class="printable">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+        <div style="overflow:auto;height:300px;">
+		
+	[idno] - 
+	[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]]
+
+	[founditems]
+	[lrn] - [lastname], [firstname] [mdlname] [extn] - [uppercase][sex][/uppercase]
+	[/founditems]
+	[/search]
+	
+	[search db=[fldr]/client/[theclient]/school_enroll.db&eqsyeardatarq=[theyear]&eqidnodatarq=[idno]]
+	[founditems]
+		[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[level]][founditems][k12][/founditems][/search]
+	[/founditems]
+	[/search]
+	SY = [theyear]-[math][theyear]+1[/math]
+
+
+<form method="post" action="[thispage]?[security]&idno=[idno]&school_action=[school_action]&form137_req=yes">
+	<table border=1>
+	<tr><td>School Name*</td><td colspan=2>
+	<select name="the_school" required>
+	<option></option>
+	[search db=[fldr]/client/[theclient]/school_names.db&nerefdata=[blank]&school_namesort=1]
+	[founditems]
+	<option value="[school_id]"[showif [theschool_id]=[school_id]] selected[/showif]>[school_name]</option>
+	[/founditems]
+	[/search]
+	</select>
+	</td></tr>
+	<tr><td>School Year / Grade*</td><td>
+	<select name="whatyear" required>
+	<option></option>
+	[loop start=1&end=10]
+	<option value="[math][theyear]-[index][/math]">
+	[math][theyear]-[index][/math]-[math][theyear]-[index]+1[/math]</option>
+	[/loop]
+	</select>
+	</td><td>
+	[search db=[fldr]/client/[theclient]/school_levels.db&neseqdata=[blank]&seqsort=1&seqtype=number]
+	<select name="whatgrade" required>
+	<option></option>
+	[founditems]
+	<option value="[seq]">[k12]</option>
+	[/founditems]
+	</select>
+	[/search]
+	</td></tr>
+	<tr><td>Date of Notice*</td><td colspan=2><input type="text" name="req_date" value="[date]" id="datepicker1" required></td></tr>
+	<tr><td>School Teacher</td><td colspan=2><input type="text" name="teacher" value=""></td></tr>
+	</table>
+	<button>Record Letter of Request</button>
+	</form>
+		</div>
+        </td></tr>
+        </table>
+
+</div></center>
+</div>
+[/showif]
+
+[showif "[form137_edit]"="yes"]
+
+
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	 <div style="width:800px;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr>
+		<form method="post" action="[thispage]?[security]&idno=[idno]&school_action=[school_action]&thisreq=[thisreq]&save_edit_idno_letter=yes">
+		<td style="font-size:24px;" valign=center>
+		Edit Letter of Notice : 
+		
+		<span id="closeid">
+		<a href="javascript:ReverseContentDisplay('closeid'); ReverseContentDisplay('openid');" class="printable" style="text-decoration:none;">[!]
+		[/!][idno] <i class="fa">&#xf040;</i></a></span>
+		<span id="openid" style="display:none;">
+		
+		<input type="text" name="new_idno" value="[idno]" style="padding:2px 10px;width:50px;">
+		<button style="display:none;">save</button>
+		<a href="javascript:ReverseContentDisplay('closeid'); ReverseContentDisplay('openid');" class="printable" style="text-decoration:none;">[!]
+		[/!]<i class="fa">&#xf2d3;</i></a>
+		</span>
+		
+		</td></form>
+		<td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action]" [!]
+        [/!]style="text-decoration:none;" class="printable">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+        <div style="overflow:auto;height:300px;">
+
+	[idno] - 
+	[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]]
+
+	[founditems]
+	[lrn] - [lastname], [firstname] [mdlname] [extn] - [uppercase][sex][/uppercase]
+	[/founditems]
+	[/search]
+	
+	[search db=[fldr]/client/[theclient]/school_enroll.db&eqsyeardatarq=[theyear]&eqidnodatarq=[idno]]
+	[founditems]
+		[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[level]][founditems][k12][/founditems][/search]
+	[/founditems]
+	[/search]
+	SY = [theyear]-[math][theyear]+1[/math]
+
+
+<form method="post" action="[thispage]?[security]&idno=[idno]&school_action=[school_action]&thisreq=[thisreq]&save_edit_req_letter=yes&form137_edit=yes">
+[search db=[fldr]/client/[theclient]/form137_req.db&eqreqdata=[thisreq]]
+<table border=1>
+[founditems]
+
+
+<tr><td>Request Date</td><td colspan=2><input type="text" name="req_date" value="[req_date]" id="datepicker1">
+
+<tr><td>School ID</td><td colspan=2><input type="text" name="school_id" value="[school_id]">
+
+<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&edit_school=yes&theschool_id=[school_id]"  class="printable">Edit</a>
+
+</td></tr>
+<tr><td>School Year / Grade*</td><td>
+<select name="whatyear">
+<option></option>
+[loop start=1&end=10]
+<option value="[math][theyear]-[index][/math]"[showif [math][theyear]-[index][/math]=[syear]] selected[/showif]>
+[math][theyear]-[index][/math]-[math][theyear]-[index]+1[/math]
+</option>
+[/loop]
+</select>
+</td><td>
+[search db=[fldr]/client/[theclient]/school_levels.db&neseqdata=[blank]&seqsort=1&seqtype=number]
+<select name="whatgrade" required>
+[founditems]
+<option value="[seq]"[showif [seq]=[grade_id]] selected[/showif]>[k12]</option>
+[/founditems]
+</select>
+[/search]
+</td></tr>
+<tr><td>School Teacher</td><td colspan=2><input type="text" name="teacher" value="[teacher]"></td></tr>
+<tr><td>Reply / Remarks</td><td colspan=2><input type="text" name="remark" value="[remark]" style="width:300px;"></td></tr>
+[/founditems]
+</table>
+<button>Save</button>
+[/search]
+</form>
+
+
+		</div>
+        </td></tr>
+        </table>
+
+
+
+
+	</div>
+	</center>
+	</div>
+	
+
+
+[/showif]
+
+
+
+
+[!]==================ACTIONS============[/!]
+
+
+[showif "[save_edit_idno_letter]"="yes"]
+
+[replace db=[fldr]/client/[theclient]/form137_req.db&eqreqdata=[thisreq]]idno=[new_idno][/replace]
+
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action][/url]]
+[/showif]
+
+[showif "[form137_req]"="yes"]
+[append db=[fldr]/client/[theclient]/form137_req.db][!]
+[/!]req=[math][search db=[fldr]/client/[theclient]/form137_req.db&nereqdata=[blank]][!]
+[/!][if [numfound]=0][then]1[/then][else][max field=req]+1[/else][/if][!]
+[/!][/search][/math][!]
+[/!]&req_date=[req_date][!]
+[/!]&idno=[idno][!]
+[/!]&syear=[whatyear][!]
+[/!]&grade_id=[whatgrade][!]
+[/!][hideif [countchars][teacher][/countchars]=0]&teacher=[teacher][/hideif][!]
+[/!]&school_id=[the_school][!]
+[/!][/append]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action][/url]]
+<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action]">loading</a>
+[/showif]
+
+
+
+[showif "[save_edit_req_letter]"="yes"]
+[thisreq]
+	[replace db=[fldr]/client/[theclient]/form137_req.db&eqreqdata=[thisreq]][!]
+	[/!][hideif [countchars][syear][/countchars]=0]syear=[whatyear][/hideif][!]
+	[/!]&grade_id=[whatgrade][!]
+	[/!][hideif [countchars][teacher][/countchars]=0]&teacher=[teacher][/hideif][!]
+	[/!]&req_date=[req_date][!]
+	[/!]&school_id=[school_id][!]
+	[/!]&remark=[remark][/replace]
+	[redirect url=[url][thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action][/url]]
+	<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action]">loading</a>
+[/showif]
+
+[showif "[append_req]"="yes"]
+[append db=[fldr]/client/[theclient]/form137_req.db][!]
+[/!]req=[math][search db=[fldr]/client/[theclient]/form137_req.db&nereqdata=[blank]][!]
+[/!][if [numfound]=0][then]1[/then][else][max field=req]+1[/else][/if][!]
+[/!][/search][/math][!]
+[/!]&req_date=[req_date][!]
+[/!]&idno=[idno][!]
+[/!]&syear=[whatyear][!]
+[/!]&grade_id=[whatgrade][!]
+[/!][hideif [countchars][teacher][/countchars]=0]&teacher=[teacher][/hideif][!]
+[/!]&school_id=[the_school][!]
+[/!][/append]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action][/url]]
+<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action]">loading</a>
+[/showif]
+

@@ -1,0 +1,21 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954659417	10/22/2024	16:30:17	T1			walk-in												
+2	73954659417	10/22/2024	16:30:38							The Basic Porkchop	10049	1	190						
+3	73954659417	10/22/2024	16:30:52							Tuna Omelette	10064	1	150						
+4	73954659417	10/22/2024	16:31:06							Thick Fries	10069	1	120						
+5	73954659417	10/22/2024	16:31:14							Cold Brew - Puti	10003	1	120						
+6	73954659417	10/22/2024	16:55:48							Vietnamese	10005	1	150						
+7	73954659417	10/22/2024	16:55:57							Paksiw na Liempo	10053	1	210						
+8	73954659417	10/22/2024	17:03:01							Canned Soda	10029	1	80						
+9	73954659417	10/22/2024	17:27:59							Thick Bestek	10050	1	190						
+10	73954659417	10/22/2024	17:28:09							Bintana Roast Beef, with mash 	10059	1	210						
+11	73954659417	10/22/2024	17:28:19							Spicy Beef Caldereta	10062	1	230						
+12	73954659417	10/22/2024	17:28:26							Wings 	10057	1	280						
+13	73954659417	10/22/2024	17:28:35							Vietnamese	10005	1	150						
+14	73954659417	10/22/2024	17:28:43							Iced Mocha	10001	1	100						
+15	73954659417	10/22/2024	17:36:42							Canned Soda	10029	1	80						
+16	73954659417	10/22/2024	17:36:51							Bottled Water	10028	1	50						
+17	73954659417	10/22/2024	17:46:42							Banana Cue ala Mode	10032	1	120						
+18	73954659417	10/22/2024	17:46:51							Grilled Cheese Sandwich, Original	10070	1	80						
+19	73954659417	10/22/2024	18:04:02							Ice Cream	10030	2	80						
+20	73954659417	10/22/2024	18:04:16							Cheese Sticks	10068	1	80						

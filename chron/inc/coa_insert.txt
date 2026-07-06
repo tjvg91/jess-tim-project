@@ -1,0 +1,70 @@
+
+
+<form method="post" action="[thispage]?[security]">
+<tr style="background-color:#[if "[t]"="d"][then]99ca3b[/then][else]666[/else][/if];">
+<td class="tdn" style="color:#[if "[t]"="d"][then]000[/then][else]ccc[/else][/if];">
+
+
+<input type="hidden" name="theyear" value="[theyear]">
+<input type="hidden" name="theline" value="[line]">
+<input type="hidden" name="coa_action" value="insert">
+
+[format .3d][index][/format] 
+
+</td><td colspan=3 class="tdn" style="color:#[if "[t]"="d"][then]000[/then][else]ccc[/else][/if];">
+Adding...
+[!][line] - upon send [line] /
+<a href="[thispage]?[security]&theyear=[theyear]">Cancel</a>
+[math][search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]][max field=acct_id][/search]+1[/math]
+[/!]
+</td><td class="tdi" style="color:#[if "[t]"="d"][then]000[/then][else]ccc[/else][/if];">
+
+<input size="30" type="text" name="acct_title" list="accounts3" autocomplete=off required>
+	<datalist id="accounts3">
+	[search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]&acct_titlesumm=t]
+	[founditems]
+	<option>[acct_title]</option>
+	[/founditems]
+	[/search]
+	</datalist>
+</td>
+<td class="tdi" style="color:#[if "[t]"="d"][then]000[/then][else]ccc[/else][/if];"><input type="text" size="25" name="sub_ledger" value=""></td>
+<td>&nbsp;</td>
+<td class="tdi" style="color:#[if "[t]"="d"][then]000[/then][else]ccc[/else][/if];">
+
+
+
+<input type="text" size="2" type="text" name="tag" value="" placeholder="eg. BS" list="taglist" required>
+<datalist id="taglist">
+	[search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]&tagsumm=t&tagSort=1]
+	[founditems]
+	<option>[tag]</option>
+	[/founditems]
+	[/search]
+	
+</td>
+<td align="right" class="tdi" style="color:#[if "[t]"="d"][then]000[/then][else]ccc[/else][/if];">
+<select name="default_bal" cols=5 required style="width:100%;">
+		<option></option>
+		<option value="dr">Debit</option>
+		<option value="cr">Credit</option>
+		</select>
+</td><td class="tdi" style="color:#[if "[t]"="d"][then]000[/then][else]ccc[/else][/if];">	<select name="classification" required style="width:100%;">
+	<option></option>
+	<option value="Current Asset">Current Asset</option>
+	<option value="Non-Current Asset">Non-Current Asset</option>
+	<option value="Liability">Liability</option>
+	<option value="Net Asset">Net Asset</option>
+	<option value="Receipt">Receipt</option>
+	<option value="Disbursement">Disbursement</option>
+	</select>
+</td>
+<td colspan=2 class="tdi" style="color:#[if "[t]"="d"][then]000[/then][else]ccc[/else][/if];" align=right>
+<button style="cursor:pointer;">Add</button> 
+</td>
+</form>
+<td colspan=4 class="tdi" style="color:#[if "[t]"="d"][then]000[/then][else]ccc[/else][/if];">
+<a href="[thispage]?[security]&theyear=[theyear]"><button style="cursor:pointer;">Cancel</button></a>
+</td>
+</tr>
+

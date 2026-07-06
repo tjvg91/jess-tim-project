@@ -1,0 +1,607 @@
+
+<div style="overflow:auto;">
+[table name=coa_table&fields=indexline,line,acct_id,acct_title,sub_ledger,exp_monit,tag,default_bal,classification,hide]
+[search db=[fldr]/client/[theclient]/acct_chart.db&nelinedata=[blank]&linesort=1&linetype=num][founditems][!]
+[/!][index]	[line]	[acct_id]	[url][acct_title][/url]	[url][sub_ledger][/url]	[exp_monit]	[tag]	[default_bal]	[classification]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/hide.db&eqhidedata=[acct_id]][numfound][/search]
+[/founditems][/search]
+[/table]
+
+
+
+
+
+
+<table border=0 width=1000><tr>
+
+[showif "[coa]"="edit"]<td>
+[!]<button onclick="document.getElementById('add_acct_id').style.display='block'">Add Account Title</button>[/!]
+<span style="border:1px solid;border-radius:25px;padding:7px;cursor:pointer;" class="printable">
+<i class="fa">&#xf0fe;</a></i>
+<span onclick="document.getElementById('add_acct_id').style.display='block'" style="text-decoration:none;color:[theme_link];">Add Account Title</span>
+</span></td>
+[/showif]
+
+
+<td>
+
+<span style="border:1px solid;border-radius:25px;padding:7px;">
+<i class="fa">&#xf1c0;</i> 
+[if "[coa]"="edit"][then]
+	[search db=[fldr]/client/[theclient]/acct_chart.db&nelinedata=[blank]&linesort=1&linetype=num]
+	[if [numfound]=0][then]CoA empty[/then][else]
+	[if [numfound]=[max field=line]][then]Database Maintenance[/then][else]
+	<a href="[thispage]?[security]&theyear=[theyear]&coa_action=rewrite">Re-Index Database</a>
+	[/else][/if]
+	[/else][/if]
+	[/search]
+[/then][else]<span class="disallow">Database Maintenance</span>[/else][/if]
+</span>
+</td>
+
+<td>
+<span style="border:1px solid;border-radius:25px;padding:7px;">
+[search db=[fldr]/client/[theclient]/[theyear]/hide.db&nehidedata=[blank]]
+[if [numfound]=0][then]
+<i class="fa">&#xf00d;</i> No account to hide[/then][else]
+	[search db=[fldr]/client/[theclient]/client_pref.db&eqpref_setdata=coa_hide][!]
+	[/!][founditems][!]
+	[/!][if [countchars][pref_val][/countchars]=0][then][!]
+	[/!]<i class="fa">&#xf06e;</i> [!]=== &#xf205; ===
+	[/!]<a href="[thispage]?[security]&theyear=[theyear]&coa_action=hidecoa" class="printable">hide</a> 
+	[/then][else]<i class="fa">&#xf070;</i> [!]=== &#xf204; ===
+	[/!]<a href="[thispage]?[security]&theyear=[theyear]&coa_action=unhidecoa" class="printable">unhide</a>[!]
+	[/!][/else][/if][!]
+	[/!][!]
+	[/!][text]hide=[pref_val][/text][!]
+	[/!][/founditems][!]
+	[/!][/search]
+	[numfound] items 
+[/else][/if]
+[/search]
+[hideif "[hide]"="yes"]
+[if "[coa]"="edit"][then]
+<a href="[thispage]?[security]&theyear=[theyear]&coa_action=bulk_edit_hide"><i class="fa printable" title="Manage">&#xf1de;</i></a>
+[/then][else]<i class="fa printable disallow">&#xf1de;</i>[/else][/if]
+[/hideif]
+	[!]
+	[/!][showif "[coa_action]"="hidecoa"][!]
+	[/!][replace db=[fldr]/client/[theclient]/client_pref.db&eqpref_setdata=coa_hide]pref_val=yes[/replace][!]
+	[/!][redirect url=[url][thispage]?[security]&theyear=[theyear][/url]][!]
+	[/!][/showif][!]
+	[/!][showif "[coa_action]"="unhidecoa"][!]
+	[/!][replace db=[fldr]/client/[theclient]/client_pref.db&eqpref_setdata=coa_hide]pref_val=[/replace][!]
+	[/!][redirect url=[url][thispage]?[security]&theyear=[theyear][/url]][!]
+	[/!][/showif]
+	
+
+</span>
+
+
+
+</td><td>
+<span style="border:1px solid;border-radius:25px;padding:7px;">
+<i class="fa">&#xf1c3;</i> Export to *XLS
+</span>
+
+</td><td>
+<span style="border:1px solid;border-radius:25px;padding:7px;">
+<i class="fa">&#xf19c;</i> 
+
+[search db=[fldr]/client/[theclient]/acct_chart.db&woacct_titledata=cash]
+[if [numfound]=0][then]No cash account[/then][else]
+	[if "[coa]"="edit"][then]
+	<span onclick="document.getElementById('add_bank').style.display='block'" style="text-decoration:none;color:[theme_link];cursor:pointer;">Link a bank</span>
+	[/then][else]
+	<span class="disallow">Link a bank</span>
+	[/else][/if]
+[/else][/if]
+[/search]
+</span>
+
+
+</td><td>
+<span style="border:1px solid;border-radius:25px;padding:7px;">
+<i class="fa">&#xf073;</i> 
+	[if "[coa]"="edit"][then]
+	<span onclick="document.getElementById('add_acctg_year').style.display='block'" style="text-decoration:none;color:[theme_link];cursor:pointer;">Add Accounting Year</span>
+		[/then][else]
+	<span class="disallow">Add Accounting Year</span>
+	[/else][/if]
+
+</span>
+
+
+
+</td><td>
+
+
+
+[if "[acctgyear_limit]"="y"][then]
+	[showif "[role]"="ext_aud"]
+	[search db=[fldr]/client/[theclient]/tuig.db&netuigdata=[blank]&detuigort=1&tuigtype=number]
+	<select size="1" onChange="location=this.options[this.selectedIndex].value" [!]
+		[/!]style="font-size:24px; padding:7px; width:70px;text-align:center; border:none;appearance: none;-webkit-appearance: none;-moz-appearance: none;">
+	[founditems]
+	<option value="[thispage]?[security]&c=[c]&theyear=[tuig]"[showif [tuig]=[theyear]] selected[/showif]>[tuig]</option>
+	[/founditems]
+	</select>
+	[/search]
+	<i class='fa' style="font-size:20px;">&#xf078;</i>
+	[/showif]
+
+	[showif "[role]"="custom"]
+	[search db=[fldr]/client/[theclient]/tuig_cust.db&netuigdata=[blank]&detuigort=1&tuigtype=number]
+	<select size="1" onChange="location=this.options[this.selectedIndex].value" [!]
+		[/!]style="font-size:24px; padding:7px; width:70px;text-align:center; border:none;appearance: none;-webkit-appearance: none;-moz-appearance: none;">
+	[founditems]
+	<option value="[thispage]?[security]&c=[c]&theyear=[tuig]"[showif [tuig]=[theyear]] selected[/showif]>[tuig]</option>
+	[/founditems]
+	</select>
+	[/search]
+	<i class='fa' style="font-size:20px;">&#xf078;</i>
+	[/showif]
+
+	
+[/then][else]
+	[search table=myyearfolder&neyr_folderdata=[blank]&deyr_foldersort=1&yr_foldertype=number]
+		[if [numfound]=1][then]
+		[founditems]
+		<span style="font-size:24px;padding:7px;">[yr_folder]</span>
+		[/founditems]
+		[/then][else]
+		<select size="1" onChange="location=this.options[this.selectedIndex].value" [!]
+		[/!]style="font-size:24px; padding:7px; width:70px;text-align:center; border:none;appearance: none;-webkit-appearance: none;-moz-appearance: none;">
+		[founditems]
+		<option value="[thispage]?[security]&c=[c]&theyear=[yr_folder]"[showif [yr_folder]=[theyear]] selected[/showif]>[yr_folder]</option>
+		[/founditems]
+		</select>
+		[/else][/if]
+		<i class='fa' style="font-size:20px;">&#xf078;</i>
+	[/search]
+[/else][/if]
+</td></tr></table>
+
+</div>
+
+
+
+
+
+<div>
+[include [fldr]/inc/bank_add.txt]
+
+
+[include [fldr]/inc/coa_addyr.txt]
+</div>
+
+
+
+<div style="padding:7px;"></div>
+
+
+[search table=coa_table&[if "[hide]"="yes"][then]eqhidedata=0[/then][else]neindexlinedata=[blank][/else][/if]&linesort=1&linetype=num]
+
+
+[showif "[coa_action]"="bulk_edit_hide"]
+<script type='text/javascript'>
+            $(document).ready(function(){
+                // Check or Uncheck All checkboxes
+                $("#checkall").change(function(){
+                   var checked = $(this).is(':checked');
+                   if(checked){
+                     $(".checkbox").each(function(){
+                       $(this).prop("checked",true);
+                     });
+                   }else{
+                     $(".checkbox").each(function(){
+                       $(this).prop("checked",false);
+                     });
+                   }
+               });
+                
+               // Changing state of CheckAll checkbox 
+               $(".checkbox").click(function(){
+    
+                  if($(".checkbox").length == $(".checkbox:checked").length) {
+			         $("#checkall").prop("checked", true);
+		          } else {
+			         $("#checkall").removeAttr("checked");
+		          }
+
+               });
+            });
+  </script>
+<input type="checkbox" id='checkall' /> Selectall [numfound] entries 
+<form  method="post" action="[thispage]?[security]&sub_coa_action=bulk_edit_save">
+<button>Save</button>
+[/showif]
+
+
+
+
+
+
+
+
+
+[!]==================copy values====[/!]
+
+
+
+<textarea id="foo" cols=1 rows=1 style="display:none;">#	Account Title	Dr	Cr[founditems]
+[index]	[unurl][acct_title][/unurl] - [unurl][sub_ledger][/unurl]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][hideif [math][founditems]+[amount][/founditems][/math]=0][!]
+[/!][format thousands .2f][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/format][/hideif][/search]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+[/!][hideif [math][founditems]+[amount][/founditems][/math]=0][!]
+[/!][format thousands .2f][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/format][/hideif][/search][/founditems]</textarea>
+
+
+    <button
+      class="btn"
+      data-clipboard-action="copy"
+      data-clipboard-target="#foo"> Copy to clipboard (experimental)</button>
+
+    <!-- 2. Include library -->
+    <script src="[fldr]/lib/clipboard.min.js"></script>
+
+    <!-- 3. Instantiate clipboard -->
+    <script>
+      var clipboard = new ClipboardJS('.btn');
+
+      clipboard.on('success', function (e) {
+        console.info('Action:', e.action);
+        console.info('Text:', e.text);
+        console.info('Trigger:', e.trigger);
+      });
+
+      clipboard.on('error', function (e) {
+        console.log(e);
+      });
+    </script>
+[!]
+Limit to these: Chrome 42+
+    Edge 12+
+    Firefox 41+
+    IE 9+
+    Opera 29+
+    Safari 10+
+    
+    
+WinXP (Firefox 52)
+Running Mode: Developer Version
+Product: WebDNA - Developer Edition
+Version: 6.2.0
+Platform: Windows
+Browser: Mozilla/5.0 (Windows NT 5.1; rv:52.0) Gecko/20100101 Firefox/52.0
+
+Digital OCean (Opera 86)
+Running Mode: Server Version
+Product: WebDNA
+Version: 8.5.1
+Platform: Linux Unix 64Bits
+Browser: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/100.0.4896.127 Safari/537.36 OPR/86.0.4363.59
+======[/!]
+[!]=============coopy value========[/!]
+
+
+
+<table border="1" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+<thead class="printhis"><tr class="printthis">
+<th align="center" class="tdh">Seq</th>
+<th align="center" class="tdh">Account Title</th>
+<th align="center" class="tdh">Sub-Ledger</th>
+<th align="center" class="tdh" colspan=3>Classifcation</th>
+
+<th align="center" class="tdh">Debit</th>
+<th align="center" class="tdh">Credit</th>
+</tr></thead>
+
+<tr class="noprint"><th align="center" colspan=4 class="tdh">Arrangement</th><th width="220" align="center" class="tdh">Accoun Title</th>
+<th width="200" align="center" class="tdh">Sub Ledger</th>
+[!] <th width="45" align="center">Tag</th>
+	<th width="65" align="center">Default<br>Balance</th>
+	<th width="133" align="center">Classification</th> [/!]
+<th width="250" align="center" colspan=4 class="tdh">Classification</th>
+<th align="center" class="tdh">Debit</th>
+<th align="center" class="tdh">Credit</th>
+<th align="center" class="tdh">Projection</th>
+<th align="center" colspan=3 class="tdh">Action</th>
+</tr>
+
+
+[founditems]
+
+[showif "[coa_action]"="insert[line]"]
+[include [fldr]/inc/coa_insert.txt]
+[!]<a href="[thispage]?[security]&theyear=[theyear]&coa_action=insert&theline=[line]">insert now as [line]</a>[/!]
+[/showif]
+
+[showif "[coa_action]"="edit[acct_id]"]
+[include [fldr]/inc/coa_edit.txt]
+[/showif]
+
+
+
+[hideif "[coa_action]"="edit[acct_id]"]
+<tr class="[if [thisacct_id]=[acct_id]][then]moved[/then][else][!]
+[/!][if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if][!]
+[/!][/else][/if]">
+<td class="tdn"[showif [indexline]![line]] bgcolor=red[/showif] id="id_[index]"[showif "id_[index]"="[target_line]"] bgcolor=green[/showif]>
+
+
+<span id="id_[index]">
+[showif "[role]"="author"]
+<a href="[thispage]?[security]&theyear=[theyear]&target_line=id_[index]#id_[math][index]-1[/math]">go id_[index]</a>
+[showif "id_[index]"="[target_line]"] selected[/showif]
+[/showif]
+</span>
+
+
+[format .3d][index][/format] 
+[!][indexline]=[line][/!]
+
+</td><td class="tdn noprint">
+	[if "[coa]"="edit"][then]
+	<a href="[thispage]?[security]&theyear=[theyear]&coa_action=insert[line]&target_line=id_[index]#id_[math][index]-1[/math]" style="text-decoration:none;color:green;" [!]
+	[/!]class='fa' title="insert above this line">&#xf055;</a>[/then]
+	[else]<span class="disallow fa">&#xf055;</span>[/else][/if]
+	</td><td class="tdn noprint">
+	[if "[coa]"="edit"][then]
+		[if [line]=1][then]&nbsp;[/then][else]
+		<a href="[thispage]?[security]&theyear=[theyear]&coa_action=moveup&upline=[line]&thisacct_id=[acct_id]" [!]
+		[/!]style="text-decoration:none;" class="printable" title="move up">&#9650;</a>[/else][/if]
+	[/then][else]<span class="disallow fa">&#9650;</span>[/else][/if]
+	</td><td class="tdn noprint">
+	[if "[coa]"="edit"][then]
+	[if [line]=[max field=line]][then]&nbsp;[/then][else]
+	<a href="[thispage]?[security]&theyear=[theyear]&coa_action=movedown&downline=[line]&thisacct_id=[acct_id]" [!]
+	[/!]title="move down" style="text-decoration:none;" class="printable">&#9660;</a>
+	[/else][/if][/then][else]<span class="disallow fa">&#9660;</span>[/else][/if]
+</td>
+	
+
+<td class="tdn"><a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[unurl][acct_title][/unurl]</a></td>
+<td class="tdn"><a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[unurl][sub_ledger][/unurl]</a>
+</td>
+<td class="tdn noprint" align=center>
+
+[hideif [search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddatarq=[acct_id]&woacct_titledatarq=cash][numfound][/search]=0]*[/hideif]
+	
+	[search db=[fldr]/client/[theclient]/cash.db&eqacct_iddatarq=[acct_id]&nebank_acct_nodatarq=[blank]]
+	[if [numfound]=0][then]
+		[if "[coa]"="edit"][then]
+		<a href="[thispage]?[security]&theyear=[theyear]&acct_id=[acct_id]&action=link_bank"><button title="Add Bank Account" style="cursor:pointer;">[!]
+		[/!]Add <i class="fa">&#xf0e4;</i></button></a>
+		[/then][else]&nbsp;[/else][/if]
+		
+	[/then][else]
+		[founditems][if "[coa]"="edit"][then]
+		<a href="[thispage]?[security]&theyear=[theyear]&action=edit_linkbank&acct_id=[acct_id]" class="printable">[bank_code]</a>
+		[/then][else][bank_code][/else][/if]
+		[/founditems]
+	[/else][/if]
+
+	[/search]
+
+[hideif "[tag]"="bs"]
+[exp_monit]
+[/hideif]
+
+</td>
+<td class="tdn" align=center>[uppercase][tag][/uppercase]</td>
+<td class="tdn" align=center>[uppercase][default_bal][/uppercase]</td>
+<td class="tdn">[capitalize][classification][/capitalize]</td>
+<td class="tdn" align=right>
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr]
+[hideif [math][founditems]+[amount][/founditems][/math]=0][!]
+[/!][format thousands .2f][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/format][/hideif]
+[/search]
+</td><td class="tdn" align=right>
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr]
+[hideif [math][founditems]+[amount][/founditems][/math]=0][!]
+[/!][format thousands .2f][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/format][/hideif]
+[/search]
+</td><td class="tdn noprint" align=right style="padding-right:[!]
+[/!][if [search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][numfound][/search]=1][then]2px[/then][!]
+[/!][else]6px[/else][/if];">
+
+
+[search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+[/!][hideif [numfound]=0][!]
+[/!]([founditems][format thousands .2f][amount][/format][/founditems])[!]
+[/!][/hideif][!]
+[/!][/search][!]
+
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][hideif [numfound]=0][!]
+[/!][founditems][format thousands .2f][amount][/format][/founditems][!]
+[/!][/hideif][!]
+[/!][/search]
+
+
+
+</td>
+
+
+
+[if [thisacct_id]=[acct_id]][then]
+<td class="tdn" colspan=3>
+
+	<small>Just Moved</small> 
+	<a href="[thispage]?[security]">ok</a>
+	[!]<meta http-equiv="refresh"  content="5; url=[thispage]?[security]&theyear=[theyear]">[/!]
+</td>
+[/then][else]
+<td class="tdn printable noprint">
+	<span class="fa" title="inactive yet">&#xf014;</span>
+
+	
+	</td><td class="tdn printable noprint">
+
+[if "[coa_action]"="bulk_edit_hide"][then]
+<input type="checkbox" class='checkbox' name="id_[index]" value="[acct_id]"[!]
+[/!][hideif [search db=[fldr]/client/[theclient]/[theyear]/hide.db&eqhidedata=[acct_id]][numfound][/search]=0] checked[/hideif]>
+[/then][else]
+
+	[if [search db=[fldr]/client/[theclient]/[theyear]/hide.db&eqhidedata=[acct_id]][numfound][/search]=0][then]
+		[if "[coa]"="edit"][then]
+		<a href="[thispage]?[security]&theyear=[theyear]&coa_action=hide_acct&hide_acct_id=[acct_id]" class='fa printable' style="text-decoration:none;" title="Hide">&#xf06e;</a>
+		[/then][else]
+		<span class="disallow fa">&#xf06e;</span>
+		[/else][/if]
+	[/then][else]
+		[if "[coa]"="edit"][then]
+		<a href="[thispage]?[security]&theyear=[theyear]&coa_action=unhide_acct&unhide_acct_id=[acct_id]" class='fa printable' style="text-decoration:none;" title="Unhide">&#xf070;</a>
+		[/then][else]
+		<span class="disallow fa">&#xf070;</span>
+		[/else][/if]
+	[/else][/if]
+	
+	
+[/else][/if]	
+	</td><td class="tdn printable noprint">
+	[if "[coa]"="edit"][then]
+	<a href="[thispage]?[security]&coa_action=edit[acct_id]" class='fa printable' style="text-decoration:none;" title="Edit">&#xf040;</a>
+	[/then][else]
+	<span class="disallow fa">&#xf040;</span>
+	[/else][/if]
+</td>
+[/else][/if]
+</tr>
+[/hideif]
+
+
+[/founditems]
+
+[showif "[coa_action]"="bulk_edit_hide"]
+<tr><td colspan=14>&nbsp; count_id=[numfound]
+close form</td><td colspan=2><button>Save</button></td></form></tr>
+[/showif]
+
+<tr><td colspan=4 class="tdn">&nbsp;<td colspan=5 class="tdn">Balance </td>
+	[search table=coa_table&neacct_iddata=[blank]]
+<td align=right class="tdn">
+
+<i class="fa">[if [math][!]
+[/!]([math][founditems][!]
+[/!]+[math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][founditems]+[amount][/founditems][/search][/math][!]
+[/!][/founditems][/math])[!]
+[/!]-[!]
+[/!]([math][founditems][!]
+[/!]+[math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][founditems]+[amount][/founditems][/search][/math][!]
+[/!][/founditems][/math])[!]
+[/!][/math]=0][then]&#xf00c;[/then][else]&#xf00d;[/else][/if]</i>
+
+
+
+
+</td>
+<td align=right class="tdn"[hideif [math][!]
+[/!]([math][founditems][!]
+[/!]+[math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][founditems]+[amount][/founditems][/search][/math][!]
+[/!][/founditems][/math])[!]
+[/!]-[!]
+[/!]([math][founditems][!]
+[/!]+[math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][founditems]+[amount][/founditems][/search][/math][!]
+[/!][/founditems][/math])[!]
+[/!][/math]=0] id="error"[/hideif]>	
+
+	[format thousands .2f][math][founditems][!]
+	[/!]+[math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][founditems]+[amount][/founditems][/search][/math][!]
+	[/!][/founditems][/math][/format]
+	
+</td><td align=right class="tdn"[hideif [math][!]
+[/!]([math][founditems][!]
+[/!]+[math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][founditems]+[amount][/founditems][/search][/math][!]
+[/!][/founditems][/math])[!]
+[/!]-[!]
+[/!]([math][founditems][!]
+[/!]+[math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][founditems]+[amount][/founditems][/search][/math][!]
+[/!][/founditems][/math])[!]
+[/!][/math]=0] id="error"[/hideif]>
+
+	[format thousands .2f][math][founditems][!]
+	[/!]+[math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][founditems]+[amount][/founditems][/search][/math][!]
+	[/!][/founditems][/math][/format]
+
+</td>
+	[/search]
+<td class="tdn" align=right>
+
+[if [math][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedata=cr][math][founditems]+[amount][/founditems][/math][/search]-[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedata=dr][math][founditems]+[amount][/founditems][/math][/search][/math]<0][then]
+
+<q class="neg">[format thousands .2f][!]
+[/!][math]([search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedata=cr][math][founditems]+[amount][/founditems][/math][/search]-[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedata=dr][math][founditems]+[amount][/founditems][/math][/search])*-1[/math][!]
+[/!][/format]</q>
+
+[/then][else]
+[math][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedata=cr][math][founditems]+[amount][/founditems][/math][/search]-[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedata=dr][math][founditems]+[amount][/founditems][/math][/search][/math]
+[/else][/if]
+
+
+
+
+</td><td colspan=3>
+
+
+
+&nbsp;
+
+</td></tr>
+</table>
+
+
+
+
+
+
+[showif "[sub_coa_action]"="bulk_edit_save"]
+
+
+
+[writefile [fldr]/client/[theclient]/[theyear]/hide.db]hide
+[loop start=1&end=[numfound]][!]
+[/!][hideif "[interpret][id_[index]][/interpret]"="[id_[interpret][index][/interpret]]"][!]
+[/!][interpret][id_[index]][/interpret]
+[/hideif][/loop][!]
+[/!][/writefile]
+
+[flushcache]
+[flushdatabases]
+
+[redirect url=[url][thispage]?[security][/url]]
+
+
+<a href="[thispage]?[security]">Loading...</a>
+[/showif]
+
+[showif [numfound]=0]
+<div style="padding:2px;"></div>
+<div style="padding: 20px;background-color:#f44336;color:white;">
+<span style="margin-left: 15px;color: white;font-weight: bold;float: right;font-size:32px;line-height: 20px;cursor:pointer;transition: 0.3s;"[!]
+[/!] onclick="this.parentElement.style.display='none';">&times;</span> 
+<div style="font-size:18px;padding-left:5px;"><i class="fa">&#xf071;</i> No Account Title Found</div>
+</div>
+<div style="padding:2px;"></div>
+[/showif]
+
+[/search]
+
+
+
+
+

@@ -1,0 +1,88 @@
+
+[include [fldr]/client/[theclient]/[theyear]/notes/cib.txt]
+[text]restricted_fund=[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100021][!]
+[/!][founditems][amount][/founditems][/search][/text]
+
+
+
+[!]===exclude this as CIB bala is net of AR===
+[text]ar_adv=[math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100180][!]
+[/!][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][founditems][showif "[side]"="cr"]-[amount][/showif][/founditems][!]
+[/!][/search][!]
+[/!]+[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100120][!]
+[/!][founditems][showif "[side]"="dr"][amount][/showif][/founditems][!]
+[/!][/search][/math][/text]
+
+==========[/!]
+
+
+
+
+
+
+[!]
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqclassificationdata=Current Asset]
+[founditems]
+[acct_id] - [acct_title]<br>
+[/founditems]
+[/search]
+[/!]
+<p>
+
+[text]liability=[math][search db=[fldr]/client/[theclient]/acct_chart.db&eqclassificationdata=Liability][founditems][!]
+	[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=[acct_id]][!]
+	[/!][hideif [countchars][founditems][amount][/founditems][/countchars]=0][!]
+	[/!][math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][founditems][showif "[side]"="dr"]-[amount][/showif][/founditems][/math][!]
+	[/!][/hideif][/search][!]
+[/!][/founditems][/search][/math][/text]
+
+
+
+
+
+
+
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word; width: 90%;">
+
+This represents the unrestricted portion of the working / operating reserve, excluding any receivables, 
+which is therefore demandable or as a basis of measure about how much pool of cash is readily available & expendable - 
+should the elders decide or plan on what purpose.
+</div>
+<p>
+<table border=0 cellpadding=7 cellspacing=0 width=500>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td valign=top>Cash in banks & on hand
+[!]<br><i>see Statement of Cash Flow</i>[/!]
+
+</td><td align=right valign=top style="padding-right: 10px;">[format thousands .2f][cash_end][/format]</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Less: Unsecured Recievables</td><td align=right>
+<q class="neg">[format thousands .2f][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100180][!]
+[/!][math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][founditems][!]
+[/!][showif "[side]"="cr"]-[amount][/showif][/founditems][/math][!]
+[/!][/search][/format]</q></td></tr>
+
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Less: Restricted Fund</td><td align=right>
+<q class="neg">[format thousands .2f][restricted_fund][/format]</q></td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Less: Allocated Unrestricted Funds (books)</td><td align=right>
+<q class="neg">[format thousands .2f][book_fund_bal][/format]</q></td></tr>
+
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Less: Current Liabilities</td><td align=right>
+<q class="neg">[format thousands .2f][liability][/format]</q></td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Less: Contingency for land transfer cost</td><td align=right>
+<q class="neg">[format thousands .2f]500000[/format]</q></td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td valign=top class="top thick">Balance / Unrestricted, Adjusted Free Cash Balance
+</td><td align=right style="padding-right: 10px;" class="top thick">
+[format thousands .2f][math][cash_end]-500000-([!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100180][!]
+[/!][math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][founditems][!]
+[/!][showif "[side]"="cr"]-[amount][/showif][/founditems][/math][!]
+[/!][/search][!]
+[/!])-([restricted_fund]+[book_fund_bal]+[liability])[/math][/format]
+</td></tr>
+</table>

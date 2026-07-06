@@ -1,0 +1,9 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949053472	08/27/2024	14:51:12	Foodpanda			walk-in												
+2	73949053472	08/27/2024	14:51:53							Binagoongang Pork	10052	1	210						
+3	73949053472	08/27/2024	14:52:05							Buwad	10044	1	25						
+4	73949053472	08/27/2024	14:52:17							Corn 	10040	1	20						
+5									y	BagoongBottl		1	150						
+6	73949053472	08/27/2024	19:53:05							Bintana Roast Beef, with rice or mash	10058	1	200						
+7	73949053472	08/27/2024	19:53:23							All-day Breakfast Bangus, small cut	10065	1	190						
+8	73949053472														198.75				

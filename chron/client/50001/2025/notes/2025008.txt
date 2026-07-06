@@ -1,0 +1,89 @@
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+This fund will receive an annual allocation of PHP 6,000 per elder. 
+Todate, the church's eldership consists of:
+
+
+<ul>
+
+<li> Pastor Jose Francis Martinez
+<li> Pastor Paul G. Cuevas
+</ul>
+
+</div>
+
+<p>
+
+
+[!]===.bookf_bg styling in Library.txt===[/!]
+
+[search table=book_allowance&neacct_iddata=[blank]]
+<table cellpadding=12 cellspacing=0 style="padding-left:25px;" border=0>
+
+<tr><td class="top thick">&nbsp;</td><td align=right class="top thick">Beginning<br>Balance</td>
+<td align=right class="top thick">This Year<br>Allocation</td><td align=right class="top thick">Purchases<br>Made</td><td align=right class="top thick">Ending<br>Balance</td>
+<td width=150 class="top thick">&nbsp;</td></tr>
+
+[founditems]
+<tr><td>
+
+
+[if "[confidential]"="yes"][then]
+<span class="un_link">[label]</span>
+
+[/then][else]
+	[if [purch]=0][then][label][/then][else]
+	<a href="acctg_ledger.tpl?[security]&theyear=2024&acct_id=[acct_id]" class="printable">[label]</a>
+	[/else][/if]
+[/else][/if]
+</td>
+<td align=right>[format thousands .2f][beg_bal][/format]</td>
+<td align=right>[format thousands .2f][alloc][/format]</td>
+<td align=right>[format thousands .2f][purch][/format]</td>
+<td align=right>
+[format thousands .2f][math][beg_bal]+[alloc]-[purch][/math][/format]
+</td><td>
+
+
+
+<div class="bookf_bg" style="width:100%; border-radius:15px;">
+
+[if [math]([purch]/([beg_bal]+[alloc]))*100[/math]=0][then]<div style="padding:2px 5px;;">&nbsp;</div>[/then][else]
+<div style="background-color:#69669f;border-radius:15px;text-align:right;padding:2px 5px;font-size:10px;[!]
+[/!]width:[math]([purch]/([beg_bal]+[alloc]))*100[/math]%;" class="books_bought">
+[format .2f][math]([purch]/([beg_bal]+[alloc]))*100[/math][/format]%</div>
+[/else][/if]
+</div>
+
+</td>
+[/founditems]
+
+
+<tr><td class="top thick">TOTAL</td>
+<td align=right class="top thick">
+[format thousands .2f][math][founditems]+[beg_bal][/founditems][/math][/format]
+
+</td><td align=right class="top thick">
+[format thousands .2f][math][founditems]+[alloc][/founditems][/math][/format]
+
+</td><td align=right class="top thick">
+[format thousands .2f][math][founditems]+[purch][/founditems][/math][/format]
+
+</td><td align=right class="top thick">
+
+
+
+[format thousands .2f][book_fund_bal][/format]
+
+
+</td>
+<td class="top thick">&nbsp;</td>
+</tr>
+
+
+</table>
+[/search]
+
+<p>
+
+
+

@@ -1,0 +1,469 @@
+
+
+[table name=rep_maint&fields=acct_id]
+100040
+100041
+100042
+100043
+100168
+100166
+[/table]
+
+[table name=rep_maint_2&fields=acct_id,amount,coa_seq,acct_title,sub_ledger][!]
+[/!][search table=rep_maint&neacct_iddata=[blank]][founditems]
+[acct_id]	[!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=[acct_id]][!]
+[/!]([math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][/math])[!]
+[/!]-([math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math])[!]
+[/!][/search][/math]	[!]
+[/!][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems][!]
+[/!][line]	[acct_title]	[sub_ledger][/founditems][/search][/founditems][/search]
+[/table]
+
+This account consists of the following:<p>
+
+[search table=rep_maint_2&neamountdata=0&coa_seqsort=1&coa_seqtype=number]
+<table cellpadding=7 cellspacing=0 border=0 class="content">
+<tr><td class="top bottom">Sub Ledger Account</td><td class="top bottom" align=right>Amount</td><td>&nbsp;</td></tr>
+[founditems]
+<tr><td>
+[if "[notes_to_fs]"="edit"][then]
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[sub_ledger]</a>
+[/then][else][sub_ledger][/else][/if]
+
+</td><td align=right>[format thousands .2f][amount][/format]</td><td style="padding-left:5px;">
+
+[showif [acct_id]=100040]
+(see Note #[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=2025009][founditems][note_seq][/founditems][/search])
+[/showif]
+[showif [acct_id]=100041]
+(see Note #[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=2025016][founditems][note_seq][/founditems][/search])
+[/showif]
+
+
+</td></tr>
+
+[/founditems]
+<tr><td class="top thick" width=320>TOTAL</td><td align=right class="top thick" width=80>
+[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+</td><td style="padding-left:5px;" width=100>
+
+
+
+
+
+[if [math][founditems]+[amount][/founditems][/math]=[!]
+[/!][math][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_titledata=[url]Repairs & Maintenance[/url]][!]
+[/!][founditems]+[math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=[acct_id]][!]
+[/!]([math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][/math])[!]
+[/!]-([math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math])[!]
+[/!][/search][/math][/founditems][!]
+[/!][/search][/math]]
+[then]
+<span style="border-radius: 15px; padding: 1px 4px; white-space: nowrap;" class="top right bottom left"><i class="fa">&#xf00c;</i> autoconfirmed</span>
+[/then][else]
+
+<span style="border-radius: 15px; padding: 1px 4px; white-space: nowrap;background-color:red;" class="top right bottom left"><i class="fa">&#xf00d;</i> error</span>
+
+[/else][/if]
+
+</td></tr>
+
+</table>
+[/search]
+
+
+
+<p></p>
+
+<h3>Facility Upgrades, Major Repairs & Equipment Purchases</h3>
+
+<style>
+
+
+/* Style the tab */
+.tab {
+  overflow: hidden;
+  border: 1px solid #ccc;
+
+}
+
+/* Style the buttons inside the tab */
+.tablinks {
+  background-color: inherit;
+  
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 7px 12px;
+  transition: 0.3s;
+
+
+}
+
+/* Change background color of buttons on hover */
+.tablinks:hover {
+  background-color: #ddd;
+  color:#000;
+}
+
+/* Create an active/current tablink class */
+.tablinks.active {
+  background-color: #ccc;
+  color:#000;
+}
+
+/* Style the tab content */
+.tabcontent {
+  display: none;
+
+  
+  border-top: none;
+}
+
+
+
+
+</style>
+
+
+<table style="border-collapse:collapse;width:100%;" border=1 cellpadding=7 cellspacing=0><tr>
+<td valign=top width=150>
+	<table width=100% cellpadding=7 cellspacing=0 border=0>
+	
+	
+	<tr><td class="tablinks" onclick="openCity(event, 'elect_fan')" id="defaultOpen">Stand Fans</td</tr>
+	
+	<tr><td class="tablinks" onclick="openCity(event, 'dispenser')">Water Dispenser</td</tr>
+	<tr><td class="tablinks" onclick="openCity(event, 'cup_board')">Kitchen Cabinet</td</tr>
+	<tr><td class="tablinks" onclick="openCity(event, 'fridge')">Refrigerator</td</tr>
+	<tr><td class="tablinks" onclick="openCity(event, 'speaker')">Extension Speaker</td</tr>
+	<tr><td class="tablinks" onclick="openCity(event, 'wiring')">Electrical Wiring</td</tr>
+	<tr><td class="tablinks" onclick="openCity(event, 'nursery')">Training Room</td</tr>
+	<tr><td class="tablinks" onclick="openCity(event, 'm_gate')">Main gate</td</tr>
+	
+	<tr><td class="tablinks" onclick="openCity(event, 'tool_box')">Utility Cabinet</td</tr>
+	<tr><td class="tablinks" onclick="openCity(event, 'tools')">Utility Tools</td</tr>
+	
+	<tr><td class="tablinks" onclick="openCity(event, 'audio_cab')">Sound Console</td</tr>
+	<tr><td class="tablinks" onclick="openCity(event, 'projector')">Projector Stand</td</tr>
+	
+	
+[showif "[role]"="author"]	
+	<tr class="noprint"><td class="tablinks" onclick="openCity(event, 'accord_door')">Doors & Partitions</td</tr>
+	
+	<tr class="noprint"><td class="tablinks" onclick="openCity(event, 'shelf')">Open Shelves</td</tr>
+	<tr class="noprint"><td class="tablinks" onclick="openCity(event, 'canopy')">Canopy</td</tr>
+[/showif]
+	</table>
+
+</td><td valign=top style="height:380px;">
+
+<div id="elect_fan" class="tabcontent">
+
+	<table cellpadding=0 cellspacing=0 border=0><tr><td valign=top>
+	<div>Asahi Industrial Stand Fan PF-2401</div>
+	<p>
+	<div style="line-height: 1.9;">To improve air circulation in the dining area, a member facilitated the purchase of 
+	(2) black steel Asahi PF-2401 Heavy Duty Industrial Stand Fans for the church. 
+	The second fan was on sale, resulting in a 500 peso discount.
+	These fans feature 3-leaf aluminum blades, an iron base, and a 200-watt motor.
+	This member also diligently cares for these fans by covering them when not in use.
+	<p>
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">CAPEX</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">[!]
+	[/!]PHP &nbsp;[format thousands .2f][math]6999+6499[/math][/format]</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left"><i class="fa">&#xf274;</i> Planned</span>
+	</div>
+	</td><td valign=top><img src=[fldr]/client/[theclient]/[theyear]/notes/asahi.jpg height=200>
+	</td></tr></table>
+</div>
+
+<div id="dispenser" class="tabcontent">
+	<table cellpadding=0 cellspacing=0 border=0><tr><td valign=top>
+	<div>Water Dispenser Fujidenzo FWD-1331</div>
+	<p>
+	<div style="line-height: 1.9;">Despite repairs, one of the two water dispensers (Kyowa KW 1524) now only functions for hot water. 
+	To address this, the church purchased a black Fujidenzo FWD-1331. 
+	This is a free-standing unit that features a top-loading design, front cover, bottom cabinet, and hot, cold, and warm water dispensing.
+	<p>
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">CAPEX</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">PHP &nbsp;7,295.00</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left"><i class="fa">&#xf274;</i> Planned</span>
+	</div>
+	</td><td valign=top><img src=[fldr]/client/[theclient]/[theyear]/notes/dispenser.jpg height=200>
+	</td></tr></table>
+</div>
+
+
+<div id="nursery" class="tabcontent">
+	<table cellpadding=0 cellspacing=0 border=0><tr><td valign=top>
+	<div>Nursery / Training Room</div>
+	<p>
+	<div style="line-height: 1.9;">
+	<img src=[fldr]/client/[theclient]/[theyear]/notes/nursery.jpg height=200 align=right style="padding-left:10px;">
+	The training room/nursery was upgraded to be more conducive 
+	for nursing mothers and parents whose children still needs training. 
+	Hopefully, parents will be able to move their children out of the training area quickly.
+	It now has a new paint, a roomy space and fitted with improved lighting.
+	Thanks to the creative help of a member and the collaborative efforts of others.
+	<p>
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">OPEX</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">PHP &nbsp;11,351.00</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left"><i class="fa">&#xf274;</i> Planned</span>
+	</div>
+	<div>Desk fan</div><p>
+		<table><tr><td>
+			<img src=[fldr]/client/[theclient]/[theyear]/notes/monark.jpg height=200>
+		</td><td style="padding-left:25px;">
+		Monark 9-inch Air Circular Fan<p>
+		<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">OPEX</span> &nbsp; 
+		<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">PHP &nbsp;1,550.00</span> &nbsp; 
+		<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left"><i class="fa">&#xf273;</i> Unplanned</span>
+	
+		</td></tr></table>
+	
+	
+	</td></tr></table>
+</div>
+
+<div id="cup_board" class="tabcontent">
+	<table cellpadding=0 cellspacing=0 border=0><tr><td valign=top>
+	<div>Cupboards</div>
+	<p>
+	<div style="line-height: 1.9;">
+	The dilapidated cupboards in the kitchen area have been replaced. 
+	Materials of marine plywood and lumber were obtained through a church visitor, by reimbursement making it a discounted price. 
+	This project was successfully completed thanks to the help & oversight of a member and the contributions of another church visitor.
+	<p>
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">OPEX</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">PHP &nbsp;5,453.50</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left"><i class="fa">&#xf274;</i> Planned</span>
+	</div>
+	</td><td valign=top><img src=[fldr]/client/[theclient]/[theyear]/notes/cabinet.jpg height=200>
+	</td></tr></table>
+</div>
+
+<div id="tools" class="tabcontent">
+  <b>Repair Tools</b><p>
+  
+	<table cellpadding=4 cellspacing=0 border=0><tr>
+	<td valign=top><div style="padding: 10px 5px;border-radius:15px;" class="top right bottom left">Makita Circular Saw<br>
+	HS701 (185-190mm) 1600W<br>
+	<center><img src=[fldr]/client/[theclient]/[theyear]/notes/makita.png height=150>
+	</center><p>
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">PHP &nbsp;7,850.00</span>
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">CAPEX</span>
+	</div>
+	</td>
+	<td valign=top><div style="padding:10px;border-radius:15px;" class="top right bottom left">
+		<table><tr><td valign=top>
+		UNI T AC A-UT12M ROW<br>voltage detector<p>
+		<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">PHP &nbsp;1,439.00</span><p>
+		<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">OPEX</span>
+		</td><td>
+		<img src=[fldr]/client/[theclient]/[theyear]/notes/test_pen.jpg height=150>
+		</td></tr></table>
+	
+	</div>
+	</td>
+	
+	</tr></table>
+  
+  
+  
+  
+  <p>
+  Other Miscellaneous Tools <span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">OPEX</span>
+  <p>
+	<table cellpadding=4 cellspacing=0 border=0><tr>
+	<td valign=top>Mr DIY Square Rulers: 20-30cm & 300mm</td><td>
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">PHP &nbsp;252.00</span>
+	</td></tr>
+	<tr><td>Fabricated Extention Cord, 5-meters, 2-gang outlet</td><td>
+		
+		<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">PHP &nbsp;337.00</span>
+	</td>
+	</tr></table>
+
+  
+
+</div>
+
+<div id="audio_cab" class="tabcontent">
+
+	<table cellpadding=0 cellspacing=0 border=0><tr><td valign=top>
+	<div>AV Control and Keyboard/Guitar Console</div>
+	<p>
+	<div style="line-height: 1.9;">
+	
+	<img src=[fldr]/client/[theclient]/[theyear]/notes/av_console.jpg height=200 align=right style="padding-left:10px;">
+In support for the church's Technical Operations needs, a wooden enclosure was built to house the mixer, and the keyboard. 
+This was undertaken and completed through the initiative and effort of a church member. 
+Notably, some of the marine plywood acquired for the kitchen cupboards (via visitor reimbursement) was also used in its construction. 
+The recently purchased Makita Circular Saw proved very beneficial for this work. 
+The dark brown color of the enclosure complements the overall color scheme of the worship hall.
+	<p>
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">OPEX</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">PHP &nbsp;5,485.75</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left"><i class="fa">&#xf273;</i> Unplanned</span>
+	</div>
+	<p>
+
+
+	</td></tr></table>
+</div>
+
+
+<div id="projector" class="tabcontent">
+
+	<table cellpadding=0 cellspacing=0 border=0><tr><td valign=top>
+	<div>Projector Stand</div>
+	<p>
+
+	<div style="line-height: 1.9;">
+	<img src=[fldr]/client/[theclient]/[theyear]/notes/truevision.png height=200 align=right style="padding-left:10px;">
+	Instead of just a flat table to hold the projector & laptop, a metal stand has been purchased.  It is compact in design which is space-saving, 
+	portable and features easier adjustments for better positioning of the projector & laptop.
+	<p>
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">OPEX</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">PHP &nbsp;3,900.00</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left"><i class="fa">&#xf273;</i> Unplanned</span>
+
+	</div>
+
+	</td></tr></table>
+</div>
+
+
+<div id="m_gate" class="tabcontent">
+	<table cellpadding=0 cellspacing=0 border=0><tr><td valign=top>
+	<div>Main gate</div>
+	<p>
+	<div style="line-height: 1.9;">
+The main iron gate, previously rotten and dilapidated, posing a dog escape risk and compromising its structural integrity, 
+has undergone essential repairs. 
+This included the replacement of hinges and some rusted iron bars, along with welding to reinforce its structure. 
+A frequent church visitor willingly offered his welding skills, which were crucial for this necessary maintenance.
+	</div>
+	<P>
+	</td><td>&nbsp;</td><td valign=top><p><img src=[fldr]/client/[theclient]/[theyear]/notes/gate.jpg height=250>
+	</td></tr>
+	
+	<tr><td colspan=3>
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">OPEX</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">PHP &nbsp;937.75</span>  &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left"><i class="fa">&#xf274;</i> Planned</span>
+	</td></tr>
+	</table>
+</div>
+
+
+<div id="accord_door" class="tabcontent">
+  <h3>Accordion & Glass Doors</h3>
+  <p>Repairs were conducted on the (2) glass doors' self-closing, spring-loaded hinge mechanism.
+  <br>Instead of sliding glass installation (costing 50k), the existing folding partitions will be repaired.
+  
+ 
+</div>
+
+
+
+
+<div id="fridge" class="tabcontent">
+
+	<table cellpadding=0 cellspacing=0 border=0><tr><td valign=top>
+	<div>Refrigerator Hisense RC-65WS</div>
+	<p>
+	<div style="line-height: 1.9;">
+Following the resumption of the Lunch Fellowship Meal & the Annual Pastors' Conference this year, 
+the church purchased a dark-grey, 2-door (side-by-side), 20 cubic-foot refrigerator.
+<p>
+
+To prevent the risk of a dog damaging the refrigerator's plastic cover or components, a
+door will be added to an opening to the kitchen area.
+
+
+
+
+
+
+	<p>
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">CAPEX</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">PHP &nbsp;32,995.00</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left"><i class="fa">&#xf274;</i> Planned</span>
+	</div>
+	</td><td valign=top><img src=[fldr]/client/[theclient]/[theyear]/notes/hisense.jpg height=300>
+	</td></tr></table>
+</div>
+
+
+
+<div id="tool_box" class="tabcontent">
+ 	<div style="line-height: 1.9;">
+	Behind the pulpit, a wooden utility storage cabinet has been installed  to centralize & organize working items & materials 
+	for Repairs & Maintenance use.  This include safe and proper storage for power tools, as well as easy organization for 
+	smaller hand tools & supplies.
+	<p>
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">OPEX</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">PHP &nbsp;3,500.00</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left"><i class="fa">&#xf274;</i> Unplanned</span>
+	</div>
+</div>
+
+<div id="speaker" class="tabcontent">
+ 	<div style="line-height: 1.9;">
+	To ensure everyone can hear, especially during lunch, a standalone speaker has been added to the outside dining area by the kitchen. 
+	This speaker is daisy-chained from the main worship hall, making it ideal for leading prayers before meals.
+	<p>
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">OPEX</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">No Cost</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left"><i class="fa">&#xf274;</i> Unplanned</span>
+	</div>
+</div>
+
+
+<div id="wiring" class="tabcontent">
+ 	<div style="line-height: 1.9;">
+	The steel dining canopy, completed last year, has now a functional wiring system.  This includes the installation of 2 lighbulbs and  
+	power outlets.
+	<p>
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">OPEX</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left">No Cost</span> &nbsp; 
+	<span style="border-radius: 15px; padding: 1px 8px; white-space: nowrap;" class="top right bottom left"><i class="fa">&#xf274;</i> Unplanned</span>
+	</div>
+</div>
+
+
+<div id="shelf" class="tabcontent">
+  <h3>Storage Shelve</h3>
+
+</div>
+
+<div id="canopy" class="tabcontent">
+  <h3>Roof Canopy / Awnings</h3>
+
+</div>
+
+
+</td></tr></table>
+
+<script>
+function openCity(evt, cityName) {
+  var i, tabcontent, tablinks;
+  tabcontent = document.getElementsByClassName("tabcontent");
+  for (i = 0; i < tabcontent.length; i++) {
+    tabcontent[i].style.display = "none";
+  }
+  tablinks = document.getElementsByClassName("tablinks");
+  for (i = 0; i < tablinks.length; i++) {
+    tablinks[i].className = tablinks[i].className.replace(" active", "");
+  }
+  document.getElementById(cityName).style.display = "block";
+  evt.currentTarget.className += " active";
+}
+
+// Get the element with id="defaultOpen" and click on it
+document.getElementById("defaultOpen").click();
+</script>
+   

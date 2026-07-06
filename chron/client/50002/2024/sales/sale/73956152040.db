@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956152040	11/06/2024	14:27:20	T1			walk-in												
+2	73956152040	11/06/2024	14:27:33							Yakult - Lemon Shake	10020	1	120						
+3	73956152040	11/06/2024	14:27:41							Hot Calamasi	10018	1	120						
+4	73956152040	11/06/2024	14:27:55							Sagada Beans via V60	10007	1	120						
+5	73956152040	11/06/2024	14:28:09							Cold Brew - Puti	10003	1	120						

@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958343727	11/28/2024	12:08:47	T7			walk-in												
+2	73958343727	11/28/2024	12:09:04							Chicken Curry	10055	1	190						
+3	73958343727	11/28/2024	12:09:12							Spaghetti Filipina	10047	1	140						
+4	73958343727	11/28/2024	12:09:21							Bintana Roast Beef, with rice or mash	10058	1	200						
+5	73958343727	11/28/2024	12:09:30							Bintana Roast Beef, with rice or mash	10058	1	200						
+6	73958343727	11/28/2024	12:09:42							Iced Tea Pitcher	10014	1	160						

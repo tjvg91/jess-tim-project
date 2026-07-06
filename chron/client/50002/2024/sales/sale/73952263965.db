@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952263965	09/28/2024	17:46:05	Americano			walk-in												
+2									y	Americano 		1	150						
+3	73952263965	09/28/2024	17:47:24							Thick Fries	10069	1	120						

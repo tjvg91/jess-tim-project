@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952144672	09/27/2024	12:24:32	T2 100			walk-in												
+2	73952144672	09/27/2024	12:24:57							Bintana Roast Beef, with rice or mash	10058	1	200						
+3	73952144672	09/27/2024	12:25:06							Spaghetti Filipina	10047	1	140						
+4	73952144672	09/27/2024	12:25:16							Thick Fries	10069	1	120						
+5	73952144672	09/27/2024	12:25:25							Corn 	10040	1	20						
+6	73952144672	09/27/2024	12:25:32							Avocado Shake	10025	1	120						

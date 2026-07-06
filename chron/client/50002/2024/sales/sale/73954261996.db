@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954261996	10/18/2024	17:13:16	T10			walk-in												
+2	73954261996	10/18/2024	17:13:56							Bintana Roast Beef, with rice or mash	10058	3	200						
+3	73954261996	10/18/2024	17:14:04							Spaghetti Filipina	10047	1	140						
+4	73954261996	10/18/2024	17:14:12							Burger Steak	10048	1	180						
+5	73954261996	10/18/2024	17:14:30							Mango Shake	10022	3	120						
+6									y	Spanish S.S		1	170						

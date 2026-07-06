@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948541432	08/22/2024	11:30:32	T6 130			walk-in												
+2	73948541432	08/22/2024	11:32:19							Bulletproof - Senorita	10010	1	140						
+3	73948541432	08/22/2024	13:48:32							Sagada Beans via V60	10007	1	120						

@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73955545819	10/31/2024	12:43:39	T3			walk-in												
+2	73955545819	10/31/2024	12:43:58							Pork Sinigang	10054	1	290						
+3	73955545819	10/31/2024	12:44:11							Bintana Roast Beef, with rice or mash	10058	1	200						
+4	73955545819	10/31/2024	12:44:19							Egg	10043	1	25						
+5	73955545819	10/31/2024	12:44:28							Plain Rice	10041	1	25						
+6	73955545819	10/31/2024	12:44:34							Hot Calamasi	10018	1	120						
+7	73955545819	10/31/2024	12:51:46							Egg	10043	2	25						

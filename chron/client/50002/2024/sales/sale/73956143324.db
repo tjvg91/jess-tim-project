@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956143324	11/06/2024	12:02:04	T1			walk-in												
+2	73956143324	11/06/2024	12:02:16							Binagoongang Pork	10052	1	210						
+3	73956143324	11/06/2024	12:02:23							Spicy Beef Caldereta	10062	1	230						
+4	73956143324	11/06/2024	12:02:29							Spicy Chicken	10056	1	190						
+5	73956143324	11/06/2024	12:02:36							Iced Calamansi	10019	1	120						

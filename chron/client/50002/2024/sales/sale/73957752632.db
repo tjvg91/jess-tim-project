@@ -1,0 +1,3 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957752632	11/22/2024	14:37:12	T3			walk-in												
+2	73957752632	11/22/2024	14:37:30							Vietnamese	10005	1	150						

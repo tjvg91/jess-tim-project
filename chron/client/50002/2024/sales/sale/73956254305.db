@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956254305	11/07/2024	15:05:05	T6			walk-in												
+2	73956254305	11/07/2024	15:05:21							Chicken Curry	10055	1	190						
+3	73956254305	11/07/2024	15:05:31							Bintana Burger	10046	1	130						
+4	73956254305	11/07/2024	15:05:39							Watermelon Shake	10021	1	120						
+5	73956254305	11/07/2024	15:05:47							Iced Calamansi	10019	1	120						
+6	73956254305	11/07/2024	15:54:20							Sagada Beans via Press	10006	1	120						

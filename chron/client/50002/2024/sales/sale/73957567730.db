@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957567730	11/20/2024	18:48:50	T4			walk-in												
+2	73957567730	11/20/2024	18:49:13							All-day Breakfast Bangus, medium cut	10066	1	210						
+3	73957567730	11/20/2024	18:49:21							Bintana Roast Beef, with rice or mash	10058	1	200						
+4	73957567730	11/20/2024	18:49:30							Bintana Burger	10046	1	130						
+5	73957567730	11/20/2024	18:49:39							Egg Fried Rice	10045	1	65						
+6	73957567730	11/20/2024	18:49:47							Plain Rice	10041	1	25						
+7	73957567730	11/20/2024	18:49:55							Four Seasons Pitcher	10015	1	160						

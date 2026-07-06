@@ -1,0 +1,212 @@
+
+
+[include demo/inc/clock.txt]
+
+
+
+
+<div style="height: 12px;"></div>
+<div style="background-color:#111111;">&nbsp;</div>
+
+[!]===========column 3=====[/!]
+<div class="row foot" style="background-color:#111111;">
+	<div class="column foot" style="text-align:center;">
+
+<style>
+.client_img {filter:grayscale(100%);}
+.client_img:hover {filter:grayscale(0%);}
+</style>
+			
+				<div style="padding:2px;color:#fff;overflow-x:hidden;">
+					[if "[role]"="author"][then]
+
+					<span style="white-space: nowrap;">
+						<a href="main.tpl?keyid=[keyid]&session=[session]&c=[!]
+						[/!][search db=[fldr]/data/client.db&eqclient_iddata=50009][founditems][public_id][/founditems][/search]">[!]
+						[/!]<img src="[fldr]/img/client/mcwd.png" height=85 class="client_img"></a>
+						<a href="main.tpl?keyid=[keyid]&session=[session]&c=[!]
+						[/!][search db=[fldr]/data/client.db&eqclient_iddata=50002][founditems][public_id][/founditems][/search]">[!]
+						[/!]<img src="[fldr]/img/client/logo_color.png" height=85 class="client_img"></a>
+					</span>	
+					
+					<span style="white-space: nowrap;">
+						<a href="main.tpl?keyid=[keyid]&session=[session]&c=[!]
+						[/!][search db=[fldr]/data/client.db&eqclient_iddata=50001][founditems][public_id][/founditems][/search]">[!]
+						[/!]<img src="[fldr]/img/client/rcbcc.png" height=85 class="client_img"></a>
+
+						<a href="main.tpl?keyid=[keyid]&session=[session]&c=[!]
+						[/!][search db=[fldr]/data/client.db&eqclient_iddata=50008][founditems][public_id][/founditems][/search]">[!]
+						[/!]<img src="[fldr]/img/client/clf.png" height=85 class="client_img"></a>
+
+						<a href="main.tpl?keyid=[keyid]&session=[session]&c=[!]
+						[/!][search db=[fldr]/data/client.db&eqclient_iddata=50005][founditems][public_id][/founditems][/search]">[!]
+						[/!]<img src="[fldr]/img/client/jlv.png" height=85 class="client_img"></a>						
+					</span>
+
+					[/then][else]
+					
+						<span style="white-space: nowrap;">
+						<a href="https://www.mcwd.gov.ph/" target=_blank>[!]
+						[/!]<img src="[fldr]/img/client/mcwd.png" height=85 class="client_img" title="Large Meter Maintenance"></a>
+						<a href="https://www.facebook.com/bintanacebu/" target=_blank>[!]
+						[/!]<img src="[fldr]/img/client/logo_color.png" height=85 class="client_img" title="Bintana"></a>
+						</span>
+						
+						<span style="white-space: nowrap;">
+						<a href="http://rcbcc.net/" target=_blank><img src="[fldr]/img/client/rcbcc.png" height=85 class="client_img" title="Church Accounting"></a>
+						<a href="https://www.facebook.com/CLFCebu/" target=_blank>
+						<img src="[fldr]/img/client/clf.png" height=85 class="client_img" title="School Registrar"></a>
+						</span>
+						
+						<span style="white-space: nowrap;">
+						<img src="[fldr]/img/client/jlv.png" height=85 class="client_img">
+						</span>
+
+					[/else][/if]
+				</div>
+
+	
+	</div>
+	<div class="column foot">
+
+
+					<table border=0 cellpadding=2 cellspacing=0 width=100%>
+					<tr><td class="nav_tab"><i class="fa">&#xf093;</i></td><td>
+					
+					<a href="https://efast.sec.gov.ph/user/login" target=_blank style="color:#ccc;">SEC Electronic Filing and Submission Tool (eFAST)</a>
+					</td></tr>
+					
+					<tr><td class="nav_tab"><i class="fa">&#xf132;</i></td><td>
+					<a href="http://google.com/safebrowsing/diagnostic?site=157.230.9.81" target=_blank style="color:#ccc;">Site Transparency Report</a>
+					</td></tr>
+					
+					<tr><td class="nav_tab"><i class="fa">&#xf188;</i></td><td>
+					<a href="http://www.globalantiscam.org" target=_blank style="color:#ccc;">Global Anti-scam</a>
+					</td></tr>
+					
+					<tr><td class="nav_tab"><i class="fa">&#xf188;</i></td><td>
+					<a href="https://backgroundchecks.org/" target=_blank style="color:#ccc;">Background Checker</a>
+					</td></tr>
+
+					</table>
+
+					<p>
+
+
+					<b>Philippine National Government Offices:</b><p>
+					<p><a href="https://www.bir.gov.ph/" target=_blank style="color:#ccc;">Bureau of Internal Revenue</a></p>
+					<p><a href="https://www.sec.gov.ph" target=_blank style="color:#ccc;">Securities and Exchange Commission</a></p>
+					<p><a href="https://www.cebucity.gov.ph/" target=_blank style="color:#ccc;">Cebu City Government</a></p>
+					<p><a href="https://oras.pagasa.dost.gov.ph/" target=_blank style="color:#ccc;">Phil Standard Time</a></p>
+					
+					[!]
+					<p><a href="https://www.pagibigfund.gov.ph" target=_blank style="color:#ccc;">PAG-IBIG Fund</a></p>
+					<p><a href="http://www.philhealth.gov.ph" target=_blank style="color:#ccc;">Philippine Health Insurance Corporation</a></p>
+					<p><a href="https://www.sss.gov.ph" target=_blank style="color:#ccc;">Social Security System</a></p>
+					<p><a href="https://psa.gov.ph" target=_blank style="color:#ccc;">Philippine Statistics Office</a></p>
+					<p><a href="https://cda.gov.ph" target=_blank style="color:#ccc;">Cooperative Development Authority</a></p>
+					<p><a href="https://www.dole.gov.ph" target=_blank style="color:#ccc;">Department of Labor and Employment</a></p>
+					
+					<p><a href="https://www.icd.ph" target=_blank style="color:#ccc;">Institute of Corporate Directors</a></p>
+					[/!]
+					<p>+ More...</p>
+
+
+	</div>
+	<div class="column column1 foot" style="font-size:32px;color:#ddd; padding-right:15px;border-right:1px solid #eee;">
+	
+		[if "[thispage]"="toc.tpl"][then]
+		Church<br><b>Vouchers</b>[/then][else]
+		[search db=[fldr]/data/client.db&eqpublic_iddata=[c]]
+		[if [numfound]=0][then]Church<br><b>Vouchers</b>[/then][else]
+		[founditems][title][/founditems]
+		
+	<p>
+	[search db=[fldr]/client/[theclient]/links.db&nefa_icondata=[blank]&ranksort=1&ranktype=number]
+	<table cellpadding=0 cellspacing=7 border=0 style="font-size:24px;"><tr>
+	[founditems]
+	<td style="background: #fff;padding:2px;width:30px;border-radius:5px;text-align:center;">[!]
+	[/!]<a href="[url_link]" target=_blank title="[alt_link]" class="printable">[!]
+	[/!]<i class="fa" style="color:#333;">[fa_icon]</i></a></td>
+	[/founditems]
+	</tr></table>
+	[/search]
+	
+	
+		[/else][/if]
+		[/search]
+		[/else][/if]
+
+	
+	</div>
+</div>
+[!]===========column 3=====[/!]
+
+
+
+
+
+
+
+
+
+
+
+
+
+[!]===================================================================================[/!]
+
+
+<div style="background-color:#111111;padding:14px;color:#fff;font-size:12px;border-top:1px solid #fff;">
+
+<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td>[!]
+[/!] Copyright &copy; 2020 - [format days_to_date %Y][math]{[date]}[/math][/format]
+</td><td align=right>
+<div class="nav_tab">
+<a href="https://www.webdna.us" target=_blank style="color:#fff;">WebDNA</a> | <a href="https://www.digitalocean.com" target=_blank style="color:#fff;">DigitalOcean</a>
+</div>
+</td></tr></table>
+
+
+</div>
+
+
+[!]====transferred to each tpl page
+<span class="nav_laptop"><button onclick="topFunction()" id="myBtn" title="Go to top">Top</button></span>
+===[/!]
+
+
+[!]====container footer bottm-fix div===[/!]</div>
+
+<div id="togglefooter"></div>
+<script>
+
+//gototop
+var mybutton = document.getElementById("myBtn");
+
+// When the user clicks on the button, scroll to the top of the document
+function topFunction() {
+  document.body.scrollTop = 0;
+  document.documentElement.scrollTop = 0;
+}
+
+//footer
+var endfooter = document.getElementById("togglefooter");
+
+// When the user scrolls down 20px from the top of the document, show the button
+window.onscroll = function() {scrollFunction()};
+
+function scrollFunction() {
+  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+    endfooter.style.display = "block";
+  } else {
+    endfooter.style.display = "none";
+  }
+    if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+    mybutton.style.display = "block";
+  } else {
+    mybutton.style.display = "none";
+  }
+}
+
+</script>

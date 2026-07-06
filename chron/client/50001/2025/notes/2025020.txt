@@ -1,0 +1,46 @@
+Elders' monthly salaries were increased to offset the impact of last year's 3% inflation.
+<p>
+<ul>
+<table width=500 cellpadding=7 cellspacing=0 border=0 class="bottom">
+<tr><td class="top bottom">Elder</td><td class="top bottom" align=center>Year of Last<br>Adjustment</td><td class="top bottom" align=right>Old Rate</td>
+<td class="top bottom" align=right>Increase</td><td class="top bottom" align=right>New Rate</td><td class="top bottom" align=right>YTD</td></tr>
+[!]===========paste here starts=========[/!]
+
+<tr><td>Pastor Nene</td><td align=center>2021</td><td align=right>[format thousands .2f]27500[/format]</td><td align=right>[format thousands .2f]825[/format]</td><td align=right>[format thousands .2f]28325[/format]</td>
+<td align=right><a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100025" class="printable">[!]
+[/!][format thousands .2f][!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100025][!]
+[/!]([math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][/math])[!]
+[/!]-([math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math])[!]
+[/!][/search][/math][!]
+[/!][/format]</a></td></tr>
+<tr><td>Pastor Paul</td><td align=center>2023</td><td align=right>[format thousands .2f]30000[/format]</td><td align=right>[format thousands .2f]900[/format]</td><td align=right>[format thousands .2f]30900[/format]</td>
+<td align=right><a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100026" class="printable">[!]
+[/!][format thousands .2f][!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100026][!]
+[/!]([math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][/math])[!]
+[/!]-([math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math])[!]
+[/!][/search][/math][!]
+[/!][/format]</a></td></tr>
+
+
+
+[!]===========paste here ends=========[/!]
+</table>
+</ul>
+
+<p style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+The external Audited Financial Statements, contained the classification of salaries to elders under love gifts.
+</p>
+
+
+
+
+
+[!]===
+<p style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+For tax purposes, the external independent auditor classified salaries under love gifts in Audited Financial Statements, a public document.
+
+The Audited Financial Statements, a public document,  contained the classification of salaries to elders under love gifts.
+</p>
+====[/!]

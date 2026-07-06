@@ -1,0 +1,13 @@
+<table cellpadding=7 cellspacing=0 border=0 width=100%>
+
+<tr><td class="top bottom">&nbsp;</td><td align=right class="top bottom">2023<br>Balances</td><td align=right class="top bottom">2024</td><td align=right class="top bottom">Total</td></tr>
+<tr><td>Land</td><td align="right">4,717,805.89</td><td>&nbsp;</td><td align="right">4,717,805.89</td></tr>
+<tr><td>Improvement</td><td align="right">239,573.75</td><td align="right">409,895.41</td><td align="right">649,469.16</td></tr>
+<tr><td>Equipment</td><td align="right">372,170.75</td><td align="right">86,500.00</td><td align="right">458,670.75</td></tr>
+<tr><td>Tools</td><td align="right">12,700.00</td><td>&nbsp;</td><td align="right">12,700.00</td></tr>
+<tr><td>Ebooks</td><td align="right">16,664.60</td><td>&nbsp;</td><td align="right">16,664.60</td></tr>
+<tr><td class="top">Balance</td><td align="right" class="top">5,358,914.99</td><td align="right" class="top">496,395.41</td><td align="right" class="top">5,855,310.40</td></tr>
+<tr><td>Less: Accumulated Depreciation</td><td align="right">477,597.42</td><td align="right">85,656.22</td><td align="right">563,253.64</td></tr>
+<tr><td class="top thick">Net Balance</td><td align="right" class="top thick">4,881,317.57</td><td align="right" class="top thick">410,739.19</td><td align="right" class="top thick">5,292,056.76</td></tr>
+
+</table>

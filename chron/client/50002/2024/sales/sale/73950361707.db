@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950361707	09/09/2024	17:08:27	T1 179			walk-in												
+2									y	Flat white 		1	160						
+3	73950361707	09/09/2024	17:09:02							Thick Fries	10069	1	120						
+4	73950361707	09/09/2024	17:39:30							Pork Sinigang	10054	1	290						
+5	73950361707	09/09/2024	17:39:38							Thick Bestek	10050	1	190						

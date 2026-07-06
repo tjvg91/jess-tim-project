@@ -1,0 +1,203 @@
+
+[!]=================cashflow entry start============[/!]
+<div>
+
+
+
+
+[search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&eqdoc_nodata=[doc_no]]
+[showif [numfound]=0]Uncategorized[/showif]
+<table border=1>
+<tr><th>x</th><th>Expiry</th><th>Amount</th><th>Fund</th><th>Section</th><th colspan=2>Action</th></tr>
+[founditems]
+
+[if "[sub_modal]"="cashflow_edit_[seq]"][then]
+<tr><td>[!][seq]-[doc]-[doc_no][/!]
+<form method="post" action="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=cashflow_entry&sub_modal=save_edit">
+<input type="hidden" name="seq" value="[seq]">
+<input type="text" style="width:250px;" name="cash_flow_acct" value="[cash_flow_acct]" list="cash_flow_acct_1" placeholder="label" autocomplete=off required>
+			<datalist id="cash_flow_acct_1">
+			[search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&neseqdata=[blank]&cash_flow_acctsumm=t]
+			[founditems]<option>[cash_flow_acct]</option>[/founditems]
+			[/search]</datalist>
+</td><td><input type="date" name="until" value="[until]" placeholder="Expiry Date" style="width:80px;"></td>
+
+<td><input type="text" size="10" name="amount" value="[amount]"></td>
+<td>
+
+			<select name="fund_column" required>
+			<option value="">Fund</option>
+			<option value="unrestricted"[showif "[fund_column]"="unrestricted"] selected[/showif]>Unrestricted</option>
+			<option value="restricted"[showif "[fund_column]"="restricted"] selected[/showif]>Restricted</option>
+			</select>
+
+</td>
+<td>
+			<select name="section" required>
+			<option value="">Section</option>
+			<option value="oper_plus"[showif "[section]"="oper_plus"] selected[/showif]>Operating Inflows</option>
+			<option value="oper_minus"[showif "[section]"="oper_minus"] selected[/showif]>Operating Outflows</option>
+			<option value="invest_plus"[showif "[section]"="invest_plus"] selected[/showif]>Investing Inflows</option>
+			<option value="invest_minus"[showif "[section]"="invest_minus"] selected[/showif]>Investing Outflows</option>
+			<option value="finance_plus"[showif "[section]"="finance_plus"] selected[/showif]>Financing Inflows</option>
+			<option value="finance_minus"[showif "[section]"="finance_minus"] selected[/showif]>Financing Outflows</option>
+			<option value="beg_bal">Beginning Balance</option>
+			</select>
+			</td>
+<td><button>Save</button> </form>
+<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=cashflow_entry">Cancel</a></td></tr>
+[/then][else]
+<tr><td>[!][seq]-[doc]-[doc_no][/!][cash_flow_acct]</td><td>[until]</td><td align=right>[math][amount][/math]</td><td>
+[fund_column]
+</td><td>
+[section]
+</td><td>
+<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=cashflow_entry&sub_modal=cashflow_edit_[seq]" class="printable">
+<i class="fa">&#xf040;</i></a> 
+
+<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=cashflow_entry&sub_modal=cashflow_del&seq=[seq]">
+<button style="background-color:red;color:#fff;">Del</button></a>
+
+</tr>
+[/else][/if]
+
+
+
+[/founditems]
+</table>
+
+[/search]
+
+<p></p>
+
+<fieldset style="padding: 20px">
+
+<legend align=left>Cash Flow Entry Form</legend>
+
+[!]=====post====[/!]
+			<form method="post" action="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&action=post_cash_flow&modal=cashflow_entry">
+			
+			<input type="hidden" name="seq" value="[search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&neseqdata=[blank]][!]
+			[/!][if [numfound]=0][then]1[/then][else][math][max field=seq]+1[/math][/else][/if][!]	
+			[/!][/search]">
+
+
+			
+			<input type="hidden" name="doc" value="[doc]">
+			<input type="hidden" name="doc_no" value="[doc_no]">
+			
+		[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]][founditems]
+		<input type="hidden" size="10" name="entry_date" value="[math date]{[entry_date]}[/math]" placeholder="entry date">
+		[/founditems][/search]
+		
+			<input type="text" style="width:250px;" name="cash_flow_acct" value="" list="cash_flow_acct_1" placeholder="label" autocomplete=off required>
+			<datalist id="cash_flow_acct_1">
+			[search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&neseqdata=[blank]&cash_flow_acctsumm=t]
+			[founditems]
+			<option>[cash_flow_acct]</option>
+			[/founditems]
+			[/search]
+			</datalist>
+			
+			
+			<select name="fund_column" required>
+			<option value="">Fund</option>
+			<option value="unrestricted">Unrestricted</option>
+			<option value="restricted">Restricted</option>
+			</select>
+			<select name="section" required>
+			<option value="">Section</option>
+			<option value="oper_plus"[showif "[doc]"="rv"] selected[/showif]>Operating Inflows</option>
+			<option value="oper_minus"[showif "[doc]"="dv"] selected[/showif]>Operating Outflows</option>
+			<option value="invest_plus">Investing Inflows</option>
+			<option value="invest_minus">Investing Outflows</option>
+			<option value="finance_plus">Financing Inflows</option>
+			<option value="finance_minus">Financing Outflows</option>
+			<option value="beg_bal">Beginning Balance</option>
+			</select>
+			<input type="text" name="amount" value="[hideif "[voucher_amount]"="[raw][voucher_amount][/raw]"][voucher_amount][/hideif]" [!]
+			[/!][showif "[voucher_amount]"="[raw][voucher_amount][/raw]"]placeholder="0.00" [/showif]style="text-align:right;" required>
+				
+			<select name="indirect">
+			<option value="">Include for Indirect Method?</option>
+			<option value="yes">Yes</option>
+			<option value="no">No</option>
+			</select>
+			<input type="date" name="until" value="" placeholder="Expiry Date" style="width:80px;">
+
+			<input type="submit" value="post">
+			</form>
+
+</fieldset>
+
+
+
+
+
+
+
+[showif "[sub_modal]"="save_edit"]Saving...
+[replace db=[fldr]/client/[theclient]/[theyear]/cashflow.db&eqseqdata=[seq]]section=[section][!]
+[/!]&cash_flow_acct=[url][cash_flow_acct][/url]&fund_column=[fund_column]&amount=[amount][hideif [countchars][until][/countchars]=0]&until=[until][/hideif][/replace]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=cashflow_entry[/url]]
+[/showif]
+
+[showif "[sub_modal]"="cashflow_del"]Deleting...
+[delete db=[fldr]/client/[theclient]/[theyear]/cashflow.db&eqseqdata=[seq]]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=cashflow_entry[/url]]
+[/showif]
+
+<hr color=blue>
+
+
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]]
+[if [numfound]=0][then]
+No Journal Entry
+[/then][else]
+Journal Entry Present = 
+	[if [math][founditems][showif "[side]"="dr"]+[amount][/showif][showif "[side]"="cr"]-[amount][/showif][/founditems][/math]=0][then]
+	Cash flow
+	[/then][else]
+	Review Journal Entry Error
+	[/else][/if]
+[/else][/if]
+[/search]
+
+<br>
+
+
+
+
+
+ACTION="[action]"
+
+[showif "[action]"="edited_cash_flow"]
+[replace db=[fldr]/client/[theclient]/[theyear]/cashflow.db&eqseqdata=[seq]][!]
+[/!]cash_flow_acct=[cash_flow_acct]&amount=[amount]&fund_column=[fund_column]&section=[section][!]
+[/!][/replace] 
+loading...
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=cashflow_entry[/url]]
+[/showif]
+
+[showif "[action]"="post_cash_flow"]
+[append db=[fldr]/client/[theclient]/[theyear]/cashflow.db]seq=[seq]&entry_date=[entry_date][!]
+[/!]&cash_flow_acct=[url][cash_flow_acct][/url]&doc=[doc]&doc_no=[doc_no]&indirect=[indirect]&until=[until][!]
+[/!]&amount=[amount]&section=[section]&fund_column=[fund_column][/append]
+loading...
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=cashflow_entry[/url]]
+[/showif]
+
+[showif "[action]"="add_to_cashflow"]
+appending...
+[append db=[fldr]/client/[theclient]/[theyear]/cashflow.db][!]
+[/!]section=[section]&seq=[seq]&doc=[doc]&doc_no=[doc_no]&entry_date=[entry_date]&cash_flow_acct=[cash_flow_acct]&amount=[amount]&fund_column=[fund_column]&indirect=[indirect][/append] 
+[redirect url=[thispage][url]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no][/url]]
+[/showif]
+
+
+
+
+
+
+</div>
+[!]=================cashflow entry end============[/!]

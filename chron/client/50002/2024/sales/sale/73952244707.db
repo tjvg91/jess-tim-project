@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952244707	09/28/2024	12:25:07	Food panda			walk-in												
+2	73952244707	09/28/2024	12:25:22							Binagoongang Pork	10052	2	210						
+3	73952244707	09/28/2024	12:25:34							Saba	10039	1	20						
+4	73952244707														110				

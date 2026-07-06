@@ -1,0 +1,481 @@
+
+
+[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]]
+[founditems]
+<table border=0 cellpadding=0 cellspacing=0 width=100% style="font-family:arial;font-size:12px;">
+<tr><td style="width:10px;">&nbsp;</td>
+<td valign=center align=right style="padding-right:7px;width:140px;">DEPOSITORY BANK / <br>CUSTODIAN</td>
+<td style="width:10px;" class="left top bottom">&nbsp;</td>
+</td><td width=350>
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[payee]]
+[founditems]
+[acct_title][hideif [countchars][sub_ledger][/countchars]=0], [sub_ledger][/hideif]
+[/founditems]
+[/search]
+
+
+[search db=[fldr]/client/[theclient]/cash.db&eqacct_iddata=[payee]]
+[hideif [numfound]=0]
+<br>[founditems]<b>SA# [bank_acct_no]</b>[/founditems]
+[/hideif]
+[/search]
+
+
+</td>
+<td style="width:10px;" class="right top bottom">&nbsp;</td>
+<td><img src=[fldr]/img/indent.gif width=4 height=70 border=0></td>
+<td align=right>
+	<table cellpadding=0 cellspacing=0 border=0>
+	<tr><td colspan=2 style="font-size:18px;font-weight:bold;">
+	
+	RECEIPT VOUCHER
+	</td></tr>
+	<tr><td>No.</td><td align=center style="padding:2px;" class="bottom">
+	<b><a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" class="printable">[doc_no]</a></b>
+	</td></tr>
+	<tr><td>Date</td><td align=center style="padding:2px;" class="bottom"><b>
+	[format days_to_date %m.%d.%Y][math]{[entry_date]}[/math][/format]</b></td></tr>
+	</table>
+</td></tr>
+</table>
+[/founditems]
+[/search]
+
+<div style="padding:5px;"></div>
+
+<table border=0 cellpadding=0 cellspacing=0 width=100% ><tr><td valign=top style="padding-right:5px;">
+[!]========LEFT column start==========[/!]
+
+
+[table name=members&fields=entryid,status,name]
+[search db=[fldr]/client/[theclient]/members.db&neentryiddata=[blank]][founditems]
+[entryid]	[status]	[surname] [if [countchars][nick][/countchars]=][!]
+[/!][then][nick][/then][else][firstname][/else][/if]
+[/founditems][/search]
+[/table]
+
+
+<table width=100% cellpadding=2 cellspacing=0 border=0 style="font-family:sans-serif;font-size:12px;" class="top right">
+<tr><td align=center colspan=2 class="left bottom v_particular" style="color:#fff;padding:7px;"><b>P A R T I C U L A R S</b></td>
+<td align=center width=120 class="left bottom v_particular" style="color:#fff;border-left:2px solid #fff;"><b>AMOUNT</b></td></tr>
+
+[!]===============title / desciption===========[/!]
+[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]]
+[founditems]
+<tr><td width=10 class="left" style="padding-top:25px;">&nbsp;</td>
+
+<td style="font-size:16px;">
+
+[text]desc=[desc][/text]
+
+
+
+<table border=0 cellpadding=0 cellspacing=0 width=100%>
+<tr>
+[if "[action]"="edit_desc"][then]
+
+<form method="post" action="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&action=save_desc">
+[!]=========deprecated from windows======
+<input type="hidden" name="command" value="Replace">
+<input type="hidden" name="template" value="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]">
+<input type="hidden" name="db" value="[fldr]/client/[theclient]/[theyear]/voucher.db">
+<input type="hidden" name="eqdoc_nodata" value="[doc_no]">
+=================[/!]
+
+<td><input type=text name="thisdesc" value="[desc]" size=30></td>
+<td><button style="cursor:pointer;">save</button></td>
+</form>
+
+<td>
+<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" style=[!]
+[/!]"text-decoration:none;color:#000;"><button class="fa" style="cursor:pointer;">&#xf00d;</button></a></td>
+</td>[/then][else]
+<td>
+[if "[action]"="save_desc"][then]Loading...[/then][else][desc][/else][/if]
+</td><td>
+[showif "[record_entry]"="yes"]
+<span class="noprint">
+<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&action=edit_desc" [!]
+[/!]class="fa awesome_link" style="text-decoration:none;">&#xf040;</a>
+</span>
+[/showif]
+</td>
+[/else][/if]
+</tr>
+</table>
+
+[showif "[action]"="save_desc"]
+[!]<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]">Reload</a>[/!]
+[replace db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]]desc=[url][thisdesc][/url][/replace]
+[redirect url=[thispage][url]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no][/url]]
+[/showif]
+
+</td><td class="left">&nbsp;</td></tr>
+[/founditems][/search]
+[!]===============title / desciption===========[/!]
+
+
+[search db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&neseqdata=[blank]&seqsort=1&seqtype=number]
+[founditems]
+[if "[action]"="editseq_[seq]"][then]
+	[!]==========form mode begin=========[/!]
+	<tr><td width=10 class="left noprint" valign=top>
+
+	<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" class="fa awesome_link">&#xf13e;</a></td>
+	<form method="post" action="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&action=saveseq">
+	<td>
+	[!]===deprecated===windows only====
+	<input type="hidden" name="command" value="replace">
+	<input type="hidden" name="template" value="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]">
+	<input type="hidden" name="db" value="[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db">
+	=====[/!]
+	<input type="hidden" name="eqseqdata" value="[seq]">
+	<input type=text width"100%" name="particulars" value="[particulars]">
+	<select type=text name="tag">
+	<option value="">List of members</option>
+	<option value="pouch">Pouch</option>
+	[search table=members&eqstatusdata=regular&namesort=1]
+[founditems]
+<option value="[entryid]"[showif [entryid]=[tag]] selected[/showif]>[name]</option>
+[/founditems]
+[/search]
+
+
+	</select>
+	
+	
+	</td><td align=right class="left" style="padding-right:5px;">
+	<input type=text name="amount" size="14" value="[amount]" style="text-align:right;">
+	<button style="display:none;">ok</button>
+	
+	</td></form></tr>
+	[!]==========form mode ends=========[/!]
+[/then][else]
+	[!]===========display mode begin===========[/!]
+	<tr class="select voucher_hover [if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td width=10 class="left form_row" valign=top>
+
+	[showif "[voucher]"="edit"]
+	&nbsp;
+	[/showif]
+	</td><td id="hov_option" class="form_row">
+
+	<span class="no_option">[if [countchars][particulars][/countchars]=0][then]Unknown deposit [/then][else][particulars] [/else][/if]
+	
+	[search db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&eqseqdata=[seq]]
+	[founditems]
+	[showif [countchars][tag][/countchars]>0]<span style="float:right;padding-right:5px;">[!]
+	[/!]<span style="border:1px solid #000;font-size:9px;padding-left:4px;padding-right:4px;border-radius:10px;">INVOICE</span> &nbsp; <i class="fa noprint">&#xf0f6;</i></span>[/showif]
+	[/founditems]
+	[/search]
+
+	
+	</span>
+
+
+
+
+
+
+<span class="more_option">[if [countchars][particulars][/countchars]=0][then]Unknown deposit [/then][else][particulars] [/else][/if]
+	<span style="float:right;padding-right:5px;">
+	
+	[showif "[voucher]"="edit"]
+	
+	[hideif [numfound]=1][!]
+	[/!]<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&action=deldvline&seq=[seq]" [!]
+	[/!]class="noprint" title="Delete"><i class="fa" style="color:#ff4181;">&#xf1f8;</i></a>&nbsp;|&nbsp;[!]
+	[/!][/hideif]
+	
+	<span class="fa">[!]
+	[/!]<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&action=editseq_[seq]" class="noprint printable" title="unlock" [!]
+	[/!]style="text-decoration:none;">&#xf023;</a></span>
+[!]======
+	<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&particulars=[url][particulars][/url]&amount=[amount]&entryid=[tag]&action=acknow" [!]
+	[/!]class="noprint"><span class="fa" style="color:#000;">&#xf0f6;</span></a>&nbsp; | 
+=======[/!]
+	[/showif]
+	
+	[hideif [countchars][tag][/countchars]=0]
+	
+	<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&particulars=[url][particulars][/url]&amount=[amount]&entryid=[tag]&action=acknow_modal" [!]
+	[/!]class="noprint fa printable" title="Invoice">&#xf15c;</a>
+	[/hideif]
+	</span>
+</span>
+	
+	
+	
+	
+	</td><td align=right class="left form_row" style="padding-right:10px;">
+
+[if [math][amount][/math]<0][then]
+<q class="neg" style="color:#ff4181;">[hideif [countchars][amount][/countchars]=0][format thousands .2f][math]([amount]*-1)[/math][/format][/hideif]</q>
+[/then][else]
+[hideif [countchars][amount][/countchars]=0][Format thousands .2f][math][amount][/math][/format]&nbsp;[/hideif]
+[/else][/if]
+
+[!][hideif [countchars][amount][/countchars]=0][format thousands .2f][math][amount][/math][/format][/hideif][/!]
+
+
+	</td></tr>
+	[!]===========display mode ends===========[/!]
+[/else][/if]
+[/founditems]
+<tr><td class="left form_row">&nbsp;</td><td class="form_row">
+
+
+
+
+
+[showif "[voucher]"="edit"]
+[!]<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&command=append&db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&seq=[!]
+[/!][math][max field=seq]+1[/math]" class="noprint" style="color:[theme_link];">+ Add More line</a>[/!]
+
+<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&seq=[!]
+[/!][math][max field=seq]+1[/math]&action=addnewdvline" class="noprint" style="color:[theme_link];">+ Add More line</a>
+
+[/showif]
+
+
+
+</td><td class="left form_row">&nbsp;</td></tr>
+[loop start=1&end=[math]10-[numfound][/math]&advance=1]
+<tr><td class="left form_row">&nbsp;</td><td>&nbsp;</td><td class="left">&nbsp;</td></tr>
+[/loop]
+<tr><td class="left bottom top">
+
+[text]voucher_amount=[math][founditems][hideif [countchars][amount][/countchars]<1]+[amount][/hideif][/founditems][/math][/text]
+<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&desc=[url][desc][/url]&amount=[voucher_amount]&action=invoice" [!]
+[/!]class="noprint"><span class="fa"style="color:[if "[t]"="d"][then]#fff[/then][else]#000[/else][/if];">&#xf0f6;</span></a>
+
+</td><td class="bottom top">
+
+<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td>
+		[showif [search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&eqdoc_nodata=[doc_no]][numfound][/search]=1]
+		<i class="fa">	&#xf058;</i><i> Cashflow Item</i>
+		[/showif]
+	</td><td align=right>
+
+	T O T A L &nbsp; R E CE I P T S&nbsp; &#9658;
+	</td></tr></table>
+	
+	
+</td><td align=right class="left bottom top" style="padding-right:10px;" [showif [!]
+[/!][math][!]
+[/!]([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]&desidesort=1][!]
+[/!]([founditems][showif "[side]"="dr"]+[amount][/showif][showif "[side]"="cr"]+[amount][/showif][/founditems])/2[!]
+[/!][/search])-[voucher_amount][/math]!0] id="error"[/showif]>
+
+
+
+[format thousands .2f][voucher_amount][/format]
+
+</td></tr>
+[/search]
+</table>
+
+
+
+[!]
+[redirect url=[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]]
+[redirect url=[thispage][url]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no][/url]]
+[/!]
+
+
+
+
+
+[showif "[action]"="saveseq"]
+
+
+[replace db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&eqseqdata=[eqseqdata]][!]
+[/!]particulars=[url][particulars][/url]&tag=[tag]&amount=[url][grep search= &replace=][grep search=,&replace=][amount][/grep][/grep][/url][/replace]
+
+[!]<meta http-equiv="refresh"  content="0; url=[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]">[/!]
+[redirect url=[thispage][url]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no][/url]]
+[/showif]
+
+
+
+[showif "[action]"="addnewdvline"]
+new line added
+[flushcache] 
+[flushdatabases]
+[append db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db]seq=[seq][/append]
+<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]">ok</a>
+<meta http-equiv="refresh"  content="0; url=[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]">
+[/showif]
+
+[showif "[action]"="deldvline"]
+delete seq=[seq] 
+[delete db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&eqseqdata=[seq]]
+<meta http-equiv="refresh"  content="0; url=[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]">
+<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]">Ok</a>
+[/showif]
+
+<div style="padding:1px;"></div>
+<div style="padding:5px;" class="top"></div>
+
+
+
+[!]========Entry begins==========[/!]
+<table width=100% cellpadding=2 cellspacing=0 border=0 style="font-family:sans-serif;font-size:12px;" class="top right">
+<tr><td align=center colspan=2 class="left bottom" style="background-color:#000;color:#fff;padding:7px;"><b>ACCOUNT TITLE</b></td>
+<td align=center width=120 class="left bottom" style="background-color:#000; color:#fff;border-left:2px solid #fff;"><b>Debit</b></td>
+<td align=center width=120 class="left bottom" style="background-color:#000; color:#fff;border-left:2px solid #fff;"><b>Credit</b></td>
+</tr>
+
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]&desidesort=1]
+[founditems]
+<tr><td colspan=2[showif "[side]"="Cr"] style="padding-left:10px;"[/showif] class="left">
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]
+[founditems]
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[acct_title][showif [countchars][sub_ledger][/countchars]>0], [sub_ledger][/showif]</a>
+[/founditems]
+[/search]
+</td><td align=right class="left" style=padding-right:5px;">
+
+[showif "[side]"="Dr"][format thousands .2f][math][amount][/math][/format][/showif]
+</td><td align=right class="left" style=padding-right:5px;">
+[showif "[side]"="Cr"][format thousands .2f][math][amount][/math][/format][/showif]
+</td></tr>
+[/founditems]
+<tr[hideif [math][founditems][showif "[side]"="Dr"]+[amount][/showif][/founditems][/math][!]
+[/!]=[math][founditems][showif "[side]"="Cr"]+[amount][/showif][/founditems][/math]]
+ id="error"[/hideif][!]
+ [/!][hideif [voucher_amount]=[math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][/math]] id="error"[/hideif]>
+<td colspan=2 class="left top" style="border-bottom: double 3px #[if "[t]"="d"][then]ccc[/then][else]000[/else][/if];">
+
+
+
+
+
+<table cellpadding=0 cellspacing=0 border=0 width=100% style="font-size:12px;"><tr><td>Total</td><td align=right>
+[if [math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][/math][!]
+[/!]=[math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math]][then]
+<i class="fa">&#xf00c;</i>
+[/then][else]
+<i class="fa">&#xf00d;</i>
+
+[/else][/if]
+
+</td></tr></table>
+
+
+
+
+
+</td><td align=right style="padding-right:5px;border-bottom: double 3px #[if "[t]"="d"][then]ccc[/then][else]000[/else][/if];" class="left top">
+
+[format thousands .2f][math][founditems][showif "[side]"="Dr"]+[amount][/showif][/founditems][/math][/format]
+
+</td><td align=right style="padding-right:5px;border-bottom: double 3px #[if "[t]"="d"][then]ccc[/then][else]000[/else][/if];" class="left top">
+
+[format thousands .2f][math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math][/format]
+
+</td></tr>
+[/search]
+
+</table>
+
+
+
+[!]========Entry ends==========[/!]
+
+
+
+
+
+[!]========LEFT column ENDS==========[/!]
+</td><td width=260 valign=top style="font-size:18px;font-weight:bold;height:100%">
+[!]========(width = 208 to 260===right column start==========[/!]
+
+<style>
+
+.baback {
+  background-color: #ffffff;
+  background-size: 20px 20px;
+  background-image: repeating-linear-gradient(45deg, #000000 0, #000000 2px, #ffffff 0, #ffffff 50%);
+}
+
+.charlie {
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='12' viewBox='0 0 20 12'%3E%3Cg fill-rule='evenodd'%3E%3Cg id='charlie-brown' fill='%23000000'%3E%3Cpath d='M9.8 12L0 2.2V.8l10 10 10-10v1.4L10.2 12h-.4zm-4 0L0 6.2V4.8L7.2 12H5.8zm8.4 0L20 6.2V4.8L12.8 12h1.4zM9.8 0l.2.2.2-.2h-.4zm-4 0L10 4.2 14.2 0h-1.4L10 2.8 7.2 0H5.8z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.checker {
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cg fill='%23000000'%3E%3Cpath fill-rule='evenodd' d='M0 0h4v4H0V0zm4 4h4v4H4V4z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.diagonal {
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23000000' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+</style>
+
+
+
+[!]<div style="font-size:36px;font-weight:bold;text-align:center;"><img src=img/rv.png width=180></div>[/!]
+
+	<table height=100% width=100%><tr><td>
+	[include [fldr]/inc/voucher/tag_receipt.txt]
+	</td></tr>
+	<tr><td height=100%>
+	
+	<div style="height:100%;border:0px solid #000;background-color:#ddd;" class="charlie"></div>
+	</td></tr></table>
+
+
+[!]========right column ends==========[/!]
+</td></tr>
+</table>
+
+<div style="padding:5px;"></div>
+
+<div class="bottom"></div>
+
+
+
+
+
+
+
+
+
+[include [fldr]/inc/voucher/attach.txt]
+
+<div style="padding-top:5px;"></div>
+
+<div style="padding-top:2px; border-top:1px solid #000;"></div>
+
+<table cellpadding=0 cellspacing=0 border=0 width=100%  style="font-size:9px;"><td width=25% style="font-size:8px;">
+Paper Size: A4</td>
+<td align=center>
+[search db=[fldr]/client/[theclient]/pref.db&eqsectiondata=tag_line]
+[founditems][section_value][/founditems][/search]
+
+[showif "[edit]"="y"]
+<span class="noprint" style="float:right;right:10px;">
+<a href="[thispage]?[security]&edit_footer=yes&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" class="printable" style="text-decoration:none;">[!]
+[/!]<span style="padding: 0px 7px;border-radius:15px;" class="top right bottom left"><i class="fa">&#xf040;</i> edit footer tag</span></a>
+</span>
+
+[/showif]
+</td>
+<td align=right width=25% style="font-size:8px;">
+printed: [format days_to_date %m.%d.%Y][math]{[date]}[/math][/format] &nbsp;</td></tr></table>
+
+
+
+
+
+
+[!]=======
+<div align=left class="noprint">
+[include acctg/inc/upload.txt]
+[include acctg/inc/attachment.txt]
+</div>
+===========[/!]
+

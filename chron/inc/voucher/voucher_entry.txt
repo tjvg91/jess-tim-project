@@ -1,0 +1,133 @@
+
+
+
+
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]]
+
+
+<table border=0 cellpadding=0 cellspacing=0 style="font-size:12px;" class="left top right" width=100%>
+
+
+
+
+<tr><td align=center width=329 class="bottom">
+<a href="[thispage]?[security]&modal=voucher_entry&doc_no=[doc_no]&theyear=[theyear]&doc=[doc]" [!]
+[/!]class='fa noprint' style="text-decoration:none;color:[theme_link];">&#xf0f6;</a> &nbsp; <b>Account Title</b></td>
+		<td align=center width=82 class="left bottom"><b>Debit</b></td>
+		<td align=center width=82 class="left bottom"><b>Credit</b></td>
+		</tr>
+
+
+
+
+[showif [numfound]=0]
+		<tr><td width=[width_acct] class="bottom" style="padding-left:5px;">Disbursement Summary</td>
+		<td align=right class="left bottom" style="padding-right:5px;">[format thousands .2f][grand_total][/format]</td>
+		<td class="left bottom">&nbsp;</td></tr>
+		<tr><td style="padding-left:25px;" class="bottom">Cash in Bank</td><td class="left bottom">&nbsp;</td>
+		<td align=right class="left bottom" style="padding-right:5px;">[format thousands .2f][grand_total][/format]</td></tr>
+		
+		[text]total_dr=[grand_total][/text]
+		[text]total_cr=[grand_total][/text]
+
+[/showif]
+
+[showif [numfound]>0]
+
+[if [numfound]>7][then]
+
+[!]=Bulk entry col=[col] VOUCHER_ENTRY.TXT SEE entry_form.txt-[/!]
+	
+		<tr><td width=[width_acct] class="bottom" style="padding-left:5px;">Disbursement Summary</td>
+		<td align=right class="left bottom" style="padding-right:5px;">
+		[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodatarq=[doc_no]&eqsidedatarq=dr]
+		[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+		[/search]
+		</td>
+		<td class="left bottom">&nbsp;</td></tr>
+		<tr><td style="padding-left:25px;" class="bottom">Cash in Bank</td><td class="left bottom">&nbsp;</td>
+		<td align=right class="left bottom" style="padding-right:5px;">
+		
+		[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodatarq=[doc_no]&eqsidedatarq=cr]
+		[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+		[/search]		
+		</td></tr>
+		
+		<tr><td style="padding-left:5px;" class="bottom">
+		(<i># Bulk entry</i>)
+		</td><td class="left bottom">&nbsp;</td><td align=right class="left bottom">&nbsp;</td></tr>
+		[loop start=1&end=4]
+		<tr><td style="padding-left:25px;" class="bottom">&nbsp;</td><td class="left bottom">&nbsp;</td>
+		<td align=right class="left bottom">&nbsp;</td></tr>
+		[/loop]
+[/then][else]
+
+
+	[search table=doc_entry&nelinedata=[blank]&desidesort=1&linesort=2&linetype=number]
+	[founditems]		
+		<tr><td width=[width_acct]  class="bottom"
+		style="padding-left:[if "[side]"="cr"][then]25px;[/then][else]5px;[/else][/if]" width=[width_acct]>
+
+		[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems]
+		<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[acct_title][showif [countchars][sub_ledger][/countchars]>0], [sub_ledger][/showif]</a>
+		[/founditems][/search]
+		</td><td width=[width_dr] align=right valign=bottom class="left bottom" style="padding-right:5px;">
+		
+		[showif "[side]"="dr"]
+		[format thousands .2f][math][amount][/math][/format]
+		[/showif]
+		
+		</td><td width=[width_cr] align=right valign=bottom class="left bottom" style="padding-right:5px;">
+		
+		[showif "[side]"="cr"]
+		[format thousands .2f][math][amount][/math][/format]
+		[/showif]
+		</td></tr>
+	[/founditems]
+	
+	[text]total_dr=[math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][/math][/text]
+	[text]total_cr=[math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math][/text]
+	[!]===============	
+			<tr><td class="left" style="border-bottom:3px double #000;">TOTAL</td>
+			<td align=right class="left" style="border-bottom:3px double #000;padding-right:5px;">
+			[format thousands .2f][total_dr][/format]
+			</td><td align=right class="left" style="border-bottom:3px double #000;padding-right:5px;">
+			[format thousands .2f][total_cr][/format]
+			</td></tr>
+	===============[/!]
+	[/search]
+[/else][/if]
+[/showif]
+
+
+[text]stop=[if [numfound]=0][then]2[/then][else][numfound][/else][/if][/text]
+
+[loop start=[math][stop]+1[/math]&end=7]
+<tr><td class="bottom">[!][index] [stop][/!]
+&nbsp;</td><td class="left bottom">&nbsp;</td><td class="left bottom">&nbsp;</td></tr>
+[/loop]
+
+
+
+		<tr[hideif [math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][/math][!]
+		[/!]=[math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math]] id="error"[/hideif]>
+		
+
+		
+		<td width=329 style="border-bottom:3px double #[if "[t]"="d"][then]ccc[/then][else]000[/else][/if];padding-left:5px;">Total</td>
+		<td align=right width=81 align=right class="left" style="border-bottom:3px double #[if "[t]"="d"][then]ccc[/then][else]000[/else][/if];"[showif [grand_total]![total_dr]] id="error"[/showif]>
+		<span style="padding-right:5px;">[format thousands .2f][total_dr][/format]</span></td>
+		<td align=right width=80 align=right class="left" style="border-bottom:3px double #[if "[t]"="d"][then]ccc[/then][else]000[/else][/if];"[showif [grand_total]![total_cr]] id="error"[/showif]>
+		<span style="padding-right:5px;">[format thousands .2f][total_cr][/format]</span></td>
+
+
+</td></tr>
+
+</table>
+
+
+
+[/search]
+
+
+

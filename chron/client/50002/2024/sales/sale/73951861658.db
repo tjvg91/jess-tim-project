@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951861658	09/24/2024	17:07:38	T6 52			walk-in												
+2	73951861658	09/24/2024	17:07:56							Vietnamese	10005	1	150						
+3	73951861658	09/24/2024	17:08:18							Saba	10039	5	20						
+4	73951861658	09/24/2024	17:39:01							Spicy Beef Caldereta	10062	4	230						

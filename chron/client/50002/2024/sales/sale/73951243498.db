@@ -1,0 +1,9 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951243498	09/18/2024	12:04:58	Food panda			walk-in												
+2	73951243498	09/18/2024	12:05:15							Spicy Beef Caldereta	10062	1	230						
+3	73951243498	09/18/2024	12:05:23							Cheese Sticks	10068	1	80						
+4	73951243498	09/18/2024	15:23:35							Bintana Roast Beef, with mash 	10059	1	210						
+5	73951243498	09/18/2024	15:23:44							Grilled Cheese Sandwich, with Tomato	10071	1	90						
+6	73951243498	09/18/2024	15:23:55							Saba	10039	3	20						
+7	73951243498	09/18/2024	15:24:14							Iced Calamansi	10019	1	120						
+8	73951243498														197.50				

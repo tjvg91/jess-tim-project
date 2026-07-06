@@ -1,0 +1,3 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948362699	08/20/2024	17:24:59	T6 150			walk-in												
+2	73948362699	08/20/2024	17:25:36							Burger Steak	10048	1	180						

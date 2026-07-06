@@ -1,0 +1,23 @@
+
+<table cellpadding=7 cellspacing=0 border=0 width=500>
+<tr><th align=center class="top bottom">&nbsp;</th><th align=center class="top bottom">12/31/2022<br>Balance</th>
+<th align=center class="top bottom">2023<br>Allocation</th><th align=center class="top bottom">Available<br>Balance</th>
+<th align=center class="top bottom">2023<br>Purchases</th><th align=center class="top bottom left">Balance<br>[date]</th></tr>
+
+
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=2023&acct_id=100032" class="printable">Pastor Nene</a></td><td align=right>115.00</td><td align=right>6,000.00</td><td align=right>6,115.00</td><td align=right>0.00</td><td align=right class="left">6,115.00</td></tr>
+
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=2023&acct_id=100034" class="printable">Pastor Paul</a></td><td align=right>18,044.00</td><td align=right>6,000.00</td><td align=right>24,044.00</td><td align=right>19,132.00</td><td align=right class="left">4,912.00 *</td></tr>
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=2023&acct_id=100179" class="printable">Pastor David</a></td><td align=right>9,359.49</td><td align=right>6,000.00</td><td align=right>15,359.49</td><td align=right>3,503.45</td><td align=right class="left">11,856.04</td></tr>
+
+<tr><td class="top thick">TOTAL</td><td align=right class="top thick">27,518.49</td><td align=right class="top thick">18,000.00</td><td align=right class="top thick">45,518.49</td><td align=right class="top thick">22,635.45</td><td align=right class="top thick left">22,883.04</td></tr>
+
+</table>
+
+* Big Bad Wolf
+[!]==
+Composition:
+Remuneration: salaries, insurance, books, complimentary<p>
+Facilities: utilities, repairs & maintenance, supplies, office, fares, bank charges<p>
+Ministry: travels, conference, modules, meeting of church officers, benevolence<p>
+===[/!]

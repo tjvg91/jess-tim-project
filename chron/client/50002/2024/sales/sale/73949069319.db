@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949069319	08/27/2024	19:15:19	Walk in			walk-in												
+2	73949069319	08/27/2024	19:15:41							The Negra	10051	1	200						
+3	73949069319	08/27/2024	19:16:05							Mashed Potato	10042	1	25						
+4	73949069319	08/27/2024	19:16:15							Egg	10043	1	25						

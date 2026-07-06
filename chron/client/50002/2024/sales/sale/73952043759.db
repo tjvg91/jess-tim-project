@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952043759	09/26/2024	12:09:19	G2 62			walk-in												
+2	73952043759	09/26/2024	12:09:40							Binagoongang Pork	10052	1	210						
+3	73952043759	09/26/2024	12:10:08							Cold Brew - Puti	10003	1	120						

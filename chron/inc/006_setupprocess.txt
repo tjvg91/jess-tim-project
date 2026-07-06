@@ -1,0 +1,210 @@
+<div style="padding-top:100px;">
+
+[search table=myyearfolder&neyr_folderdata=[blank]][numfound][/search]=0
+</div>
+
+[!]==is there year folder = [search table=myyearfolder&neyr_folderdata=[blank]][numfound][/search]=0
+<br>===[/!]
+
+[if [search table=myyearfolder&neyr_folderdata=[blank]][numfound][/search]=0][then]
+[!]===No year folder even 1, create at least thisyear = [theyear]===[/!]
+	<div style="padding: 20px;background-color: #f44336;color: white;">
+	<span style="margin-left: 15px;color: white;font-weight: bold;float: right;font-size:32px;line-height: 20px;cursor:pointer;transition: 0.3s;"[!]
+	[/!] onclick="this.parentElement.style.display='none';">&times;</span> 
+	<div style="font-size:24px;padding-left:7px;"><i class="fa">&#xf071;</i> 
+	No records found. 
+
+	
+	[showif "[set_up]"="edit"]
+	Create for year 
+	<a href="[thispage]?[security]&c=[c]&client_action=create_yearfolder&tuig_folder=[format days_to_date %Y][math]{[date]}[/math][/format]" [!]
+	[/!]style="text-decoration:none;color:#fff;">[!]
+	[/!]<b style="border:1px solid #fff;padding-left:7px;padding-right:7px;border-radius:10px;">[theyear]</b></a>	
+	[/showif]
+
+[!]====
+	[if "[search table=myright&eqsectiondata=set_up][founditems][permission][/founditems][/search]"="edit"][then]
+	Create for year edit
+	<a href="[thispage]?[security]&c=[c]&client_action=create_yearfolder&tuig_folder=[format days_to_date %Y][math]{[date]}[/math][/format]" [!]
+	[/!]style="text-decoration:none;color:#fff;">[!]
+	[/!]<b style="border:1px solid #fff;padding-left:7px;padding-right:7px;border-radius:10px;">[theyear]</b></a>
+	[/then][else]
+	[showif "[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][site][/founditems][/search]"="demo"]
+	Create for demo year 
+	<a href="[thispage]?[security]&c=[c]&client_action=create_yearfolder&tuig_folder=[format days_to_date %Y][math]{[date]}[/math][/format]" [!]
+	[/!]style="text-decoration:none;color:#fff;">[!]
+	[/!]<b style="border:1px solid #fff;padding-left:7px;padding-right:7px;border-radius:10px;">[theyear]</b></a>
+	[/showif]
+	[/else][/if]
+===[/!]	
+
+	</div>
+	</div>
+
+
+<div style=padding:2px;"></div>
+[/then][else]
+
+
+
+[!]====HIDE THIS====
+[search table=myyearfolder&neyr_folderdata=[blank]&max=1][!]
+[/!][founditems][yr_folder][/founditems][/search]=[theyear]
+
+
+=============[/!]
+
+
+
+Accounting Year : [theyear] [search table=page_title&eqpage_filedata=[thispage]][!]
+[/!][hideif [numfound]=0] / [founditems][page_label][/founditems][/hideif][!]
+[/!][/search]
+	
+	[if "[search table=myright&eqsectiondata=set_up][founditems][permission][/founditems][/search]"="edit"][then]
+	<button onclick="document.getElementById('setup_client').style.display='block'" style="cursor:pointer;">Browse/Add Year</button>  
+	[/then][else]
+	
+		[showif "[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][site][/founditems][/search]"="demo"]
+		
+		<button onclick="document.getElementById('setup_client').style.display='block'" style="cursor:pointer;">Browse/Add Demo Year</button>  
+		[/showif]
+		[showif [search table=myyearfolder&neyr_folderdata=[blank]][numfound][/search]>1]
+		
+		<button onclick="document.getElementById('setup_client').style.display='block'" style="cursor:pointer;">Browse Years</button>  
+		[/showif]
+	[/else][/if]
+
+
+
+
+	
+	
+[/else][/if]
+	
+
+
+
+
+
+
+
+[!]========DELETE?====
+[table name=existing_client_files&fields=mga_file]
+[listfiles path=[fldr]/client/[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][client_id][/founditems][/search]/[theyear]/]
+[filename]
+[/listfiles][/table]
+[search table=existing_client_files&nemga_filedata=[blank]][numfound][/search]=0
+[hideif [search table=existing_client_files&nemga_filedata=[blank]][numfound][/search]=0]
+ADD more year
+[/hideif]
+=======[/!]
+
+
+
+[!]======== modal ===========[/!]
+<div id="setup_client" class="w3-modal">
+<div class="w3-modal-content" style="max-width:500px;padding:7px;">
+<div class="w3-container boxshadow" style="color:#000;padding-left:20px;padding-right:20px;background-color:#fff;">
+<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:18px;">
+Archive:
+</td><td align=right><span onclick="document.getElementById('setup_client').style.display='none'" style="font-size:48px;cursor:pointer;">&times;</span>
+</td></tr></table>
+<hr>
+
+	<div style="padding-bottom:10px;">
+	<div style="overflow-x:auto;"><div style="max-width:100%;">
+
+<table cellpadding=7 cellspacing=0 border=0><tr><td valign=top>
+	[search table=myyearfolder&neyr_folderdata=[blank]&deyr_foldersort=1*yr_foldertype=number]
+	<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;">
+	[founditems]
+	<tr><td>[index]</td><td>
+	<a href="[thispage]?[security]&c=[c]&theyear=[yr_folder]">[yr_folder]</a>
+	</td><td align=center>[showif [yr_folder]=[theyear]]&#10003;[/showif]</td><td>open/closed</td></tr>
+	[/founditems]
+	</table>
+	[/search]
+</td><td valign=top>
+Add Year:</td><td valign=top>
+
+
+[table name=folder_years&fields=what_year]
+[loop start=2018&end=[math][format days_to_date %Y][math]{[date]}[/math][/format]+1[/math]&advance=1]
+[index]
+[/loop][/table]
+
+
+
+[if "[search table=myright&eqsectiondata=set_up][founditems][permission][/founditems][/search]"="edit"][then]
+
+		<form method="post" action="[thispage]?[security]&thedoc=[thedoc]&client_action=create_yearfolder">
+		<select name="tuig_folder" style="padding:2px;">
+		[search table=folder_years&newhat_yeardata=[blank]&dewhat_yearsort=1&what_yeartype=number]
+		<option></option>
+		[founditems]
+		[showif [search table=myyearfolder&eqyr_folderdata=[what_year]][numfound][/search]=0]
+		<option value="[what_year]">[what_year]</option>[/showif]
+		[/founditems]
+		[/search]
+		</select>
+		<button>Create</button>
+		</form>
+		
+		writefile COA
+
+[/then][else]
+	[showif "[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][site][/founditems][/search]"="demo"]
+
+		<form method="post" action="[thispage]?[security]&thedoc=[thedoc]&client_action=create_yearfolder">
+		<select name="tuig_folder" style="padding:2px;">
+		[search table=folder_years&newhat_yeardata=[blank]&dewhat_yearsort=1&what_yeartype=number]
+		<option></option>
+		[founditems]
+		[showif [search table=myyearfolder&eqyr_folderdata=[what_year]][numfound][/search]=0]
+		<option value="[what_year]">[what_year]</option>[/showif]
+		[/founditems]
+		[/search]
+		</select>
+		<button>Create</button>
+		</form>
+	[/showif]
+
+[/else][/if]
+	
+	
+
+
+
+</td></tr>
+</table>
+
+<div style="padding:12px;"></div>
+
+[!]===[include [fldr]/inc/006_setup.txt]
+
+		<p>
+		<a href="[thispage]?[security]" style="  background: #3498db;
+		  background-image: -webkit-linear-gradient(top, #3498db, #2980b9);
+		  background-image: -moz-linear-gradient(top, #3498db, #2980b9);
+		  background-image: -ms-linear-gradient(top, #3498db, #2980b9);
+		  background-image: -o-linear-gradient(top, #3498db, #2980b9);
+		  background-image: linear-gradient(to bottom, #3498db, #2980b9);
+		  -webkit-border-radius: 5;
+		  -moz-border-radius: 5;
+		  border-radius: 5px;
+		  font-family: Arial;
+		  color: #ffffff;
+		  font-size: 20px;
+		  padding: 10px 20px 10px 20px;
+		  text-decoration: none;width:150px;">Stay connected</a>
+		</p>
+==[/!]
+
+	</div></div>
+	</div>
+
+</div></div></div>
+
+
+
+

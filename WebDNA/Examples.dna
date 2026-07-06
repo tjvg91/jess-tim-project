@@ -1,0 +1,302 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--last modified on Sun, Oct 26, 1997 11:04 AM-->
+<HTML>
+
+<HEAD>
+	<META NAME="Author" Content="Grant Hulbert">
+	<META HTTP-EQUIV="Content-Type" CONTENT="text/html;CHARSET=iso-8859-1">
+	<TITLE>WebDNA Examples</TITLE>
+<!--HAS_WEBDNA_TAGS-->
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF">
+Paz says [date]
+<CENTER>
+<P>
+<TABLE BORDER="0" CELLPADDING="5" CELLSPACING="0" WIDTH="100%">
+	<TR>
+		<TD COLSPAN="4">
+			<CENTER>
+			<P><FONT SIZE="6" face="times" color="blue">Basic WebDNA Examples</FONT> 
+<HR>
+
+</CENTER>
+		</TD>
+	</TR>
+	<TR>
+		<TD></TD>
+		<TH>
+			<P ALIGN="LEFT">WebDNA (Classic Syntax)
+		</TH>
+		<TH>
+			<P ALIGN="LEFT">WebDNA (XML Syntax)
+		</TH>
+		<TH>
+			<P ALIGN="LEFT">Results
+		</TH>
+	</TR>
+	<TR>
+		<TD>&#160;</TD>
+		<TD COLSPAN="3">
+<HR>
+		</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Display the current WebDNA version
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][version][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_version&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">[version]</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Display the current date
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][date][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_date&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">[date]</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Display the current date, in a custom format
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][date format=%A %B, %Y][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_date format="%A %B, %Y"&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">[date %A %B, %Y]</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Display the current time
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][time][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_time&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">[time]</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Display the current time, in a custom format
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][time format=%I:%M %p][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_time format="%I:%M %p"&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">[time %I:%M %p]</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">View the IP Address and Browser Name of your visitor.
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][ipaddress]<BR>
+			[browsername][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_ipaddress&gt;<BR>
+			&lt;DNA_browsername&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">[ipaddress]<BR>
+			[browsername]</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">View the referring page and create a link to it.
+		</TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;a href=&quot;[referrer]&quot;&gt;Back&lt;/a&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;a href=&quot;&lt;DNA_referrer&gt;&quot;&gt;Back&lt;/a&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP"><A HREF="[referrer]">Back</A></TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Display the URL of the current page.
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][ThisURL][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_ThisURL&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">[ThisURL]</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Show or hide portions of text based upon other tags like IP Address.
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][showif expr=[ipaddress]~207]<BR>
+			Your IP begins with 207<BR>
+			[/showif]<BR>
+			<BR>
+			[hideif expr=[ipaddress]~207]<BR>
+			Your IP does not begin with 207<BR>
+			[/hideif][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_showif expr="&lt;DNA_ipaddress&gt;~207"&gt;<BR>
+			Your IP begins with 207<BR>
+			&lt;/DNA_showif&gt;<BR>
+			<BR>
+			&lt;DNA_hideif expr="&lt;DNA_ipaddress&gt;~207"&gt;<BR>
+			Your IP does not begin with 207<BR>
+			&lt;/DNA_hideif&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">[showif [ipaddress]~207]Your IP begins with 207[/showif][hideif [ipaddress]~207]Your
+			IP does not begin with 207[/hideif]</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Perform math calculations based upon other tags like random number.
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][random]/3 =<BR>
+			[math][lastrandom]/3[/math][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_random&gt;/3 =<BR>
+			&lt;DNA_math&gt;&lt;DNA_lastrandom&gt;/3&lt;/DNA_math&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">[random]/3 = [math][lastrandom]/3[/math]</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Perform math calculations on dates
+		</TD>
+		<TD VALIGN="TOP"><B>[raw]today + 15 days = <BR>
+			[math date]{[date]}+15[/math][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]today + 15 days = <BR>
+			&lt;DNA_math date&gt;{&lt;DNA_date&gt;}+15&lt;/DNA_math&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">today + 15 days = [math date]{[date]}+15[/math]</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Automatically bold words inside a block of text.
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][boldwords words=Wow,cool]<BR>
+			Wow this is cool, wow.<BR>
+			[/boldwords][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_boldwords words="Wow,cool"&gt;<BR>
+			Wow this is cool, wow.<BR>
+			&lt;/DNA_boldwords&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">[boldwords words=Wow,cool]Wow this is cool, wow.<BR>
+			[/boldwords]</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Require valid username and password to be entered for pages only
+			visible to a certain group.
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][protect groups=admingroup][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_protect groups="admingroup"&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">Not Shown</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Convert a block of text to upper case.
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][uppercase]lower case[/uppercase][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_uppercase&gt;lower case&lt;/DNA_uppercase&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">[uppercase]lower case[/uppercase]</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Put standard headers and footers on all pages.
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][include file=dnatimedate.inc][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_include file="dnatimedate.inc"&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">[include file=dnatimedate.inc]</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Create a file on the web server and append to it. View its contents.
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][writefile file=test.html]<BR>
+			Some text<BR>
+			[/writefile]<BR>
+			<BR>
+			[appendfile file=test.html]<BR>
+			More text<BR>
+			[/appendfile]<BR>
+			<BR>
+			[include file=test.html][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_writefile file="test.html"&gt;<BR>
+			Some text<BR>
+			&lt;/DNA_writefile&gt;<BR>
+			<BR>
+			&lt;DNA_appendfile file="test.html"&gt;<BR>
+			More text<BR>
+			&lt;/DNA_appendfile&gt;<BR>
+			<BR>
+			&lt;DNA_include file="test.html"&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">[writefile test.html]Some text[/writefile]<BR>
+			<BR>
+			[appendfile test.html]<BR>
+			More text<BR>
+			[/appendfile]<BR>
+			[include test.html]</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Send mail
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][SendMail to=support@webdna.us<BR>
+			&amp;from=joe@mynet.com<BR>
+			&amp;subject=Hi There!]<BR>
+			[Date]: Hi Joe, it's [Time] here!<BR>
+			[/SendMail][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_SendMail to="support@webdna.us"<BR>
+			from="joe@mynet.com"<BR>
+			subject="Hi There!"&gt;<BR>
+			&lt;DNA_Date&gt;: Hi Joe, it's &lt;DNA_Time&gt; here!<BR>
+			&lt;/DNA_SendMail&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">Mail sent to support@webdna.us:<BR>
+			<BR>
+			[Date]: Hi Joe, it's [Time] here!</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Turn a block of text into valid URL text (escape &quot;bad&quot;
+			characters).
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][url]some text[/url][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_url&gt;some text&lt;/DNA_url&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">[url]some text[/url]</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Convert special characters into browser viewable text
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][ConvertChars]&#169;, �[/ConvertChars][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_ConvertChars&gt;&#169;, �&lt;/DNA_ConvertChars&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">&amp;copy;, &lt;sup&gt;TM&lt;/sup&gt;</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Display user-entered text from a form
+		</TD>
+		<TD VALIGN="TOP">Visitor enters URL that looks like this:<BR>
+			view.dna?x=1&amp;y=hello&amp;name=fred<BR>
+			<B>[raw]x is [x], y is [y], name is [name][/raw]</B></TD>
+		<TD VALIGN="TOP">Visitor enters URL that looks like this:<BR>
+			view.dna?x=1&amp;y=hello&amp;name=fred<BR>
+			<B>[raw]x is &lt;DNA_x&gt;, y is &lt;DNA_y&gt;, name is &lt;DNA_name&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">x is 1, y is hello, name is fred</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Display all filenames in a folder
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][ListFiles file=./]<BR>
+			[FileName], [ModDate]<BR>
+			[/ListFiles][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_ListFiles file="./"&gt;<BR>
+			&lt;DNA_FileName&gt;, &lt;DNA_ModDate&gt;<BR>
+			&lt;/DNA_ListFiles&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">[ListFiles ./][FileName], [ModDate]<BR>
+			[/ListFiles]</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Loop a certain number of times
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][Loop start=5&amp;end=15][index], [/Loop][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_Loop start="5" end="15"&gt;&lt;DNA_index&gt;, &lt;/DNA_Loop&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">[Loop start=5&end=15][index], [/Loop]</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<P ALIGN="RIGHT">Browser redirect (can be used for click-thru banner statistics)
+		</TD>
+		<TD VALIGN="TOP"><B>[raw][Redirect url=http://www.webdna.us][/raw]</B></TD>
+		<TD VALIGN="TOP"><B>[raw]&lt;DNA_Redirect url="http://www.webdna.us"&gt;[/raw]</B></TD>
+		<TD VALIGN="TOP">Not Shown. Causes remote browser to immediately redirect to new URL. WebDNA can increment hit counters before the redirect occurs.</TD>
+	</TR>
+</TABLE>
+
+</CENTER>
+
+
+</BODY>
+
+</HTML>

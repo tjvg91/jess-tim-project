@@ -1,0 +1,5 @@
+[table name=meter_cond&fields=mtr_cond,cond_display]
+sam	Sample
+rec	Recycled
+new	Brand New
+[/table]

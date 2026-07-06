@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958442635	11/29/2024	11:50:35	T6			walk-in												
+2	73958442635	11/29/2024	11:50:51							Brownie ala Mode	10031	3	120						
+3	73958442635	11/29/2024	11:51:00							Grilled Cheese Sandwich, Original	10070	1	80						
+4	73958442635	11/29/2024	11:51:10							Iced Tea Glass	10012	2	60						
+5	73958442635	11/29/2024	11:51:21							Watermelon Shake	10021	1	120						
+6	73958442635	11/29/2024	11:51:30							Iced Mocha	10001	1	100						
+7	73958442635	11/29/2024	11:51:40							Iced Chocolate	10027	1	120						

@@ -1,0 +1,219 @@
+[hideif "[open]"="form137"]
+
+[search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodata=[idno]&desyearsort=1&syeartype=number]
+
+	[if [numfound]=0][then]
+	Inactive / No class enrollment
+	[/then][else]
+		
+		[!]=====hide=============
+		Enrolled: [numfound] Shool Year/s<br>
+		<table border=1>
+		[founditems]
+		<tr><td>[index]</td><td>
+		[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[level]][founditems][grade][/founditems][/search]
+		</td><td>[syear]</td><td>
+		<a href="[thispage]?[security]&idno=[idno]&class=[class]&school_action=getprofile&school_subaction=edit_card">[class]</a></td></tr>
+		[/founditems]
+		</table>
+		========================[/!]
+		
+	[!]autocolumn=[if [numfound]>4][then]3[/then][else]2[/else][/if][/!]
+	[text]numitemspertr=[if [numfound]>4][then]3[/then][else]2[/else][/if][/text]
+	
+	<table border=1 cellpadding=10 cellspacing=0>
+	[search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodata=[idno]&syearsort=1&syeartype=number&startat=[url][startat][/url]]
+	[text]totalItems=[numfound][/text]
+	[FoundItems]
+	[showif [index]=1]
+	<tr>
+	[text]TRstatus=open[/text]
+	[text]TDsThisTR=0[/text]
+	[/showif]
+	[text]TDsThisTR=[math][TDsThisTR]+1[/math][/text]
+	<td align=center valign=center>
+	[!]========box content======[/!]
+	[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[level]][founditems][grade][/founditems][/search]
+	[!]====
+	[search db=[fldr]/client/[theclient]/files/card/[class].db&geseriesdata=0&seriessort=1&seriestype=number]
+	<table border=1>
+	<tr><th>#</th><th>Subject</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Final</th><th>Credit</th></tr>
+	[founditems]
+	<tr><td>[series]</td><td>[subject]</td>
+	<td>[Q1]</td><td>[Q2]</td><td>[Q3]</td><td>[Q4]</td><td>[FG]</td><td>[Credits]</td></tr>
+	[/founditems]
+	</table>
+	[/search]
+	===box content======[/!]
+	</td>
+	[showif [index]\[numItemsPerTR]]</tr>
+	[text]TRstatus=closed[/text]
+		[hideif [index]=[totalItems]]<tr>
+		[text]TRstatus=open[/text]
+		[text]TDsThisTR=0[/text]
+		[/hideif]
+	[/showif]
+	[/FoundItems]
+	
+	[if ("[TRstatus]"="open")]
+	[then]
+	[text]numBlanksTDsNeeded=[math][numItemsPerTR]-[TDsThisTR][/math][/text]
+	[loop start=1&end=[numBlanksTDsNeeded]&advance=1]
+	<td> &nbsp; </td>
+	[/loop]
+	</tr>
+	[/then]
+	[/if]
+	[!]<tr><td colspan=2 align=center>2 column</td></tr>[/!]
+	[/Search]
+	</table>
+
+
+	[/else][/if]
+
+[/search]
+[/hideif]
+
+
+
+
+
+
+
+
+[Showif "[open]"="form137"]
+
+	
+
+
+[text]Cols=[!]
+[/!][showif [temp]=4]2[/Showif][!]
+[/!][showif [temp]=6]3[/Showif][!]
+[/!][showif [temp]=9]3[/Showif][!]
+[/!][/text]
+
+<!--- dynamic table begin --->
+
+
+
+
+[text]numItemsPerTR=[cols][/text]
+
+[!]---this will fill out the last <tr> 
+with the right number of these: "<td align=center> &nbsp; </td>" ...as was requested.---[/!]
+<table border="0" cellpadding="4" cellspacing="0" style="border:1px solid #000;">
+[search table=ReLayout&geLevelData=0&LevelSort=1&syearSort=2&startat=[url][startat][/url]]
+[text]totalItems=[numfound][/text]
+[FoundItems]
+
+[showif [index]=1]
+<tr>
+[text]TRstatus=open[/text]
+[text]TDsThisTR=0[/text]
+[/showif]
+
+[text]TDsThisTR=[math][TDsThisTR]+1[/math][/text]
+
+
+<td align=center valign=center>
+[!][grade]<br>[card]<br>[syear][/!]
+
+[include [fldr]/inc/form137/form137ss.txt]
+</td>
+[showif [index]\[numItemsPerTR]]</tr>
+[text]TRstatus=closed[/text]
+	[hideif [index]=[totalItems]]<tr>
+	[text]TRstatus=open[/text]
+	[text]TDsThisTR=0[/text]
+	[/hideif]
+[/showif]
+[/FoundItems]
+
+[if ("[TRstatus]"="open")]
+[then]
+[!]---here we fill in any empty TD slots with blanks, and close the TR---[/!]
+[text]numBlanksTDsNeeded=[math][numItemsPerTR]-[TDsThisTR][/math][/text]
+[loop start=1&end=[numBlanksTDsNeeded]&advance=1]
+<td> &nbsp; </td>
+[/loop]
+</tr>
+[/then]
+[/if]
+
+[/Search]
+</table>
+
+<!--- dynamic table ends --->
+<div style="padding: 2px;"></div>
+
+
+<table width=728 border=0 cellpadding=0 cellspacing=0 style="border: 1px solid #000;"><tr>
+<td style="padding: 2px; text-align: center; font-weight: bold; font-size: 10px;">
+-------------- Nothing Follows -------------- 
+</td></tr></table>
+
+
+
+<div style="padding: 2px;"></div>
+
+<table border=0 cellpadding=0 cellspacing=0 width=728 style="border: 1px solid #000;"><tr>
+<td valign=top style="padding: 12px; text-align: justify; text-justify: inter-word;" colspan=3>
+It is hereby certified that the above entries without alterations, are the true academic records of 
+[search db=[fldr]/client/[theclient]/school_profile.db&eqIdnodata=[idno]]
+[founditems]
+[text]student=[firstname] [mdlname] [lastname][/text]
+<b><u>&nbsp;[student] </u></b>. 
+[text]LRN=[lrn][/text]
+[Showif "[sex]"="m"]He[/Showif]
+[Showif "[sex]"="f"]She[/Showif]
+is eligible for admission to <u> [search db=[fldr]/client/[theclient]/school_levels.db&eqSeqData=[promotion]][founditems]
+<b>
+[showif "[curri]"="bec"][bec][/Showif]
+[showif "[curri]"="k12"][k12][/Showif]
+</b>[/founditems][/search] </u>.
+[/founditems][/search]
+
+
+</td></tr>
+
+[include [fldr]/inc/form137/box_seal.txt]
+
+</table>
+<div style="padding:10px;" class="noprint">Paper Size: Long Bond  / 8.5 x 11</div>
+[/showif]
+
+
+
+
+
+[!]============
+
+<p>
+<a href="javascript:window.print()"><button>Print</button></a>
+
+[temp]<br>
+[showif [temp]=4]Template 1 = 4 boxes pre-elem[/Showif]
+[showif [temp]=6]Template 2 = 6 boxes Elem[/Showif]
+[showif [temp]=9]Template 3 = 9 boxes HS[/Showif]
+
+[!]
+	[showif [temp]=4][include [fldr]/inc/form137/box4.txt][/Showif]
+	[showif [temp]=6]
+	<div style="padding: 6px;"></div>
+	[include [fldr]/inc/form137/box6.txt][/Showif]
+	[showif [temp]=9]include [fldr]/inc/form137/box9.txt[/Showif]
+[/!]
+
+
+<hr>
+Start at : [from]<br>
+No. of Boxes : [temp]
+[showif [temp]=4]Long = 8.5 x 13[/showif]
+[showif [temp]=6]Short = 8.5 x 11[/showif]
+[showif [temp]=9]Long = 8.5 x 13[/showif]
+<br>
+
+Next Grade : [promotion]<br>
+
+<p>
+===============[/!]

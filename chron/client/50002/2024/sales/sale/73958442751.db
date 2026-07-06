@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958442751	11/29/2024	11:52:31	G3			walk-in												
+2	73958442751	11/29/2024	11:52:45							Thick Bestek	10050	1	190						
+3	73958442751	11/29/2024	11:52:55							Thick Fries	10069	1	120						
+4	73958442751	11/29/2024	11:53:03							Iced Tea Glass	10012	1	60						

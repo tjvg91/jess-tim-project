@@ -1,0 +1,55 @@
+Name	Message
+TemplateNotFound	Error: template '[param1]' not found
+UnknownCommand	Error: WebCatalog does not understand the '[param1]' command
+CachesFlushed	<html><body><h3>WebCatalog Template Caches Flushed</h3></body></html>
+PendingShoppingCart	Error: this shopping cart has already been submitted and is pending approval
+ApprovedShoppingCart	Error: this shopping cart has already been submitted and been approved
+BadShoppingCart	Error: this shopping cart has already been submitted and payment was not authorized
+NoOrdersFolder	Error: you cannot '[param1]' until you specify an Orders folder in the preferences
+QuitFeedback	<html><body><h3>Databases have been updated</h3></body></html>
+RequiredValue	Error: the '[param1]' command requires that you specify a [param2]
+TemplateSecurity	Error: template security preferences do not allow remote access to '[param1]'
+TemplateHierarchy	Error: template security preferences do not allow access to files outside WebCatalog's folder hierarchy '[param1]'
+RequiredParam	Error: the '[param1]' context requires that you specify a [param2]
+WrongValue	Error: the '[param1]' command could not find a value '[param2]'
+BadCreditCard	Error: you must enter a valid credit card number
+DBNotOpened	Error: the database '[param1]' could not be found or opened
+UnexpectedClosure	Error: Error: expected [raw][/[/raw][param1]], but found [raw][/[/raw][param2]] instead
+UnknownContext	Error: Unknown variable or context '[param1]'
+PathNotFound	Error: Path not found. Ignoring [raw][[/raw][param1][raw]][/raw] context
+OrderFileNotFound	Error: Can't open order file.  Ignoring [raw][[/raw][param1][raw]][/raw] context
+SearchNotFound	Error: No Search Context Found. Ignoring [raw][[/raw][param1][raw]][/raw] context
+BadPriveleges	Error: You are not authorized to perform '[param1]'
+BadPricePassword	Error: You are not allowed to change the price
+RequiredField	You must fill in the '[param1]' field on the form<br>
+OrderNotMoved	Error: could not save order in Orders folder.  Folder may not exist -- try making an Orders folder in the same folder as this template
+OrderNotCreated	Error: could not create shopping cart file in ShoppingCarts folder.  Folder may not exist
+UnacceptedCard	Error: we do not accept that type of credit card
+EMailNotCreated	Error: could not create email file in EMailFolder.  Folder may not exist
+LowRAM	Error: WebCatalog does not have enough memory to complete this command
+BadPassword	<html><body><h1>Not Authorized!</h1></body></html>
+CommandNotAllowed	Error: You are not allowed to send the "[param1]" command to WebCatalog
+FlushDatabasesFeedback	<html><body><h3>WebCatalog Databases Flushed</h3></body></html>
+BadSuffix	Error: template security preferences do not allow remote access to files with that extension
+SkuNotFound	Error: couldn't find SKU '[param1]' in product database
+UnknownException	Error: unknown exception.
+Deadlock	Error: unable to get exclusive access to database [param1] from template [param2]
+HTMLLimitExceeded	Error: the text on this page exceeded 1 megabyte in length
+DOSNotExecuted	Error: could not execute DOS command
+UNIXEmailError	Error: unix sendmail failed to deliver this email
+lstatError	Error: couldn't read file [raw][[/raw][param1][raw]][/raw]
+ShellExecute	Error: couldn't execute command [raw][[/raw][param1][raw]][/raw] 
+TCPConnect	Error: couldn't connect to host [raw][[/raw][param1][raw]][/raw] 
+PermissionError	Error: Permision deny. Ignoring [raw][[/raw][param1][raw]][/raw] context
+DBReadOnly	Error: Permision deny. Unable to [param1] '[param2]' .Ignoring [raw][[/raw][param3][raw]][/raw] [param4]<br>
+MissingOrZeroLenFile	Error: Missing or zero length file [param1]
+InvalidGIF	Error: Invalid GIF file [param1]
+InvalidJPEG	Error: Invalid JPEG file [param1]
+InvalidImgExt	Error: Invalid image extension [param1]
+MissingClosure	Error: Missing closing tag '[param1]'
+UnableToModifyFile	Error: Unable to access file. Unable to [param1] '[param2]' .Ignoring [raw][[/raw][param3][raw]][/raw] [param4]<br>
+SQLCONNECT	[param1] [param2]
+SQLEXECUTE	[param1]
+SQLRESULT	[param1]
+SQLINFO	[param1]
+FileNotFound	

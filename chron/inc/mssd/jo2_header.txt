@@ -1,0 +1,69 @@
+<table border=0 cellspacing=0 cellpadding=0 width=[inner_width] style="border:2px solid #000;">
+<tr>
+  <td rowspan=2 style="padding: 4px; width:201px;">
+<img src=[fldr]/client/[theclient]/files/logo.png width=210 height=98 border=0>
+  </td>
+  <td colspan=2>
+  
+  <div style="font-size:17px;  word-spacing: 3px; font-weight:bold; letter-spacing: 1.3px;"><u>WATER METER MAINTENANCE SUPPORT SERVICES</u></div>
+  <div style="font-size:14px; padding-top:2px;">D' Family Park, Nasipit, Talamban, Cebu CIty, Cebu 6000 &nbsp; <img src=[fldr]/client/[theclient]/files/phone.png width=15 height=12> 254-8434 local 816</div>
+  
+  <div style="font-size:20px;">PROFORMA METER MAINTENANCE JOB ORDER</div>
+  </td>
+ </tr>
+ <tr><td>
+	<table cellpadding=0 cellspacing=0 border=0 width=100%>
+	<tr><td valign=top>
+	[hideif "[pre_testing]"="yes"]
+	<span style="border:1px solid #000;padding:0px 6px;border-radius:15px; font-size:10px;">UNOFFICIAL</span>
+	[/hideif]
+	</td><td align=right>
+	<img src=[fldr]/client/[theclient]/files/logo_new.png width=38> [!]
+	[/!]<img src=[fldr]/client/[theclient]/files/logo_orig_small.png width=38> <img src=[fldr]/client/[theclient]/files/logo_hand_small.png width=38>
+	</td></tr></table>
+  </td><td valign=bottom align=right style="padding-right:10px;padding-bottom:7px;width:235px;position:relative;">
+	[showif [countchars][search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[this_sku]][founditems][ins_date][/founditems][/search][/countchars]=0]
+			 [search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]][founditems]
+			 [hideif [countchars][jo_date][/countchars]=0]
+				  [showif [math]{[jo_date]}+60[/math]<[math]{[date]}[/math]]
+				  <div style="position:absolute;top:2px;right:-15px;background:#fff;transform:rotate(40deg);font-size:32px;[!]
+				  [/!]border-top:1px solid #000;border-bottom:1px solid #000;opacity:0.7;width:230px;">&nbsp;</div>
+				  <div style="position:absolute;top:0px;right:10px;transform:rotate(40deg);font-size:32px;">EXPIRED JO</div>
+				  
+				  
+				  [/showif]
+			 [/hideif]
+			 [/founditems][/search] 
+	[/showif]
+[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[this_sku]][founditems]
+	[if [countchars][jo_no][/countchars]=0][then]
+	
+	<div style="text-align:center;padding-bottom:10px;">No Job Order / New Account</div>
+	[/then][else]
+	
+	<table border=0 cellpadding=1 cellspacing=0 style="border:1px solid #000;border-radius:2px;padding-left:2px;padding-right:2px;"[!]
+	[/!][hideif "[job]"="new"][showif [countchars][jo_no][/countchars]>8][showif "[job]"!"corr"] id="error"[/showif][/showif][/hideif]>
+	<tr><td valign=center>
+	<div style="border:1px solid #000;padding:2px;text-align:center;">
+	[showif "[job]"="corr"]CM[/showif][showif "[job]"="prev"]PM[/showif][showif "[job]"="new"]<span style="font-size:8px;">NEW</span>[/showif]</div>
+	</td><td>&nbsp; JO No. &nbsp;
+	</td><td style="font-family:courier;font-size:24px;font-weight:bold;">
+	<a href="[thispage]?sku=[sku]" style="text-decoration:none;color:#000;" title="Refresh">[!]
+	[/!][if [countchars][jo_no][/countchars]<10][then][!]
+	[/!][format .10d][jo_no][/format][!]
+	[/!][/then][else][!]
+	[/!][jo_no][!]
+	[/!][/else][/if][!]
+	[/!]</a>
+	
+	
+	
+	
+	</td></tr></table>
+	
+	[/else][/if]
+[/founditems][/search]
+
+ </td>
+ </tr>
+</table>

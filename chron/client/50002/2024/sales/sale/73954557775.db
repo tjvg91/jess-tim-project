@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954557775	10/21/2024	16:02:55	T6			walk-in												
+2	73954557775	10/21/2024	16:03:16							Iced Mocha	10001	2	100						
+3	73954557775	10/21/2024	16:03:23							Thick Fries	10069	1	120						
+4	73954557775	10/21/2024	16:03:32							Yakult - Lemon Shake	10020	1	120						

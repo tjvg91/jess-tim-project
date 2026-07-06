@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954342606	10/19/2024	11:50:06	T2			walk-in												
+2	73954342606	10/19/2024	11:50:30							All-day Breakfast Bangus, medium cut	10066	1	210						
+3	73954342606	10/19/2024	11:51:51							Bintana Roast Beef, with rice or mash	10058	1	200						
+4	73954342606	10/19/2024	11:52:01							Egg	10043	1	25						
+5	73954342606	10/19/2024	11:52:10							Hot Chocolate	10026	1	120						
+6	73954342606	10/19/2024	11:52:21							Sagada Beans via V60	10007	1	120						

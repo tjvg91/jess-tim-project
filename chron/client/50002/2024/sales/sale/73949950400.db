@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949950400	09/05/2024	14:00:00	T5 140			walk-in												
+2	73949950400	09/05/2024	14:00:21							The Negra	10051	1	200						
+3	73949950400	09/05/2024	14:00:33							Spaghetti Filipina	10047	1	140						
+4	73949950400	09/05/2024	14:00:40							Vietnamese	10005	1	150						
+5	73949950400	09/05/2024	14:00:51							Bread	10036	1	20						

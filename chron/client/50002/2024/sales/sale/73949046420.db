@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949046420	08/27/2024	12:53:40	T1  64			walk-in												
+2	73949046420	08/27/2024	12:54:08							Spicy Beef Caldereta	10062	1	230						
+3	73949046420	08/27/2024	12:54:17							Chicken Curry	10055	1	190						
+4	73949046420	08/27/2024	12:54:26							Pork Sinigang	10054	1	290						
+5	73949046420	08/27/2024	12:54:34							Plain Rice	10041	1	25						
+6	73949046420	08/27/2024	12:54:44							Vietnamese	10005	2	150						
+7	73949046420	08/27/2024	12:54:54							Bulletproof - Senorita	10010	1	140						

@@ -1,0 +1,8 @@
+[table name=school_profile&fields=idno,query]
+[search db=[fldr]/client/[theclient]/school_profile.db&nelrndata=[blank]&refsort=1][founditems][idno]	[lrn]
+[/founditems][/search][!]
+[/!][search db=[fldr]/client/[theclient]/school_profile.db&nerefdata=[blank]&refsort=1][founditems][idno]	[firstname] [mdlname] [lastname] [extn]
+[/founditems][/search][!]
+[/!][search db=[fldr]/client/[theclient]/school_profile.db&nerefdata=[blank]&refsort=1][founditems][idno]	[idno]
+[/founditems][/search]
+[/table]

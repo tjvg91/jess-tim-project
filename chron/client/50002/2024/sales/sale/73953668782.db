@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73953668782	10/12/2024	19:06:22	T5 199			walk-in												
+2	73953668782	10/12/2024	19:06:42							The Basic Porkchop	10049	1	190						
+3	73953668782	10/12/2024	19:06:55							Spicy Beef Caldereta	10062	1	230						
+4	73953668782	10/12/2024	19:07:08							Cold Brew - Puti	10003	1	120						
+5	73953668782	10/12/2024	19:07:18							Iced Chocolate	10027	1	120						
+6	73953668782	10/12/2024	19:08:07							Cheese Sticks	10068	1	80						

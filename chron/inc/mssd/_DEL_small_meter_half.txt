@@ -1,0 +1,208 @@
+	[!]============content starts=================[/!]
+	
+	<center>
+
+	<div class="printthis" style="height: 30px;"></div>
+	
+	<h1>Arad &trade; Water Meter Size - &frac12;" Serial No. Tracker</h1>
+		
+		<table style="border-radius: 25px; padding: 6px 12px;" class="top right bottom left">
+		<form method="post" action="[thispage]?[security]&get_sn=yes">
+		<tr><td>
+		[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&nehalf_sndata=[blank]&req_idsumm=t]
+		<select name="req_id" style="padding: 4px;"><option></option>
+		[founditems]	
+		<option value="[req_id]">[search db=[fldr]/client/[theclient]/db/employees.db&eqemp_iddata=[req_id]][founditems]
+		[first_name] [surname] [/founditems][/search]</option>
+		[/founditems]
+		</select>[/search]
+		</td><td>
+		[!]===<input type="text" name="req_id" value="" placeholder="Employee ID">===[/!]
+		<input style="padding: 4px;" type="text" name="draw_date" value="" id="datepicker" placeholder="Date" autocomplete="off"></td><td>
+		<input style="padding: 4px;" type="text" name="half_sn" value="" id="datepicker" placeholder="Serial No." autocomplete="off"></td><td>
+		<button style="padding: 3px;" >Go</button></td></tr>
+		</form>
+		</table>
+
+	</center>
+
+
+
+		
+	[showif "[get_sn]"="yes"]
+	[text]query_mode=[if [countchars][req_id][/countchars]=0][then]no[/then][else]yes[/else][/if]-[!]
+	[/!][if [countchars][draw_date][/countchars]=0][then]no[/then][else]yes[/else][/if]-[!]
+	[/!][if [countchars][half_sn][/countchars]=0][then]no[/then][else]yes[/else][/if][/text]
+	[/showif]
+
+
+	
+		[!]=======================arad=====================[/!]
+		
+		[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db[!]
+		[/!][hideif [countchars][req_id][/countchars]=0]&eqreq_iddatarq=[req_id][/hideif][!]
+		[/!][hideif [countchars][draw_date][/countchars]=0]&eqdraw_datedatarq=[draw_date][/hideif][!]
+		[/!][hideif [countchars][half_sn][/countchars]=0]&eqq_sndatarq=[grep search=-&replace=][half_sn][/grep][/hideif][!]
+		[/!]&dedraw_datesort=1&draw_datetype=date&req_idsort=2&req_idtype=number&seqsort=3&seqtype=number[showif "[query_mode]"="yes-no-no"]&max=20[/showif]]
+
+		
+		[if "[query_mode]"="no-no-yes"][then]
+			<center style="padding-top: 50px;">
+			[showif [numfound]=0]Your search for SN [half_sn] cannot be found in the records.[/showif]
+			
+			<div>
+			[founditems]
+			<table cellpadding=14 cellspacing=0 border=1 style="border-collapse: collapse; width: 100%;">
+			<tr><td>Date Requested</td><td>:</td><td>[draw_date]</td></tr>
+			<tr><td>Requested by</td><td>:</td><td>[req_id] - 
+			[search db=[fldr]/client/[theclient]/db/employees.db&eqemp_iddata=[req_id]][founditems]
+			[first_name] [surname][/founditems][/search]
+			</td></tr>
+			<tr><td>Serial Number</td><td>:</td><td>[half_sn]</td></tr>
+			
+
+			<tr><td>Concode</td><td>:</td><td>
+			
+			[if [countchars][concode][/countchars]=0][then]
+			<form method="post" action="[thispage]?[security]&save_concode=yes&the_seq=[seq]&half_sn=[half_sn]">
+			<input type="text" name="the_concode" value="">
+			<button style="display:none;">ok</button>
+			</form>
+			[/then][else]
+			
+			[hideif "[edit_concode]"="yes"]
+			<a href="[thispage]?[security]&get_sn=yes&half_sn=[half_sn]&draw_date=&req_id=&edit_concode=yes" class="printable">[concode]</a>
+			[/hideif]
+			
+			
+			[showif "[edit_concode]"="yes"]
+			<form method="post" action="[thispage]?[security]&save_concode=yes&the_seq=[seq]&half_sn=[half_sn]">
+			<input type="text" name="the_concode" value="[concode]">
+			<button style="display:none;">ok</button>
+			</form>
+			[/showif]
+			
+			[/else][/if]
+			
+			</td></tr>
+
+			</table>
+			<div style="height: 10px;"></div>
+			
+			<a href="[thispage]?[security]&req_id=[req_id]&draw_date=[draw_date]&the_sn=[half_sn]&half_sn=&get_sn=yes"><button>Get Full List</button></a>
+			
+			<div style="height: 25px;"></div>
+			[/founditems]
+			
+			</div>
+			
+			[!]===<a href="[thispage]?[security]"><button>Close</button></a>===[/!]
+			</center>
+		[/then][else]
+			[if "[get_sn]"="yes"][then]
+				<div style="height: 15px;"></div>
+				<center>
+				
+				
+
+					
+				<table cellpadding=7 cellspacing=0 border=1 style="border-collapse: collapse;">
+				<tr><th>&nbsp;</th><th>Date</th><th>ID No</th><th>Serial Number</th></tr>
+				[founditems]
+				<tr><td>[index]</td><td>[draw_date]</td><td>[req_id]
+					[search db=[fldr]/client/[theclient]/db/employees.db&eqemp_iddata=[req_id]][founditems]
+					[first_name] [surname]
+					[/founditems][/search]
+				</td><td>[half_sn][showif [q_sn]=[grep search=-&replace=][the_sn][/grep]]&nbsp; <i class="fa">&#xf00c;</i>[/showif]
+				</td></tr>
+				[/founditems]
+				</table>
+				
+				</center>
+				<div style="height: 50px;" class="noprint"></div>
+			[/then][else]
+
+
+				<center>
+				
+				<div style="height: 20px;"></div>
+				<div class="printthis" style="padding-bottom: 20px; font-size: 18px;">
+				[format days_to_date %B %d, %Y][math]{[date]}[/math][/format]</div>
+
+				[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&nehalf_sndata=[blank]&req_idsumm=t]
+				
+				<table style="border-collapse: collapse;" border=1 cellpadding=14 cellspacing=0>
+				<tr><td colspan=[numfound] align=center style="font-size: 16px;">Corrective Maintenance Team</td></tr>
+
+				<tr>
+				[founditems]
+					<td align=center width=[math]100/[numfound][/math]%>
+					<img src=[!]
+					[/!][if [countchars][listfiles path=[fldr]/client/[theclient]/files/emp/&name=[req_id]&exact=f][filename][/listfiles][/countchars]=0][then][!]
+					[/!][fldr]/img/male.png[/then][else][!]
+					[/!][fldr]/client/[theclient]/files/emp/[listfiles path=[fldr]/client/[theclient]/files/emp/&name=[req_id]&exact=f][filename][/listfiles][/else][/if] [!]
+					[/!]width=70 style="border-radius: 50%;">
+					<div style="padding:7px;">
+					<span style="padding: 2px 6px;" class="top right bottom left">ID-[req_id]</span>
+					</div>
+						[search db=[fldr]/client/[theclient]/db/employees.db&eqemp_iddata=[req_id]][founditems]
+						[first_name]<br>[surname] [/founditems][/search]
+						<div style="font-size: 32px;">
+						[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&eqreq_iddata=[req_id]][format thousands .0f][numfound][/format]
+						[/search]
+						</div>
+					</td>
+				[/founditems]
+				</tr>
+
+				</table>
+				[/search]
+				<div style="padding:7px;"></div>
+				<span class="top right bottom left" style="padding: 1px 6px;">[!]
+				[/!][search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&nehalf_sndata=[blank]][!]
+				[/!][format thousands .0f][numfound][/format][/search]</span>
+				</center>
+
+
+				
+			[/else][/if]
+		[/else][/if]
+		[/search]
+		[!]=======================arad=====================[/!]
+
+[showif "[save_concode]"="yes"]
+[replace db=[fldr]/client/[theclient]/[theyear]/half_sn.db&eqseqdata=[the_seq]]concode=[the_concode][/replace]
+[redirect url=[url][thispage]?[security]&get_sn=yes&half_sn=[half_sn]&draw_date=&req_id=[/url]]
+[/showif]
+
+
+
+[!]===
+always remove last blank line carriage
+<form method="post" action="[thispage]?[security]&parse_recon=yes">
+<textarea name="parse_this" style="width: 600px; height: 300px;"></textarea>
+<button>Parse</button>
+</form>
+
+[showif "[parse_recon]"="yes"]
+<pre>[parse_this]</pre>
+[table name=parsed_recon&fields=draw_date,half_sn,q_sn,req_id]
+[parse_this]
+[/table]
+
+[search table=parsed_recon&nedraw_datedata=0]
+append [numfound] records<br>
+
+[appendfile [fldr]/client/[theclient]/[theyear]/half_sn.db][founditems][math][search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&nehalf_sndata=[blank]][hideif [numfound]=0][max field=seq]+[/hideif][/search][index][/math]	[draw_date]	[half_sn]	[q_sn]	[req_id]			
+[/founditems][/appendfile]
+[!]==
+[redirect url=[url][thispage]?[security][/url]]
+==[/!]
+[/search]
+[/showif]
+====[/!]
+
+	
+	
+	
+	[!]============content ends===================[/!]

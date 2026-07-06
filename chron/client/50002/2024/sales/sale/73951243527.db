@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951243527	09/18/2024	12:05:27	Grabfood			walk-in												
+2	73951243527	09/18/2024	12:05:58							Bintana Roast Beef, with mash 	10059	1	210						
+3	73951243527	09/18/2024	12:06:09							Cold Brew - Puti	10003	1	120						
+4	73951243527	09/18/2024	16:20:16							Pork Sinigang	10054	1	290						
+5	73951243527														155				

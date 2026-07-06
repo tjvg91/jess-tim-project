@@ -1,0 +1,12 @@
+<h2>Quick start for non-accountants</h2>
+<li> Open <a href="voucher.tpl?[security]&theyear=[theyear]">voucher</a> 
+[showif "[thispage]"="voucher.tpl"]done[/showif]
+</li>
+<li> <a href="[thispage]?[security]&theyear=[theyear]&doc=dv&doc_action=add_voucher">Add a DV</a>
+[showif "[doc]_[doc_action]"="dv_add_voucher"]done[/showif]
+</li>
+
+<li> <a href="[thispage]?[security]&theyear=[theyear]&doc=rv&doc_action=add_voucher">Add a RV</a>
+[showif "[doc]_[doc_action]"="rv_add_voucher"]done[/showif]
+</li>
+</ul>

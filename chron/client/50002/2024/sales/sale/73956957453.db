@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956957453	11/14/2024	15:57:33	T7			walk-in												
+2	73956957453	11/14/2024	15:57:53							Canned Soda	10029	2	80						
+3									y	Korikohi 		1	190						
+4	73956957453	11/14/2024	18:23:29							Wings 	10057	1	280						

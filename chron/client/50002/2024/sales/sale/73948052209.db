@@ -1,0 +1,9 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948052209	08/17/2024	14:30:09	GF-708	grab		walk-in												
+2	73948052209	08/17/2024	14:30:46							The Negra	10051	1	200						
+3	73948052209	08/17/2024	14:30:58							Burger Steak	10048	1	180						
+4	73948052209	08/17/2024	14:31:09							Chicken Curry	10055	1	190						
+5	73948052209	08/17/2024	14:31:19							Pork Sinigang	10054	1	290						
+6	73948052209	08/17/2024	14:31:32							Cheese Sticks	10068	1	80						
+7	73948052209	08/17/2024	14:31:43							Vietnamese	10005	1	150						
+8	73948052209	08/17/2024	14:32:07							Saba	10039	1	20						

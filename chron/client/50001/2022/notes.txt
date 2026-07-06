@@ -1,0 +1,1062 @@
+<style>
+.notes {font-weight: bold;}
+.content {padding-right:25px;}
+
+#myImg {
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#myImg:hover {opacity: 0.7;}
+
+/* The Modal (background) */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  padding-top: 80px; /* Location of the box */
+  left: 0;
+  top: 30px;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0,0,0); /* Fallback color */
+  background-color: rgba(0,0,0,0.9); /* Black w/ opacity */
+}
+
+/* Modal Content (image) */
+.modal-content {
+  margin: auto;
+  display: block;
+  width: 80%;
+  max-width: 1700px;
+}
+
+/* Caption of Modal Image */
+#caption {
+  margin: auto;
+  display: block;
+  width: 80%;
+  max-width: 700px;
+  text-align: center;
+  color: #ccc;
+  padding: 10px 0;
+  height: 150px;
+}
+
+/* Add Animation */
+.modal-content, #caption {  
+  -webkit-animation-name: zoom;
+  -webkit-animation-duration: 0.6s;
+  animation-name: zoom;
+  animation-duration: 0.6s;
+}
+
+@-webkit-keyframes zoom {
+  from {-webkit-transform:scale(0)} 
+  to {-webkit-transform:scale(1)}
+}
+
+@keyframes zoom {
+  from {transform:scale(0)} 
+  to {transform:scale(1)}
+}
+
+/* The Close Button */
+.close {
+  position: absolute;
+  top: 15px;
+  right: 35px;
+  color: #f1f1f1;
+  font-size: 40px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.close:hover,
+.close:focus {
+  color: #bbb;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* 100% Image Width on Smaller Screens */
+@media only screen and (max-width: 700px){
+  .modal-content {
+    width: 100%;
+  }
+}
+
+</style>
+
+
+
+
+[text]pagebreak=
+<p style="page-break-before: always"></p>
+<div style="font-size:14px;padding-top:25px;border-bottom:1px solid #000;" class="printthis"><b>Continuation...</b></div>
+<div style="padding-bottom:25px;" class="printthis"></div>
+[/text]
+
+
+
+<div align=left style="font-weight: normal;text-align:justify;">
+<h2>Notes & Disclosures:</h2>
+<hr>
+
+
+<ol type=01 class="content">
+
+<li class="notes">Corporate Information</li>
+<p>
+The Redeemer's Covenant Baptist Church of Cebu, Inc. was incorporated on January 22, 2019 in Cebu City, Philippines, 
+as a religious non-stock corporation, duly registered under the Securities & Exchange Commission with Certificate No. CN201961116.
+<p>
+Furthermore, the church organization is an independent, non-denominational local church, and has no affiliated entities: religious or otherwise.
+<p>
+It's principal place of business is at &nbsp;<span class="fa">&#xf041;</span>&nbsp; No. 53 Pablo U. Abella Street, Labangon, Cebu City, Cebu, Philippines, 6000.
+
+	[!]---
+	The Financial Statements for the period ended December 31, 2020 and 2019 were not yet audited, much less submitted to the 
+	Bureau of Internal Revenue (BIR).
+	---authorized for issue by the Board of Trustees on ______________.
+	
+	Net Assets Classification:
+	
+	aDMINISTRATION & running costs xxx
+	Less non-cash depre (xx)
+	ADD: capex
+	total cash required xxxx
+	funded by this yrs collection xxxx
+	surplus/deficit
+	
+	---[/!]
+
+<p>
+
+<li class="notes">Members of the 2022 Board of Trustees, are as follows:</li>
+
+<p>
+<table border=0 cellpadding=7 cellspacing=0 style="padding-left:25px;" width=500>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>1.</td><td>Jose Francis Martinez</td><td>President, Chairman/CEO</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>2.</td><td>Paul G. Cuevas</td><td>Treasurer, Chief Finance Officer (CFO)</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>3.</td><td>David Y. Martinez</td><td>Corporate Secretary</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>4.</td><td>Jess Villamor</td><td>Member</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>5.</td><td>Daniel M. Diores</td><td>Member</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>6.</td><td>Racky Ulie</td><td>Member</td></tr>
+</table>
+
+	[!]==<p>Under the recent Revised Corporation Code of the  Philippines RA # 11232, a One Person Corporation (OPC) can now be formed - unlike the old code 
+	that requires at least five (5) incorporators.  In some practices, the number of members for the board are to be not an even number, for the purpose 
+	of breaking a deadlock caused by tie vote. However a drawing of lot can also resolved the issue.<p>
+	Church Constitution (unBy-Laws)==[/!]
+<p>
+Without prejudice to the existing Corporate By-laws, the church adopts its own Constitution to govern its internal affairs.
+<p>
+In the matter that deals with the issue for the Board of Trustees, the following in part are being set fort in Paragraph F, 
+Sections 2 & 3 of the said Constitution:
+<p>
+
+<table border=0 cellpadding=7 cellspacing=0 style="padding-left:25px;" width=500>
+<tr><td valign=top>That,</td><td>
+<i>"The corporation shall have a board of trustees consisting of five members, each of whom shall be elected by the members 
+of the corporation (the church) at each annual congregational meeting"</i>, and;</td></tr>
+
+<tr><td valign=top>That,</td><td>"<i>...Any action taken or decision made by the Board of Trustees, however, shall not be considered 
+valid and binding to the corporation without the written consent of the elder/s...</i>"</td></tr>
+</table>
+
+
+
+<p>
+<li class="notes"> US Dollar Account, Cash Flow</li>
+<script src="https://coinmill.com/frame.js"></script>
+<script>
+var currency_round=true;
+var currency_decimalSeparator='.';
+var currency_thousandsSeparator=',';
+var currency_thousandsSeparatorMin=3;
+</script>
+<p>
+The US Dollar currency is recorded in pesos based on the rate of Forty (40.00) Pesos per US Dollar:
+<p>
+Todate, Metrobank continues to freeze their payment on the Corporate Dollar Savings Deposit.
+<p>
+
+[table name=class_info&fields=auth_id]
+10000
+10004
+10005
+10006
+10010
+[/table]
+
+[text]hidden=******[/text]
+
+[!]===
+[if [search table=class_info&eqauth_iddata=[uid]][numfound][/search]=1][then]
+Nemar Hamile,  11/30/2020
+[/then][else][hidden][/else][/if]
+===[/!]
+
+
+
+
+<li class="notes">Loans / Accounts Receivable</li>
+<p>
+This represents interest-free loans extended to church members or non-member entities.
+<p>
+<table border=0 cellpadding=7 cellspacing=0 style="padding-left:25px;" width=500>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top">
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100011" class="printable">Church Member</a>
+([if [search table=class_info&eqauth_iddata=[uid]][numfound][/search]=1][then]
+Nemar Hamile,  11/30/2020[/then][else][hidden][/else][/if])
+
+</td><td class="top" align=right>7,000.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100012" class="printable">Siargao church balance</a> (A)</td><td align=right>25,500.00</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100180" class="printable">Mabua Covenant Baptist Church</a> (B)</td><td align=right>150,000.00</td></tr>
+
+
+<tr><td class="thick top">TOTAL</td><td align=right class="thick top">182,500.00</td></tr>
+</table>
+<p>
+
+
+
+<table border=0 cellpadding=2 cellspacing=0 style="padding-left:25px;" width=500><tr><td valign=top align=center>(A)</td><td valign=top>
+	<table border=0 cellpadding=10 cellspacing=0 style="background-color:#[if "[t]"="d"][then]303030[/then][else]eee[/else][/if];border-radius:10px;" width=500>
+	<tr><td valign=top align=center>
+	<img src="[fldr]/id_photo/10004.jpg" width=32 style="border-radius:50%;border:2px solid #fff;background-color:#fff;"><br>
+	<small>Ptr. Paul</small>
+	</td><td valign=top>
+	In my talk to Pastor Alfred earlier today [Dec. 30, 2021], he mentioned about the remaining balance of the loan amounting to 
+	<strike>P25,000</strike> P25,500 which they hoped to pay off this year. At this time, they only have P10,400 on hand which can be sent to us  when it is already convenient for them.
+	</td></tr></table>
+</td></tr></table>
+<p>
+
+<table border=0 cellpadding=2 cellspacing=0 style="padding-left:25px;"><tr><td valign=top align=center>(B)</td><td valign=top>
+The <b>Mabua Covenant Baptist Church</b> Loan of 150k was granted on 5 October 2022 and  will mature sometime in October 2037.  
+This was based on their planned payment of 10,200 pesos per year. Such loan is for their church building construction.
+</td></tr></table>
+
+
+<p>
+
+<li class="notes">Prepayments</li>
+<p>
+This account consist of:
+<p>
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" width=500 class="content">
+<tr><td class="top thick"><a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100115" class="printable">Zoom &trade; Virtual Meeting Subscription</a> 
+expires: Jan 29, 2023</td>
+<td align=right class="top thick">642.34</td></tr>
+</table>
+
+<p>
+
+
+
+
+
+
+<li class="notes">Typhoon Odette/Rai (<a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100175" class="printable">Advances</a> account)</li>
+<p>
+Barrels of fuel were purchased during the wake of typhoon odette which strucked Cebu last Dec. 16, 2021.
+
+<p>
+Out of four barrels, there is still <mark>One (1) barrel containing diesel fuel</mark> (approx. 210 liters) left to be dispensed.
+
+<p>
+
+<li class="notes"><a href=acctg_ledger.tpl?[security]&theyear=2022&acct_id=100146" class="printable">Status of Reimbursable Supplies Inventory, Covid Test Kits</a></li>
+<p>
+<table border=0 cellpadding=7 cellspacing=0 style="padding-left:25px;" width=500 class="content">
+<tr><td class="top bottom">Covid Test Kits<br>(excluding delivery charge)</td><td align=center class="top bottom">25</td>
+<td align=right class="top bottom">600.00</td><td align=right class="top bottom">15,000.00</td><td>&nbsp;</td></tr>
+<tr><td colspan=5>LESS: refunded withdrawals</td></tr>
+
+<tr><td style="padding-left:20px;">9/1, JFM & DYM</td><td align=center>2</td><td align=right>600.00</td><td align=right>1,200.00</td><td>&nbsp;</td></tr>
+<tr><td style="padding-left:20px;">9/2, Bintana (Grace, Joe, Dory)</td><td align=center>3</td><td align=right>600.00</td><td align=right>1,800.00</td><td>&nbsp;</td></tr>
+<tr><td style="padding-left:20px;">9/5, Bianca</td><td align=center>1</td><td align=right>600.00</td><td align=right>600.00</td><td>&nbsp;</td></tr>
+<tr><td style="padding-left:20px;">9/13, Branzuela (JM, Venice, Banjoe)</td><td align=center>3</td><td align=right>600.00</td><td align=right>1,800.00</td><td>&nbsp;</td></tr>
+<tr><td style="padding-left:20px;">9/13, Leslie</td><td align=center>2</td><td align=right>600.00</td><td align=right>1,200.00</td><td>&nbsp;</td></tr>
+<tr><td style="padding-left:20px;">9/13, Joe's aunt</td><td align=center>2</td><td align=right>600.00</td><td align=right>1,200.00</td><td>&nbsp;</td></tr>
+<tr><td style="padding-left:20px;">9/13, Sheena</td><td align=center>2</td><td align=right>600.00</td><td align=right>1,200.00</td><td>&nbsp;</td></tr>
+
+
+<tr><td style="padding-left:20px;" class="top bottom">Total refunded Withdrawals</td><td align=center class="top bottom">15</td>
+<td align=right class="top bottom">600.00</td><td class="top bottom" align=right>9,000.00</td><td>&nbsp;</td></tr>
+
+
+<tr><td class="bottom">Balance after refunds</td><td align=center class="bottom">10</td>
+<td align=right class="bottom">600.00</td><td align=right class="bottom">6,000.00</td><td>
+[math][search db=acctg/data/[theyear]/journal_entry.db&eqacct_iddatarq=210084&eqsidedatarq=dr][!]
+[/!][founditems][amount][/founditems][/search]-[!]
+[/!]([search db=acctg/data/[theyear]/journal_entry.db&eqacct_iddatarq=210084&eqsidedatarq=cr][!]
+[/!][founditems]+[amount][/founditems][/search])[/math]
+<i class="fa">&#xf00c;</i>
+</td></tr>
+
+<tr><td colspan=5>LESS: more withdrawals with unverified receipt of refund</td></tr>
+
+<tr><td style="padding-left:20px;">9/5, Ana (1 unit)</td><td align=center>1</td><td align=right>600.00</td><td align=right>600.00</td><td>&nbsp;</td></tr>
+<tr><td style="padding-left:20px;">9/12, Ptr. David (1 unit)</td><td align=center>1</td><td align=right>600.00</td><td align=right>600.00</td><td>&nbsp;</td></tr>
+<tr><td style="padding-left:20px;">9/13, Grace Javier (1 unit)</td><td align=center>1</td><td align=right>600.00</td><td align=right>600.00</td><td>&nbsp;</td></tr>
+
+<tr><td style="padding-left:20px;" class="top bottom">Total additional Withdrawals</td><td align=center class="top bottom">3</td>
+<td align=right class="top bottom">600.00</td><td class="top bottom" align=right>1,800.00</td><td>&nbsp;</td></tr>
+
+
+<tr><td>2021 Balance</td><td align=center>7</td>
+<td align=right>600.00</td><td align=right>4,200.00</td><td>&nbsp;</td></tr>
+
+<tr><td colspan=5>LESS: withdrawals with unverified receipt of refund</td></tr>
+
+<tr><td style="padding-left:20px;">01/15/2022, Ptr Nene (1 unit)</td><td align=center>1</td><td align=right>600.00</td><td align=right>600.00</td><td>&nbsp;</td></tr>
+<tr><td style="padding-left:20px;">02/04/2022, Ptr Nene (1 unit)</td><td align=center>1</td><td align=right>600.00</td><td align=right>600.00</td><td>&nbsp;</td></tr>
+<tr><td style="padding-left:20px;">02/06/2022, Ptr Nene (1 unit)</td><td align=center>1</td><td align=right>600.00</td><td align=right>600.00</td><td>&nbsp;</td></tr>
+<tr><td style="padding-left:20px;">02/06/2022, Ms. M (1 unit)</td><td align=center>1</td><td align=right>600.00</td><td align=right>600.00</td><td>&nbsp;</td></tr>
+<tr><td style="padding-left:20px;" class="top bottom">2022 Withdrawals, written-off</td><td align=center class="top bottom">4</td>
+<td align=right class="top bottom">600.00</td><td class="top bottom" align=right>2,400.00</td><td>&nbsp;</td></tr>
+
+<tr><td>Balance</td><td align=center>3</td>
+<td align=right>600.00</td><td align=right>1,800.00</td><td>&nbsp;</td></tr>
+
+<tr><td>LESS: expired items written-off, June 6, 2022</td><td align=center>3</td>
+<td align=right>600.00</td><td align=right>1,800.00</td><td>&nbsp;</td></tr>
+
+
+<tr><td class="top thick">Balance, end</td><td align=center class="top thick">0</td>
+<td align=right class="top thick">600.00</td><td align=center class="top thick">&#151;</td><td>&nbsp;</td></tr>
+
+</table>
+<br><br>
+
+Withdrawals  that were still unpaid/unrefunded on record (thus, to be written-off) might also be due to non-reporting of payment, 
+and the receipt of which (if existed) were assumed to be part of the tithes & offerings being an unknown deposit.
+
+
+<br><br>
+<div style="font-weight:normal;">
+Summary of 2022 Write-offs, as charged to the "<a href="acctg_ledger.tpl?[security]&&theyear=2022&acct_id=100116" class="printable">Covid Response expense</a>" account:<p>
+<table border=0 cellpadding=7 cellspacing=0 style="padding-left:25px;" width=400 class="content">
+<tr><td>Sep 2021 withdrawals (not booked in 2021)</td><td align=right>1,200.00</td></tr>
+<tr><td>2022 withdrawals</td><td align=right>2,400.00</td></tr>
+<tr><td>Expired</td><td align=right>1,800.00</td></tr>
+<tr><td class="top thick">Total write-offs</td><td class="top thick" align=right>5,400.00</td></tr>
+</table>
+<p>
+
+
+
+
+
+
+
+
+<li class="notes">Property and Equipment</li>
+
+<p>
+<table border=0 cellpadding=7 cellspacing=0 style="padding-left:25px;" class="content">
+<tr><td class="top bottom">&nbsp;</td><td align=right class="top bottom"><b>2022</b></td><td align=right class="top bottom"><b>2021</b></td></tr>
+<tr><td>Land Titles (3 parcels)</td><td align=right>4,710,435.89</td><td align=right>4,710,435.89</td></tr>
+<tr><td>Improvement</td><td align=right>239,573.75</td><td align=right>239,573.75</td></tr>
+<tr><td>Equipment</td><td align=right>369,540.75</td><td align=right>369,540.75</td></tr>
+<tr><td>E-books</td><td align=right>16,664.60</td><td align=right>16,664.60</td></tr>
+<tr><td class="top">Balance, beginning</td><td align=right class="top">5,336,214.99</td><td align=right class="top">5,336,214.99</td></tr>
+<tr><td style="padding-left:20px;">Additions</td><td align=center>&#151;</td><td align=center>&#151;</td></tr>
+<tr><td style="padding-left:20px;">Retired</td><td align=center>&#151;</td><td align=center>&#151;</td></tr>
+<tr><td class="top bottom">Balance, end</td><td align=right class="top bottom">5,336,214.99</td><td align=right class="top bottom">5,336,214.99</td></tr>
+<tr><td>Accumulated Depreciation Balance:</td><td colspan=2>&nbsp;</td></tr>
+<tr><td style="padding-left:20px;">Beginning Balance</td><td align=right>221,444.00</td><td align=right>126,844.39</td></tr>
+<tr><td style="padding-left:20px;">Annual Depreciation</td><td align=right>175,403.43</td><td align=right>94,599.60</td></tr>
+<tr><td class="top bottom">Ending Balance</td><td align=right class="top bottom">396,847.43</td><td align=right class="top bottom">221,444.00</td></tr>
+<tr><td class="thick">Net Book Value</td><td align=right class="thick">4,939,367.56</td><td align=right class="thick">5,114,770.99</td></tr>
+
+
+</table>
+
+<p>
+
+<li class="notes">Contributed Assets or Services</li>
+<p>
+There are no recorded value for contributed assets or  services to be reflected in this report. 
+
+
+
+
+<p>
+<li class="notes"><a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100019" class="printable">Accruals</a></li>
+<p>
+<table border=0 cellpadding=7 cellspacing=0 style="padding-left:25px;" width=350 class="content">
+
+<tr><td>Church officer's retreat</td><td align=right>6,420.48</td></tr>
+
+<tr><td>Office Expense, DigitalOcean Hosting</td><td align=right>3,954.03</td></tr>
+<tr><td>Office Expense, scanner</td><td align=right>3,850.00</td></tr>
+<tr><td>Transportation / Logistics</td><td align=right>1,008.00</td></tr>
+
+
+<tr><td class="top thick">Total</td><td align=right class="top thick">15,232.51</td></tr>
+
+</table>
+<p>
+<li class="notes">Restricted Fund Donation</li><p>
+
+Receipts sent by or thru <a href="https://www.trinitymontville.org/" target=_blank class="printable">[!]
+[/!]Trinity Baptist Church of Montville, New Jersey</a>
+
+[!]<a href="https://sermon.org" target_blank class="printable">Grace Baptist Church of Canton, Michigan</a>[/!]
+ <i class="fa">&#xf08e;</i>, &nbsp; 
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100163" class="printable"><b>PHP 239,650.00</b></a>.
+
+
+<p>
+<li class="notes">Tithes & Offerings</li>
+[!]=Last deposit from Reganots was on Jul 31, 2022. Their resignation was publicly read on=[/!]
+
+<p>
+
+[!]========================MONTHLY TITHES GRAPH=====================[/!]
+[table name=weeklytithe&fields=buwan,amount]
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]][!]
+[/!][founditems][format days_to_date %m][math]{[entry_date]}[/math][/format][/founditems][/search][!]
+[/!]	[amount]
+[/founditems][/search]
+[/table]
+
+
+
+
+[table name=monthlytithe&fields=buwan,amount][!]
+[/!][search table=weeklytithe&nebuwandata=[blank]&buwansort=1&buwantype=number&buwansumm=t][founditems]
+[math][buwan][/math]	[math][search table=weeklytithe&eqbuwandata=[buwan]][founditems]+[amount][/founditems][/search][/math]
+[/founditems][/search][!]
+[/!][/table]
+
+
+
+[table name=alltithe&fields=year,1,2,3,4,5,6,7,8,9,10,11,12]
+2022	[!]
+[/!][loop start=1&end=12][!]
+[/!][search table=monthlytithe&eqbuwandata=[index]][showif [numfound]=0]0[/showif][founditems][amount][/founditems][/search]	[/loop][!]
+[/!][search db=[fldr]/client/[theclient]/custom/tithes.db&lsyeardata=2022&deyearsort=1&yeartype=number][founditems]
+[year]	[1]	[2]	[3]	[4]	[5]	[6]	[7]	[8]	[9]	[10]	[11]	[12][/founditems][/search]
+[/table]
+
+[!]===
+[loop start=1&end=[themonth]]
+[text]kini_buwan=[index][/text]=
+[search table=alltithe&eqyeardata=[math][theyear]-1[/math]][founditems][interpret][[kini_buwan]][/interpret][/founditems][/search]<br>
+[/loop]====[/!]
+
+The Court of Appeals office located near the church building, usually gives an amount and/or in kind for their use of the church's parking space during weekdays. 
+For some years now, there has been no amount being acknowledge as received.<p>
+
+A 5-year Monthly Tithes & Offerings:<p>
+
+<table style="border-collapse:collapse;" border=1 cellpadding=6 cellspacing=0>
+<tr><th>#</th><th align=center>Month</th><th align=center>2018</th><th align=center>2019</th><th align=center>2020</th><th align=center>2021</th><th align=center>2022</th>
+</tr>
+[loop start=1&end=12]
+<tr>
+<td>[format .2d][index][/format]</td>
+<td>
+[search table=calendar&eqbuwandata=[format .2d][index][/format]]
+[founditems][m_full][/founditems][/search]
+[text]kini_buwan=[index][/text]
+</td><td align=right>
+[format thousands .2f]
+[search table=alltithe&eqyeardata=2018][founditems][interpret][[kini_buwan]][/interpret][/founditems][/search]
+[/format]
+</td><td align=right>
+[format thousands .2f]
+[search table=alltithe&eqyeardata=2019][founditems][interpret][[kini_buwan]][/interpret][/founditems][/search]
+[/format]
+</td><td align=right>
+
+[format thousands .2f]
+[search table=alltithe&eqyeardata=2020][founditems][interpret][[kini_buwan]][/interpret][/founditems][/search]
+[/format]
+
+</td><td align=right>
+
+[format thousands .2f]
+[search table=alltithe&eqyeardata=2021][founditems][interpret][[kini_buwan]][/interpret][/founditems][/search]
+[/format]
+
+</td><td align=right>
+
+[format thousands .2f]
+[search table=monthlytithe&eqbuwandata=[index]]
+[founditems][amount][/founditems][/search]
+[/format]
+</td>
+</tr>
+[/loop]
+<tr><td colspan=2>Total
+</td><td align=right>
+[format thousands .2f]
+[math][search table=alltithe&eqyeardata=2018][founditems][!]
+[/!][loop start=1&end=12&advance=1]+[interpret][[index]][/interpret][/loop][!]
+[/!][/founditems][/search][/math]
+[/format]
+
+</td><td align=right>
+[format thousands .2f]
+[math][search table=alltithe&eqyeardata=2019][founditems][!]
+[/!][loop start=1&end=12&advance=1]+[interpret][[index]][/interpret][/loop][!]
+[/!][/founditems][/search][/math]
+[/format]
+</td><td align=right>
+
+
+[format thousands .2f]
+[math][search table=alltithe&eqyeardata=2020][founditems][!]
+[/!][loop start=1&end=12&advance=1]+[interpret][[index]][/interpret][/loop][!]
+[/!][/founditems][/search][/math]
+[/format]
+</td><td align=right>
+
+[format thousands .2f]
+[math][search table=alltithe&eqyeardata=2021][founditems][!]
+[/!][loop start=1&end=12&advance=1]+[interpret][[index]][/interpret][/loop][!]
+[/!][/founditems][/search][/math]
+[/format]
+</td><td align=right>
+
+[format thousands .2f]
+[search table=monthlytithe&nebuwandata=[blank]]
+[math][founditems]+[amount][/founditems][/math]
+[/search][/format]
+</td></tr>
+</table>
+
+<br><br>
+
+
+<span style="padding:8px;background:#6d78ad;color:#fff;font-weight:bold;">Actual 2022 Tithes & Offering = 
+[format thousands .2f]
+[search table=monthlytithe&nebuwandata=[blank]]
+[math][founditems]+[amount][/founditems][/math]
+[/search][/format]
+</span> &nbsp;
+
+<span style="padding:8px;background:#c0504e;color:#fff;font-weight:bold;">Projection of 1.8 million</span>
+[!]
+c0504e red / 51cda0 green =[/!]
+
+
+<p>
+
+<script>
+window.onload = function () {
+var chart = new CanvasJS.Chart("Monthly_tithes", {
+animationEnabled: true,
+theme: "[if "[t]"="d"][then]dark1[/then][else]light1[/else][/if]", // "light1", "light2", "dark1", "dark2"
+title:{
+	text: ""
+},
+axisY: {
+	title: "Commulative Tithes"
+	},
+data: [
+
+	{        
+		type: "line",  
+		showInLegend: false, 
+		legendText: "Months",
+
+[search table=alltithe&eqyeardata=[theyear]&deyearsort=1&yeartype=number][founditems]
+dataPoints: [
+{ y: [math][1][/math], label: "Jan" },
+{ y: [math][1]+[2][/math], label: "Feb" },
+{ y: [math][1]+[2]+[3][/math], label: "Mar" },
+{ y: [math][1]+[2]+[3]+[4][/math], label: "Apr" },
+{ y: [math][1]+[2]+[3]+[4]+[5][/math], label: "May" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6][/math], label: "Jun" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7][/math], label: "Jul" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8][/math], label: "Aug" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9][/math], label: "Sep" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10][/math], label: "Oct" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11][/math], label: "Nov" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11]+[12][/math], label: "Dec" },
+]
+[/founditems][/search]
+
+	},{
+		type: "line",  
+
+
+dataPoints: [
+{ y: 171858.27, label: "Jan" },
+{ y: 320986.39, label: "Feb" },
+{ y: 477499.48, label: "Mar" },
+{ y: 546103.00, label: "Apr" },
+{ y: 708559.98, label: "May" },
+{ y: 838097.63, label: "Jun" },
+{ y: 928968.06, label: "Jul" },
+{ y: 1129420.37, label: "Aug" },
+{ y: 1270289.18, label: "Sep" },
+{ y: 1377754.23, label: "Oct" },
+{ y: 1580487.25, label: "Nov" },
+{ y: 1800000.00, label: "Dec" },
+]
+
+
+	}
+
+]});
+chart.render();
+}
+</script>
+
+
+
+<div class="noprint">
+
+	<div id="Monthly_tithes" style="height: 280px; width: 645px;" class="top right bottom left"></div>
+	<script src="[fldr]/graph/canvasjs/canvasjs.min.js"></script>
+</div>
+
+
+[!]========================MONTHLY TITHES GRAPH=====================[/!]
+
+<br>
+
+
+
+
+Tithes & offerings have dipped to about 10% in 2022 in comparison to prior years. The same figure of 1.8 million is last seen in 2016.
+
+<p>
+
+<div class="noprint" style="background:#fff;">
+    <script src="[fldr]/graph/rgraph/rgraph.common.core.js" ></script>
+    <script src="[fldr]/graph/rgraph/rgraph.bar.js" ></script>
+	<div style="padding: 15px; display: inline-block" class="top right bottom left">
+	<canvas id="cvs" width="615" height="250" >[No canvas support]</canvas>
+	</div>
+</div>
+
+    <script>
+        var bar = new RGraph.Bar({
+            id: 'cvs',
+data: [[search table=alltithe&neyeardata=[blank]&yearsort=1&yeartype=number][founditems]
+[math]([1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11]+[12])/1000[/math][hideif [index]=[numfound]],[/hideif]
+[/founditems][/search]],
+            options: {
+labels: [[search table=alltithe&neyeardata=[blank]&yearsort=1&yeartype=number][founditems]
+'[year]'[hideif [index]=[numfound]],[/hideif]
+[/founditems][/search]],
+                unitsPost: 'k',
+                shadow: false,
+                colors: ['#98A0C5'],
+                strokestyle: 'rgba(0,0,0,0)',
+                textSize: 8,
+                title: 'Yearly Tithes & Offerings',
+                numyticks: 5,
+                noxaxis: true,
+                gutterLeft: 30
+            }
+        }).draw();
+    </script>
+<p>
+<span class="top right bottom left" style="padding:4px 6px;">Yolanda, 11/03/2013</span> &nbsp;
+<span class="top right bottom left" style="padding:4px 6px;">Covid 19 Lockdown, 03/11/2020</span> &nbsp;
+<span class="top right bottom left" style="padding:4px 6px;">Odette, 12/16/2021</span>
+<p>
+
+
+Philippine Economic Inflation<p>
+<iframe src='https://tradingeconomics.com/embed/?s=philippinesir&v=202212060130v20220312&h=300&w=600&ref=/philippines/inflation-cpi' 
+height='300' width='600'  frameborder='0' scrolling='no'></iframe>
+<br />source: <a href='https://tradingeconomics.com/philippines/inflation-cpi' class="printable">tradingeconomics.com</a>
+
+
+
+<li class="notes">Book expense Fund</li><p>
+Every year an amount of 6,000.00 pesos is allocated, for each serving pastor/elder for the purchase of books. 
+Any balance afterwards will be forwarded to the year that follows.<p>
+In 2022, a total of 18,000.00 (6,000 x 3) was allocated for the existing Three (3) elders.<p>
+The current balance for this account is as follows:<p>
+
+<table border=0 cellpadding=7 cellspacing=0 style="padding-left:25px;" class="content">
+
+<tr><th align=center class="top bottom">&nbsp;</th><th align=center class="top bottom">12/31/2021<br>Balance</th>
+<th align=center class="top bottom">2022<br>Allocation</th><th align=center class="top bottom">Available<br>Balance</th>
+<th align=center class="top bottom">2022<br>Purchases</th><th align=center class="top bottom left">Ending Balance<br>12/31/2022</th></tr>
+<tr><td>Pastor Nene</td><td align=right>(5,885.00)</td><td align=right>6,000.00</td><td align=right>115.00</td><td align=right>0.00</td><td align=right class="left">115.00</td></tr>
+
+<tr><td>Pastor Paul</td><td align=right>15,344.00</td><td align=right>6,000.00</td><td align=right>21,344.00</td><td align=right>3,300.00</td><td align=right class="left">18,044.00</td></tr>
+<tr><td>Pastor David</td><td align=right>6,000.00</td><td align=right>6,000.00</td><td align=right>12,000.00</td><td align=right>2,640.51</td><td align=right class="left">9,359.49</td></tr>
+
+<tr><td class="top thick">TOTAL</td><td align=right class="top thick">14,441.95</td><td align=right class="top thick">18,000.00</td>
+<td align=right class="top thick">33,459.00</td><td align=right class="top thick">5,940.51</td><td align=right class="top thick left">27,518.49</td></tr>
+</table>
+<p>
+<li class="notes">Power / Electricity</li><p>
+
+Total electricity expenses exceeded the budget by 22%.<p>
+
+<table border=0 cellpadding=7 cellspacing=0 style="padding-left:25px;" class="content">
+<tr><th class="top bottom">&nbsp;</th><th class="top bottom">2022 Budget</th><th class="top bottom">2022 Actual</th><th class="top bottom">&nbsp;</th></tr>
+<tr><td>Church building</td><td align=right>8,752.69</td><td align=right>4,648.68</td><td align=center>-47%</td></tr>
+<tr><td>Parsonage</td><td align=right>78,240.80</td><td align=right>74,495.16</td><td align=center>-5%</td></tr>
+<tr><td>School/CLF</td><td align=right>142,749.77</td><td align=right>186,808.33</td><td align=center>42%</td></tr>
+<tr><td>&nbsp; Additional cost</td><td align=center>&#151;</td><td align=right>15,209.53</td><td align=center>&nbsp;</td></tr>
+<tr><td class="top thick">Total</td><td align=right class="top thick">229,743.26
+</td><td align=right class="top thick">281,161.70</td><td align=center class="top thick">22%</td></tr>
+</table>
+<p>
+
+
+Further observation:
+<ol type 1>
+<li> The derived power unit cost, of the school's (CLF) electricity (VECO) account have increased by up to 17.5%. 
+While other accounts (eg. in the church building) only have 14% increase in its unit cost.
+<p>
+<li> An 8% (15,209.53) portion of the school's (CLF) Veco bill was related to occasions when an air conditioner was left open.
+
+<p>
+<li> The church's (RCBCC) computed share will comprise 47% of the school's total power bill - which was the expected rate of &#177;50%,
+since the Covid lockdown experience. The same 47% may also represent to mean that the church & school, 
+shares a 50:50 in terms of activity in power consumption.
+
+</ol>
+<p>
+Overstatement:<p>
+A further review, unvieled that the total payment to CLF of 219,627.81 was overstated.
+<p>
+This was due to a faulty rate being used in its computation.
+<p>
+The actual payment for CLF in 2022 should have been only, PHP 151,649.00.<p>
+
+The resulting overpayment of 67,978.81 can later be adjusted / reflected in the 2023 electricity consumption billings.
+<p>
+
+<img id="myImg" src="[fldr]/client/[theclient]/2022/vecoclf.jpg" alt="Veco" style="width:500px;">
+
+<!-- The Modal -->
+<div id="myModal" class="modal">
+  <span class="close">&times;</span>
+  <img class="modal-content" id="img01">
+  <div id="caption"></div>
+</div>
+
+
+<script>
+// Get the modal   pax, move this down if additional
+var modal = document.getElementById("myModal");
+
+// Get the image and insert it inside the modal - use its "alt" text as a caption
+var img = document.getElementById("myImg");
+var modalImg = document.getElementById("img01");
+var captionText = document.getElementById("caption");
+img.onclick = function(){
+  modal.style.display = "block";
+  modalImg.src = this.src;
+  captionText.innerHTML = this.alt;
+}
+
+// Get the <span> element that closes the modal
+var span = document.getElementsByClassName("close")[0];
+
+// When the user clicks on <span> (x), close the modal
+span.onclick = function() { 
+  modal.style.display = "none";
+}
+</script>
+
+
+
+<p>
+
+<li class="notes">Repairs & Maintenance</li><p>
+This account consist of:
+<p>
+<table cellpadding=4 cellspacing=0 style="padding-left:25px;" width=368 class="content">
+<tr><td>Re-wiring for genset power</td><td align=right>6,963.00</td><td>&nbsp;</td></tr>
+<tr><td>Genset fuel</td><td align=right>3,595.00</td><td>&nbsp;</td></tr>
+<tr><td>Tarpaulin for tent</td><td align=right>2,500.00</td><td>&nbsp;</td></tr>
+
+<tr><td>Church bldg repairs</td><td align=right>26,814.00</td><td>&nbsp;</td></tr>
+<tr><td class="top">Sub-total (during Odette)</td><td align=right class="top">
+<a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100039" class="printable">39,872.00</a></td><td>&nbsp;</td></tr>
+
+<tr><td>
+<a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100040" class="printable">Cleaning Supplies</a>
+</td><td align=right>20,065.16</td><td>&nbsp;</td></tr>
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100042" class="printable">Janitorial</a> </td><td align=right>16,009.97</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100178" class="printable">Occupancy</a> </td><td align=right>92,720.00</td><td>*</td></tr>
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100043" class="printable">Aircon Maintenance</a> </td><td align=right>14,792.87</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100168" class="printable">Garbage Truck</a> </td><td align=right>700.00</td><td>&nbsp;</td></tr>
+<tr><td class="top thick">TOTAL</td><td align=right class="top thick">184,660.00</td><td>&nbsp;</td></tr>
+</table>
+
+
+<p>
+
+<li class="notes"><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100178" class="printable">Occupancy-related expenses</a> (see Repairs & Maintenance)</li>
+<p>
+This account consists of:<p>
+
+<table cellpadding=4 cellspacing=0 style="padding-left:25px;" width=350 class="content">
+<tr><td>Aircon unit (Mar) Daikin wall mounted</td><td align=right>48,000.00</td></tr>
+<tr><td>Wall partition dividers (Apr)</td><td align=right>14,900.00</td></tr>
+<tr><td>Wall partition dividers (Aug)</td><td align=right>29,820.00</td></tr>
+<tr><td class="top thick">TOTAL</td><td align=right class="top thick">92,720.00</td></tr>
+</table>
+
+
+<p>
+[!]==While the above items have a useful life beyond ==[/!]
+Instead of being viewed as a capital expenditure, this amount is treated as a rental cost associated with the use of a school facility for church gatherings.
+<p>
+Since the Covid-19 pandemic, the church continues to occupy a number of classrooms, of which the school allowed it for free.  
+Except  for the costs of electricity & other related expenses which are proportionately reimbursed by the church.
+<p>
+
+
+<li class="notes">Office expense</li><p>
+
+
+<li class="notes">Church Supplies</li><p>
+
+<table cellpadding=4 cellspacing=0 style="padding-left:25px;" width=350 class="content">
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100044" class="printable">Lord's Supper</a></td><td align=right>1,331.10</td></tr>
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100045" class="printable">Potable Water</a></td><td align=right>4,353.61</td></tr>
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100085" class="printable">LPG</a></td><td align=right>4,166.00</td></tr>
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100116" class="printable">Covid Response</a></td><td align=right>5,400.00</td></tr>
+<tr><td class="top thick">TOTAL</td><td align=right class="top thick">15,250.71</td></tr>
+</table>
+<p>
+
+<li class="notes"><a href="acctg_ledger.tpl?[security]&acct_id=10047" class="printable">Officers' Retreat</a></li><p>
+This account consist of:
+<p>
+
+
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" class="content">
+<tr><td >Cancelled booking (Jan 6) @ <a href="https://www.facebook.com/LipayStaycationRental" class="printable" target=_blank>Lipay Vacation Home</a>
+</td><td align=right>5,000.00</td></tr>
+<tr><td>Elders-deacon meeting (Jan 14) @ CLF</td><td align=right>1,340.48</td></tr>
+
+<tr><td class="top thick">Total</td><td align=right class="top thick">6,340.48</td></tr>
+</table>
+
+<p>
+
+
+
+<li class="notes"><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100048" class="printable">Honorariums / Tokens</a></li><p>
+
+This account consist of:<p>
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" width=350 class="content">
+<tr><td class="top bottom">&nbsp;</td><td align=right class="top bottom"><b>Amount</b></td></tr>
+<tr><td>Barili preaching visit</td><td align=center>&#151;</td></tr>
+<tr><td>Snacks for visiting pastors (Manila)</td><td align=right>1,593.00</td></tr>
+<tr><td class="top thick">TOTAL</td><td align=right class="top thick">1,593.00</td></tr>
+</table>
+
+
+<p>
+<li class="notes">Travels</li><p>
+
+This account consist of:<p>
+
+<table cellpadding=4 cellspacing=0 style="padding-left:25px;" class="content">
+<tr><th colspan=3 class="top bottom" align=center>Trips made this year</th><th colspan=3 class="left top bottom" align=center>Budget Schedule</th></tr>
+<tr><td>Feb</td><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100177" class="printable">Gen San</a></td><td align=right>5,914.64</td><td class="left">Gen San </td><td align=right>6,000.00</td><td>&nbsp;</td></tr>
+<tr><td>May</td><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100064" class="printable">Ormoc</a></td><td align=right>2,510.00</td><td class="left">Ormoc</td><td align=right>24,400.00</td><td>10x 610 x 2pax x 2way</td></tr>
+<tr><td>June</td><td>Inopakan</td><td align=center>&#151;</td><td class="left">Inopakan (Ptr. Timmy)</td><td align=right>2,440.00</td><td>1x 610 x 2pax x 2way</td></tr>
+<tr><td>Jun</td><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100068" class="printable">Mabua / Dinagat</a></td><td align=right>5,225.00</td><td class="left">Mabua (Ronald)</td><td align=right>6,000.00</td><td>1x 1500 x 2pax x 2way</td></tr>
+<tr><td>Jul/Aug</td><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100066" class="printable">Siargao (Alfred)</a></td><td align=right>6,040.00</td><td class="left">Siargao (Alfred)</td><td align=right>6,000.00</td><td>1x 1500 x 2pax x 2way</td></tr>
+<tr><td>Sep</td><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100172" class="printable">Palompon</a></td><td align=right>2,920.00</td><td class="left">Emergency</td><td align=right>5,000.00</td><td>&nbsp;</td></tr>
+<tr><td>Oct</td><td>Merida</td><td align=center>&#151;</td><td class="left">Merida / Hilltop </td><td align=center>&#151;</td><td>&nbsp;</td></tr>
+
+<tr><td>Nov</td><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100058" class="printable">Ozamiz</a>
+</td><td align=right>8,245.40</td><td class="left">Ozamiz</td><td align=right>4,400.00</td><td>1x 1,100 x 2pax x 2way</td></tr>
+
+<tr><td>Dec</td><td>Bay-bay</td><td align=center>&#151;</td><td class="left">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>Naga</td><td align=center>&#151;</td><td class="left">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>Inopakan</td><td align=center>&#151;</td><td class="left">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>Merida</td><td align=center>&#151;</td><td class="left">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>Mabua</td><td align=center>&#151;</td><td class="left">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>Talibon</td><td align=center>&#151;</td><td class="left">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+
+
+<tr><td>&nbsp;</td><td>&nbsp;</td><td align=right>&nbsp;</td><td class="left">CDO - Gethsemane</td><td align=right>9,600.00</td><td>2x 1,200 x 2pax x 2way</td></tr>
+
+
+<tr><td class="top thick">&nbsp;</td><td class="top thick">TOTAL</td><td align=right class="top thick">32,235.04</td>
+<td class="top thick left">&nbsp;</td><td align=right class="top thick">63,840.00</td><td class="top thick"&nbsp;</td></tr>
+
+
+</table>
+
+<p>
+<li class="notes">Benevolence</li><p>
+
+This account consisted the following:
+<p>
+
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" width=500 class="content">
+<tr><th class="top bottom">&nbsp;</th><th class="top bottom" align=center>Actual</th><th class="top left bottom" align=center>Budget</th></tr>
+<tr><td>Pardillo family</td><td align=right>7,000.00</td><td class="left">&nbsp;</td></tr>
+<tr><td>Bebing (Ptr Abas' wife)</td><td align=right>5,000.00</td><td class="left">&nbsp;</td></tr>
+<tr><td class="top bottom">Sub-total (non-member)</td><td align=right class="top bottom">12,000.00</td><td align=right class="left top bottom">25,000.00</td></tr>
+<tr><td colspan=2>&nbsp;</td><td class="left">&nbsp;</td></tr>
+<tr><td>Plane ticket, member ([if [search table=class_info&eqauth_iddata=[uid]][numfound][/search]=1][then]
+Miah Quilit[/then][else][hidden][/else][/if])</td><td align=right>3,631.40</td><td align=right class="left">30,000.00</td></tr>
+<tr><td class="top thick">Total Benevolence</td><td align=right class="top thick">15,631.40</td><td align=right class="left top thick">55,000.00</td></tr>
+</table>
+
+<p>
+<li class="notes">Camps, sportfest</li><p>
+
+This account consist of:<p>
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" width=350 class="content">
+<tr><td>Church picnic. Barili</td><td align=right>5,000.00</td></tr>
+<tr><td>Sportsfest, UC campus</td><td align=right>5,004.11</td></tr>
+<tr><td>Sibunga reservation, written-off</td><td align=right>5,000.00</td></tr>
+<tr><td class="top thick">Total</td><td align=right class="top thick">15,004.11</td></tr>
+</table>
+
+<p>
+
+<li class="notes">Tax, Permits & Licenses</li>
+<p>
+This account consists of the following:
+<p>
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" width=350 class="content">
+<tr><td class="top">Audit & consulting</td><td class="top" align=right>25,810.00</td></tr>
+<tr><td>Realty Tax</td><td align=right>4,141.31</td></tr>
+<tr><td>Income Tax</td><td align=right>5,388.00</td></tr>
+<tr><td>License to marry</td><td align=right>3,315.00</td></tr>
+<tr><td class="top thick">TOTAL</td><td align=right class="top thick">38,654.31</td></tr>
+</table>
+
+
+<p>
+
+<li class="notes">Operating Reserve</li>
+<p>
+
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" width=350 class="content" border=0>
+
+<tr><td>Unrestricted Fund Balance</td><td align=right>4,983,327.13</td></tr>
+<tr><td>Restricted Fund Balance</td><td align=right>803,340.89</td></tr>
+<tr><td class="top thick">Net Current Asset</td><td align=right class="top thick">5,786,668.02 </td></tr>
+
+  	  
+
+</table>
+
+
+<p>
+<li class="notes">2022 Budget Performance</li>
+<p>
+
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" class="content" border=0>
+<tr><th colspan=2 class="top">&nbsp;</th><th align=center class="top">Budget</th><th class="top">&nbsp;</th><th align=center class="top">Actual</th></tr>
+
+
+<tr><td class="top bottom">Tithes & Offerings</td><td class="top bottom" style="font-size:10px;" align=right>100%</td><td align=right class="top bottom">1,800,000.00</td><td class="top bottom" style="font-size:10px;" align=right>100%</td><td align=right class="top bottom">1,850,252.26</td></tr>
+<tr><td colspan=5>Operating Expenses:</td></tr>
+<tr><td style="padding-left:20px;">Remuneration</td><td style="font-size:10px;" align=right>48%</td><td align=right>865,405.60</td><td style="font-size:10px;" align=right>42%</td><td align=right>776,240.51</td></tr>
+<tr><td style="padding-left:20px;">Facilties</td><td style="font-size:10px;" align=right>36%</td><td align=right>649,095.38</td><td style="font-size:10px;" align=right>38%</td><td align=right>694,783.68</td></tr>
+<tr><td style="padding-left:20px;">Ministries</td><td style="font-size:10px;" align=right>20%</td><td align=right>367,840.00</td><td style="font-size:10px;" align=right>6%</td><td align=right>111,037.86</td></tr>
+<tr><td class="top bottom">Total Operating Expenses</td><td style="font-size:10px;" class="top bottom" align=right>105%</td><td align=right class="top bottom">1,882,340.98</td><td style="font-size:10px;" class="top bottom" align=right>86%</td><td align=right class="top bottom">1,582,062.05</td></tr>
+<tr><td>Excess (deficit) after Operating Expenses</td><td style="font-size:10px;" align=right>-5%</td><td align=right>(82,340.98)</td><td style="font-size:10px;" align=right>14%</td><td align=right>268,190.21</td></tr>
+<tr><td colspan=5>Less:</td></tr>
+<tr><td style="padding-left:20px;">Capital Expenses</td><td>&nbsp;</td><td align=right>500,000.00</td><td>&nbsp;</td><td align=right>&nbsp;</td></tr>
+<tr><td class="top thick">Balance</td><td class="top thick">&nbsp;</td><td align=right class="top thick">(582,340.98)</td><td class="top thick">&nbsp;</td><td align=right class="top thick">268,190.21</td></tr>
+
+</table>
+<p>
+
+<table>
+<tr><td valign=top>Tithes & Offerings</td><td>&nbsp;</td><td valign=top>
+was inline with its projection of 1.8M.</td></tr>
+<tr><td colspan=3>&nbsp;</td></tr>
+<tr><td valign=top>Remunerations</td><td>&nbsp;</td><td valign=top>
+xxx</td></tr>
+<tr><td colspan=3>&nbsp;</td></tr>
+<tr><td valign=top>Facilities</td><td>&nbsp;</td><td valign=top>
+xxx</td></tr>
+
+<tr><td colspan=3>&nbsp;</td></tr>
+<tr><td valign=top>Ministries</td><td>&nbsp;</td><td valign=top>
+xxx</td></tr>
+
+
+</table>
+
+<p>
+<li class="notes">2023 Budget Setting</li>
+<p>
+<a href="https://docs.google.com/spreadsheets/d/11tuqwIfG9weQHtnswD3oAEVqaRxO2jfA/edit?usp=sharing&ouid=100328222726912646150&rtpof=true&sd=true" target=_blank>
+<button style="cursor:pointer;background:#178038;border:none;padding:7px;color:#fff;border-radius:5px;">Google Spreadsheet</button></a>
+<div style="padding-left:25px;">
+
+<iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTEmZQWm3E0vcJaJel3vJ4VEJOgVTnAX27otgHmckpDT9UmFjsc6BY2SkMIYvKxug/pubhtml?widget=true&amp;headers=false" width="600" height="400"></iframe>
+
+
+
+</div>
+</ol>
+
+
+
+</div>
+
+
+
+
+
+
+[!]-------------
+
+<div style="text-align:left;">
+
+<hr>
+
+<ol type=number>
+
+<li> AFS 2021
+<li> GIS, AFS, COR, 
+
+<li> Expired CoVid
+
+<li> Special collection for Garrick
+
+<li> Donations & bALANCES
+
+<li> Token - Barili
+<li> Travels unrefunded
+<li> Policy on donation usage
+<li> Odette
+
+<li> Occupancy-related expense: AIRCON & DIVIDER
+
+
+<li> Suspense Account 
+
+Unless specified, unknown bank transfers / deposits into the church's bank offering account are automatically recorded under the Tithe & Offerings Account. 
+However, Two (2) passbook entries are yet
+
+------------------[/!]
+
+
+
+
+</ol>

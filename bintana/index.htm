@@ -1,0 +1,369 @@
+<!HAS_WEBDNA_TAGS>
+<!--
+
+[include ../folder.txt]
+[text]theclient=50002[/text]
+[listwords delimiters=/&words=[thisurl]]
+[text]thispage=[word][/text]
+[/listwords]
+[!]==detect if safari===[/!]
+
+[text]safari_ver=[showif [findstring source=[browsername]&find=safari]>0][!]
+[/!][showif [findstring source=[browsername]&find=Version/]>0][!]
+[/!][getchars start=[findstring source=[math][browsername]&find=version/]+7[/math]&end=[math][browsername]&find=version/]+7[/math]][browsername][/getchars][!]
+[/!][/showif][!]
+[/!][/showif][/text]
+-->
+
+<html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+
+
+
+<title>Bintana Coffee House</title>
+
+
+
+
+<link rel="shortcut icon" type="image/x-icon" href="../[fldr]/client/[theclient]/files/favicon.ico">
+
+<link rel="stylesheet" href="../[fldr]/css/font-awesome.min.css">
+
+<style>
+body, html {
+  height: 100%;
+  margin: 0;
+}
+.bg {
+  /* The image used */
+  background-image: url(../[fldr]/client/[theclient]/files/bg/vignete.jpg);
+  background-color:#000;
+  /* Full height */
+  height: 100%; 
+  /* Center and scale the image nicely */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.centered {
+/* [if [safari_ver]<5.1][then]*/
+	padding-top: 100px;
+/*[/then][else]*/
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	/* bring your own prefixes */
+	transform: translate(-50%, -50%);
+	padding:10px;
+/* [/else][/if]*/
+}
+.login-card {
+  padding: 40px;
+  max-width: 274px;
+  margin: 0 auto 10px;
+  border-radius: 2px;
+  box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  background-color: #F7F7F7;
+ 
+  
+}
+.login-card h1 {
+  font-weight: 100;
+  font-family:'Arial',sans-serif;
+  text-align: center;
+  font-size: 2.3em;
+
+}
+.login-card input[type=submit] {
+  width: 100%;
+  display: block;
+  margin-bottom: 10px;
+  position: relative;
+  
+}
+.login-card input[type=text], input[type=password] {
+  height: 44px;
+  font-size: 16px;
+  width: 100%;
+  margin-bottom: 10px;
+  -webkit-appearance: none;
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-top: 1px solid #c0c0c0;
+  /* border-radius: 2px; */
+  padding: 0 8px;
+  box-sizing: border-box;
+  -moz-box-sizing: border-box;
+}
+
+.login-card input[type=text]:hover, input[type=password]:hover {
+  border: 1px solid #b9b9b9;
+  border-top: 1px solid #a0a0a0;
+  -moz-box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+  -webkit-box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.login {
+  text-align: center;
+  font-size: 14px;
+  font-family: 'Arial', sans-serif;
+  font-weight: 700;
+  height: 36px;
+  padding: 0 8px;
+/* border-radius: 3px; */
+/* -webkit-user-select: none;
+  user-select: none; */
+}
+
+.login-submit {
+  /* border: 1px solid #3079ed; */
+  border: 0px;
+  color: #fff;
+  text-shadow: 0 1px rgba(0,0,0,0.1); 
+  background-color: #4d90fe;
+  /* background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#4d90fe), to(#4787ed)); */
+}
+
+.login-submit:hover {
+  /* border: 1px solid #2f5bb7; */
+  border: 0px;
+  text-shadow: 0 1px rgba(0,0,0,0.3);
+  background-color: #357ae8;
+  /* background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#4d90fe), to(#357ae8)); */
+}
+
+.login-card a {
+  text-decoration: none;
+  color: #666;
+  font-weight: 400;
+  text-align: center;
+  display: inline-block;
+  opacity: 0.6;
+  transition: opacity ease 0.5s;
+}
+
+.login-card a:hover {
+  opacity: 1;
+}
+
+
+ input[type=checkbox] {
+   background-color: #222;
+   padding: 3px 6px;
+   border: 1px solid red;
+   color: #fff;
+   user-select: none; /* ?? */
+  }
+
+  input[type=checkbox]:checked:after {
+     display: inline-block;
+    content:"";
+    color: #fff;
+    background-color:#222;
+}
+
+.boxshadow {
+	-webkit-box-shadow: 0px 0px 19px 10px rgba(0,0,0,0.35);
+	   -moz-box-shadow: 0px 0px 19px 10px rgba(0,0,0,0.35);
+            box-shadow: 0px 0px 19px 10px rgba(0,0,0,0.35);
+
+	}
+.prevent-select {
+  -webkit-user-select: none; /* Safari */
+  -ms-user-select: none; /* IE 10 and IE 11 */
+  user-select: none; /* Standard syntax */
+}
+</style>
+
+
+
+
+<body topmargin=0 leftmargin=0 rightmargin=0 bottommargin=0 bgcolor=#212121>
+
+
+
+
+
+
+
+<div class="bg">
+
+
+
+<div class="centered" align="center">
+
+
+	
+
+
+<div class="login-card boxshadow">
+
+[!]==
+<div style="font-size:24px;color:#888;font-family:'Arial',sans-serif;width:200px;border:1px solid #ccc;border-radius:10px;padding:4px;"></div>
+===[/!]
+
+
+<a href="https://www.facebook.com/bintanacebu/" target=_blank>[!]
+[/!]<img src="../[fldr]/client/[theclient]/files/image.png" border="0" height="89" title="Bintana Cebu Coffee House"></a>
+
+
+<p>
+
+<form method="post" name="search" action="../valid.tpl?q=bintana">
+
+<input type="hidden" name="t1" value="not supported">
+<input type="hidden" name="t2" value="not supported">
+<script>
+// This script sets OSName variable as follows:
+// "Windows"    for all versions of Windows
+// "MacOS"      for all versions of Macintosh OS
+// "Linux"      for all versions of Linux
+// "UNIX"       for all other UNIX flavors 
+// "Unknown OS" indicates failure to detect the OS
+var OSName="Unknown OS";
+if (navigator.appVersion.indexOf("Win")!=-1) OSName="Windows";
+if (navigator.appVersion.indexOf("Mac")!=-1) OSName="MacOS";
+if (navigator.appVersion.indexOf("X11")!=-1) OSName="UNIX";
+if (navigator.appVersion.indexOf("Linux")!=-1) OSName="Linux";
+if (navigator.appVersion.indexOf("Android")!=-1) OSName="Android";
+document.write('<input type=hidden name=os_name type=text value='+OSName+'>');
+</script>
+
+[text]user=[hideif "[w]"="[raw][w][/raw]"][w][/hideif][/text]
+[!]=======
+	[showif [e]=140]no user[/showif]
+	[showif [e]=18]wrong pass[/showif]
+====[/!]
+<input type="text" name="u" placeholder="Username" autocomplete="off" required style="width:100%;color:#222;[!]
+[/!][showif [e]=140]border:2px solid blue;[/showif]" value="[user]"[showif [e]=140] autofocus[/showif]>
+<input type=password name="p" placeholder="Password" required style="width:100%;color:#222;[!]
+[/!][showif [e]=18]border:2px solid red;[/showif]" id="myInput"[showif [e]=18] autofocus[/showif]>
+
+
+
+[!]============
+<script>
+function myFunction() {
+  var x = document.getElementById("myInput");
+  if (x.type === "password") {
+    x.type = "text";
+  } else {
+    x.type = "password";
+  }
+}
+</script>
+<div style="text-align:left;font-family:'Arial',sans-serif;font-size:12px;padding-bottom:10px;color:#000;">
+<input type="checkbox" onclick="myFunction()" style="background-color: red;"> Show Password</div>
+=======[/!]
+
+<input type="submit" name="login" class="login login-submit" value="Login" style="cursor:pointer;">
+</form>
+
+<script>
+<!--
+
+/*
+Surfer's Screen Type Detection Script- (c) Dynamic Drive (www.dynamicdrive.com)
+For full source code, installation instructions,
+100's more DHTML scripts, and TOS, visit dynamicdrive.com
+*/
+
+function show(){
+if (document.all||document.getElementById||document.layers){
+document.search.t1.value=screen.width
+document.search.t2.value=screen.height
+document.search.t3.value=screen.colorDepth
+document.search.t4.value=screen.pixelDepth
+}
+}
+show()
+//-->
+</script>
+
+[text]s_lenght=128[/text]
+[text]chars=abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz1234567890~`^[/text]
+[text]max=[countchars][chars][/countchars][/text]
+[text]security=[/text]
+[loop start=1&end=[s_lenght]]
+  [text]x=[math]ceil([random format=float]*[max])[/math][/text]
+  [text]security=[security][getchars start=[x]&end=[x]][chars][/getchars][/text]
+[/loop]
+
+
+<div style="font-family: sans-serif;color: #555;font-size: 12px; white-space: nowrap;">
+
+<a href="order.tpl?internal=yes" style="color:#000;">[!]
+[/!]<span style="padding:4px 10px;border-radius:15px;border:1px solid #888;"><i class="fa">&#xf0f4;</i> Order now</span></a>
+
+<div style="padding-top:10px;">
+<a href="https://bit.ly/mcwdassets" style="color:#000;" target=_blank><i class="fa">&#xf041;</i> Elizabeth Pond St, Cebu City, 6000 Cebu</a>
+</div>
+
+<!--
+[!]===
+<div style="padding-top:10px;">
+<a href="https://bit.ly/mcwdassets" style="color:#000;" target=_blank><i class="fa">&#xf041;</i> Elizabeth Pond St, Cebu City, 6000 Cebu</a>
+</div>
+	<a href="index.html" style="text-decoration:none;color:#000;"><span class="fa" style="vertical-align:middle;">&#xf00d;</span>&nbsp;
+	[the_hint]</a> 
+	<div style="padding:2px;">	<a href="" style="text-decoration:none;color:#000;">Hymns</a></div>
+	<div class="fb-like" data-href="http://157.230.9.81/" data-width="" data-layout="standard" data-action="like" data-size="small" data-share="true"></div>
+	</div>
+
+	<div style="padding:5px;max-width:200px;background-color:#945246;border-radius:10px;font-family:'Arial',sans-serif;"><i>faithful in little things</i><br>
+	Luke 16:10</div>
+===[/!]
+-->
+
+
+</div>    
+
+ 
+
+
+
+</div>
+	<div style="font-size:10px;font-family:sans-serif;color:#ccc; text-shadow: 2px 2px #000;">
+	<a href="http://google.com/safebrowsing/diagnostic?site=157.230.9.81" target=_blank class="printable" title="Google Safety Check"><i class="fa"  style="color:ccc;">&#xf05a;</i></a>[!]
+	[/!] This site does not use cookies | [!]
+	[/!]Copyright &copy; 2020 - [format days_to_date %Y][math]{[date]}[/math][/format]<br>
+	<a href="https://www.webdna.us" target=_blank style="color:#ccc;text-decoration:none" title="Database">WebDNA</a> | 
+	<a href="https://www.digitalocean.com" target=_blank style="color:#ccc;text-decoration:none" title="Host">DigitalOcean</a></div>
+</div>
+
+
+
+
+
+[showif "[modal]"="yes"]
+
+
+
+
+			<div style="z-index:3;display:block;padding-top:40px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;font-family:sans-serif;" class="prevent-select">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;background:#fff;">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;color:#000;" valign=center>
+				FAQS</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thisurl]?[security]" [!]
+				[/!]style="text-decoration:none;color:#000;">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding-bottom:25px;" class="top">
+				
+				
+				<div style="height:400px; overflow-y: scroll;padding:10px;color:#000;">[include ../[fldr]/client/[theclient]/inc/faq.txt]</div>
+				</td></tr></table>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]
+</body>
+</html>

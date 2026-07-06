@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956041043	11/05/2024	11:24:03	T2			walk-in												
+2	73956041043	11/05/2024	11:24:16							Spicy Beef Caldereta	10062	1	230						
+3	73956041043	11/05/2024	11:24:32							Bintana Roast Beef, with rice or mash	10058	1	200						

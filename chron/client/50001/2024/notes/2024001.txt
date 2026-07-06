@@ -1,0 +1,34 @@
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+The Redeemer's Covenant Baptist Church of Cebu, Inc. (formerly Sovereign Grace Bible Church) was incorporated on January 22, 2019 in Cebu City, Philippines, 
+as a religious non-stock corporation, duly registered under the  Securities & Exchange Commission (SEC) with Certificate No. CN201961116.
+<p>
+The Corporation operates under the jurisdiction of BIR Revenue District Office No. 82 - Cebu City South.
+It holds a Certificate of Registration (COR/ BIR Form 2303) No. OCN-2RC0001609757 dated November 21, 2018, 
+and is assigned the Tax Identification Number (TIN) 010-182-268-0000.
+<p>
+Furthermore, the church organization is an independent, non-denominational local church, and has no affiliated entities: religious or otherwise.
+<p>
+It's principal place of business is at  <span class="fa">&#61505;</span>  No. 53 Pablo U. Abella Street, Labangon, Cebu City, Cebu, Philippines, 6000.
+<p>
+
+<div id="hide_map">
+<a href="javascript:ReverseContentDisplay('hide_map'); ReverseContentDisplay('show_map');" class="printable">Show Map</a></div>
+<div id="show_map" style="display:none;">
+<a href="javascript:ReverseContentDisplay('hide_map'); ReverseContentDisplay('show_map');" class="printable">Hide Map</a><br>
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3925.452610062297!2d123.8748555740816!3d10.305615667703346!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33a99eaf2722b8eb%3A0x2d73caeb2abd0f43!2sRedeemer&#39;s%20Covenant%20Baptist%20Church%20of%20Cebu%20(formerly%20Sovereign%20Grace%20Bible%20Church)!5e0!3m2!1sen!2sph!4v1718089007717!5m2!1sen!2sph" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<p>
+
+As stated in its corporate by-laws the annual business meeting of the church corporation is to be conducted annually on the 2nd Saturday of February (Bylaws, Sec 1, Paragraph A). 
+As for the year 2024, the church's annual business meeting, took place on Saturday, February 17, 2024 at 2pm.
+</div>
+
+
+
+[include [fldr]/inc/fs/cash_flow_specs.txt]
+[!]============table=cash_flow=========[/!]
+
+[include [fldr]/client/[theclient]/[theyear]/notes/library.txt]
+
+

@@ -1,0 +1,44 @@
+seq	item	tag	tag_2	exp	acct_id	side	amount
+1	Tithes & Offerings				100022	cr	1800000
+2	Salaries, JFM		personnel		100025	dr	330000
+3	Salaries, PGC		personnel		100026	dr	330000
+4	Philam		personnel		100029	dr	52305.6
+5	PHIC		personnel		100030	dr	3600
+6	13th month		personnel		100031	dr	59000
+7	Office assistance (Nita)		personnel		100091	dr	48000
+8	JLV		personnel		100164	dr	19500
+9	Book Expense		personnel		100032	dr	6000
+10	Book Expense		personnel		100034	dr	6000
+11	Book Expense		personnel		100165	dr	5000
+12	VECO, JFM		facility		100035	dr	8752.689
+13	VECO, CLF		facility		100143	dr	142749.772
+14	VECO, Annex		facility		100036	dr	78240.8
+15	MCWD, JFM		facility		100037	dr	6282.277521
+16	MCWD, Annex		facility		100038	dr	12066.02998
+17	Internet, PLDT		facility		100039	dr	26478.012
+18	Internet, Website		facility		100053	dr	4000
+19	Internet, Zoom Virtual Meeting		facility		100115	dr	7260
+20	Repairs & Maintenance, Cleaning Supplies		facility		100040	dr	40000
+21	Repairs & Maintenance, Janitorial		facility		100042	dr	4000
+22	Repairs & Maintenance, Repairs		facility		100041	dr	250000
+23	Repairs & Maintenance, Aircon Maintenance		facility		100043	dr	16500
+24	Repairs & Maintenance, Audio-Visual Support		facility		100166	dr	5365.8
+25	Repairs & Maintenance, Janitorial Contract		facility		100167	dr	10400
+26	Repairs & Maintenance, Garbage Truck		facility		100168	dr	700
+27	Church Supplies, Potable Water		facility		100045	dr	7800
+28	Church Supplies, LPG		facility		100085	dr	20000
+29	Elders' Retreat		ministry		100047	dr	8000
+30	Travel, Emergency		ministry		100172	dr	5000
+31	Other Churches Support, Travel: Ozamiz		ministry		100058	dr	4400
+32	Other Churches Support, Travel: CDO - Gethsemane		ministry		100062	dr	9600
+33	Other Churches Support, Travel: Inopakan (Ptr. Timmy)		ministry		100063	dr	2440
+34	Other Churches Support, Travel: Ormoc		ministry		100064	dr	24400
+35	Other Churches Support, Travel: Siargao (Alfred)		ministry		100066	dr	6000
+36	Other Churches Support, Travel: Mabua (Ronald)		ministry		100068	dr	6000
+37	Other Churches Support, Travel: Gen San		ministry			dr	6000
+38	Other Churches Support, Ormoc Fellowship		ministry		100069	dr	60000
+39	Benevolence, External		ministry		100083	dr	25000
+40	Benevolence, Internal		ministry		100084	dr	30000
+41	Taxes & Licenses, Realty Tax		ministry		100074	dr	5000
+42	Taxes & Licenses, Professional Fees		ministry		100075	dr	20000
+43	Contigency: non-filing of 2021, ITR (150k)		ministry			dr	150000

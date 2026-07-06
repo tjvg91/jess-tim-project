@@ -1,0 +1,179 @@
+<div class="noprint">
+<select size="1" onchange="location=this.options[this.selectedindex].value">
+<option value="#" selected="selected">monthly</option>
+[search table=calendar&nebuwandata=[blank]&buwansort=1&buwantype=number]
+[founditems]
+[hideif [buwan]>[format days_to_date %m][math]{[date]}[/math][/format]]
+<option value="[thispage]?[security]&theyear=[theyear]&themonth=[buwan]&display=[display]"[showif [themonth]=[buwan]] selected[/showif]>[m_full]</option>
+[/hideif]
+[/founditems]
+[/search]
+</select>
+
+<hr>
+travel fund<br>[lastdate]
+[search table=trial_balance&neamountdatarq=0&eqtagdatarq=tf&linesort=1&linetype=number]
+<table border=1>
+[founditems]
+<tr><td>[tag]-[acct_id]</td><td>
+[search db=acctg/data/acct_chart.db&eqacct_iddata=[acct_id]][founditems]
+[acct_title][showif [countchars][sub_ledger][/countchars]>0], [sub_ledger][/showif]
+[/founditems][/search]</td>
+<td align=right label="debit">[showif "[default_bal]"="dr"][amount][/showif]</td>
+<td align=right label="credit">[showif "[default_bal]"="cr"][amount][/showif]</td>
+</tr>
+[/founditems]
+<tr><td>x</td><td>total</td>
+<td label="debit">
+[math][founditems][showif "[default_bal]"="dr"]+[amount][/showif][/founditems][/math]
+</td>
+<td label="creit">
+[math][founditems][showif "[default_bal]"="cr"]+[amount][/showif][/founditems][/math]
+</td>
+</tr>
+</table>
+[/search]
+
+<p>
+
+book fund<br>[lastdate]
+[search table=trial_balance&neamountdatarq=0&eqtagdatarq=bf&linesort=1&linetype=number]
+<table border=1>
+[founditems]
+<tr><td>[tag]-[acct_id]</td><td>
+[search db=acctg/data/acct_chart.db&eqacct_iddata=[acct_id]][founditems]
+[acct_title][showif [countchars][sub_ledger][/countchars]>0], [sub_ledger][/showif]
+[/founditems][/search]</td>
+<td align=right label="debit">[showif "[default_bal]"="dr"][amount][/showif]</td>
+<td align=right label="credit">[showif "[default_bal]"="cr"][amount][/showif]</td>
+</tr>
+[/founditems]
+<tr><td>x</td><td>total</td>
+<td label="debit">
+[math][founditems][showif "[default_bal]"="dr"]+[amount][/showif][/founditems][/math]
+</td>
+<td label="creit">
+[math][founditems][showif "[default_bal]"="cr"]+[amount][/showif][/founditems][/math]
+</td>
+</tr>
+</table>
+[/search]
+
+<p>
+general fund<br>[lastdate]
+[search table=trial_balance&neamountdatarq=0&eqtagdatarq=gf&linesort=1&linetype=number]
+<table border=1>
+[founditems]
+<tr><td>[tag]-[acct_id]</td><td>
+[search db=acctg/data/acct_chart.db&eqacct_iddata=[acct_id]][founditems]
+[acct_title][showif [countchars][sub_ledger][/countchars]>0], [sub_ledger][/showif]
+[/founditems][/search]</td>
+<td align=right label="debit">[showif "[default_bal]"="dr"][amount][/showif]</td>
+<td align=right label="credit">[showif "[default_bal]"="cr"][amount][/showif]</td>
+</tr>
+[/founditems]
+<tr><td>x</td><td>total</td>
+<td label="debit">
+[math][founditems][showif "[default_bal]"="dr"]+[amount][/showif][/founditems][/math]
+</td>
+<td label="creit">
+[math][founditems][showif "[default_bal]"="cr"]+[amount][/showif][/founditems][/math]
+</td>
+</tr>
+</table>
+[/search]
+
+
+<p>
+proforma balance sheet<br>[lastdate]
+[search table=trial_balance&neamountdatarq=0&eqtagdatarq=bs&linesort=1&linetype=number]
+<table border=1>
+[founditems]
+<tr><td>[tag]-[acct_id]</td><td>
+[search db=acctg/data/acct_chart.db&eqacct_iddata=[acct_id]][founditems]
+[acct_title][showif [countchars][sub_ledger][/countchars]>0], [sub_ledger][/showif]
+[/founditems][/search]</td>
+<td align=right label="debit">[showif "[default_bal]"="dr"][amount][/showif]</td>
+<td align=right label="credit">[showif "[default_bal]"="cr"][amount][/showif]</td>
+</tr>
+[/founditems]
+
+[!]=============
+<tr><td>x</td><td>sub-total</td>
+<td label="debit">
+[math][founditems][showif "[default_bal]"="dr"]+[amount][/showif][/founditems][/math]
+</td><td label="credit">
+[math][founditems][showif "[default_bal]"="cr"]+[amount][/showif][/founditems][/math]
+</td></tr>
+==============[/!]
+
+
+[text]bs_dr=[math][founditems][showif "[default_bal]"="dr"]+[amount][/showif][/founditems][/math][/text]
+[text]bs_cr=[math][founditems][showif "[default_bal]"="cr"]+[amount][/showif][/founditems][/math][/text]
+
+[text]pl_gf=[search table=trial_balance&neamountdatarq=0&eqtagdatarq=gf&linesort=1&linetype=number][math][!]
+[/!][math][founditems][showif "[default_bal]"="cr"]+[amount][/showif][/founditems][/math]-[!]
+[/!][math][founditems][showif "[default_bal]"="dr"]+[amount][/showif][/founditems][/math][!]
+[/!][/math][/search][/text]
+[text]pl_bf=[search table=trial_balance&neamountdatarq=0&eqtagdatarq=bf&linesort=1&linetype=number][math][!]
+[/!][math][founditems][showif "[default_bal]"="cr"]+[amount][/showif][/founditems][/math]-[!]
+[/!][math][founditems][showif "[default_bal]"="dr"]+[amount][/showif][/founditems][/math][!]
+[/!][/math][/search][/text]
+[text]pl_tf=[search table=trial_balance&neamountdatarq=0&eqtagdatarq=tf&linesort=1&linetype=number][math][!]
+[/!][math][founditems][showif "[default_bal]"="cr"]+[amount][/showif][/founditems][/math]-[!]
+[/!][math][founditems][showif "[default_bal]"="dr"]+[amount][/showif][/founditems][/math][!]
+[/!][/math][/search][/text]
+
+<tr><td>&nbsp;</td><td>profit & loss, gf</td><td label="debit">&nbsp;</td><td label="credit" align=right>[pl_gf]</td></tr>
+<tr><td>&nbsp;</td><td>profit & loss, bf</td><td label="debit">&nbsp;</td><td label="credit"align=right>[pl_bf]</td></tr>
+<tr><td>&nbsp;</td><td>profit & loss, tf</td><td label="debit">&nbsp;</td><td label="credit" align=right>[pl_tf]</td></tr>
+
+
+<tr><td>&nbsp;</td><td>total</td><td label="debit" align=right>[bs_dr]</td><td label="credit" align=right>
+[math][bs_cr]+[pl_gf]+[pl_bf]+[pl_tf][/math]
+</td></tr>
+
+</table>
+[/search]
+
+"[math][bs_dr]-[math][bs_cr]+[pl_gf]+[pl_bf]+[pl_tf][/math][/math]"
+
+<table border=1>
+<tr><td>profit & loss</td><td align=right>[pl_gf]</td><td>-</td></tr>
+<tr><td>unrestricted fund balance</td><td>-</td><td align=right>[pl_gf]</td></tr>
+<tr><td>profit & loss</td><td align=right>[math][pl_bf]+[pl_tf][/math]</td><td>-</td></tr>
+<tr><td>restricted fund balance</td><td>-</td><td align=right>[math][pl_bf]+[pl_tf][/math]</td></tr>
+
+
+
+</table>
+
+
+</div>
+
+
+<hr>
+
+<p>
+trial balance<br>[lastdate]
+[search table=trial_balance&neamountdata=0&linesort=1&linetype=number]
+<table border=1 style="font-size:12px;">
+[founditems]
+<tr><td>[acct_id]</td><td>
+[search db=acctg/data/acct_chart.db&eqacct_iddata=[acct_id]][founditems]
+[acct_title][showif [countchars][sub_ledger][/countchars]>0], [sub_ledger][/showif]
+[/founditems][/search]</td>
+<td align=right label="debit">[showif "[default_bal]"="dr"][amount][/showif]</td>
+<td align=right label="credit">[showif "[default_bal]"="cr"][amount][/showif]</td>
+</tr>
+[/founditems]
+<tr><td>x</td><td>total</td>
+<td label="debit">
+[math][founditems][showif "[default_bal]"="dr"]+[amount][/showif][/founditems][/math]
+</td>
+<td label="creit">
+[math][founditems][showif "[default_bal]"="cr"]+[amount][/showif][/founditems][/math]
+</td>
+</tr>
+</table>
+[/search]

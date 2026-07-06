@@ -1,0 +1,720 @@
+[table name=the_budget&fields=sku,the_class,actual,target,ratio]
+1	the_week	12	12	[math]12/12[/math]
+2	the_tithe	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022][!]
+[/!][math][founditems]+[amount][/founditems][/math]	2000000	[math]([founditems]+[amount][/founditems])/2000000[/math][!]
+[/!][/search]
+3	the_renum	[remuneration]	[search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedatarq=dr&eqtagdatarq=personnel][!]
+	[/!][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][!]
+	[/!][/search]	[math]([remuneration]/[search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedatarq=dr&eqtagdatarq=personnel][!]
+	[/!][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][!]
+	[/!][/search])[/math]
+4	the_facil	[facility]	[search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedatarq=dr&eqtagdatarq=facility][!]
+	[/!][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][!]
+	[/!][/search]	[math][facility]/[search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedatarq=dr&eqtagdatarq=facility][!]
+	[/!][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][!]
+	[/!][/search][/math]
+5	the_min	[ministry]	[search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedatarq=dr&eqtagdatarq=ministry][!]
+	[/!][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][!]
+	[/!][/search]	[math]([ministry]/[search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedatarq=dr&eqtagdatarq=ministry][!]
+	[/!][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][!]
+	[/!][/search])[/math]
+6	the_capex	12	12	[math]12/12[/math]
+[/table]
+
+
+
+[search table=the_budget&neskudata=[blank]&skusort=1&skutype=number]
+[text]max_ratio=[max field=ratio][/text]
+
+[!]===
+
+	<table border=1>
+	[founditems]
+	<tr><td>[sku]</td><td>[the_class]</td><td>[actual]</td><td>[target]</td><td>[format .2f][ratio][/format]</td><td>
+	[format .2f][math]([ratio]/[max field=ratio])[/math][/format]
+	</td><td width=200>
+	[hideif [countchars][ratio][/countchars]=0]
+	<div style="background: red; width:[math]([ratio]/[max_ratio])*100[/math]%;">&nbsp;</div>
+	[/hideif]
+	</td></tr>
+	[/founditems]
+	</table>
+====[/!]
+
+
+[/search]
+
+
+
+<table cellpadding=0 cellspacing=0 border=0 width=100%>
+<tr><td colspan=2 class="bottom"><h2>
+<span class="fa top right bottom left" style="border-radius:5px;padding:4px 6px;text-align:center;">&#xf080;</span>
+ Receipts / Tithes 
+<span style="padding: 4px 12px; border-radius: 15px;" class="top right bottom left">
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022]
+
+[if [math][!]
+[/!]([math][!]
+[/!]([math][founditems]+[amount][/founditems][/math])[!]
+[/!]/[!]
+[/!]([math]2000000/52*[numfound][/math])[!]
+[/!][/math])[!]
+[/!][/math]<1][then]&#9660;[/then][else]&#9650;[/else][/if]
+
+	[format thousands .2f][math]([!]
+	[/!]([math][!]
+	[/!]([math][founditems]+[amount][/founditems][/math])[!]
+	[/!]/[!]
+	[/!]([math]2000000/52*[numfound][/math])[!]
+	[/!][/math])-1)*100[!]
+	[/!][/math][/format]%
+
+[/search]
+</span> &nbsp;  &nbsp; 
+
+[!]====sparkline graph=====[/!]
+<script src="[fldr]/lib/chartist.min.js"></script>
+
+
+
+<style>
+.ct-chart svg  {
+  margin:-1px; 
+  vertical-align:text-bottom;
+}
+
+@media screen {
+.ct-series-a .ct-line,
+.ct-series-a .ct-bar {
+  stroke: #[if "[t]"="d"][then]999[/then][else]555[/else][/if]; 
+  stroke-width: 7px;
+}
+}
+@media print {
+.ct-series-a .ct-line,
+.ct-series-a .ct-bar {
+  stroke: #555; 
+  stroke-width: 7px;
+}
+}
+
+</style>
+<span class="ct-chart bar"></span>
+<script>
+var data = {series: [[[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100022&eqsidedata=cr&doc_nosort=1&doc_notype=number][!]
+[/!][founditems][format 0.f][math]([math][!]
+	[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100022&eqsidedata=cr&doc_nosort=1&doc_notype=number&max=[index]][!]
+	[/!][founditems]+[amount][/founditems][/search][/math][!]
+	[/!]/[!]
+	[/!][math](2000000/52)*[index][/math][!]
+	[/!]-1)*100[/math][/format][hideif [index]=[numfound]],[/hideif][/founditems][/search]]]}
+var sparkOptions = {
+  height:'1.5em',
+  width:'30ex',
+  showPoint: false,
+  fullWidth:true,
+  chartPadding: {top: 0,right: 0,bottom: 0,left: 0},
+  axisX: {showGrid: false, showLabel: false, offset: 0},
+  axisY: {showGrid: false, showLabel: false, offset: 0}
+}
+new Chartist.Bar('.ct-chart.bar', data, sparkOptions);
+</script>
+[!]====sparkline graph
+ from  width:'6ex', to width:'10ex', 18ex, 22ex (1492k) 24ex (1891k) 26ex
+
+31 sundays = 24ex
+ 
+ =====[/!]
+</h2>
+
+
+</td></tr>
+
+<tr><td>&nbsp;</td><td width=500>
+		[search table=the_budget&eqthe_classdata=the_week][founditems]
+		<table cellpadding=0 cellspacing=0 border=0 width="[math]([ratio]/[max_ratio])*100[/math]%" style="font-size:.8em;">
+		<tr>
+		<td align=center>JAN</td>
+		<td align=center>FEB</td>
+		<td align=center>MAR</td>
+		<td align=center>APR</td>
+		<td align=center>MAY</td>
+		<td align=center>JUN</td>
+		<td align=center>JUL</td>
+		<td align=center>AUG</td>
+		<td align=center>SEP</td>
+		<td align=center>OCT</td>
+		<td align=center>NOV</td>
+		<td align=center>DEC</td>
+		</tr>
+		</table>
+		[/founditems][/search]
+</td></tr>
+
+
+<tr><td class="top" align=right style="padding-right:5px;">Actual</td><td align=left class="top">
+		[search table=the_budget&eqthe_classdata=the_tithe][founditems]
+		<div style="display: inline-block;background:#3cb448;;text-align:right; padding: 15px 0px; width:[math]([ratio]/[max_ratio])*100[/math]%;">
+		[showif [math]([ratio]/[max_ratio])[/math]>0.5][format thousands 0.2f][actual][/format][/showif] &nbsp; </div>
+		<div style="display: inline-block;">&nbsp; 
+		[showif [math]([ratio]/[max_ratio])[/math]<0.5][format thousands 0.2f][actual][/format][/showif]
+		</div>
+		
+		[/founditems][/search]
+</td></tr>
+
+
+<tr><td class="top" align=right style="padding-right:5px;">Projection</td><td align=left class="top">
+	<div style="display: inline-block;background:#69669f;text-align:right; padding: 15px 0px; width:[!]
+	[/!][math]([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022&entrysort=1&entrytype=number][numfound][/search]/52)/[!]
+	[/!][max_ratio]*100[/math]%;">[!]
+	[/!][showif [math]([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022&entrysort=1&entrytype=number][numfound][/search]/52)/[!]
+	[/!][max_ratio][/math]>0.4999][format thousands 0.2f][!]
+	[/!][math](([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022&entrysort=1&entrytype=number][numfound][/search]/52)*2000000)[/math][!]
+	[/!][/format][/showif][!]
+	[/!]
+	
+	&nbsp;</div>
+	<div style="display: inline-block;">&nbsp; 
+		
+	[showif [math]([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022&entrysort=1&entrytype=number][numfound][/search]/52)/[!]
+	[/!][max_ratio][/math]<0.5][format thousands 0.2f][!]
+	[/!][math](([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022&entrysort=1&entrytype=number][numfound][/search]/52)*2000000)[/math][!]
+	[/!][/format][/showif]
+	
+	</div>
+</td></tr>
+
+
+<tr><td class="top bottom" align=right style="padding-right:5px;">[theyear]</td><td align=left class="top bottom">
+		[search table=the_budget&eqthe_classdata=the_week][founditems]
+		<table cellpadding=0 cellspacing=0 border=0 style="background:#555; padding: 15px 0px; width:[math]([ratio]/[max_ratio])*100[/math]%;color:#fff;">
+		<tr><td> &nbsp; Annual Projection</td><td align=right>2 Million &nbsp; </td></tr></table>
+		[/founditems][/search]
+</td></tr>
+
+
+[!]====
+
+<tr><td class="top" align=right style="padding-right:5px;">Remuneration</td><td align=left class="top">
+[if [countchars][search table=the_budget&eqthe_classdata=the_renum][founditems][ratio][/founditems][/search][/countchars]=0][then]No Data[/then]
+[else]		
+		<div style="background:#e94560;text-align:right; width:[!]
+		[/!][math]([search table=the_budget&eqthe_classdata=the_renum][founditems][!]
+		[/!][ratio]/[max_ratio][!]
+		[/!][/founditems][/search])*100[/math]%;">[remuneration] &nbsp; </div>
+		
+		<div style="padding:4px;background:#ffcc3b;width:[!]
+		[/!][math](([themonth]/12)*([search table=the_budget&eqthe_classdata=the_week][founditems][math]([ratio]/[max_ratio])[/math][/founditems][/search]))*100[/math]%;">[!]
+		[/!]</div>
+		
+[/else][/if]
+</td></tr>
+====[/!]
+
+
+<tr><td colspan=2 class="bottom">
+<h2><span class="fa top right bottom left" style="border-radius:5px;padding:4px 6px;text-align:center;">&#xf24e;</span> 
+	Breakdown of Budget Utilization</h2>
+</td></tr>
+
+<tr><td>&nbsp;</td><td>
+		[search table=the_budget&eqthe_classdata=the_week][founditems]
+		<table cellpadding=0 cellspacing=0 border=0 width="[math]([ratio]/[max_ratio])*100[/math]%" style="font-size:.8em;">
+		<tr>
+		<td align=center>JAN</td>
+		<td align=center>FEB</td>
+		<td align=center>MAR</td>
+		<td align=center>APR</td>
+		<td align=center>MAY</td>
+		<td align=center>JUN</td>
+		<td align=center>JUL</td>
+		<td align=center>AUG</td>
+		<td align=center>SEP</td>
+		<td align=center>OCT</td>
+		<td align=center>NOV</td>
+		<td align=center>DEC</td>
+		</tr>
+		</table>
+		[/founditems][/search]
+</td></tr>
+
+<tr><td class="top" align=right style="padding-right:5px;">Remuneration</td><td align=left class="top">
+[if [countchars][search table=the_budget&eqthe_classdata=the_renum][founditems][ratio][/founditems][/search][/countchars]=0][then]No Data[/then]
+[else]		
+		<div style="display: inline-block;background:#a0138e;text-align:right; padding: 15px 0px; color:#fff;width:[!]
+		[/!][math]([search table=the_budget&eqthe_classdata=the_renum][founditems][!]
+		[/!][ratio]/[max_ratio][!]
+		[/!][/founditems][/search])*100[/math]%;">
+		[showif [math][search table=the_budget&eqthe_classdata=the_renum][founditems][!]
+		[/!][ratio]/[max_ratio][/founditems][/search][/math]>0.5][format thousands 0.2f][remuneration][/format][/showif]&nbsp; </div>
+		<div style="display: inline-block;">&nbsp; 
+		[showif [math][search table=the_budget&eqthe_classdata=the_renum][founditems][!]
+		[/!][ratio]/[max_ratio][/founditems][/search][/math]<0.5][format thousands 0.2f][remuneration][/format][/showif]
+		</div>
+		
+		
+		<div style="display: inline-block;float:right;right:10px;padding: 15px;">
+		[format thousands 0.2f][search table=the_budget&eqthe_classdata=the_renum][founditems][target][/founditems][/search][/format]</div>
+		<div style="padding:4px;background:#ffcc3b;width:[!]
+		[/!][math](([themonth]/12)*([search table=the_budget&eqthe_classdata=the_week][founditems][math]([ratio]/[max_ratio])[/math][/founditems][/search]))*100[/math]%;">[!]
+		[/!]</div>
+[/else][/if]
+</td></tr>
+
+
+<tr><td class="top" align=right style="padding-right:5px;">Facility<br>(provision)</td><td align=left class="top">
+[if [countchars][search table=the_budget&eqthe_classdata=the_facil][founditems][ratio][/founditems][/search][/countchars]=0][then]No Data[/then]
+[else]
+
+		<div style="display: inline-block;background:#a0138e;text-align:right; padding: 15px 0px; color:#fff;width:[!]
+		[/!][math]([search table=the_budget&eqthe_classdata=the_facil][founditems][!]
+		[/!][ratio]/[max_ratio][!]
+		[/!][/founditems][/search])*100[/math]%;">
+		[showif [math][search table=the_budget&eqthe_classdata=the_facil][founditems][!]
+		[/!][ratio]/[max_ratio][/founditems][/search][/math]>0.5][format thousands 0.2f][facility][/format][/showif]&nbsp; </div>
+		
+		<div style="display: inline-block;">&nbsp; 
+		[showif [math][search table=the_budget&eqthe_classdata=the_facil][founditems][!]
+		[/!][ratio]/[max_ratio][/founditems][/search][/math]<0.5][format thousands 0.2f][facility][/format][/showif]
+		</div>
+		
+		[hideif [math]([search table=the_budget&eqthe_classdata=the_facil][founditems][!]
+		[/!][ratio]/[max_ratio][/founditems][/search])[/math]>.75]
+		<div style="display: inline-block;float:right;right:10px;padding: 15px;">
+		[format thousands 0.2f][search table=the_budget&eqthe_classdata=the_facil][founditems][target][/founditems][/search][/format]</div>
+		[/hideif]
+		
+		<div style="padding:4px;background:#ffcc3b;width:[!]
+		[/!][math](([themonth]/12)*([search table=the_budget&eqthe_classdata=the_week][founditems][math]([ratio]/[max_ratio])[/math][/founditems][/search]))*100[/math]%;">[!]
+		[/!]</div>
+
+[/else][/if]
+</td></tr>
+
+
+<tr><td class="top bottom" align=right style="padding-right:5px;">Ministry</td><td align=left class="top bottom">
+[if [countchars][search table=the_budget&eqthe_classdata=the_min][founditems][ratio][/founditems][/search][/countchars]=0][then]No Data[/then]
+[else]		
+
+		<div style="display: inline-block;background:#a0138e;text-align:right; padding: 15px 0px; color:#fff;width:[!]
+		[/!][math]([search table=the_budget&eqthe_classdata=the_min][founditems][!]
+		[/!][ratio]/[max_ratio][!]
+		[/!][/founditems][/search])*100[/math]%;">
+		[showif [math][search table=the_budget&eqthe_classdata=the_min][founditems][!]
+		[/!][ratio]/[max_ratio][/founditems][/search][/math]>0.5][format thousands 0.2f][ministry][/format][/showif]&nbsp; </div>
+
+		<div style="display: inline-block;">&nbsp; 
+		[showif [math][search table=the_budget&eqthe_classdata=the_min][founditems][!]
+		[/!][ratio]/[max_ratio][/founditems][/search][/math]<0.5][format thousands 0.2f][ministry][/format][/showif]
+		</div>
+		
+		<div style="display: inline-block;float:right;right:10px;padding: 15px;">
+		[format thousands 0.2f][search table=the_budget&eqthe_classdata=the_min][founditems][target][/founditems][/search][/format]</div>
+		
+		<div style="padding:4px;background:#ffcc3b;width:[!]
+		[/!][math](([themonth]/12)*([search table=the_budget&eqthe_classdata=the_week][founditems][math]([ratio]/[max_ratio])[/math][/founditems][/search]))*100[/math]%;">[!]
+		[/!]</div>
+
+
+[/else][/if]
+</td></tr>
+
+[!]========
+<tr><td class="top" align=right style="padding-right:5px;">Capex</td><td align=left class="top">
+[if [countchars][search table=the_budget&eqthe_classdata=the_min][founditems][ratio][/founditems][/search][/countchars]=0][then]No Data[/then]
+[else]		
+		<div style="background:#a0138e;text-align:right; width:[!]
+		[/!][math]([search table=the_budget&eqthe_classdata=the_capex][founditems][!]
+		[/!][ratio]/[max_ratio][!]
+		[/!][/founditems][/search])*100[/math]%;">[format thousands .2f][capex][/format] &nbsp; </div>
+		<div style="background:#ffcc3b;width:[!]
+		[/!][math](([themonth]/12)*([search table=the_budget&eqratiodata=1][founditems][math]([ratio]/[max_ratio])[/math][/founditems][/search]))*100[/math]%;">[!]
+		[/!]<div style="padding:4px;"></div></div>
+[/else][/if]
+</td></tr>
+======[/!]
+
+
+</table>
+
+
+[!] style="line-height: 1.9;text-align: justify;text-justify: inter-word;"[/!]
+<div style="padding-top:2px;text-align:center;"><i>
+In the monthly progression, the noticeable large gaps between 
+<span style="border-bottom:2px solid #a0138e;">actual</span> & 
+<span style="border-bottom:2px solid #ffcc3b;">budget</span> spending may be due to the straight-line budgeting method used 
+(by dividing the annual cost evenly into 12 months).
+With variability & other operational influences aside, the actual figures will likely align more closely when viewed by year end.
+</i></div>
+<p>
+
+<div style="padding:15px;"></div>
+<div id="chartContainer2" style="width:100%; height: 300px;background:none;" class="top right bottom left"></div>
+
+[!]===<div style="page-break-before: always;padding-top:25px;" class="printthis">
+<b>Operating Budget Performance</b> (continued)<p>
+</div>====[/!]
+
+<p>
+
+<div style="page-break-before: always;padding-top:25px;" class="printthis">
+<b>Operating Budget Performance</b> (continued)<p>
+</div>
+
+
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+
+<b>Expense Budget Structure and Priorities:</b>
+
+<p>
+
+<div style="border-left:4px solid red;padding-left:10px;font-weight:bold;">
+(<i>For emphasis, the following explanation/disclaimer is strictly intended for internal discussion, 
+and interpreted within the context of the church's constitution. 
+For external reporting, inquiry or review, a representation by an independent auditor is required, 
+as this also applies to all the rest of information contained herein.</i>)
+</div>
+<p>
+
+
+
+Contrary to common expectation and practice, many churches are focusing resources 
+primarily on public social welfare whether as a recruitment strategy or other purposes (eg tax). 
+
+Such model primarily emphasizes external social programs as the dominant activity  
+by addressing immediate needs and injustices in the wider community.
+[!]===
+However, although a church or its members may initiate or participate in humanitarian, charitable, social welfare, 
+and philanthropic endeavors, the church's tasks, it holds, is not limited to benevolence alone.
+===[/!]
+
+However, although a church or its members may initiate or participate in humanitarian, charitable, social welfare, 
+and philanthropic endeavors, 
+the church's tasks are not limited to benevolence alone, but rather comprise a balanced whole.
+
+
+
+
+
+
+
+
+<p>
+Hence, its internal financial resources are not to be primarily focused on or solely for supporting external social service activities and programs, 
+but are proportionately distributed across all its tasks, 
+in line with the church's peculiar strengths and position, and within its practical limitations.
+
+
+<p>
+As such, consistent with its biblical purpose and present sustainability,  
+the utilization of the church's local financial resources is 
+therefore guided by the following order of priorities at their approximate ratios:
+
+<div style="width:90%;">
+<ol>
+<li> Remuneration, 60%. This represents the fixed human cost & currently the largest allocation dedicated for the support of elders and their supporting employed staff, 
+including benefits and emergency fund savings. 
+Should the church's financial capacity significantly increase, this fixed portion may be adjusted, potentially decreasing it to further support the other remaining ratios.
+
+<p>
+<li> Facility, 20%. This covers the essential operational costs of the church's occupancy needs, physical space & facilities, 
+ensuring functionality and regulatory / legal compliance.
+<p>
+Normal larger project improvements will be capitalized and funded from prior reserves. 
+For ideal stability, a prudent measure is to align this funding with an amount equivalent to last year's growth, 
+thereby spending just the most recent year's growth so as not to deplete the core reserve.
+
+
+<p>
+<li> Ministry, 20%. This represents the variable allocation for the church ministries, 
+encompassing both internal activities (e.g. benevolent support, conferences, modular classes, meetings) 
+and external engagements (e.g. benevolence aid, outreaches, evangelism, visitations), 
+as well as inter-church social events (e.g. sportsfest, picnics, camps).
+
+
+
+
+<p>
+Certain ministry activities may receive external funding for augmentation. 
+These supplementary funds are typically for the specific activity and are accounted for separately under the Restricted Fund Balance.
+<p>
+
+In cases of urgent emergency response or for other charitable acts where the church is best positioned to help, 
+the church may raise funds locally or receive and disburse funds, from external sources for specific charitable efforts, 
+or forwarding such funds to other churches or groups as recipients. To maintain the church's autonomy, sourced-out funds 
+are expected to be provided without specific strings attached: operational conditions or interference other than its stipulated purpose. 
+These designated contributions are treated as 
+Pass-Through Funds Payable and are not considered part of the church's operational budget or subject to the aforementioned allocation ratios. 
+Their distribution will be guided by the immediate needs and the church's discernment in fulfilling the charitable intent.
+
+
+</ol>
+</div>
+
+<p>
+
+
+In the event of budgetary constraints, the ministry section will be the first area subject to reduction. 
+To mitigate this, supplementary funding — such as fundraising, event sales, and sponsorships — 
+may rather be utilized to maintain these activities 
+without compromising or disrupting the balance of the other budgetary priorities.
+
+<p>
+
+<div style="page-break-before: always;padding-top:25px;" class="printthis">
+<b>Expense Budget Structure and Priorities</b> (continued)<p>
+</div>
+
+<p>
+Further, not all budgeted expenses are necessarily pre-approved for immediate spending, 
+but any unused parts will compensate or offset cases of overspending in other areas 
+or serve as placeholders to accommodate delisted expenses.
+
+Savings derived from dedication and prudence demand more than being viewed as surplus; 
+their mindful use should deeply appreciate and honor the originating sacrifices. 
+This framework of careful resource management and shared contribution 
+also serve to sustain the active participation by cooperation and resource sharing, 
+so as to encourage personal graces (eg leadership skills).
+Thus, expenses are being controlled to be either: permanent or temporary.
+<p>
+
+
+Overall, expenditures are directed towards corporate edification 
+(well-supported leadership, conducive facilities even character-building) and meaningful / impactful ministries, 
+being in accord to a defined & principle-driven approach 
+which takes precedence over satisfying consumeristic demands for conveniences, benefits & entitlements of its contributors. 
+
+<p>
+
+
+
+
+
+[!]
+<P
+This also aligns with the State's (<small>SEC</small>) policy against inurement of organizational assets for private benefit, for tax exemption, among others.
+For further context, refer to the 
+<a href="http://rcbcc.net/updated-church-constitution/" target=_blank class="printable">Church Constitution</a> document.
+[/!]
+
+
+
+
+
+
+</div>
+
+<p>
+
+[!]==============
+<div style="padding: 7px;" class="top right bottom left">
+So if less charity, then why be tax exempt challenge.
+Charity is still but is only about acctg treatment (liability). Afterall when represented by AFS, being part of equity, at least we know what it shouldtd be part of equity.
+Assumed is Liab is greter tha equity. Or that the donor (complaining) part = liability and fully liquidated/disbursed.
+<p>
+Church prefers to be charity for tax purposes.
+
+Such disclosure of this kind, however, puts the corporation in a vulnerable situtation, as this has the potential to abuse, harassment, 
+challenging the taxability of the church. 
+Such risk can be potentailly real.  
+But public questioning with sacasms, publicity is disorderly. This reorders what the church is, and by allegations/accusations 
+exposes harassment shaming.
+<p>
+Apart from answering directly, or defending in court (of which will not be the focus here) 
+is to make sure that Equity is maintained at low level.
+<p>
+what risk should be covered here only be in finacial terms.
+Cant include its spirtual going concern. AInt not even a nation's constituion deal with all its potential risk?
+<p>
+Cant satisfy anti-fraud advocates (as we've to deal with Judases),
+or exert in humanistic attempt to defend the organization in this type of attacks / persecution when Christ is the Defender.
+People should rather focus on what they've done, in grieving or quenching the Spirit. (refer to constituion)
+<p>
+A Going Conern Issue.
+<p>
+The focus is faith that God protects, not man's might to preserve the organization. 
+Afterall this is just debatabale, hence a harasmment, 
+yet can be tiresome, agitating, therefore open to temptation, leading to downfall.
+A strategy by exchaustion.
+
+God is He who ignites, sustain or keeps the church aflame, ours is to guard not quenching that fire.
+
+<p>
+Question be addressed directly & succintly but what goes beyond that question will be dealth privately.
+The succinct answer is a strategy of keeping within the radar. Inline with legal technicalities.
+
+
+</div>
+============[/!]
+
+
+
+<h3>Cash Inflows vs. Total Expenditures (<small>OPEX + CAPEX</small>)</h3>
+
+
+
+[table name=highest_value&fields=bar_categ,amount]
+projection	[math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022][numfound][/search]*(2000000/52)[/math]
+offering	[search table=the_budget&eqthe_classdata=the_tithe][!]
+[/!][founditems][actual][/founditems][/search]
+expenditure	[math][math][search table=2025_capex&neacct_iddata=[blank]][founditems]+[amount][/founditems][/search][/math]+[!]
+[/!][search table=the_budget&eqthe_classdata=the_renum][!]
+[/!][founditems][actual][/founditems][/search]+[!]
+[/!][search table=the_budget&eqthe_classdata=the_facil][!]
+[/!][founditems][actual][/founditems][/search]+[!]
+[/!][search table=the_budget&eqthe_classdata=the_min][!]
+[/!][founditems][actual][/founditems][/search][/math]
+[/table]
+
+
+
+[search table=highest_value&neamountdata=0]
+[text]div_max_height=[math]ceil(([format .0f][math][max field=amount]*1.2[/math][/format]-1)/10)*10[/math][/text]
+[/search]
+
+[text]total_capex=[math][search table=2025_capex&neacct_iddata=[blank]][founditems]+[amount][/founditems][/search][/math][/text]
+
+
+[table name=cashin_out&fields=ref,b_categ,b_value,b_percent]
+1	b_tithe	[search table=the_budget&eqthe_classdata=the_tithe][!]
+[/!][founditems][actual]	[math]([actual]/[div_max_height])*100[/math][/founditems][/search]
+2	b_renum	[search table=the_budget&eqthe_classdata=the_renum][!]
+[/!][founditems][remuneration]	[math]([remuneration]/[div_max_height])*100[/math][/founditems][/search]
+3	b_facil	[search table=the_budget&eqthe_classdata=the_facil][!]
+[/!][founditems][facility]	[math]([facility]/[div_max_height])*100[/math][/founditems][/search]
+4	b_minis	[search table=the_budget&eqthe_classdata=the_min][!]
+[/!][founditems][ministry]	[math]([ministry]/[div_max_height])*100[/math][/founditems][/search]
+5	b_capex	[total_capex]	[math]([total_capex]/[div_max_height])*100[/math]
+[/table]
+
+[text]bbar_width=140[/text]
+
+<div style="padding:20px;border-radius:7px" class="top right bottom left">
+<center>
+<table border=0 cellpadding=0 cellspacing=0><tr>
+<td valign=bottom height=300 style="padding: 0px 4px 4px 4px;">
+<div style="text-align:center;">[format thousands .0f][math][!]
+[/!]([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022][numfound][/search]*(2000000/52))/1000[!]
+[/!][/math][/format]k</div>
+<div style="width:[bbar_width]px;height:[math]([!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022][numfound][/search]*(2000000/52)/[!]
+[/!][search table=the_budget&eqthe_classdata=the_tithe][!]
+[/!][founditems][actual][/founditems][/search])*[search table=cashin_out&eqb_categdata=b_tithe][founditems][b_percent][/founditems][/search][/math]%;[!]
+[/!]background:linear-gradient(to bottom, #333, #444);text-align:center;color:#ddd;font-size:12px;">
+<div style="padding-top:5px;">Year 2025<br>Offering Forecast<br>2 Million</div>
+</div>
+
+</td><td valign=bottom height=300 style="padding: 0px 4px 4px 4px;">
+
+[!]====
+accum forecast, gray
+from background:#414141;
+to background:linear-gradient(to bottom, #414141, #808080)
+
+ok
+so from background:#4a4a4a;
+to background:linear-gradient(to top, #414141, #808080);
+
+how about
+background:#4ed040;
+background: linear-gradient(to top, #3a9c32, #5ecf4e);
+
+background:#682bd7;
+background: linear-gradient(to top, #5122ab, #7f3de6);
+====[/!]
+
+<div style="text-align:center;">
+
+[if [search table=cashin_out&eqb_categdata=b_tithe][founditems][b_value][/founditems][/search]<1000000][then]
+[format thousands .0f][math][search table=cashin_out&eqb_categdata=b_tithe][founditems][b_value][/founditems][/search]/1000[/math][/format]k
+[/then][else]
+[format thousands .2f][math][search table=cashin_out&eqb_categdata=b_tithe][founditems][b_value][/founditems][/search]/1000000[/math][/format] M
+[/else][/if]
+
+
+</div>
+
+
+
+<div style="width:[bbar_width]px;height:[search table=cashin_out&eqb_categdata=b_tithe][founditems][b_percent][/founditems][/search]%;[!]
+[/!]background: linear-gradient(to top, #3a9c32, #5ecf4e);text-align:center;color:#000;">
+<div style="padding-top:5px;">Tithes &<br>Offerings</div>
+</div></td>
+<td valign=bottom height=300 style="padding: 0px 6px 4px 4px;">
+<div style="text-align:center;">
+[format thousands .0f][math]([search table=cashin_out&neb_categdata=b_tithe][founditems]+[b_value][/founditems][/search])/1000[/math][/format]k
+</div>
+<div style="width:[bbar_width]px;height:[!]
+[/!][search table=cashin_out&eqb_categdata=b_capex][founditems][b_percent][/founditems][/search]%;background:#dc0d2c;"></div>
+<div style="width:[bbar_width]px;height:[!]
+[/!][search table=cashin_out&eqb_categdata=b_minis][founditems][b_percent][/founditems][/search]%;background:#cedc00;"></div>
+<div style="width:[bbar_width]px;height:[!]
+[/!][search table=cashin_out&eqb_categdata=b_facil][founditems][b_percent][/founditems][/search]%;background:#017cff;"></div>
+<div style="width:[bbar_width]px;height:[!]
+[/!][search table=cashin_out&eqb_categdata=b_renum][founditems][b_percent][/founditems][/search]%;background:#682bd7;">[!]=renum=[/!]</div>
+
+
+</td><td valign=bottom height=300 style="padding: 0px 0px 4px 0px;">
+
+[search table=cashin_out&eqb_categdata=b_capex][founditems]
+<div style="height:[b_percent]%;">
+	<div style="padding: 0px 7px;"><small>CAPEX</small>,  
+	[!]===2025_capex Table in Library====[/!]
+	[format thousands .0f][math][!]
+	[/!]([search table=2025_capex&neacct_iddata=[blank]][founditems]+[amount][/founditems][/search])/1000[!]
+	[/!][/math][/format]k 
+	<small>(Note #[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=2025017][founditems][note_seq][/founditems][/search])</small>
+	</div>
+</div>
+[/founditems][/search]
+
+[search table=cashin_out&eqb_categdata=b_minis][founditems]
+<div style="height:[b_percent];padding: 0px 7px;">Ministry, 
+[format thousands .0f][math][b_value]/1000[/math][/format]k</div>
+[/founditems][/search]
+
+[search table=cashin_out&eqb_categdata=b_facil][founditems]
+<div style="padding: 0px 7px;height:[b_percent]%;">Facilities, 
+[format thousands .0f][math][b_value]/1000[/math][/format]k</div>
+[/founditems][/search]
+
+[search table=cashin_out&eqb_categdata=b_renum][founditems]
+<div style="padding: 0px 7px;height:[b_percent]%;">Remuneration, 
+[format thousands .0f][math][b_value]/1000[/math][/format]k</div>
+[/founditems][/search]
+
+</td>
+</tr>
+<tr>
+<td align=center valign=top class="top">
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022][numfound][/search] Sundays<br>Projection
+</td>
+<td align=center valign=top class="top">Cash-inflow</td>
+<td align=center valign=top class="top">Total<br>Expenditures</td>
+<td align=center valign=top>&nbsp;</td></tr>
+</table>
+<div style="padding-top: 15px;line-height: 1.9;text-align: justify;text-justify: inter-word;">
+Cash flow remains strong, as the inflows exceeded all cash outflows (total expenditures), including capitalized expenses.
+The total outflows of 
+[format thousands .0f][math]([search table=cashin_out&neb_categdata=b_tithe][founditems]+[b_value][/founditems][/search])/1000[/math][/format]k 
+only uses 
+
+[format thousands .1f][!]
+[/!][math](([search table=cashin_out&neb_categdata=b_tithe][founditems]+[b_value][/founditems][/search])/[!]
+[/!]([search table=cashin_out&eqb_categdata=b_tithe][founditems][b_value][/founditems][/search]))*100[/math][/format]% 
+of this year's total inflows (receipts).
+
+</div>
+</center>
+</div>
+
+<p>
+[!]==
+<pre>
+Remuneration: #FFD700
+Facility: #64B5F6 (Light Blue) 
+Ministry: #F48FB1 (Rose or Light Pink) 
+CAPEX: #FFA726 (Bright Orange) 
+</pre>
+===[/!]

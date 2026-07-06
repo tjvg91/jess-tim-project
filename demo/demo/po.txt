@@ -1,0 +1,558 @@
+[!]=====start po form====[/!]
+<form id="purchaseOrderForm" action="[thispage]?[security]" method="POST">
+
+	[!]===po header===[/!]
+	<table cellpadding=0 cellspacing=0 width=100% border=0>
+	<tr><td class="b2" colspan=2 style="padding:10px 0px;">
+		<table border=0 cellpadding=0 cellspacing=0 width=100%>
+		<tr><td>
+		[!]===<span style="font-weight:bold;font-size:24px; border:1px solid #000; [!]
+		[/!]border-radius: 4px;padding-left:6px;padding-right:6px;padding-top:2px; padding-bottom:2px;">[thislogo]</span>===[/!]
+		<span style="font-size:32px;font-weight:bold;border:1px solid #000;padding:4px;border-radius:15px;">&nbsp;[!]
+		[/!]<span class="noprint" style="color:gray;">Editable </span>Purchase Order&nbsp;</span>
+		</td><td align=right>
+		<div style="padding:10px;">Date: <span contenteditable="true">[format days_to_date %d %B, %Y][math]{[date]}[/math][/format]</span>
+		<span class="noprint" style="color:gray;"><br>(some parts of this form will not be printed)</span>
+		</div>
+		</td></tr></table>
+	</td></tr>
+	<tr><td colspan=2><div style="padding:2px 0px;"></div></td></tr>
+	<tr><td width=50%>
+	<fieldset style="border:1px solid #000;">
+	<legend style="padding:7px;background-color:#fff;">Supplier Vendor / Shipper</legend>
+		<table class="header-content-table" width=100% cellpadding=7 cellspacing=0 border=1 style="border-collapse:collapse;">
+		<tr><td contenteditable="true" id="vendor1" tabindex="1">Store / Supplier</td></tr>
+		<tr><td contenteditable="true" id="vendor2" tabindex="2">Address Line 1</td></tr>
+		<tr><td contenteditable="true" id="vendor3" tabindex="3">Address Line 2</td></tr>
+		<tr><td contenteditable="true" id="vendor4" tabindex="4"></td></tr>
+		<tr><td contenteditable="true" id="vendor5" tabindex="5">Email: vendor@example.com</td></tr>
+		</table>
+	</fieldset>
+	</td><td width=50%>
+	<fieldset style="border:1px solid #000;">
+	<legend style="padding: 7px;background-color:#fff;">Buyer / Deliver to</legend>
+		
+		<table class="header-content-table" width=100% cellpadding=7 cellspacing=0 border=1 style="border-collapse:collapse;">
+		<tr><td contenteditable="true" id="buyer1" tabindex="6"></td></tr>
+		<tr><td contenteditable="true" id="buyer2" tabindex="7"></td></tr>
+		<tr><td contenteditable="true" id="buyer3" tabindex="8"></td></tr>
+		<tr><td contenteditable="true" id="buyer4" tabindex="9"></td></tr>
+		<tr><td contenteditable="true" id="buyer5" tabindex="10"></td></tr>
+		</table>
+	</fieldset>	
+	</td></tr>
+	</table>
+
+<input type="hidden" id="inputVendor1" name="vendor_1">
+<input type="hidden" id="inputVendor2" name="vendor_2">
+<input type="hidden" id="inputVendor3" name="vendor_3">
+<input type="hidden" id="inputVendor4" name="vendor_4">
+<input type="hidden" id="inputVendor5" name="vendor_5">
+
+<input type="hidden" id="inputBuyer1" name="buyer_1">
+<input type="hidden" id="inputBuyer2" name="buyer_2">
+<input type="hidden" id="inputBuyer3" name="buyer_3">
+<input type="hidden" id="inputBuyer4" name="buyer_4">
+<input type="hidden" id="inputBuyer5" name="buyer_5">
+  
+
+	[!]===po header===[/!]
+
+
+	[!]===start calctable====[/!]
+	<table id="calcTable" width=100% cellpadding=0 cellspacing=0>
+	<tr><td colspan=2 style="padding:2px;">
+	
+		<table width=100% cellpadding=7 cellspacing=0 border=0>
+		<tr><td align=center class="l1 b1 t1">Quantity</td><td align=center class="l1 b1 t1">Unit</td><td align=center class="l1 b1 t1">Description</td>
+		<td align=center class="l1 b1 t1">Cost</td><td align=center class="l1 b1 t1 r1">Amount</td></tr>
+
+		<tbody id="tableBody">
+			<tr class="data-row" id="row_0">
+				<td contenteditable="true" class="l1 b1" align=center tabindex="11" id="qty_cell_0">
+				[hideif "[raw][qty_0][/raw]"="[qty_0]"][qty_0][/hideif]</td>
+				<td contenteditable="true" class="l1 b1" align=center tabindex="12" id="unit_cell_0">
+				[hideif "[raw][unit_0][/raw]"="[unit_0]"][unit_0][/hideif]</td> 
+				<td contenteditable="true" class="l1 b1" tabindex="13" id="desc_cell_0">
+				[hideif "[raw][desc_0][/raw]"="[desc_0]"][desc_0][/hideif]</td> 
+				<td contenteditable="true" class="cost-cell l1 b1" align=right tabindex="14" id="cost_cell_0">
+				[hideif "[raw][cost_0][/raw]"="[cost_0]"][cost_0][/hideif]</td>
+				<td class="amount-cell l1 b1 r1" align=right id="amount_cell_0">
+				[hideif "[raw][amount_0][/raw]"="[amount_0]"][amount_0][/hideif]</td> 
+			</tr>
+			<tr class="data-row" id="row_1">
+				<td contenteditable="true" class="l1 b1" align=center tabindex="15" id="qty_cell_1">
+				[hideif "[raw][qty_1][/raw]"="[qty_1]"][qty_1][/hideif]</td>
+				<td contenteditable="true" class="l1 b1" align=center tabindex="16" id="unit_cell_1">
+				[hideif "[raw][unit_1][/raw]"="[unit_1]"][unit_1][/hideif]</td> 
+				<td contenteditable="true" class="l1 b1" tabindex="17" id="desc_cell_1">
+				[hideif "[raw][desc_1][/raw]"="[desc_1]"][desc_1][/hideif]</td> 
+				<td contenteditable="true" class="cost-cell l1 b1" align=right tabindex="18" id="cost_cell_1">
+				[hideif "[raw][cost_1][/raw]"="[cost_1]"][cost_1][/hideif]</td>
+				<td class="amount-cell l1 b1 r1" align=right id="amount_cell_1">
+				[hideif "[raw][amount_1][/raw]"="[amount_1]"][amount_1][/hideif]</td> 
+			</tr>
+			<tr class="data-row" id="row_2">
+				<td contenteditable="true" class="l1 b1" align=center tabindex="19" id="qty_cell_2">
+				[hideif "[raw][qty_2][/raw]"="[qty_2]"][qty_2][/hideif]</td>
+				<td contenteditable="true" class="l1 b1" align=center tabindex="20" id="unit_cell_2">
+				[hideif "[raw][unit_2][/raw]"="[unit_2]"][unit_2][/hideif]</td> 
+				<td contenteditable="true" class="l1 b1" tabindex="21" id="desc_cell_2">
+				[hideif "[raw][desc_2][/raw]"="[desc_2]"][desc_2][/hideif]</td> 
+				<td contenteditable="true" class="cost-cell l1 b1" align=right tabindex="22" id="cost_cell_2">
+				[hideif "[raw][cost_2][/raw]"="[cost_2]"][cost_2][/hideif]</td>
+				<td class="amount-cell l1 b1 r1" align=right id="amount_cell_2">
+				[hideif "[raw][amount_2][/raw]"="[amount_2]"][amount_2][/hideif]</td> 
+			</tr>
+			<tr class="data-row" id="row_3">
+				<td contenteditable="true" class="l1 b1" align=center tabindex="23" id="qty_cell_3">
+				[hideif "[raw][qty_3][/raw]"="[qty_3]"][qty_3][/hideif]</td>
+				<td contenteditable="true" class="l1 b1" align=center tabindex="24" id="unit_cell_3">
+				[hideif "[raw][unit_3][/raw]"="[unit_3]"][unit_3][/hideif]</td> 
+				<td contenteditable="true" class="l1 b1" tabindex="25" id="desc_cell_3">
+				[hideif "[raw][desc_3][/raw]"="[desc_3]"][desc_3][/hideif]</td> 
+				<td contenteditable="true" class="cost-cell l1 b1" align=right tabindex="26" id="cost_cell_3">
+				[hideif "[raw][cost_3][/raw]"="[cost_3]"][cost_3][/hideif]</td>
+				<td class="amount-cell l1 b1 r1" align=right id="amount_cell_3">
+				[hideif "[raw][amount_3][/raw]"="[amount_3]"][amount_3][/hideif]</td> 
+			</tr>
+			<tr class="data-row" id="row_4">
+				<td contenteditable="true" class="l1 b1" align=center tabindex="27" id="qty_cell_4">
+				[hideif "[raw][qty_4][/raw]"="[qty_4]"][qty_4][/hideif]</td>
+				<td contenteditable="true" class="l1 b1" align=center tabindex="28" id="unit_cell_4">
+				[hideif "[raw][unit_4][/raw]"="[unit_4]"][unit_4][/hideif]</td> 
+				<td contenteditable="true" class="l1 b1" tabindex="29" id="desc_cell_4">
+				[hideif "[raw][desc_4][/raw]"="[desc_4]"][desc_4][/hideif]</td> 
+				<td contenteditable="true" class="cost-cell l1 b1" align=right tabindex="30" id="cost_cell_4">
+				[hideif "[raw][cost_4][/raw]"="[cost_4]"][cost_4][/hideif]</td>
+				<td class="amount-cell l1 b1 r1" align=right id="amount_cell_4">
+				[hideif "[raw][amount_4][/raw]"="[amount_4]"][amount_4][/hideif]</td> 
+			</tr>
+			<tr class="data-row" id="row_5">
+				<td contenteditable="true" class="l1 b1" align=center tabindex="31" id="qty_cell_5">
+				[hideif "[raw][qty_5][/raw]"="[qty_5]"][qty_5][/hideif]</td>
+				<td contenteditable="true" class="l1 b1" align=center tabindex="32" id="unit_cell_5">
+				[hideif "[raw][unit_5][/raw]"="[unit_5]"][unit_5][/hideif]</td> 
+				<td contenteditable="true" class="l1 b1" tabindex="33" id="desc_cell_5">
+				[hideif "[raw][desc_5][/raw]"="[desc_5]"][desc_5][/hideif]</td> 
+				<td contenteditable="true" class="cost-cell l1 b1" align=right tabindex="34" id="cost_cell_5">
+				[hideif "[raw][cost_5][/raw]"="[cost_5]"][cost_5][/hideif]</td>
+				<td class="amount-cell l1 b1 r1" align=right id="amount_cell_5">
+				[hideif "[raw][amount_5][/raw]"="[amount_5]"][amount_5][/hideif]</td> 
+			</tr>
+		</tbody>
+		<tfoot>
+		<tr><td align=right colspan=4 class="l1 b1">TOTAL</td><td align=right id="grandTotal" class="l1 b1 r1">0.00</td></tr>
+		</tfoot>
+
+		</table>
+
+	[!]===end calctable====[/!]
+<input type="hidden" class="data-input" name="qty_0" id="qty_input_0">
+<input type="hidden" class="data-input" name="unit_0" id="unit_input_0">
+<input type="hidden" class="data-input" name="desc_0" id="desc_input_0">
+<input type="hidden" class="data-input" name="cost_0" id="cost_input_0">
+<input type="hidden" class="data-input" name="amount_0" id="amount_input_0">
+
+<input type="hidden" class="data-input" name="qty_1" id="qty_input_1">
+<input type="hidden" class="data-input" name="unit_1" id="unit_input_1">
+<input type="hidden" class="data-input" name="desc_1" id="desc_input_1">
+<input type="hidden" class="data-input" name="cost_1" id="cost_input_1">
+<input type="hidden" class="data-input" name="amount_1" id="amount_input_1">
+
+<input type="hidden" class="data-input" name="qty_2" id="qty_input_2">
+<input type="hidden" class="data-input" name="unit_2" id="unit_input_2">
+<input type="hidden" class="data-input" name="desc_2" id="desc_input_2">
+<input type="hidden" class="data-input" name="cost_2" id="cost_input_2">
+<input type="hidden" class="data-input" name="amount_2" id="amount_input_2">
+
+<input type="hidden" class="data-input" name="qty_3" id="qty_input_3">
+<input type="hidden" class="data-input" name="unit_3" id="unit_input_3">
+<input type="hidden" class="data-input" name="desc_3" id="desc_input_3">
+<input type="hidden" class="data-input" name="cost_3" id="cost_input_3">
+<input type="hidden" class="data-input" name="amount_3" id="amount_input_3">
+
+<input type="hidden" class="data-input" name="qty_4" id="qty_input_4">
+<input type="hidden" class="data-input" name="unit_4" id="unit_input_4">
+<input type="hidden" class="data-input" name="desc_4" id="desc_input_4">
+<input type="hidden" class="data-input" name="cost_4" id="cost_input_4">
+<input type="hidden" class="data-input" name="amount_4" id="amount_input_4">
+
+<input type="hidden" class="data-input" name="qty_5" id="qty_input_5">
+<input type="hidden" class="data-input" name="unit_5" id="unit_input_5">
+<input type="hidden" class="data-input" name="desc_5" id="desc_input_5">
+<input type="hidden" class="data-input" name="cost_5" id="cost_input_5">
+<input type="hidden" class="data-input" name="amount_5" id="amount_input_5">
+<input type="hidden" name="grand_total" id="totalInput">
+
+<input type="hidden" name="po_date" value="[date]">
+<input type="hidden" name="save_this_po" value="yes">
+
+
+<button class="submit_po noprint">Save Purchase Order</button>
+
+</form>
+
+<script>
+    // --- Global Element References ---
+    const totalInput = document.getElementById('totalInput'); 
+    const grandTotalCell = document.getElementById('grandTotal');
+
+    // MAPPING FOR HEADER NAVIGATION (Vendor/Buyer fields are 2 columns, 5 rows)
+    const HEADER_CELL_IDS = [
+        ['vendor1', 'buyer1'],
+        ['vendor2', 'buyer2'],
+        ['vendor3', 'buyer3'],
+        ['vendor4', 'buyer4'],
+        ['vendor5', 'buyer5']
+    ];
+    
+    // --- Helper Functions ---
+
+    function getNumericValue(text) {
+        const val = parseFloat(text.replace(/[$,]/g, '').trim());
+        return isNaN(val) ? 0 : val;
+    }
+    
+    function formatInteger(amount) {
+        if (isNaN(amount) || amount === 0) return '';
+        return Math.round(parseFloat(amount)).toLocaleString('en-US', { maximumFractionDigits: 0 });
+    }
+
+    function formatDecimal(amount) {
+        if (isNaN(amount) || amount === 0) return '';
+        return parseFloat(amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // --- Core Calculation Logic ---
+
+    function calculateAmount(rowIndex) {
+        const qtyCell = document.getElementById(`qty_cell_${rowIndex}`);
+        const costCell = document.getElementById(`cost_cell_${rowIndex}`);
+        const amountCell = document.getElementById(`amount_cell_${rowIndex}`);
+        const amountInput = document.getElementById(`amount_input_${rowIndex}`); 
+
+        if (!qtyCell || !costCell || !amountCell || !amountInput) return 0;
+
+        const qty = getNumericValue(qtyCell.textContent);
+        const cost = getNumericValue(costCell.textContent);
+        const amount = qty * cost;
+
+        amountCell.textContent = formatDecimal(amount);
+        amountInput.value = amount.toFixed(2); 
+
+        return amount;
+    }
+
+    function calculateTotal() {
+        const rowCount = 6; 
+        let grandTotal = 0;
+
+        for (let i = 0; i < rowCount; i++) {
+            grandTotal += calculateAmount(i);
+        }
+
+        if (grandTotalCell && totalInput) {
+            grandTotalCell.textContent = formatDecimal(grandTotal);
+            totalInput.value = grandTotal.toFixed(2);
+        }
+    }
+
+    // --- Navigation Logic (The Excel Effect) ---
+    
+    function navigateHeaderCell(event, currentCell) {
+        const currentId = currentCell.id;
+        let currentRow = -1;
+        let currentCol = -1;
+
+        // Find the current row/col index in the HEADER_CELL_IDS map
+        for (let r = 0; r < HEADER_CELL_IDS.length; r++) {
+            currentCol = HEADER_CELL_IDS[r].indexOf(currentId);
+            if (currentCol !== -1) {
+                currentRow = r;
+                break;
+            }
+        }
+
+        if (currentRow === -1) return;
+
+        let newRow = currentRow;
+        let newCol = currentCol;
+        let preventDefault = false;
+        const maxRow = HEADER_CELL_IDS.length - 1; 
+        const maxCol = HEADER_CELL_IDS[0].length - 1; 
+
+        switch (event.key) {
+            case 'ArrowUp':
+                newRow = Math.max(0, currentRow - 1);
+                preventDefault = true;
+                break;
+            case 'ArrowDown':
+            case 'Enter':
+                newRow = Math.min(maxRow, currentRow + 1);
+                preventDefault = true;
+                break;
+            case 'ArrowLeft':
+                newCol = Math.max(0, currentCol - 1);
+                preventDefault = true;
+                break;
+            case 'ArrowRight':
+                newCol = Math.min(maxCol, currentCol + 1);
+                preventDefault = true;
+                break;
+            default:
+                return;
+        }
+
+        if (preventDefault) {
+            event.preventDefault();
+        }
+        
+        // Attempt to focus the new cell
+        if (newRow !== currentRow || newCol !== currentCol) {
+            const newCellId = HEADER_CELL_IDS[newRow][newCol];
+            const newCell = document.getElementById(newCellId);
+
+            if (newCell) {
+                newCell.focus();
+            }
+        }
+    }
+
+    function navigateLineItemCell(event, currentCell) {
+        const currentId = currentCell.id; 
+        const parts = currentId.split('_');
+        const fieldName = parts[0];
+        const rowIndex = parseInt(parts.pop());
+        
+        const fieldOrder = ['qty', 'unit', 'desc', 'cost'];
+        let fieldIndex = fieldOrder.indexOf(fieldName);
+        const maxRow = 5; 
+        const maxCol = fieldOrder.length - 1; 
+
+        let newRowIndex = rowIndex;
+        let newFieldIndex = fieldIndex;
+        let preventDefault = false;
+
+        switch (event.key) {
+            case 'ArrowUp':
+                newRowIndex = Math.max(0, rowIndex - 1);
+                preventDefault = true;
+                break;
+            case 'ArrowDown':
+            case 'Enter': 
+                newRowIndex = Math.min(maxRow, rowIndex + 1);
+                preventDefault = true;
+                break;
+            case 'ArrowLeft':
+                if (fieldIndex > 0) newFieldIndex = fieldIndex - 1;
+                preventDefault = true;
+                break;
+            case 'ArrowRight':
+                if (fieldIndex < maxCol) newFieldIndex = fieldIndex + 1;
+                preventDefault = true;
+                break;
+            case 'Tab':
+                // Custom handling for Tab press: wrap to the next row, first column
+                if (fieldIndex === maxCol) {
+                    newRowIndex = Math.min(maxRow, rowIndex + 1);
+                    newFieldIndex = 0; 
+                    preventDefault = true;
+                }
+                break;
+            default:
+                return; 
+        }
+
+        if (preventDefault) {
+            event.preventDefault(); 
+        }
+        
+        // If movement was detected, try to focus the new cell
+        if (newRowIndex !== rowIndex || newFieldIndex !== fieldIndex) {
+            const newFieldName = fieldOrder[newFieldIndex];
+            const newCellId = `${newFieldName}_cell_${newRowIndex}`;
+            const newCell = document.getElementById(newCellId);
+
+            if (newCell) {
+                newCell.focus();
+            }
+        }
+    }
+
+    function handleCellNavigation(event) {
+        const currentCell = event.target;
+        // Only proceed if the element is contenteditable
+        if (currentCell.contentEditable !== 'true') return;
+
+        // Use tabindex to determine if it's a Header cell (1-10) or Line Item cell (11+)
+        const tabindex = parseInt(currentCell.getAttribute('tabindex'));
+        
+        if (tabindex >= 1 && tabindex <= 10) {
+            navigateHeaderCell(event, currentCell);
+        } else if (tabindex >= 11) {
+            navigateLineItemCell(event, currentCell);
+        }
+    }
+
+    // --- Real-Time Data Transfer Logic ---
+
+    // Function to link line item editable cells to their hidden inputs
+    function attachRealTimeUpdate(rowIndex, fieldName) {
+        const cell = document.getElementById(`${fieldName}_cell_${rowIndex}`);
+        const input = document.getElementById(`${fieldName}_input_${rowIndex}`);
+        
+        if (cell && input) {
+            const updateHandler = function() {
+                const numericValue = getNumericValue(cell.textContent);
+                
+                // Save raw data to hidden input
+                if (fieldName === 'qty') {
+                    input.value = Math.round(numericValue) || '';
+                } else if (fieldName === 'cost') {
+                    input.value = numericValue.toFixed(2) || '';
+                } else {
+                    input.value = cell.textContent.trim();
+                }
+
+                calculateTotal(); 
+            };
+            
+            // Handler run on 'blur' (applies number formatting to visible TD)
+            const blurHandler = function() {
+                const numericValue = getNumericValue(cell.textContent);
+                
+                if (fieldName === 'qty') {
+                    cell.textContent = formatInteger(numericValue);
+                } else if (fieldName === 'cost') {
+                    cell.textContent = formatDecimal(numericValue);
+                }
+            };
+
+            cell.addEventListener('input', updateHandler);
+            cell.addEventListener('blur', updateHandler); 
+            cell.addEventListener('blur', blurHandler);
+        }
+    }
+
+    // Function to link header editable cells to their hidden inputs
+    function attachHeaderUpdate(cellId, inputId) {
+        const cell = document.getElementById(cellId);
+        const input = document.getElementById(inputId);
+        
+        if (cell && input) {
+            const updateHandler = function() {
+                input.value = cell.textContent.trim();
+            };
+            cell.addEventListener('input', updateHandler);
+            cell.addEventListener('blur', updateHandler); 
+        }
+    }
+    
+    // --- Initialization ---
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Attach updates for Header Fields (Vendor/Buyer)
+        attachHeaderUpdate('vendor1', 'inputVendor1');
+        attachHeaderUpdate('vendor2', 'inputVendor2');
+        attachHeaderUpdate('vendor3', 'inputVendor3');
+        attachHeaderUpdate('vendor4', 'inputVendor4');
+        attachHeaderUpdate('vendor5', 'inputVendor5');
+        
+        attachHeaderUpdate('buyer1', 'inputBuyer1');
+        attachHeaderUpdate('buyer2', 'inputBuyer2');
+        attachHeaderUpdate('buyer3', 'inputBuyer3');
+        attachHeaderUpdate('buyer4', 'inputBuyer4');
+        attachHeaderUpdate('buyer5', 'inputBuyer5');
+
+        // 2. Attach updates for Line Item Fields
+        const fieldsToUpdate = ['qty', 'unit', 'desc', 'cost'];
+        
+        for (let i = 0; i <= 5; i++) { 
+            fieldsToUpdate.forEach(field => {
+                attachRealTimeUpdate(i, field);
+            });
+        }
+        
+        // 3. Attach Spreadsheet Navigation Listener to the form
+        document.getElementById('purchaseOrderForm').addEventListener('keydown', handleCellNavigation);
+        
+        // 4. Initial Calculations
+        calculateTotal(); 
+    });
+</script>
+
+
+
+[!]=====end po form =====[/!]
+
+</td></tr>
+<tr><td><div style="padding:2px;"></div></td></tr>
+<tr><td>
+
+
+
+
+
+    
+    <div id="status" style="display:none;">Fetching approximate location...</div>
+    
+    <div id="map-container" class="t1 r1 b1 l1">
+        <iframe id="map-iframe" src="" allowfullscreen="" loading="lazy" style="width:728px;height:510px;border:none;"></iframe>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const statusElement = document.getElementById('status');
+        const mapIframe = document.getElementById('map-iframe');
+        
+        // **Step 1: Get approximate location via IP Geolocation API**
+        const geoIpUrl = 'https://geolocation-db.com/json/'; // A reliable, free service
+
+        fetch(geoIpUrl)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                const lat = data.latitude;
+                const lon = data.longitude;
+
+                if (lat && lon) {
+                    statusElement.textContent = `Location Found (Approximate - IP Based): ${data.city || data.country_name}`;
+                    statusElement.style.color = '#5cb85c'; 
+
+                    // **Step 2: Generate the Google Maps URL**
+                    // The 'q' parameter is used to place a marker at the lat,lon
+                    // The 'center' parameter centers the map
+                    const mapUrl = `https://maps.google.com/maps?q=${lat},${lon}&hl=en&z=10&output=embed`;
+                    
+                    // z=10 is a good zoom level for city/regional approximation
+                    // hl=en is language setting
+                    // output=embed is essential for using it in an iframe
+
+                    // **Step 3: Update the iframe source**
+                    mapIframe.src = mapUrl;
+
+                } else {
+                    statusElement.textContent = "Error: Could not retrieve valid location data from GeoIP service.";
+                    mapIframe.src = "https://maps.google.com/maps?q=United+States&hl=en&z=3&output=embed"; // Fallback map
+                }
+            })
+            .catch(error => {
+                statusElement.textContent = `An error occurred: ${error.message}. Using fallback map.`;
+                statusElement.style.color = '#d9534f';
+                mapIframe.src = "https://maps.google.com/maps?q=Worldwide&hl=en&z=2&output=embed"; // Very wide fallback
+                console.error("GeoIP Map Error:", error);
+            });
+    });
+</script>
+</td></tr>
+<tr><td>
+	<div style="text-align:left;margin-left:10px;width:728px;">
+	A4 Paper Size
+	</div>
+</td></tr>
+</table>

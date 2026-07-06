@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957762673	11/22/2024	17:24:33	T5			walk-in												
+2	73957762673	11/22/2024	17:24:47							Saba	10039	4	20						
+3	73957762673	11/22/2024	17:31:15							Spicy Beef Caldereta	10062	3	230						
+4	73957762673	11/22/2024	17:31:25							Chicken Curry	10055	1	190						
+5	73957762673	11/22/2024	17:31:40							Banana Shake	10023	1	120						

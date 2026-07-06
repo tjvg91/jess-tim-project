@@ -1,0 +1,353 @@
+<div style="line-height: 1.9;">
+
+
+Tithe and offerings for 2023 have surpassed the previous year's totals.  This has showed a similar trend as what was experienced in 2020.
+
+<h2>
+	As of [if [themonth]=[format days_to_date %m][math]{[date]}[/math][/format]][then]
+	[format days_to_date %B %d, %Y][math]{[last_entry_date]}[/math][/format]
+	[/then][else][format days_to_date %B %d, %Y][math]{[lastdate]}[/math][/format]
+	[/else][/if]
+	PHP 
+[format thousands .2f][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022]
+[math][founditems]+[amount][/founditems][/math][/search][/format]
+</h2>
+</div>
+
+[!]========================MONTHLY TITHES GRAPH=====================[/!]
+[table name=weeklytithe&fields=buwan,amount]
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]][!]
+[/!][founditems][format days_to_date %m][math]{[entry_date]}[/math][/format][/founditems][/search][!]
+[/!]	[amount]
+[/founditems][/search]
+[/table]
+
+
+
+
+[table name=monthlytithe&fields=buwan,amount][!]
+[/!][search table=weeklytithe&nebuwandata=[blank]&buwansort=1&buwantype=number&buwansumm=t][founditems]
+[math][buwan][/math]	[math][search table=weeklytithe&eqbuwandata=[buwan]][founditems]+[amount][/founditems][/search][/math]
+[/founditems][/search][!]
+[/!][/table]
+
+
+
+[table name=alltithe&fields=year,1,2,3,4,5,6,7,8,9,10,11,12]
+2023	[!]
+[/!][loop start=1&end=12][!]
+[/!][search table=monthlytithe&eqbuwandata=[index]][showif [numfound]=0]0[/showif][founditems][amount][/founditems][/search]	[/loop][!]
+[/!][search db=[fldr]/client/[theclient]/custom/tithes.db&lsyeardata=2023&deyearsort=1&yeartype=number][founditems]
+[year]	[1]	[2]	[3]	[4]	[5]	[6]	[7]	[8]	[9]	[10]	[11]	[12][/founditems][/search]
+[/table]
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+
+
+
+[showif "[tithe_year]"="[raw][tithe_year][/raw]"][text]tithe_year=projected[/text][/showif]
+[!]tithe_year=[tithe_year][/!]
+
+
+
+<table cellpadding=7 cellspacing=0 border=0>
+<tr><td>
+<a href="[thispage]?[security]&display=[display]&themonth=[themonth]&theyear=[theyear]&tithe_year=projected#graph_area">
+<button style="[showif "[tithe_year]"="projected"]background:#c0504e;color:#fff;[/showif]padding:6px 12px;;border:none;border-radius:15px;cursor:pointer;">2023 Projection <i class="fa">&#xf062;</i></button></a></td>
+
+
+[search db=[fldr]/client/[theclient]/custom/tithes.db&neyeardata=[blank]&deyearsort=1&yeartype=number&max=4]
+[founditems]
+<td>
+<a href="[thispage]?[security]&display=[display]&themonth=[themonth]&theyear=[theyear]&tithe_year=[year]#graph_area">
+<button style="[showif "[tithe_year]"="[year]"]background:#c0504e;color:#fff;[/showif]padding:6px 12px;;border:none;border-radius:15px;cursor:pointer;">[year]
+
+<i class="fa">
+[showif [year]=2022]&#xf062;[/showif]
+[showif [year]=2021]&#xf063;[/showif]
+[showif [year]=2020]&#xf063;[/showif]
+[showif [year]=2019]&#xf063;[/showif]
+</i>
+
+</button></a>
+</td>
+[/founditems][/search]
+
+</tr>
+</table>
+
+
+
+
+<p>
+
+<script>
+window.onload = function () {
+var chart = new CanvasJS.Chart("Monthly_tithes", {
+animationEnabled: true,
+theme: "[if "[t]"="d"][then]dark1[/then][else]light1[/else][/if]", // "light1", "light2", "dark1", "dark2"
+title:{
+	text: ""
+},
+axisY: {
+	title: "Commulative Tithes"
+	},
+data: [
+
+	{        
+		type: "line",  
+		showInLegend: false, 
+		legendText: "Months",
+
+[search table=alltithe&eqyeardata=[theyear]&deyearsort=1&yeartype=number][founditems]
+dataPoints: [
+{ y: [math][1][/math], label: "Jan" },
+{ y: [math][1]+[2][/math], label: "Feb" },
+{ y: [math][1]+[2]+[3][/math], label: "Mar" },
+{ y: [math][1]+[2]+[3]+[4][/math], label: "Apr" },
+{ y: [math][1]+[2]+[3]+[4]+[5][/math], label: "May" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6][/math], label: "Jun" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7][/math], label: "Jul" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8][/math], label: "Aug" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9][/math], label: "Sep" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10][/math], label: "Oct" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11][/math], label: "Nov" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11]+[12][/math], label: "Dec" },
+]
+[/founditems][/search]
+
+	},{
+		type: "line",  
+
+[if "[tithe_year]"="projected"][then][!]
+[/!]dataPoints: [
+{ y: 171858.27, label: "Jan" },
+{ y: 320986.39, label: "Feb" },
+{ y: 477499.48, label: "Mar" },
+{ y: 546103.00, label: "Apr" },
+{ y: 708559.98, label: "May" },
+{ y: 838097.63, label: "Jun" },
+{ y: 928968.06, label: "Jul" },
+{ y: 1129420.37, label: "Aug" },
+{ y: 1270289.18, label: "Sep" },
+{ y: 1377754.23, label: "Oct" },
+{ y: 1580487.25, label: "Nov" },
+{ y: 1800000.00, label: "Dec" },
+][/then][else][!]
+[/!][search table=alltithe&eqyeardata=[tithe_year]&deyearsort=1&yeartype=number][founditems]
+dataPoints: [
+{ y: [math][1][/math], label: "Jan" },
+{ y: [math][1]+[2][/math], label: "Feb" },
+{ y: [math][1]+[2]+[3][/math], label: "Mar" },
+{ y: [math][1]+[2]+[3]+[4][/math], label: "Apr" },
+{ y: [math][1]+[2]+[3]+[4]+[5][/math], label: "May" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6][/math], label: "Jun" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7][/math], label: "Jul" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8][/math], label: "Aug" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9][/math], label: "Sep" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10][/math], label: "Oct" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11][/math], label: "Nov" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11]+[12][/math], label: "Dec" },
+]
+[/founditems][/search][/else][/if]
+
+
+
+
+	}
+
+]});
+chart.render();
+}
+</script>
+
+
+
+
+
+
+
+
+
+<div class="noprint">
+	<div id="Monthly_tithes" style="height: 280px; width: 645px;" class="top right bottom left"></div>
+	<script src="[fldr]/graph/canvasjs/canvasjs.min.js"></script>
+</div>
+
+<div class="printthis">
+<img src="[fldr]/client/[theclient]/2022/graph_tithe.png"><br>
+<div style="page-break-before: always;"></div>
+</div>
+
+<p>
+
+<div id="close_m_tithes">
+<a href="javascript:ReverseContentDisplay('close_m_tithes'); ReverseContentDisplay('open_m_tithes');" style="text-decoration:none;" class="printable">
+A 5-year record of the Monthly Tithes & Offerings for comparison <i class="fa">&#xf078;</i></a>
+</div>
+<div id="open_m_tithes" style="display:none;">
+<a href="javascript:ReverseContentDisplay('close_m_tithes'); ReverseContentDisplay('open_m_tithes');" style="text-decoration:none;" class="printable">
+A 5-year record of the Monthly Tithes & Offerings for comparison <i class="fa">&#xf077;</i></a>
+<p>
+[!]======5-year table starts=====[/!]
+<table style="border-collapse:collapse;" border=1 cellpadding=6 cellspacing=0>
+<tr><th>#</th><th align=center>Month</th><th align=center>2019</th><th align=center>2020</th><th align=center>2021
+</th><th align=center>2022</th><th align=center>2023</th>
+</tr>
+[loop start=1&end=12]
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]>
+<td>[format .2d][index][/format]</td>
+<td>
+[search table=calendar&eqbuwandata=[format .2d][index][/format]]
+[founditems][m_full][/founditems][/search]
+[text]kini_buwan=[index][/text]
+</td><td align=right>
+[format thousands .2f]
+[search table=alltithe&eqyeardata=2019][founditems][interpret][[kini_buwan]][/interpret][/founditems][/search]
+[/format]
+</td><td align=right>
+[format thousands .2f]
+[search table=alltithe&eqyeardata=2020][founditems][interpret][[kini_buwan]][/interpret][/founditems][/search]
+[/format]
+</td><td align=right>
+
+[format thousands .2f]
+[search table=alltithe&eqyeardata=2021][founditems][interpret][[kini_buwan]][/interpret][/founditems][/search]
+[/format]
+
+</td><td align=right>
+
+[format thousands .2f]
+[search table=alltithe&eqyeardata=2022][founditems][interpret][[kini_buwan]][/interpret][/founditems][/search]
+[/format]
+
+</td><td align=right>
+
+[format thousands .2f]
+[search table=monthlytithe&eqbuwandata=[index]]
+[founditems][amount][/founditems][/search]
+[/format]
+</td>
+</tr>
+[/loop]
+
+<tr><td colspan=2>Total
+</td><td align=right>
+[format thousands .2f]
+[math][search table=alltithe&eqyeardata=2019][founditems][!]
+[/!][loop start=1&end=12&advance=1]+[interpret][[index]][/interpret][/loop][!]
+[/!][/founditems][/search][/math]
+[/format]
+</td><td align=right>
+[format thousands .2f]
+[math][search table=alltithe&eqyeardata=2020][founditems][!]
+[/!][loop start=1&end=12&advance=1]+[interpret][[index]][/interpret][/loop][!]
+[/!][/founditems][/search][/math]
+[/format]
+</td><td align=right>
+
+[format thousands .2f]
+[math][search table=alltithe&eqyeardata=2021][founditems][!]
+[/!][loop start=1&end=12&advance=1]+[interpret][[index]][/interpret][/loop][!]
+[/!][/founditems][/search][/math]
+[/format]
+</td><td align=right>
+
+[format thousands .2f]
+[math][search table=alltithe&eqyeardata=2022][founditems][!]
+[/!][loop start=1&end=12&advance=1]+[interpret][[index]][/interpret][/loop][!]
+[/!][/founditems][/search][/math]
+[/format]
+</td><td align=right>
+
+[format thousands .2f]
+[search table=monthlytithe&nebuwandata=[blank]]
+[math][founditems]+[amount][/founditems][/math]
+[/search][/format]
+</td></tr>
+</table>
+
+[!]======5-year table ends=====[/!]
+</div>
+
+
+
+[!]========================MONTHLY TITHES starts=====================[/!]
+<div>
+
+<p>
+
+<div class="noprint" style="background:#fff;">
+    <script src="[fldr]/graph/rgraph/rgraph.common.core.js" ></script>
+    <script src="[fldr]/graph/rgraph/rgraph.bar.js" ></script>
+	<div style="padding: 15px; display: inline-block" class="top right bottom left">
+	<canvas id="cvs" width="615" height="250" >[No canvas support]</canvas>
+	</div>
+</div>
+
+
+
+
+
+<p>
+</div>
+
+[!]========================MONTHLY TITHES ends=====================[/!]
+
+<div class="printthis"><img src="[fldr]/client/[theclient]/2022/graph_yearly.png"><br></div>
+    <script>
+        var bar = new RGraph.Bar({
+            id: 'cvs',
+data: [[search table=alltithe&neyeardata=[blank]&yearsort=1&yeartype=number][founditems]
+[math]([1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11]+[12])/1000[/math][hideif [index]=[numfound]],[/hideif]
+[/founditems][/search]],
+            options: {
+labels: [[search table=alltithe&neyeardata=[blank]&yearsort=1&yeartype=number][founditems]
+'[year]'[hideif [index]=[numfound]],[/hideif]
+[/founditems][/search]],
+                unitsPost: 'k',
+                shadow: false,
+                colors: ['#98A0C5'],
+                strokestyle: 'rgba(0,0,0,0)',
+                textSize: 8,
+                title: 'Yearly Tithes & Offerings',
+                numyticks: 5,
+                noxaxis: true,
+                gutterLeft: 30
+            }
+        }).draw();
+    </script>
+
+
+
+
+<br>
+
+
+
+
+
+
+
+[!]===================
+<details style="padding-top:10px;">
+<summary style="cursor:pointer;">Philippine Economic Inflation Table</summary>
+<p>
+<iframe src='https://tradingeconomics.com/embed/?s=philippinesir&v=202212060130v20220312&h=300&w=600&ref=/philippines/inflation-cpi' 
+height='300' width='600'  frameborder='0' scrolling='no'></iframe>
+<br />source: <a href='https://tradingeconomics.com/philippines/inflation-cpi' class="printable">tradingeconomics.com</a>
+</p>
+</details>
+=====================[/!]

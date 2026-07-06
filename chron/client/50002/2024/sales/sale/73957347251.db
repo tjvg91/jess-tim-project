@@ -1,0 +1,9 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957347251	11/18/2024	13:07:31	Grabfood			walk-in												
+2	73957347251	11/18/2024	13:07:58							Spaghetti Filipina	10047	1	140						
+3	73957347251	11/18/2024	13:08:08							Grilled Cheese Sandwich, Original	10070	1	80						
+4	73957347251	11/18/2024	13:08:35							Spicy Chicken	10056	1	190						
+5	73957347251	11/18/2024	13:08:48							Paksiw na Liempo	10053	1	210						
+6	73957347251	11/18/2024	17:31:09							Spaghetti Filipina	10047	1	140						
+7	73957347251	11/18/2024	17:31:26							Spicy Beef Caldereta	10062	2	230						
+8	73957347251														305				

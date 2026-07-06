@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958363890	11/28/2024	17:44:50	T6			walk-in												
+2	73958363890	11/28/2024	17:45:18							Spicy Chicken	10056	1	190						
+3	73958363890	11/28/2024	17:45:28							Cheese Sticks	10068	1	80						
+4	73958363890	11/28/2024	17:45:38							Grilled Cheese Sandwich, Original	10070	1	80						
+5	73958363890	11/28/2024	17:45:47							Iced Mocha	10001	1	100						
+6	73958363890	11/28/2024	17:45:57							Four Seasons Glass	10013	1	60						

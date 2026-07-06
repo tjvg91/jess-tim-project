@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style type="text/css">
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background: #000000;
+            overflow: hidden;
+            font-family: sans-serif;
+            font-weight: bold;
+            color: #FFFFFF;
+            cursor: default; /* Indicates the page is clickable */
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            text-align: center;
+        }
+
+        #clocktext {
+            font-size: 16vw; 
+            line-height: 1;
+            margin-bottom: 2vw; 
+        }
+
+        #datetext {
+            font-size: 5vw; 
+            opacity: 0.8;   
+            text-transform: uppercase;
+            letter-spacing: 0.2vw;
+        }
+    </style>
+<title>Clock</title>
+</head>
+<body>
+
+    <div class="container">
+        <div id="clocktext"></div>
+        <div id="datetext"></div>
+    </div>
+    
+    <script type="text/javascript">
+        "use strict";
+        
+        const clockElem = document.getElementById("clocktext");
+        const dateElem = document.getElementById("datetext");
+        
+        function updateClock() {
+            const d = new Date();
+            
+            let hours = d.getHours();
+            const displayHours = ((hours + 11) % 12 + 1);
+            const minutes = d.getMinutes().toString().padStart(2, '0');
+            const seconds = d.getSeconds().toString().padStart(2, '0');
+            const ampm = hours >= 12 ? "pm" : "am";
+            clockElem.textContent = `${displayHours}:${minutes}:${seconds} ${ampm}`;
+
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            dateElem.textContent = d.toLocaleDateString(undefined, options);
+            
+            setTimeout(updateClock, 1000 - (Date.now() % 1000));
+        }
+        
+        // Fullscreen Toggle Logic
+        document.addEventListener("click", function() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.error(`Error attempting to enable full-screen mode: ${err.message}`);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        });
+
+        updateClock();
+    </script>
+</body>
+</html>

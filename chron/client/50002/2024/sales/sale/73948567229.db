@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948567229	08/22/2024	18:40:29	T5 170			walk-in												
+2	73948567229	08/22/2024	18:40:53							Thick Bestek	10050	1	190						
+3	73948567229	08/22/2024	18:41:03							Bintana Burger	10046	1	130						
+4	73948567229	08/22/2024	18:41:15							Iced Tea Glass	10012	1	60						
+5	73948567229	08/22/2024	18:41:25							Four Seasons Glass	10013	1	60						

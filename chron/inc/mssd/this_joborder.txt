@@ -1,0 +1,98 @@
+	[text]this_sku=[!]
+	[/!][if "[raw][sku][/raw]"="[sku]"][then][!]
+		[/!][search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&eqins_datedatarq=[blank]][!]
+		[/!][if [numfound]=0][then][!]
+			[/!][search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&neins_datedatarq=[blank]&deins_datesort=1&ins_datetype=date&max=1][!]
+			[/!][founditems][sku][/founditems][/search][!]
+		[/!][/then][else][!]
+			[/!][founditems][sku][/founditems][!]
+		[/!][/else][/if][!]
+		[/!][/search][!]
+	[/!][/then][else][!]
+	[/!][sku][!]
+	[/!][/else][/if][/text]
+
+	[text]old_sku=[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&nesndata=[blank]&lsins_datedatarq=[!]
+	[/!][search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[this_sku]][founditems][ins_date][/founditems][/search][!]
+	[/!]&deins_datesort=1&ins_datetype=date&max=1][founditems][sku][/founditems][/search][/text]	
+
+	[text]serial_1=[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[old_sku]][founditems][sn][/founditems][/search][/text]
+	[text]size_1=[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[old_sku]][founditems][size][/founditems][/search][/text]
+	
+
+
+[table name=pila_pasar&fields=sku,t_result]
+[search db=[fldr]/client/[theclient]/db/replace.db&eqsndata=[serial_1]&deins_datesort=1&ins_datetype=date][founditems]
+[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&geins_datedatarq=[!]
+[/!][search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&eqsndatarq=[sn]][founditems][ins_date][/founditems][/search][!]
+[/!]&ins_datesort=1&ins_datetype=date][!]
+[/!][founditems][showif [index]=2][sku]	[!]
+[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[sku]][founditems][test_stat][/founditems][/search][/showif][!]
+[/!][/founditems][!]
+[/!][/search][!]
+[/!][/founditems][/search]
+[/table]
+
+
+[!]========================debug hide==========================
+	[search table=pila_pasar&neskudata=[blank]][numfound][/search]
+	
+	<table border=1>
+	<tr><td>
+	SN in oldsku=[old_sku]<br>
+	
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[old_sku]][founditems]
+	[sn] ins=[ins_date][/founditems][/search]
+	</td><td>looks results @ [this_sku]<br>
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[this_sku]][founditems]
+	[test_stat] on [test_date][/founditems][/search]
+	</td></tr>
+	</table>
+
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqsndata=[serial_1]&deins_datesort=1&ins_datetype=date]
+	<table border=1>
+	[founditems]
+	<tr><td>
+	sku[sku]-[ins_date] (code:<a href="mssd.tpl?[security]&ref_id=[ref_id]">[concode]</a>)
+	</td><td>
+	
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&geins_datedatarq=[!]
+	[/!][search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&eqsndatarq=[sn]][founditems][ins_date][/founditems][/search][!]
+	[/!]&ins_datesort=1&ins_datetype=date]
+	[founditems][showif [index]=2][test_date]-
+	<a href="mssd.tpl?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]">[sku]</a>
+	-[test_stat][/showif]
+	[/founditems]
+	[/search]
+	
+	</td></tr>
+	[/founditems]
+	</table>
+	[/search]
+
+
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqsndata=[serial_1]&deins_datesort=1&ins_datetype=date]
+	<table border=1>
+	[founditems]
+	<tr><td>sku[sku]-[ins_date] (code:<a href="mssd.tpl?[security]&ref_id=[ref_id]">[concode]</a>)</td><td width=250>
+	
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddata=[ref_id]&ins_datesort=1&ins_datetype=date]
+	[founditems][sku]-[ins_date]-[sn]<br>
+	[/founditems]
+	[/search]</td><td width=200>
+	
+	=[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&eqsndatarq=[sn]][founditems][ins_date][/founditems][/search]<br>
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&geins_datedatarq=[!]
+	[/!][search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&eqsndatarq=[sn]][founditems][ins_date][/founditems][/search][!]
+	[/!]&ins_datesort=1&ins_datetype=date]
+	[founditems][showif [index]=2][test_date]-
+	<a href="mssd.tpl?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]">[sku]</a>
+	-[test_stat][/showif]
+	[/founditems]
+	[/search]
+	</td></tr>
+	[/founditems]
+	</table>
+	[/search]
+
+========================debug hide==========================[/!]

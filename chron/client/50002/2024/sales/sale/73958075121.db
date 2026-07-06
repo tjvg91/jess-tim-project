@@ -1,0 +1,3 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958075121	11/25/2024	20:52:01	Leslie 			walk-in												
+2	73958075121	11/25/2024	20:52:23							Cold Brew - Itom	10004	1	120						

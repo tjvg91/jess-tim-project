@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952563962	10/01/2024	17:46:02	T1 135			walk-in												
+2	73952563962	10/01/2024	17:46:29							The Negra	10051	1	200						
+3	73952563962	10/01/2024	17:46:38							Thick Bestek	10050	1	190						
+4	73952563962	10/01/2024	17:46:45							Brownie ala Mode	10031	1	120						

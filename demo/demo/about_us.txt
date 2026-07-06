@@ -1,0 +1,37 @@
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word; width:80%;">
+About Us: An ERP with a Twist
+<p>
+Church Vouchers is a prototype of an online (SaaS) accounting package first built for Christian churches in mind. 
+It was started during the CoVid-19 pandemic to provide online access to financial records. This is a slow, 
+ongoing one-man-development project that adapts a build-as-you-use concept, which aligns with the core principles of the Agile Manifesto.
+<p>
+A Pragmatic and Superior Design
+This project offers a fundamentally different (patentable) approach. It solves the core conflict between speed and data completeness, 
+making it a more direct and faithful implementation of how accounting should be. While other software creates complex digital 
+workarounds to replicate the integrity of analog records, our system is built to reflect those principles at its architectural core.
+<p>
+A New Philosophy for Data: Unlike traditional ERPs, our system is built to mirror how accounting is done in practice: each year's 
+data is finalized, audited, and closed into a separate module. This allows the system to process data on a period-by-period basis, 
+making it significantly faster and more auditable.
+<p>
+Accounting-First Architecture: While most ERPs treat accounting as a module at par with HR or sales, our solution recognizes 
+accounting's inherent strength. By placing it at the top of the functional hierarchy, our system ensures that every business 
+action is treated as a financial event, providing a real-time, unified view of the entire organization.
+<p>
+Abstractions of Complexity: We have simplified the Chart of Accounts (CoA) by eliminating the cumbersome engagement with account 
+numbering. The system handles all the complexities of classification in the background, allowing users to focus on their transactions.
+<p>
+Native Funds Accounting: Designed with funds accounting at its core, our system has an inherent flexibility that is difficult to 
+replicate in commercial software. This makes it an ideal solution for non-profits and gives it the ability to adapt to commercial 
+accounting with relative ease.
+<p>
+The Road Ahead
+<p>
+This prototype provides a real-time financial statement report, live up to the latest transaction on record. This software 
+is a work in progress, with more modules and features continually being added. The main challenge is upscaling the infrastructure, 
+which is a strategic opportunity to build a robust and scalable platform. This will be accomplished by utilizing the 
+WebDNA language for the front-end business logic and connecting it to a professional-grade SQL database to handle the 
+entire workload, including data size, concurrency, connection speed, and security.
+We are seeking to collaborate with a team to transform this prototype into a robust and scalable platform.
+<p>
+</div>

@@ -1,0 +1,196 @@
+sku	continent	country	capital	country_code
+1	Africa	Algeria	Algiers	DZ
+2	Africa	Angola	Luanda	AO
+3	Africa	Benin	Porto-Novo	BJ
+4	Africa	Botswana	Gaborone	BW
+5	Africa	Burkina Faso	Ouagadougou	BF
+6	Africa	Burundi	Gitega	BI
+7	Africa	Cabo Verde	Praia	CV
+8	Africa	Cameroon	Yaoundé   	CM
+9	Africa	Central African Republic	Bangui	CF
+10	Africa	Chad	N'Djamena	TD
+11	Africa	Comoros	Moroni	KM
+12	Africa	Democratic Republic of the Congo	Kinshasa	CD
+13	Africa	Republic of the Congo	Brazzaville   	CG
+14	Africa	Côte d'Ivoire	Yamoussoukro	CI
+15	Africa	Djibouti	Djibouti	DJ
+16	Africa	Egypt	Cairo	EG
+17	Africa	Equatorial Guinea	Malabo	GQ
+18	Africa	Eritrea	Asmara	ER
+19	Africa	Eswatini	Lobamba	SZ
+20	Africa	Ethiopia	Addis Ababa	ET
+21	Africa	Gabon	Libreville	GA
+22	Africa	Gambia, The	Banjul   	GM
+23	Africa	Ghana	Accra	GH
+24	Africa	Guinea	Conakry	GN
+25	Africa	Guinea-Bissau	Bissau	GW
+26	Africa	Kenya	Nairobi	KE
+27	Africa	Lesotho	Maseru	LS
+28	Africa	Liberia	Monrovia   	LR
+29	Africa	Libya	Tripoli	LY
+30	Africa	Madagascar	Antananarivo	MG
+31	Africa	Malawi	Lilongwe	MW
+32	Africa	Mali	Bamako	ML
+33	Africa	Mauritania	Nouakchott	MR
+34	Africa	Mauritius	Port Louis   	MU
+35	Africa	Morocco	Rabat	MA
+36	Africa	Mozambique	Maputo	MZ
+37	Africa	Namibia	Windhoek	NA
+38	Africa	Niger	Niamey	NE
+39	Africa	Nigeria	Abuja	NG
+40	Africa	Rwanda	Kigali	RW
+41	Africa	São Tomé and Príncipe	São Tomé	ST
+42	Africa	Senegal	Dakar	SN
+43	Africa	Seychelles	Victoria   	SC
+44	Africa	Sierra Leone	Freetown	SL
+45	Africa	Somalia	Mogadishu	SO
+46	Africa	South Africa	Pretoria (administrative), Cape Town (legislative), Bloemfontein (judicial)	ZA
+47	Africa	South Sudan	Juba	SS
+48	Africa	Sudan	Khartoum	SD
+49	Africa	Tanzania	Dodoma	TZ
+50	Africa	Togo	Lomé	TG
+51	Africa	Tunisia	Tunis	TN
+52	Africa	Uganda	Kampala	UG
+53	Africa	Zambia	Lusaka	ZM
+54	Africa	Zimbabwe	Harare   	ZW
+55	Asia	Afghanistan	Kabul	AF
+56	Asia	Armenia	Yerevan	AM
+57	Asia	Azerbaijan	Baku	AZ
+58	Asia	Bahrain	Manama	BH
+59	Asia	Bangladesh	Dhaka	BD
+60	Asia	Bhutan	Thimphu	BT
+61	Asia	Brunei	Bandar Seri Begawan	BN
+62	Asia	Cambodia	Phnom Penh	KH
+63	Asia	China	Beijing   	CN
+64	Asia	India	New Delhi	IN
+65	Asia	Indonesia	Jakarta	ID
+66	Asia	Iran	Tehran	IR
+67	Asia	Iraq	Baghdad	IQ
+68	Asia	Israel	Jerusalem	IL
+69	Asia	Japan	Tokyo	JP
+70	Asia	Jordan	Amman	JO
+71	Asia	Kazakhstan	Astana	KZ
+72	Asia	Kuwait	Kuwait City	KW
+73	Asia	Kyrgyzstan	Bishkek	KG
+74	Asia	Laos	Vientiane	LA
+75	Asia	Lebanon	Beirut   	LB
+76	Asia	Malaysia	Kuala Lumpur	MY
+77	Asia	Maldives	Malé	MV
+78	Asia	Mongolia	Ulaanbaatar	MN
+79	Asia	Myanmar (Burma)	Naypyidaw	MM
+80	Asia	Nepal	Kathmandu	NP
+81	Asia	North Korea	Pyongyang	KP
+82	Asia	Oman	Muscat	OM
+83	Asia	Pakistan	Islamabad	PK
+84	Asia	Philippines	Manila	PH
+85	Asia	Qatar	Doha   	QA
+86	Asia	Saudi Arabia	Riyadh	SA
+87	Asia	Singapore	Singapore	SG
+88	Asia	South Korea	Seoul	KR
+89	Asia	Sri Lanka	Sri Jayawardenepura Kotte	LK
+90	Asia	Syria	Damascus	SY
+91	Asia	Taiwan	Taipei	TW
+92	Asia	Tajikistan	Dushanbe	TJ
+93	Asia	Thailand	Bangkok	TH
+94	Asia	Timor-Leste	Dili	TL
+95	Asia	Turkey	Ankara	TR
+96	Asia	Turkmenistan	Ashgabat	TM
+97	Asia	United Arab Emirates	Abu Dhabi	AE
+98	Asia	Uzbekistan	Tashkent	UZ
+99	Asia	Vietnam	Hanoi	VN
+100	Asia	Yemen	Sana'a   	YE
+101	Europe	Albania	Tirana	AL
+102	Europe	Andorra	Andorra la Vella	AD
+103	Europe	Austria	Vienna	AT
+104	Europe	Belarus	Minsk	BY
+105	Europe	Belgium	Brussels	BE
+106	Europe	Bosnia and Herzegovina	Sarajevo	BA
+107	Europe	Bulgaria	Sofia	BG
+108	Europe	Croatia	Zagreb   	HR
+109	Europe	Cyprus	Nicosia	CY
+110	Europe	Czechia	Prague	CZ
+111	Europe	Denmark	Copenhagen	DK
+112	Europe	Estonia	Tallinn	EE
+113	Europe	Finland	Helsinki	FI
+114	Europe	France	Paris   	FR
+115	Europe	Germany	Berlin	DE
+116	Europe	Greece	Athens	GR
+117	Europe	Hungary	Budapest	HU
+118	Europe	Iceland	Reykjavík	IS
+119	Europe	Ireland	Dublin	IE
+120	Europe	Italy	Rome	IT
+121	Europe	Latvia	Riga	LV
+122	Europe	Liechtenstein	Vaduz	LI
+123	Europe	Lithuania	Vilnius	LT
+124	Europe	Luxembourg	Luxembourg City   	LU
+125	Europe	Malta	Valletta	MT
+126	Europe	Moldova	Chi?inau	MD
+127	Europe	Monaco	Monaco	MC
+128	Europe	Montenegro	Podgorica	ME
+129	Europe	Netherlands	Amsterdam	NL
+130	Europe	North Macedonia	Skopje	MK
+131	Europe	Norway	Oslo   	NO
+132	Europe	Poland	Warsaw	PL
+133	Europe	Portugal	Lisbon	PT
+134	Europe	Romania	Bucharest	RO
+135	Europe	Russia	Moscow	RU
+136	Europe	San Marino	San Marino	SM
+137	Europe	Serbia	Belgrade	RS
+138	Europe	Slovakia	Bratislava	SK
+139	Europe	Slovenia	Ljubljana	SI
+140	Europe	Spain	Madrid	ES
+141	Europe	Sweden	Stockholm	SE
+142	Europe	Switzerland	Bern   	CH
+143	Europe	Ukraine	Kyiv	UA
+144	Europe	United Kingdom	London	GB
+145	Europe	Vatican City	Vatican City   	VA
+146	North America	Antigua and Barbuda	Saint John's	AG
+147	North America	Bahamas, The	Nassau	BS
+148	North America	Barbados	Bridgetown	BB
+149	North America	Belize	Belmopan	BZ
+150	North America	Canada	Ottawa	CA
+151	North America	Costa Rica	San José	CR
+152	North America	Cuba	Havana	CU
+153	North America	Dominica	Roseau	DM
+154	North America	Dominican Republic	Santo Domingo	DO
+155	North America	El Salvador	San Salvador	SV
+156	North America	Grenada	Saint George's   	GD
+157	North America	Guatemala	Guatemala City	GT
+158	North America	Haiti	Port-au-Prince	HT
+159	North America	Honduras	Tegucigalpa	HN
+160	North America	Jamaica	Kingston	JM
+161	North America	Mexico	Mexico City	MX
+162	North America	Nicaragua	Managua   	NI
+163	North America	Panama	Panama City	PA
+164	North America	Saint Kitts and Nevis	Basseterre	KN
+165	North America	Saint Lucia	Castries	LC
+166	North America	Saint Vincent and the Grenadines	Kingstown	VC
+167	North America	Trinidad and Tobago	Port of Spain   	TT
+168	North America	United States	Washington, D.C.	US
+169	South America	Argentina	Buenos Aires	AR
+170	South America	Bolivia	Sucre, La Paz	BO
+171	South America	Brazil	Brasília	BR
+172	South America	Chile	Santiago	CL
+173	South America	Colombia	Bogotá	CO
+174	South America	Ecuador	Quito	EC
+175	South America	Guyana	Georgetown	GY
+176	South America	Paraguay	Asunción	PY
+177	South America	Peru	Lima	PE
+178	South America	Suriname	Paramaribo	SR
+179	South America	Uruguay	Montevideo	UY
+180	South America	Venezuela	Caracas   	VE
+181	Australia / Oceania	Australia	Canberra	AU
+182	Australia / Oceania	Fiji	Suva	FJ
+183	Australia / Oceania	Kiribati	South Tarawa	KI
+184	Australia / Oceania	Marshall Islands	Majuro	MH
+185	Australia / Oceania	Micronesia, Federated States of	Palikir	FM
+186	Australia / Oceania	Nauru	Yaren District	NR
+187	Australia / Oceania	New Zealand	Wellington	NZ
+188	Australia / Oceania	Palau	Ngerulmud	PW
+189	Australia / Oceania	Papua New Guinea	Port Moresby	PG
+190	Australia / Oceania	Samoa	Apia	WS
+191	Australia / Oceania	Solomon Islands	Honiara	SB
+192	Australia / Oceania	Tonga	Nuku?alofa   	TO
+193	Australia / Oceania	Tuvalu	Funafuti	TV
+194	Australia / Oceania	Vanuatu	Port Vila.   	VU
+195	Antarctica			AQ

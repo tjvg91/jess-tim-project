@@ -1,0 +1,189 @@
+<table width=100%><tr><td valign=top>
+
+
+
+		<table cellpadding=14 cellspacing=0 border=0>
+		<tr><td colspan=2 style="padding:2px;text-align:center;font-size:24px;">
+		[search db=hymn/data/sunday.db&eqsessiondata=1]
+		[format days_to_date %d %B, %Y][math]{[founditems][hymns_no][/founditems]}[/math][/format] 
+		[/search] &nbsp; 
+		
+
+		
+		[showif "[if "[role]"="custom"][then][!]
+		[/!][search db=hymn/data/local_right.db&equiddata=[uid]][!]
+		[/!][founditems][hymn_sunday][/founditems][/search][!]
+		[/!][/then][else][hymn_sunday][!]
+		[/!][/else][/if]"="y"]
+		<a href="[thispage]?[security]&sunday_hymns=yes" class="printable"><i class="fa">&#xf040;</i></a>
+		[/showif]
+
+		
+		</td></tr>
+		<tr><td colspan=2 style="padding:0px;">&nbsp;</td></tr>
+		<tr><td class="left top bottom right" style="border-radius:5px 0px 0px 5px;">Adult Class</td>
+		<td class="top right bottom" style="border-radius:0px 5px 5px 0px;">
+			<table cellpadding=7 cellspacing=0 border=0>
+			[search db=hymn/data/sunday.db&eqsessiondata=2&seqsort=1&seqtype=number]
+			[founditems]
+			<tr><td align=center><a href="[thispage]?[security]&q=[hymns_no]" class="printable">[hymns_no]</a></td><td>
+				[search db=hymn/data/lyrics.db&eqhymndata=[hymns_no]][founditems]
+				[wording]
+				[/founditems][/search]
+				[hideif [search table=audio_gccsatx&eqmp3filedata=[hymns_no].mp3][numfound][/search]=0]<i class="fa">&#xf001;</i>[/hideif]
+			</td></tr>
+			[/founditems]
+			[/search]
+			</table>
+		</td></tr>
+		<tr><td colspan=2 style="padding:0px;">&nbsp;</td></tr>
+		<tr><td class="left top bottom right" style="border-radius:5px 0px 0px 5px;">Morning Worship</td>
+		<td class="top right bottom" style="border-radius:0px 5px 5px 0px;">
+			<table cellpadding=7 cellspacing=0 border=0>
+			[search db=hymn/data/sunday.db&eqsessiondata=3&seqsort=1&seqtype=number]
+			[founditems]
+			<tr><td align=center><a href="[thispage]?[security]&q=[hymns_no]" class="printable">[hymns_no]</a></td><td>
+				[search db=hymn/data/lyrics.db&eqhymndata=[hymns_no]][founditems]
+				[wording]
+				[/founditems][/search]
+				[hideif [search table=audio_gccsatx&eqmp3filedata=[hymns_no].mp3][numfound][/search]=0]<i class="fa">&#xf001;</i>[/hideif]
+			</td></tr>
+			[/founditems]
+			[/search]
+			</table>
+		</td></tr>
+		<tr><td colspan=2 style="padding:0px;">&nbsp;</td></tr>
+		<tr><td class="left top bottom right" style="border-radius:5px 0px 0px 5px;">Vesper Service</td>
+		<td class="top right bottom" style="border-radius:0px 5px 5px 0px;">
+			<table cellpadding=7 cellspacing=0 border=0>
+			[search db=hymn/data/sunday.db&eqsessiondata=4&seqsort=1&seqtype=number]
+			[founditems]
+			<tr><td align=center><a href="[thispage]?[security]&q=[hymns_no]" class="printable">[hymns_no]</a></td><td>
+				[search db=hymn/data/lyrics.db&eqhymndata=[hymns_no]][founditems]
+				[wording]
+				[/founditems][/search]
+				[hideif [search table=audio_gccsatx&eqmp3filedata=[hymns_no].mp3][numfound][/search]=0]<i class="fa">&#xf001;</i>[/hideif]
+			</td></tr>
+			[/founditems]
+			[/search]
+			</table>
+		</td></tr>
+		[hideif [search db=hymn/data/sunday.db&eqsessiondatarq=5&nehymns_nodatarq=[blank]][numfound][/search]=0]
+		<tr><td colspan=2 style="padding:0px;">&nbsp;</td></tr>
+		<tr><td class="left top bottom right" style="border-radius:5px 0px 0px 5px;">Lord's Supper</td>
+		<td class="top right bottom" style="border-radius:0px 5px 5px 0px;">
+			<table cellpadding=7 cellspacing=0 border=0>
+			[search db=hymn/data/sunday.db&eqsessiondata=5&seqsort=1&seqtype=number]
+			[founditems]
+			<tr><td align=center><a href="[thispage]?[security]&q=[hymns_no]" class="printable">[hymns_no]</a></td><td>
+				[search db=hymn/data/lyrics.db&eqhymndata=[hymns_no]][founditems]
+				[wording]
+				[/founditems][/search]
+			</td></tr>
+			[/founditems]
+			[/search]
+			</table>
+		</td></tr>
+		[/hideif]
+
+		<tr><td colspan=2 style="padding:0px;">&nbsp;</td></tr>
+		
+		<tr><td class="left top bottom right" style="border-radius:5px 0px 0px 5px;">
+
+				<table cellpadding=7 cellspacing=0 border=0 class="top right bottom left">
+				<tr><td style="background:#111;color:#fff;text-align:center;">
+				[format days_to_date %B][math]{[search db=hymn/data/sunday.db&eqsessiondatarq=6&eqseqdatarq=12][founditems][hymns_no][/founditems][/search]}[/math][/format]
+				</td></tr>
+				<tr><td style="text-align:center;font-size:24px;">
+				[format days_to_date %d][math]{[search db=hymn/data/sunday.db&eqsessiondatarq=6&eqseqdatarq=12][founditems][hymns_no][/founditems][/search]}[/math][/format]
+				<div style="font-size:12px;">
+				[format days_to_date %A][math]{[search db=hymn/data/sunday.db&eqsessiondatarq=6&eqseqdatarq=12][founditems][hymns_no][/founditems][/search]}[/math][/format]
+				</div>
+				<div style="font-size:10px;">Prayer Meeting</div>
+				</td></tr>
+				</table>
+
+		</td>
+		<td class="top right bottom" style="border-radius:0px 5px 5px 0px;">
+			<table cellpadding=7 cellspacing=0 border=0>
+			[search db=hymn/data/sunday.db&eqseqdatarq=13]
+			[founditems]
+			<tr><td align=center><a href="[thispage]?[security]&q=[hymns_no]" class="printable">[hymns_no]</a></td><td>
+				[search db=hymn/data/lyrics.db&eqhymndata=[hymns_no]][founditems]
+				[wording]
+				[/founditems][/search]
+			</td></tr>
+			[/founditems]
+			[/search]
+			</table>
+		</td></tr>
+
+		
+		</table>
+
+
+[include hymn/inc/favorite.txt]
+
+<div style="padding:10px;width:400px;line-height: 200%;">
+<i class="fa">&#xf004;</i>&nbsp; Favorites: 
+[search table=favorites&nehymn_tunedata=[blank]]
+[founditems]
+<span style="white-space: nowrap;"><span style="border-radius:8px;padding:1px 4px;" class="top right bottom left">[!]
+[/!]<a href="hymn.tpl?[security]&q=[hymn_tune]" style="text-decoration:none;" class="printable">[hymn_tune]</a></span>[!]
+[/!]</span>
+[/founditems]
+[/search]
+</div>
+
+</td><td valign=top>
+
+[table name=freq&fields=seq,hymn_no,freq]
+[search db=hymn/data/freq.db&nefreqdata=0&freqtype=number&defreqsort=1][founditems]
+[index]	[hymn_no]	[freq]
+[/founditems][/search][/table]
+[table name=rank&fields=freq][search table=freq&neseqdata=[blank]&deseqsort=1&freqsumm=t][founditems]
+[freq]
+[/founditems][/search][/table]
+
+[text]hymn_count=5[/text]
+
+<div style="width:280px;border-radius:7px;padding:14px;font-size:14px;" class="top right bottom left">
+
+<div style="text-align:center;">&#151; Hymns frequently sang &#151;</div>
+
+[search table=rank&nefreqdata=[blank]&defreqsort=1&freqtype=number]
+[founditems]
+
+	<div style="padding-top:14px;">
+	[search table=freq&eqfreqdata=[freq]&max=[hymn_count]&startat=[interpret][starthere_[freq]][/interpret]][!][numfound][/!]
+	[shownext position=begin&max=1]
+	<a href="[thispage]?[security]&starthere_[freq]=[start]" style="text-decoration:none;" class="printable">
+	[!]Back [math]ceil([end]/[hymn_count])[/math][/!]<i class='fa'>&#xf0d9;</i></a> 
+	[/shownext]
+		[founditems]
+		<a href="[thispage]?[security]&q=[hymn_no]" style="text-decoration:none;" class="printable">
+		<span style="white-space: nowrap;">
+		<span style="border-radius:8px;padding:2px 8px;" class="top right bottom left">
+		[showif [numfound]<3]Hymn No. [/showif][hymn_no]</span>
+		[showif [numfound]<2]<span style="border-radius:50%;font-size:8px;padding:3px 4px;vertical-align:middles" class="top right bottom left">[freq]</span>[/showif]
+		</span></a> 
+		[/founditems]
+	[shownext position=end&max=1]<a href="[thispage]?[security]&starthere_[freq]=[start]" style="text-decoration:none;" class="printable">
+	[!]Next[math]ceil([end]/[hymn_count])[/math][/!]<i class='fa'>&#xf0da;</i></a>
+	[/shownext]
+	
+	[showif [numfound]>[hymn_count]]
+	[hideif "walay_pila"="[shownext position=begin&max=1]walay_pila[/shownext]"]
+	<span style="font-size:10px;vertical-align:text-top;">+[math][numfound]-5[/math]</span>
+	[/hideif]
+	[/showif]
+	
+	[/search]
+	</div>
+
+
+[/founditems]
+[/search]
+</div>
+
+</td></tr></table>

@@ -1,0 +1,74 @@
+[text]total_100040=[math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100040&eqsidedatarq=dr]
+[math][founditems]+[amount][/founditems][/math][/search]-[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100040&eqsidedatarq=cr]
+[math][founditems]+[amount][/founditems][/math][/search][/math][/text]
+
+This account is composed of the following:
+<p>
+
+
+[table name=cleaning_exp&fields=item_1,item_2,amount]		
+[url]Detergents, cleaning agents[/url]		702.95
+[url]Cleaning Tools[/url]	[url] (broom, mop etc)[/url]	6419.75
+[url]Garbage disposal bags[/url]		4934.5
+[url]Sanitation & Disinfectant[/url]	[url] (freshener, lysol)[/url]	693
+[url]Dishwashing essentials[/url]	[url]<br>(a family helped provide free dishwashing liquid)[/url]	3109.75
+[url]Insecticide / Repellents[/url]		0
+[url]636 rolls - Tissue paper, 2-3-ply<br>(ave. cost of <span style="font-family: arial;">&#8369;</span> 12.02 per roll; consuming ~144 rolls/Sunday)[/url]		7645.5
+[/table]
+
+
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" class="content" width=100% border=0>
+<tr><td>
+
+	<table cellpadding=7 cellspacing=0 width=100% border=0>
+
+
+
+[search table=cleaning_exp&neamountdata=[blank]&deamountsort=1&amounttype=number]
+[founditems]
+<tr><td>[unurl][item_1][item_2][/unurl]</td><td align=right valign=top>[format thousands .2f][amount][/format]</td><td valign=top>
+
+[format .2f][math]([amount]/[search table=cleaning_exp&neamountdata=[blank]][math][founditems]+[amount][/founditems][/math][/search])*100[/math][/format]%
+
+
+</td></tr>
+[/founditems]
+[/search]
+
+<tr><td class="top thick"><b>
+	[if "[notes_to_fs]"="edit"][then]<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100040" class="printable">TOTAL CLEANING SUPPLIES</a>[/then]
+	[else]TOTAL CLEANING SUPPLIES[/else][/if]</td>
+<td align=right valign=top class="top thick">
+[format thousands .2f][!]
+[/!][search table=cleaning_exp&neamountdata=[blank]][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!][/format]
+
+</td><td valign=top>
+[if [total_100040]=[search table=cleaning_exp&neamountdata=[blank]][math][founditems]+[amount][/founditems][/math][/search]]
+[then]<span style="border-radius: 15px; padding: 1px 4px; white-space: nowrap;" class="top right bottom left">[!]
+[/!]<i class="fa">&#xf00c;</i> autoconfirmed</span>[/then][else]<span class="blink">
+<span style="padding:0px 4px;background:red;">Error</span></span>[/else][/if]</td></tr>
+
+	</table>
+	
+	<div style="line-height: 1.9;text-align: justify;text-justify: inter-word;padding:25px 0px;">
+	<a href="https://www.facebook.com/profile.php?id=100094632621635" target=_blank class="printable">Dishwashing liquid and handwashing liquid soap</a> 
+	<i class="fa">&#xf08e;</i> &nbsp; were in-part provided free of charge by a generous church family.
+	</div>
+	
+	
+</td></tr>
+<tr><td colspan=2>
+
+<div id="chartContainer3" style="height: 350px; width: 100%; margin: 0px auto;"></div>
+
+</td></tr>
+</table>
+
+
+
+
+
+
+

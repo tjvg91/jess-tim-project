@@ -1,0 +1,217 @@
+<div style="width:736px;background:#fff;color:#000;padding:2px 7px 0px 7px;position:relative;">
+
+[hideif "[test_file]"="[raw][test_file][/raw]"]
+<div class="noprint">
+	<div style="position:absolute;bottom:22px;right:-1px;[!]
+	[/!]z-index:401;writing-mode:vertical-lr;text-orientation:mixed;display:inline-block;font-size:10px;">
+	[test_file]</div>
+</div>
+<div class="printthis">
+	<div style="position:absolute;bottom:2px;right:-1px;[!]
+	[/!]z-index:401;writing-mode:vertical-lr;text-orientation:mixed;display:inline-block;font-size:10px;">
+			[test_file]</div>
+</div>
+[/hideif]
+<center>
+
+<div style="padding:4px;" class="noprint">&nbsp;</div>
+
+<table border=0 cellpadding=0 cellspacing=0 width=728 align=center>
+<tr><td valign=top><span style="font-size:18px;">METRO CEBU WATER DISTRICT</span><br>
+METER MAINTENANCE METER TEST SHEET
+</td><td align=right>
+
+	<div style="font-size:10px;">FRM-MMN-005</div>
+	[if "[test_file]"="[raw][test_file][/raw]"][then]
+		<table border=1 cellpadding=2 cellspacing=0 style="border-collapse:collapse;font-size:9px;">
+		<tr><td>Test Sheet No.</td><td align=center>&nbsp;</td></tr>
+		<tr><td>Meter Size</td><td align=center> 15MM (1/2") DIAMETER</td></tr>
+		<tr><td>Test Date</td><td align=center>&nbsp;</td></tr>
+		</table>
+	[/then][else]
+
+		[search db=[fldr]/client/[theclient]/testing/[currentyear]/[emp_id].db&eqtest_filedata=[test_file]]
+		[founditems]
+		<table border=1 cellpadding=2 cellspacing=0 style="border-collapse:collapse;font-size:9px;">
+		<tr><td>Test Sheet No.</td><td align=center>[pahina]</td></tr>
+		<tr><td>Meter Size</td><td align=center> 15MM (1/2") DIAMETER</td></tr>
+		<tr><td>Test Date</td><td align=center>[test_date]</td></tr>
+		</table>
+		[/founditems][/search]
+	
+	[/else][/if]
+	
+
+
+</td></tr>
+<tr><td colspan=2><div style="padding:4px;"></div></td></tr>
+<tr><td>
+	<table border=0 cellpadding=0 cellspacing=0 width=100%>
+	<tr><td width=120>Test Performed by</td><td width=2>&nbsp;:&nbsp;</td><td class="b1" align=center>
+	[if "[test_file]"="[raw][test_file][/raw]"][then]
+	&nbsp;[/then][else]
+		[search db=[fldr]/client/[theclient]/db/employees.db&eqemp_iddata=[emp_id]]
+		[uppercase][founditems][surname], [first_name][/founditems][/uppercase]
+		[/search]
+	[/else][/if]
+	</td></tr>
+	</table>
+</td><td align=right>
+	<table border=0 cellpadding=0 cellspacing=0>
+	<tr><td>Verified by </td><td>&nbsp;:&nbsp;</td><td class="b1" style="padding:0px 15px;">ROMEO COMENDADOR</td></tr>
+	</table>
+
+
+</td></tr>
+<tr><td colspan=2><div style="padding:4px;"></div></td></tr>
+<tr><td colspan=2>
+	<table border=1 style="border-collapse;collapse;font-size:11px;" cellpadding=2 cellspacing=0 width=100%>
+	
+	[!]=================header begins===============[/!]
+	<tr>
+	<td rowspan=5 style="font-size:12px;" align=center>Line<br>No.</td>
+	<td rowspan=5 style="font-size:12px;line-height:1.6;" align=center>SERIAL NUMBER<br>METER BRAND<br>CONCODE</td>
+	<td style="width:80px;">Parameters</td>
+	<td align=center>Qmax</td>
+	[showif "[showqn]"="yes"]<td align=center>Qn</td>[/showif]
+	<td align=center>Qt</td>
+	<td align=center>Qmin</td>
+	<td rowspan=5 align=center style="width:100px;">Remarks /<br>Accuracy</td>
+	</tr>
+	<tr><td> Accuracy Limits</td>
+	<td align=center style="padding:0px;"><small>Plus &amp; Minus 2%<br>392-408 liters</small></td>
+	[showif "[showqn]"="yes"]<td align=center style="padding:0px;"><small>Plus &amp; Minus 2%<br>39.2-40.8 liters</small></td>[/showif]
+	<td align=center style="padding:0px;"><small>Plus &amp; Minus 2%<br>39.2-40.8 liters</small></td>
+	<td align=center style="padding:0px;"><small>Plus &amp; Minus 5%<br>(19/21) (38-42) liters</small></td>
+	</tr>
+	<tr><td>Flowrate</td>
+	<td align=center style="padding:0px;">1,000-3,000 LPH</td>
+	[showif "[showqn]"="yes"]<td align=center>240 LPH</td>[/showif]<td align=center>120 LPH</td><td align=center>30 LPH</td>
+	</tr>
+	<tr><td>Volume</td>
+	<td align=center>400 liters</td>
+	[showif "[showqn]"="yes"]<td align=center>40 liters</td>[/showif]
+	<td align=center>20 liters</td><td align=center>20 liters</td>
+	</tr>
+	<tr><td>Time</td>
+	<td align=center>20 min 15 secs</td>
+	[showif "[showqn]"="yes"]<td align=center>10 mins</td>[/showif]
+	<td align=center>10 mins</td><td align=center>31 mins</td>
+	</tr>
+	[!]=================header ends===============[/!]
+	
+<style>
+.celltest {width:70px;font-family:arial;font-size:12px;border:none;text-align:right;background:lightgreen;}
+</style>
+
+
+[if "[test_file]"="[raw][test_file][/raw]"][then]
+	[loop start=1&end=12]
+		<tr>
+		<td rowspan=3 align=center>[format .2d][index][/format]</td>
+		<td align=center>&nbsp;</td>
+		<td style="padding:5px;">Finish</td>
+		<td align=center>&nbsp;</td>
+		<td align=center>&nbsp;</td>
+		<td align=center>&nbsp;</td>
+		<td rowspan=3>&nbsp;</td>
+		</tr>
+		<tr>
+		<td rowspan=2 align=center>&nbsp;</td>
+		<td style="padding:5px;">Start</td>
+		<td align=center style="padding:0px;">&nbsp;</td>
+		<td align=center>&nbsp;</td>
+		<td align=center>&nbsp;</td>
+		</tr>
+		<tr>
+		
+		<td style="padding:5px;"s>Difference</td>
+		<td align=center>&nbsp;</td>
+		<td align=center>&nbsp;</td>
+		<td align=center>&nbsp;</td>
+
+		</tr>
+
+	[/loop]
+[/then][else]
+	
+	[search db=[fldr]/client/[theclient]/testing/[currentyear]/[emp_id]/[test_file].db&nelinedata=blank&linesort=1&linetype=number]
+	[founditems]
+		<tr>
+		<td rowspan=4 align=center>[line]</td>
+		<td rowspan=2 align=center>SN-[sn]</td>
+		<td>Finish</td>
+		<td align=center style="padding:0px;"><input type="text" name="qmax2" value="[format .4f][qmax2][/format]" class="celltest"></td>
+		[showif "[showqn]"="yes"]<td align=center>Qn2</td>[/showif]
+		<td align=center>[qt2]</td>
+		<td align=center>[qmin2]</td>
+		<td rowspan=4>Result</td>
+		</tr>
+
+		<tr>
+		<td>Start</td>
+		<td align=center style="padding:0px;"><input type="text" name="qmax1" value="[format .4f][qmax1][/format]" class="celltest"></td>
+		[showif "[showqn]"="yes"]<td align=center>xxx</td>[/showif]
+		<td align=center style="padding:0px;"><input type="text" name="qt1" value="[format .4f][!]
+		[/!][if [countchars][qt1][/countchars]=0][then][qmax2][/then][else][qt1][/else][/if][/format]" class="celltest">
+		</td>
+		<td align=center>[qmin1]</td>
+		</tr>
+		<tr>
+		<td align=center>ARAD</td>
+		<td>Difference</td>
+		<td align=center>[format .4f][math][qmax2]-[qmax1][/math][/format]</td>
+		[showif "[showqn]"="yes"]<td align=center>xxx</td>[/showif]
+		<td align=center>[format .4f][math][qt2]-[qt1][/math][/format]</td>
+		<td align=center>[format .4f][math][qmin2]-[qmin1][/math][/format]</td>
+		</tr>
+		
+		<tr><td align=center>Concode [concode]</td>
+		<td>Accuracy</td>
+		<td align=center>
+		[format .2f][math](([qmax2]-[qmax1])/.4)*100[/math][/format]%
+		</td>
+		[showif "[showqn]"="yes"]<td align=center>xxx</td>[/showif]
+		<td align=center>[format .2f][math](([qt2]-[qt1])/.02)*100[/math][/format]%</td>
+		<td align=center>[format .2f][math](([qmin2]-[qmin1])/.02)*100[/math][/format]%</td>
+		</tr>
+	[/founditems]
+	[/search]
+
+[/else][/if]
+
+
+
+	</table>
+</td></tr>
+
+
+
+
+[!]================================
+<tr><td colspan=2>
+	<table border=1 style="border-collapse;collapse;" cellpadding=7 cellspacing=0 width=100%>
+	<tr><td width=5>#</td><td>Serial No.</td>
+	<td>Flowrate</td>
+	<td align=center>Qmax</td>
+	<td align=center>Qn</td>
+	<td align=center>Qt</td>
+	<td align=center>Qmin</td>
+	<td>Result</td></tr>
+	
+	[loop start=1&end=12]
+	<tr><td>[index]</td><td>Serial No.</td><td>Start</td>
+	<td align=center>Qmax</td>
+	<td align=center>Qn</td>
+	<td align=center>Qt</td>
+	<td align=center>Qmin</td>
+	<td>Pass/Fail</td></tr>
+	[/loop]
+	
+</td></tr>
+================================[/!]
+
+</table>
+</center>
+<div style="padding:4px;" class="noprint">&nbsp;</div>
+</div>

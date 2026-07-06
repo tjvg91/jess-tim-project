@@ -1,0 +1,305 @@
+[showif "[role]"="author"]
+<i class="fa">&#xf164;</i> <a href="[thispage]?[security]&create_temp_folder=yes">Create Temp Folder</a>
+[showif "[create_temp_folder]"="yes"]
+[createfolder [fldr]/client/[theclient]/temp]
+[redirect url=[url][thispage]?[security][/url]]
+[/showif]
+[/showif]
+
+
+<style>
+.c_val {width:60px;text-align:center;padding:7px;background:#333;border:none;}
+.result {background:transparent;text-align:right;padding:7px;border:0;width:100px;}
+@media print {
+.c_val {
+      background: transparent !important;
+      background-color: transparent !important;
+      color: #000 !important;
+      
+      /* Forces modern browsers to obey the transparent print background */
+      -webkit-print-color-adjust: exact !important; 
+      print-color-adjust: exact !important;
+      forced-color-adjust: none !important;
+      }
+	td[style*="background:#333"], 
+	td[style*="background: #333"] {
+      background: transparent !important;
+      background-color: transparent !important;
+    }
+  }
+</style>
+
+
+[table name=countfiles&fields=seq,countfiles,date_save,time_save][listfiles path=[fldr]/client/[theclient]/temp/&name=.db&exact=f]
+[index]	[filename]	[getchars start=1&end=[math][findstring source=[filename]&find=_]-1[/math]][filename][/getchars]	[!]
+[/!][getchars start=[math][findstring source=[filename]&find=_]+1[/math]&end=[countchars][filename][/countchars]][filename][/getchars]
+[/listfiles][/table]
+
+
+
+<div style="display: flex; justify-content: center; position: relative;">
+
+
+
+	<div style="align-self: center;">
+<center>
+[hideif "[close_counter]"="yes"]
+
+<center>
+
+
+<div style="max-width:400px;padding:4px;box-sizing: border-box;">
+
+
+<table cellpadding=7 cellspacing=0 border=1 style="width:100%;table-layout: fixed;">
+
+
+
+<tr><td colspan=3 class="money_counter left bottom right">
+	<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td>
+	Money Counter</td><td>
+	<a href="[thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]&counted_list=yes" class="printable">Archive</a>
+	</td>
+<form method="post" action="[thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]&save_count=yes&close_counter=yes">
+	<td align=right>
+	<input type="reset" style="float:right;">
+	</td></tr></table>
+</td></tr>
+<tr><th style="width:200px;">Qty</th><th>Denom</th><th style="">Amount</th></tr>
+<tbody id="productTable">
+<tr>
+<td style="padding:0px;text-align:center;background:#333;">
+<input type="number" class="qty c_val no_spin printable" value="" placeholder="" oninput="calculateTotal()" pattern="[0-9]*" inputmode="numeric" onclick="this.select()" name="qty_1" tabindex="1"></td>
+<td align=right><input type="hidden" class="denom" oninput="calculateTotal()" name="denom_1" value="1000">
+1,000.00</td>
+<td style="padding:0px;"><input type="text" class="prod result printable" value="" placeholder="— " tabindex="-1" readonly  name="prod_1"></td>
+</tr>
+
+<tr>
+<td style="padding:0px;text-align:center;background:#333;"><input type="number" class="qty c_val no_spin printable" value="" placeholder="" oninput="calculateTotal()" pattern="[0-9]*" inputmode="numeric" onclick="this.select()" name="qty_2" tabindex="2"></td>
+<td align=right><input type="hidden" class="denom" oninput="calculateTotal()" name="denom_2" value="500">
+500.00</td>
+<td style="padding:0px;"><input type="text" class="prod result printable" value="" placeholder="— " tabindex="-1" readonly  name="prod_2"></td>
+</tr>
+
+<tr>
+<td style="padding:0px;text-align:center;background:#333;"><input type="number" class="qty c_val no_spin printable" value="" placeholder="" oninput="calculateTotal()" pattern="[0-9]*" inputmode="numeric" onclick="this.select()" name="qty_3" tabindex="3"></td>
+<td align=right><input type="hidden" class="denom" oninput="calculateTotal()" name="denom_3" value="200">
+200.00</td>
+<td style="padding:0px;"><input type="text" class="prod result printable" value="" placeholder="— " tabindex="-1" readonly  name="prod_3"></td>
+</tr>
+
+<tr>
+<td style="padding:0px;text-align:center;background:#333;"><input type="number" class="qty c_val no_spin printable" value="" placeholder="" oninput="calculateTotal()" pattern="[0-9]*" inputmode="numeric" onclick="this.select()" name="qty_4" tabindex="4"></td>
+<td align=right><input type="hidden" class="denom" oninput="calculateTotal()" name="denom_4" value="100">
+100.00</td>
+<td style="padding:0px;"><input type="text" class="prod result printable" value="" placeholder="— " tabindex="-1" readonly  name="prod_4"></td>
+</tr>
+
+<tr>
+<td style="padding:0px;text-align:center;background:#333;"><input type="number" class="qty c_val no_spin printable" value="" placeholder="" oninput="calculateTotal()" pattern="[0-9]*" inputmode="numeric" onclick="this.select()" name="qty_5" tabindex="5"></td>
+<td align=right><input type="hidden" class="denom" oninput="calculateTotal()" name="denom_5" value="50">
+50.00</td>
+<td style="padding:0px;"><input type="text" class="prod result printable" value="" placeholder="— " tabindex="-1" readonly  name="prod_5"></td>
+</tr>
+
+<tr>
+<td style="padding:0px;text-align:center;background:#333;"><input type="number" class="qty c_val no_spin printable" value="" placeholder="" oninput="calculateTotal()" pattern="[0-9]*" inputmode="numeric" onclick="this.select()" name="qty_6" tabindex="6"></td>
+<td align=right><input type="hidden" class="denom" oninput="calculateTotal()" name="denom_6" value="20">
+20.00</td>
+<td style="padding:0px;"><input type="text" class="prod result printable" value="" placeholder="— " tabindex="-1" readonly  name="prod_6"></td>
+</tr>
+
+
+<tr>
+<td style="white-space: nowrap;">Total Coins Amount<input type="hidden" class="denom" oninput="calculateTotal()" value="1" name="denom_7">
+</td>
+<td align=right style="padding:0px;background:#333;"><input type="number" class="qty c_val no_spin printable" step="0.01" value="" style="text-align:right;" placeholder="0.00" oninput="calculateTotal()" pattern="[0-9]*" inputmode="numeric" onclick="this.select()"  name="qty_7" tabindex="7"></td>
+<td style="padding:0px;"><input type="text" class="prod result printable" value="" placeholder="— " tabindex="-1" readonly name="prod_7"></td>
+</tr>
+
+<tr>
+<td style="white-space: nowrap;">Total Check/s Amt.<input type="hidden" class="denom" oninput="calculateTotal()" value="1" name="denom_8">
+</td>
+<td align=right style="padding:0px;background:#333;"><input type="number" class="qty c_val no_spin printable" step="0.01" value="" style="text-align:right;" placeholder="0.00" oninput="calculateTotal()" pattern="[0-9]*" inputmode="numeric" onclick="this.select()"  name="qty_8" tabindex="8"></td>
+<td style="padding:0px;"><input type="text" class="prod result printable" value="" placeholder="— " tabindex="-1" readonly name="prod_8"></td>
+</tr>
+
+</tbody>
+<tr>
+<td colspan="2">TOTAL</td>
+<td style="padding:0px;"><input type="text" id="total" value="" name="total" placeholder="0.00" readonly class="result printable" tabindex="-1"></td>
+</tr>
+<tr class="noprint"><td colspan=3><button class="b3d green fa" style="width:100%;font-family:sans-serif;font-size:16px;">Save</button></td></tr>
+</table>
+</form>
+</div>
+</center>
+<script>
+function calculateTotal() {
+    let total = 0;
+    const rows = document.querySelectorAll('#productTable tr');
+
+    rows.forEach(row => {
+        const qty = parseFloat(row.querySelector('.qty').value) || 0;
+        const denom = parseFloat(row.querySelector('.denom').value) || 0;
+        const prod = qty * denom;
+        total += prod;
+        
+        // Format the product value with commas and two decimals
+        row.querySelector('.prod').value = prod.toLocaleString('en-US', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
+    });
+
+    // Format the final total with commas and two decimals
+    document.getElementById('total').value = total.toLocaleString('en-US', { 
+        minimumFractionDigits: 2, 
+        maximumFractionDigits: 2 
+    });
+}
+</script>
+
+
+[/hideif]
+
+
+
+[showif "[save_count]"="yes"]
+saving...<br>
+[text]the_file=[math]{[date]}[/math]_[math]{[time]}[/math][/text]
+[writefile [fldr]/client/[theclient]/temp/[the_file].db]seq	Qty	Denom	Amount
+1	[qty_1]	[denom_1]	[prod_1]
+2	[qty_2]	[denom_2]	[prod_2]
+3	[qty_3]	[denom_3]	[prod_3]
+4	[qty_4]	[denom_4]	[prod_4]
+5	[qty_5]	[denom_5]	[prod_5]
+6	[qty_6]	[denom_6]	[prod_6]
+7	Total coins		[prod_7]
+8	Total checks		[prod_8]
+9	Total		[total]
+[/writefile]
+
+[redirect url=[url][thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]&open_thisfile=yes&the_file=[the_file]&close_counter=yes[/url]]
+[/showif]
+
+[showif "[open_thisfile]"="yes"]
+
+
+[search db=[fldr]/client/[theclient]/temp/[the_file].db&neseqdata=0&seqsort=1&seqtype=number]
+
+<div style="max-width:400px;padding:4px;box-sizing: border-box;">
+<table border=1 cellpadding=7 cellspacing=0 style="width:100%;table-layout: fixed;">
+<tr><td align=center colspan=3>
+	<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td>
+	<b><a href="[thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]&counted_list=yes" class="printable" >Archive</a></b> / 
+	[format days_to_date %B %d, %Y][getchars start=1&end=[math][findstring source=[the_file]&find=_]-1[/math]][the_file][/getchars][/format] [!]
+	[/!][format seconds_to_time %I:%M %p][!]
+	[/!][getchars start=[math][findstring source=[the_file]&find=_]+1[/math]&end=[countchars][the_file][/countchars]][the_file][/getchars][/format] 
+	</td><td align=right style="font-size:24px;">
+	<a href="[thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]" style="float:right;" class="printable"><i class="fa">&#xf00d;</i></a>
+	</td></tr>
+	</table>
+</td></tr>
+
+<tr><td align=center>Qty</td><td align=center>Denom</td><td align=center>Amount</td></tr>
+[founditems]
+[if [seq]>6][then]
+
+	<tr><td colspan=2>[capitalize][qty][/capitalize]
+	</td><td align=right>[amount]</td></tr>
+
+[/then][else]
+	<tr><td align=center>[qty]</td><td align=right>
+	[if [countchars][denom][/countchars]=0][then]&nbsp;[/then][else]
+	[format thousands 0.2f][denom][/format][/else][/if]
+	</td><td align=right>[amount]</td></tr>
+[/else][/if]
+
+[/founditems]
+</table>
+</div>
+[/search]
+
+[/showif]
+</center>
+
+
+
+	</div>
+
+</div>
+
+
+
+[showif "[del_countfile]"="yes"]
+[deletefile file=[fldr]/client/[theclient]/temp/[this_file]]
+[redirect url=[url][thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]&counted_list=yes[/url]]
+[/showif]
+
+
+
+
+
+
+[showif "[counted_list]"="yes"]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:90%;">
+	<div style="max-width:300px;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Archive</td><td align=right>
+		<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]" [!]
+		[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+		</td></tr></table>
+		<div style="overflow-x:auto;height:200px;">
+
+	[search table=countfiles&neseqdata=[blank]&dedate_savesort=1&detime_savesort=2]
+	<table cellpadding=7 cellspacing=0 border=0 width=200>
+
+	[founditems]
+	
+	[if "[getchars start=1&end=[math][findstring source=[countfiles]&find=.]-1[/math]][countfiles][/getchars]"="[the_file]"][then]
+	<tr><td style="background:#333;">
+	[format days_to_date %b %d, %Y][date_save][/format], [!]
+	[/!][format seconds_to_time %I:%M %p][getchars start=1&end=[math][findstring source=[time_save]&find=.]-1[/math]][time_save][/getchars][/format]
+	</td><td>
+	
+	<a href="[thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]&del_countfile=yes&this_file=[countfiles]" class="printable"><i class="fa" style="color:#d32f2f;">&#xf00d;</i></a>
+	
+	</td></tr>
+	[/then][else]
+	<tr><td>
+	<a href="[thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]&open_thisfile=yes&close_counter=yes&the_file=[!]
+	[/!][getchars start=1&end=[math][findstring source=[countfiles]&find=.]-1[/math]][countfiles][/getchars]" class="printable">[!]
+	[/!][format days_to_date %b %d, %Y][date_save][/format], [!]
+	[/!][format seconds_to_time %I:%M %p][getchars start=1&end=[math][findstring source=[time_save]&find=.]-1[/math]][time_save][/getchars][/format]</a>
+	</td><td>
+	
+	<a href="[thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]&del_countfile=yes&this_file=[countfiles]" class="printable"><i class="fa" style="color:#d32f2f;">&#xf00d;</i></a>
+	</td></tr>
+	[/else][/if]
+	
+	
+	[/founditems]
+	</table>
+	[/search]
+
+		
+		</div>
+		<div style="padding: 13px;"></div>
+	</div>
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+
+
+
+
+
+

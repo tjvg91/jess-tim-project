@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73955054053	10/26/2024	15:00:53	G3			walk-in												
+2	73955054053	10/26/2024	15:01:09							Watermelon Shake	10021	1	120						
+3	73955054053	10/26/2024	15:01:17							Yakult - Lemon Shake	10020	1	120						

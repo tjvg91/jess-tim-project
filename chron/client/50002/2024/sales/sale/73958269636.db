@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958269636	11/27/2024	19:20:36	Shang			walk-in												
+2	73958269636	11/27/2024	19:21:01							The Basic Porkchop	10049	2	190						
+3	73958269636	11/27/2024	19:21:23							Iced Mocha	10001	1	100						

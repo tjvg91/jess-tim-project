@@ -1,0 +1,2 @@
+[appendfile file=ErrorLog.txt&secure=F][date]	[time]	[command]	[ipaddress]	[errormessage]	[thisurl]	[sourcefile]
+[/appendfile]

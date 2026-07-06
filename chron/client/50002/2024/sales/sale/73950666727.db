@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950666727	09/12/2024	18:32:07	T10 199			walk-in												
+2	73950666727	09/12/2024	18:32:28							The Basic Porkchop	10049	1	190						
+3	73950666727	09/12/2024	18:32:35							Binagoongang Pork	10052	1	210						
+4	73950666727	09/12/2024	18:32:43							Avocado Shake	10025	2	120						
+5	73950666727	09/12/2024	18:32:51							Plain Rice	10041	1	25						

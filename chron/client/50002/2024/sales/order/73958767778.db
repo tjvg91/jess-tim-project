@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958767778	12/02/2024	18:49:38	Jess			dine-in												
+3	73958767778	12/02/2024	18:51:25							The Negra	10051	2	200						
+4	73958767778	12/02/2024	18:51:57							Four Seasons Pitcher	10015	1	160						
+5	73958767778	12/02/2024	19:00:48							The Negra	10051	1	200						

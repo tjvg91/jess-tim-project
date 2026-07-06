@@ -1,0 +1,27 @@
+
+[table name=church_supplies&fields=line,acct_id,sub_ledger,amount][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_titledata=Church Supplies][founditems]
+[line]	[acct_id]	[sub_ledger]	[!]
+[/!][math]([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][math][founditems][!]
+[/!][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search])-[!]
+[/!]([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][math][founditems][!]
+[/!][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search])[/math]
+[/founditems][/search][/table]
+
+[search table=church_supplies&gramountdata=1&linesort=1&linetype=number]
+<table cellpadding=7 cellspacing=0 border=0 width=300>
+[founditems]
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[sub_ledger]</a></td><td align=right>
+[format thousands .2f][amount][/format]</td></tr>
+[/founditems]
+
+<tr><td class="top bottom">TOTAL</td><td align=right class="top bottom">
+[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+
+
+
+</td></tr>
+</table>
+[/search]
+
+<p>
+The Church Supplies, Lord's Supper Account does not include the cost for the leaven bread.

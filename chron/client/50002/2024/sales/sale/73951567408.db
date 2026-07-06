@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951567408	09/21/2024	18:43:28	T2 44			walk-in												
+2	73951567408	09/21/2024	18:43:47							Binagoongang Pork	10052	1	210						
+3	73951567408	09/21/2024	18:43:56							Bintana Burger	10046	1	130						
+5	73951567408	09/21/2024	18:44:11							Iced Tea Pitcher	10014	1	160						
+6	73951567408														32				

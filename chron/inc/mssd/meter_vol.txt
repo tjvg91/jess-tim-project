@@ -1,0 +1,207 @@
+	<div style="z-index:3;display:block;padding-top:60px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:100%;">
+	<div style="max-width:800px;padding-left:20px;padding-right:20px;" class="modal_bg">
+	<div style="overflow-x:auto;">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Meter Accuracy Test:
+		[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]]
+		[founditems]JO# [jo_no] - Concode - [concode]
+		[/founditems][/search]
+
+		
+		</td><td align=right><span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]" [!]
+		[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+		</td></tr>
+		<tr><td colspan=2 style="padding:10px;" class="top">
+		
+		
+[!]=====section starts=============[/!]
+
+
+
+[search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[sku]]
+
+
+[if [numfound]=0][then]
+
+	<table border=1>
+	<form method="post" action="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&append_meter_vol=yes">
+	[!]=====append_meter_vol function @ 01_job_order.TXT=======[/!]
+		[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[sku]]
+		[founditems]
+		<tr><td>Qmax</td><td>
+		<input name="v_max" value="[getchars start=1&end=[math][findstring source=[qmax]&find=/]-1[/math]][qmax][/getchars]" size=5>
+		</td><td>CBM</td><td>
+		[qmax]</td><td>[format .2f][math]([qmax])*100[/math][/format]%
+		</td></tr>
+		
+		<tr><td>Qn</td><td>
+		<input name="v_n"value="[getchars start=1&end=[math][findstring source=[qn]&find=/]-1[/math]][qn][/getchars]" size=5>
+		</td><td>CBM</td>
+		<td>[qn]</td><td>[format .2f][math]([qn])*100[/math][/format]%
+		</td></tr>
+		
+		<tr><td>Qt</td><td>
+		<input name="v_t"value="[getchars start=1&end=[math][findstring source=[qt]&find=/]-1[/math]][qt][/getChars]" size=5></td><td>CBM</td>
+		<td>[qt]</td><td>[format .2f][math]([qt])*100[/math][/format]%
+		</td></tr>
+		
+		<tr><td>Qmin</td><td>
+		<input name="v_min"value="[getchars start=1&end=[math][findstring source=[qmin]&find=/]-1[/math]][qmin][/getchars]" size=5>
+		</td><td>CBM</td>
+		<td>[qmin]</td><td>[format .2f][math]([qmin])*100[/math][/format]%
+		</td></tr>
+		[/founditems]
+		[/search]
+		<tr><td colspan=4><button>save</button></td></tr>
+	</form> 
+	</table>
+
+
+[/then][else]
+
+
+	[if [numfound]>1][then]
+		<h1>Duplicate Entry detected</h1>
+		
+		[hideif "[delete_volume]"="yes"]
+		<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&meter_vol=yes&delete_volume=yes"><button>Delete</button></a>
+		[/hideif]
+	
+	
+	[/then][else]
+	
+		<table border=1>
+		<form method="post" action="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&replace_meter_vol=yes">
+		[!]=====replace_meter_vol function found @ 01_job_order.TXT=======[/!]
+		
+		[search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[sku]]
+		[founditems]
+		<tr><td>Qmax</td><td><input name="v_max" value="[v_max]" size=5>
+		</td><td>CBM</td><td>
+			[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[sku]][founditems]
+			[qmax]</td><td>[format .2f][math]([qmax])*100[/math][/format]%
+			[/founditems][/search]
+		</td></tr>
+		
+		<tr><td>Qn</td><td><input name="v_n" value="[v_n]" size=5>
+		</td><td>CBM</td><td>
+			[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[sku]][founditems]
+			[qn]</td><td>[format .2f][math]([qn])*100[/math][/format]%
+			[/founditems][/search]
+		</td></tr>
+		
+		<tr><td>Qt</td><td><input name="v_t" value="[v_t]" size=5>
+		</td><td>CBM</td><td>
+			[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[sku]][founditems]
+			[qt]</td><td>[format .2f][math]([qt])*100[/math][/format]%
+			[/founditems][/search]
+		</td></tr>
+
+		<tr><td>Qmin</td><td><input name="v_min" value="[v_min]" size=5>
+		</td><td>CBM</td><td>
+			[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[sku]][founditems]
+			[qmin]</td><td>[format .2f][math]([qmin])*100[/math][/format]%
+			[/founditems][/search]
+		</td></tr>
+				
+		[/founditems]
+		[/search]
+
+
+		<tr><td colspan=5><button>Update</button></td></tr>
+		</form> 
+		</table>
+	
+	[/else][/if]
+[/else][/if]
+
+
+
+[showif "[delete_volume]"="yes"]
+<div style="padding:12px;">
+DELETING.... 
+
+[delete db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[sku]]
+<p>
+<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&meter_vol=yes"><button>OK</button></a>
+</div>
+
+
+[/showif]
+
+
+
+
+
+
+
+[!]===========================================delete========================
+
+
+<hr>
+[showif [numfound]=0]
+append [sku]
+
+[/showif]
+[showif [numfound]>0]
+
+Replace (edit)
+
+[!]
+<form method="post" action="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&replace_meter_vol=yes">
+[/!]
+<table border=1>
+
+<tr><td>Qmax</td><td>[v_max]</td><td>
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[sku]][founditems]
+	[qmax]</td><td>[format .2f][math]([qmax])*100[/math][/format]%
+	[/founditems][/search]
+</td></tr>
+
+<tr><td>Qn</td><td>[v_n]</td><td>
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[sku]][founditems]
+	[qn]</td><td>[format .2f][math]([qn])*100[/math][/format]%
+	[/founditems][/search]
+</td></tr>
+<tr><td>Qt</td><td>[v_t]</td><td>
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[sku]][founditems]
+	[qt]</td><td>[format .2f][math]([qt])*100[/math][/format]%
+	[/founditems][/search]
+</td></tr>
+<tr><td>Qmin</td><td>[v_min]</td><td>
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[sku]][founditems]
+	[qmin]</td><td>[format .2f][math]([qmin])*100[/math][/format]%
+	[/founditems][/search]
+</td></tr>
+
+
+</table>
+[/showif]
+=============================================================================[/!]
+
+
+
+[/search]
+
+
+[!]=====section ends=====[/!]
+
+
+
+
+
+
+
+
+
+
+[!]================modal ends====[/!]
+		</td></tr></table>
+	</div>
+	</div>
+	</div>
+	</center>
+	</div>

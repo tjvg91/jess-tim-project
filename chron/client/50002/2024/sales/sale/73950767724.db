@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950767724	09/13/2024	18:48:44	T5 206			walk-in												
+2	73950767724	09/13/2024	18:49:08							Binagoongang Pork	10052	1	210						
+3	73950767724	09/13/2024	18:49:16							The Negra	10051	1	200						
+4	73950767724	09/13/2024	18:49:31							Bintana Roast Beef, with rice or mash	10058	1	200						
+5	73950767724	09/13/2024	18:49:42							Cheese Sticks	10068	1	80						

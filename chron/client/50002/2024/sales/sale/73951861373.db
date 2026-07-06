@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951861373	09/24/2024	17:02:53	Grabfood			walk-in												
+2	73951861373	09/24/2024	17:03:10							Thick Bestek	10050	1	190						
+3	73951861373	09/24/2024	17:03:18							Vietnamese	10005	1	150						
+4	73951861373	09/24/2024	17:03:26							Atchara	10035	1	20						
+5	73951861373	09/24/2024	17:03:37							Chicken Curry	10055	1	190						
+6	73951861373	09/24/2024	17:03:47							Grilled Cheese Sandwich, with Tomato	10071	3	90						
+7	73951861373														205				

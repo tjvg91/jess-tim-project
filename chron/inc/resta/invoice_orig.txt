@@ -1,0 +1,176 @@
+
+
+
+
+
+<div style="width: 180px;"><center>
+				<div style="padding: 2px;"></div>
+				<img src=[fldr]/img/icons/bintana.png width=50><br>
+				<div style="font-size: 24px;width: 180px;">Bintana Coffee<br>House</div>
+				181K Elizabeth Pond St.,<br>Cebu City<br>
+				Tel. No. 324-0004<br>
+			
+				Ref No. [sales_order]<br>
+				<div style="width: 90%; padding-top: 10px;">
+				<hr style="border: solid 1px;">
+				
+				
+				[search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&eqseqdata=1]
+				[founditems]
+				<table width=100% border=0 cellpadding=4 cellspacing=0>
+				<tr><td>[order_date]</td><td[showif "[show_bill]"="yes"] align=right[/showif]>[order_time]</td>
+				[hideif "[show_bill]"="yes"]
+				<td align=right>[pay_mode]</td>
+				[/hideif]
+				</tr>
+				[/founditems]
+				</table>
+				[/search]
+				
+				
+				<hr style="border: solid 1px;">
+				
+				<table width=100% border=0 cellpadding=4 cellspacing=0>
+				[search table=invoice_order&neskudata=[blank]]
+				[founditems]
+					
+					<tr><td>
+					[if [countchars][prod_name][/countchars]>15][then]
+					[getchars start=1&end=12][prod_name][/getchars]...
+					[/then][else]
+					[prod_name][/else][/if]
+					<br>
+					&nbsp; [qty] x [format thousands .2f][price][/format]</td><td align=right valign=top> 
+					[format thousands .2f][math][qty]*[price][/math][/format]
+					</td></tr>
+
+				[/founditems]
+				[/search]
+
+				
+				[search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&necustomdata=[blank]&customsumm=1]
+				[founditems]
+				<tr><td>[capitalize][prod_name][/capitalize]
+				[showif [math][hideif [countchars][qty][/countchars]=0]+1[/hideif][hideif [countchars][price][/countchars]=0]+1[/hideif][/math]=2]
+				<br>&nbsp; [qty] x [format thousands .2f][price][/format]
+				[/showif]
+				
+				</td><td align=right valign=top>
+				[format thousands .2f][!]
+				[/!][if [math][hideif [countchars][qty][/countchars]=0]+1[/hideif][hideif [countchars][price][/countchars]=0]+1[/hideif][/math]=2][!]
+				[/!][then][math][qty]*[price][/math][/then][else][cust_amt][/else][/if][!]
+				[/!][/format]
+				</td></tr>
+				[/founditems]
+				[/search]
+				
+				</table>
+				<hr style="border: solid 1px;">
+				
+				<table cellpadding=4 cellspacing=0 border=0 width=100%>
+				<tr><td>Sub-total</td><td align=right>
+
+
+				[format thousands .2f][math][!]
+				[/!][search table=invoice_order&neskudata=[blank]][!]
+				[/!][founditems][!]
+				[/!][search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]][founditems][!]
+				[/!]+[math][qty]*[price][/math][/founditems][/search][!]
+				[/!][/founditems][!]
+				[/!][/search][!]
+				[/!][!]
+				[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&necustomdata=[blank]&customsumm=1][!]
+				[/!][hideif [numfound]=0]+([!]
+				[/!][founditems][!]
+				[/!][if [math][hideif [countchars][qty][/countchars]=0]+1[/hideif][hideif [countchars][price][/countchars]=0]+1[/hideif][/math]=2][!]
+				[/!][then]+[math][qty]*[price][/math][/then][else]+[cust_amt][/else][/if][!]
+				[/!][/founditems])[/hideif][!]
+				[/!][/search][!]
+				[/!][/math][/format]
+			
+				</td></tr>
+
+			[if "[show_bill]"="yes"][then]
+			<tr><td style="padding-left: 50px;">Tip</td><td align=right>
+				[search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&netipdata=[blank]]
+				[if [numfound]=0][then]&nbsp;[/then][else]
+				[format .2f][math][founditems]+[tip][/founditems][/math][/format]
+				[/else][/if]
+				[/search]
+			</td></tr>
+			[/then][else]
+				[search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&netipdata=[blank]]
+				[hideif [numfound]=0]
+				<tr><td style="padding-left: 50px;">Tip</td><td align=right>
+				[format .2f][math][founditems]+[tip][/founditems][/math][/format]
+				</td></tr>
+				[/hideif]
+				[/search]
+			[/else][/if]
+			
+			[search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&netaxdata=[blank]]
+			[hideif [numfound]=0]
+			<tr><td style="padding-left:50px;">Tax</td><td align=right>
+			[format .2f][math][founditems]+[tax][/founditems][/math][/format]
+			</td></tr>
+			[/hideif]
+			[/search]
+							
+			[search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&nediscountdata=[blank]]
+			[hideif [numfound]=0]
+			<tr><td style="padding-left:50px;">Discount</td><td align=right>
+			[format .2f][math][founditems]+[discount][/founditems][/math][/format]
+			</td></tr>
+			[/hideif]
+			[/search]
+				</table>
+				
+				<hr style="border: solid 1px;">
+				<table cellpadding=4 cellspacing=0 border=0 width=100%>
+				<tr><td>Total
+				[showif "[show_bill]"="yes"] Amount Due[/showif]
+				</td><td align=right>
+
+
+				[format thousands .2f][math][!]
+				[/!][search table=invoice_order&neskudata=[blank]][!]
+				[/!][founditems][!]
+				[/!][search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]][founditems][!]
+				[/!]+[math][qty]*[price][/math][/founditems][/search][!]
+				[/!][/founditems][!]
+				[/!][/search][!]
+				[/!][!]
+				[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&necustomdata=[blank]&customsumm=1][!]
+				[/!][hideif [numfound]=0]+([!]
+				[/!][founditems][!]
+				[/!][if [math][hideif [countchars][qty][/countchars]=0]+1[/hideif][hideif [countchars][price][/countchars]=0]+1[/hideif][/math]=2][!]
+				[/!][then]+[math][qty]*[price][/math][/then][else]+[cust_amt][/else][/if][!]
+				[/!][/founditems])[/hideif][!]
+				[/!][/search][!]
+				[/!][!]
+				[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&netipdata=[blank]][!]
+				[/!][hideif [numfound]=0]+[math][founditems]+[tip][/founditems][/math][/hideif][/search][!]
+				[/!][!]
+				[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&netaxdata=[blank]][!]
+				[/!][hideif [numfound]=0]+[math][founditems]+[tax][/founditems][/math][/hideif][/search][!]
+				[/!][!]
+				[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&nediscountdata=[blank]][!]
+				[/!][hideif [numfound]=0]-[math][founditems]+[discount][/founditems][/math][/hideif][/search][!]
+				[/!][/math][/format]
+				
+				</td></tr>
+				
+				</table>
+				
+				<hr style="border: solid 1px;">
+				</div>
+				<div style="padding: 5px;"></div>
+				&#151;Thank you.&#151;<br>
+				<div style="padding-top: 15px;">
+				<i class="fa" style="font-size:18px;">&#xf16d; &nbsp; &#xf230; &nbsp; &#xf099;</i>
+				<br><b>bintanacebu</b> 
+				</div>
+				
+				<div style="padding: 5px;"></div>
+				</center>
+				</div>

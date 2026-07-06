@@ -1,0 +1,279 @@
+[table name=the_budget&fields=sku,the_class,actual,target,ratio]
+1	the_week	12	12	[math]12/12[/math]
+2	the_tithe	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022][!]
+[/!][math][founditems]+[amount][/founditems][/math]	2000000	[math]([founditems]+[amount][/founditems])/2000000[/math][!]
+[/!][/search]
+3	the_renum	[remuneration]	[search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedatarq=dr&eqtagdatarq=personnel][!]
+	[/!][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][!]
+	[/!][/search]	[math]([remuneration]/[search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedatarq=dr&eqtagdatarq=personnel][!]
+	[/!][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][!]
+	[/!][/search])[/math]
+4	the_facil	[facility]	[search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedatarq=dr&eqtagdatarq=facility][!]
+	[/!][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][!]
+	[/!][/search]	[math][facility]/[search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedatarq=dr&eqtagdatarq=facility][!]
+	[/!][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][!]
+	[/!][/search][/math]
+5	the_min	[ministry]	[search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedatarq=dr&eqtagdatarq=ministry][!]
+	[/!][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][!]
+	[/!][/search]	[math]([ministry]/[search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqsidedatarq=dr&eqtagdatarq=ministry][!]
+	[/!][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][!]
+	[/!][/search])[/math]
+6	the_capex	12	12	[math]12/12[/math]
+[/table]
+
+
+
+[search table=the_budget&neskudata=[blank]&skusort=1&skutype=number]
+[text]max_ratio=[max field=ratio][/text]
+
+[!]===
+	<table border=1>
+	[founditems]
+	<tr><td>[sku]</td><td>[the_class]</td><td>[actual]</td><td>[target]</td><td>[format .2f][ratio][/format]</td><td>
+	[format .2f][math]([ratio]/[max field=ratio])[/math][/format]
+	</td><td width=200>
+	[hideif [countchars][ratio][/countchars]=0]
+	<div style="background: red; width:[math]([ratio]/[max_ratio])*100[/math]%;">&nbsp;</div>
+	[/hideif]
+	</td></tr>
+	[/founditems]
+	</table>
+====[/!]
+
+[/search]
+
+
+
+<table cellpadding=0 cellspacing=0 border=0 width=100%>
+<tr><td colspan=2 class="bottom"><h2>
+<button class="fa top right bottom left" style="background:none;color:#fff;border-radius:5px;padding:2px;text-align:center;">&#xf080;</button>
+ Receipts / Tithes 
+<span style="padding: 4px 12px; border-radius: 15px;" class="top right bottom left">
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022]
+
+[if [math][!]
+[/!]([math][!]
+[/!]([math][founditems]+[amount][/founditems][/math])[!]
+[/!]/[!]
+[/!]([math]2000000/52*[numfound][/math])[!]
+[/!][/math])[!]
+[/!][/math]<1][then]&#9660;[/then][else]&#9650;[/else][/if]
+
+	[format thousands .2f][math]([!]
+	[/!]([math][!]
+	[/!]([math][founditems]+[amount][/founditems][/math])[!]
+	[/!]/[!]
+	[/!]([math]2000000/52*[numfound][/math])[!]
+	[/!][/math])-1)*100[!]
+	[/!][/math][/format]%
+
+[/search]
+</span> &nbsp;  &nbsp; 
+
+[!]====sparkline graph=====[/!]
+<script src="[fldr]/lib/chartist.min.js"></script>
+<style>
+.ct-chart svg  {
+  margin: -1px; 
+  vertical-align:text-bottom;
+}
+.ct-series-a .ct-line,
+.ct-series-a .ct-bar {
+  stroke: #fff; 
+  stroke-width: 5px;
+}
+</style>
+<span class="ct-chart bar"></span>
+<script>
+var data = {series: [[[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100022&eqsidedata=cr&doc_nosort=1&doc_notype=number][!]
+[/!][founditems][format 0.f][math]([math][!]
+	[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100022&eqsidedata=cr&doc_nosort=1&doc_notype=number&max=[index]][!]
+	[/!][founditems]+[amount][/founditems][/search][/math][!]
+	[/!]/[!]
+	[/!][math](2000000/52)*[index][/math][!]
+	[/!]-1)*100[/math][/format][hideif [index]=[numfound]],[/hideif][/founditems][/search]]]}
+var sparkOptions = {
+  height:'1.5em',
+  width:'20ex',
+  showPoint: false,
+  fullWidth:true,
+  chartPadding: {top: 0,right: 0,bottom: 0,left: 0},
+  axisX: {showGrid: false, showLabel: false, offset: 0},
+  axisY: {showGrid: false, showLabel: false, offset: 0}
+}
+new Chartist.Bar('.ct-chart.bar', data, sparkOptions);
+</script>
+[!]====sparkline graph=====[/!]
+</h2>
+
+
+</td></tr>
+
+<tr><td>&nbsp;</td><td width=500>
+		[search table=the_budget&eqthe_classdata=the_week][founditems]
+		<table cellpadding=0 cellspacing=0 border=0 width="[math]([ratio]/[max_ratio])*100[/math]%" style="font-size:.8em;">
+		<tr>
+		<td align=center>JAN</td>
+		<td align=center>FEB</td>
+		<td align=center>MAR</td>
+		<td align=center>APR</td>
+		<td align=center>MAY</td>
+		<td align=center>JUN</td>
+		<td align=center>JUL</td>
+		<td align=center>AUG</td>
+		<td align=center>SEP</td>
+		<td align=center>OCT</td>
+		<td align=center>NOV</td>
+		<td align=center>DEC</td>
+		</tr>
+		</table>
+		[/founditems][/search]
+</td></tr>
+
+<tr><td class="top" align=right style="padding-right:5px;">Actual</td><td align=left class="top">
+		[search table=the_budget&eqthe_classdata=the_tithe][founditems]
+		<div style="background:#3cb448;;text-align:right; padding: 15px 0px; width:[math]([ratio]/[max_ratio])*100[/math]%;">
+		[format thousands 0.2f][actual][/format] &nbsp; </div>
+		[/founditems][/search]
+</td></tr>
+
+
+<tr><td class="top" align=right style="padding-right:5px;">Projection</td><td align=left class="top">
+	<div style="background:#69669f;text-align:right; padding: 15px 0px; width:[!]
+	[/!][math]([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022&entrysort=1&entrytype=number][numfound][/search]/52)/[!]
+	[/!][max_ratio]*100[/math]%;">[!]
+	[/!][format thousands 0.2f][!]
+	[/!][math](([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022&entrysort=1&entrytype=number][numfound][/search]/52)*2000000)[/math][!]
+	[/!][/format][!]
+	[/!]&nbsp;</div>
+	
+			
+</td></tr>
+
+
+<tr><td class="top bottom" align=right style="padding-right:5px;">[theyear]</td><td align=left class="top bottom">
+		[search table=the_budget&eqthe_classdata=the_week][founditems]
+		<table cellpadding=0 cellspacing=0 border=0 style="background:#555; padding: 15px 0px; width:[math]([ratio]/[max_ratio])*100[/math]%;">
+		<tr><td> &nbsp; Annual Projection</td><td align=right>2 Million &nbsp; </td></tr></table>
+		[/founditems][/search]
+</td></tr>
+
+
+[!]====
+
+<tr><td class="top" align=right style="padding-right:5px;">Remuneration</td><td align=left class="top">
+[if [countchars][search table=the_budget&eqthe_classdata=the_renum][founditems][ratio][/founditems][/search][/countchars]=0][then]No Data[/then]
+[else]		
+		<div style="background:#e94560;text-align:right; width:[!]
+		[/!][math]([search table=the_budget&eqthe_classdata=the_renum][founditems][!]
+		[/!][ratio]/[max_ratio][!]
+		[/!][/founditems][/search])*100[/math]%;">[remuneration] &nbsp; </div>
+		
+		<div style="padding:4px;background:#ffcc3b;width:[!]
+		[/!][math](([themonth]/12)*([search table=the_budget&eqthe_classdata=the_week][founditems][math]([ratio]/[max_ratio])[/math][/founditems][/search]))*100[/math]%;">[!]
+		[/!]</div>
+		
+[/else][/if]
+</td></tr>
+====[/!]
+
+
+<tr><td colspan=2 class="bottom">
+<h2><button class="fa top right bottom left" style="background:none;color:#fff;border-radius:5px;padding:2px;text-align:center;">&#xf24e;</button> 
+	Breakdown of Budget Utilization</h2>
+</td></tr>
+
+<tr><td>&nbsp;</td><td>
+		[search table=the_budget&eqthe_classdata=the_week][founditems]
+		<table cellpadding=0 cellspacing=0 border=0 width="[math]([ratio]/[max_ratio])*100[/math]%" style="font-size:.8em;">
+		<tr>
+		<td align=center>JAN</td>
+		<td align=center>FEB</td>
+		<td align=center>MAR</td>
+		<td align=center>APR</td>
+		<td align=center>MAY</td>
+		<td align=center>JUN</td>
+		<td align=center>JUL</td>
+		<td align=center>AUG</td>
+		<td align=center>SEP</td>
+		<td align=center>OCT</td>
+		<td align=center>NOV</td>
+		<td align=center>DEC</td>
+		</tr>
+		</table>
+		[/founditems][/search]
+</td></tr>
+
+<tr><td class="top" align=right style="padding-right:5px;">Remuneration</td><td align=left class="top">
+[if [countchars][search table=the_budget&eqthe_classdata=the_renum][founditems][ratio][/founditems][/search][/countchars]=0][then]No Data[/then]
+[else]		
+		<div style="background:#a0138e;text-align:right; padding: 15px 0px; width:[!]
+		[/!][math]([search table=the_budget&eqthe_classdata=the_renum][founditems][!]
+		[/!][ratio]/[max_ratio][!]
+		[/!][/founditems][/search])*100[/math]%;">[format thousands 0.2f][remuneration][/format] &nbsp; </div>
+		<div style="background:#ffcc3b;width:[!]
+		[/!][math](([themonth]/12)*([search table=the_budget&eqthe_classdata=the_week][founditems][math]([ratio]/[max_ratio])[/math][/founditems][/search]))*100[/math]%;">[!]
+		[/!]<div style="padding:4px;"></div></div>
+[/else][/if]
+</td></tr>
+
+
+<tr><td class="top" align=right style="padding-right:5px;">Facility<br>(provision)</td><td align=left class="top">
+[if [countchars][search table=the_budget&eqthe_classdata=the_facil][founditems][ratio][/founditems][/search][/countchars]=0][then]No Data[/then]
+[else]		
+		<div style="background:#a0138e;text-align:right; padding: 15px 0px; width:[!]
+		[/!][math]([search table=the_budget&eqthe_classdata=the_facil][founditems][!]
+		[/!][ratio]/[max_ratio][!]
+		[/!][/founditems][/search])*100[/math]%;">[format thousands .2f][facility][/format] &nbsp; </div>
+		<div style="background:#ffcc3b; width:[!]
+		[/!][math](([themonth]/12)*([search table=the_budget&eqthe_classdata=the_week][founditems][math]([ratio]/[max_ratio])[/math][/founditems][/search]))*100[/math]%;">[!]
+		[/!]<div style="padding:4px;"></div></div>
+[/else][/if]
+</td></tr>
+
+
+<tr><td class="top bottom" align=right style="padding-right:5px;">Ministry</td><td align=left class="top bottom">
+[if [countchars][search table=the_budget&eqthe_classdata=the_min][founditems][ratio][/founditems][/search][/countchars]=0][then]No Data[/then]
+[else]		
+		<div style="background:#a0138e;text-align:right; padding: 15px 0px; width:[!]
+		[/!][math]([search table=the_budget&eqthe_classdata=the_renum][founditems][!]
+		[/!][ratio]/[max_ratio][!]
+		[/!][/founditems][/search])*100[/math]%;">[format thousands .2f][ministry][/format] &nbsp; </div>
+		<div style="background:#ffcc3b;width:[!]
+		[/!][math](([themonth]/12)*([search table=the_budget&eqthe_classdata=the_week][founditems][math]([ratio]/[max_ratio])[/math][/founditems][/search]))*100[/math]%;">[!]
+		[/!]<div style="padding:4px;"></div></div>
+[/else][/if]
+</td></tr>
+
+[!]========
+<tr><td class="top" align=right style="padding-right:5px;">Capex</td><td align=left class="top">
+[if [countchars][search table=the_budget&eqthe_classdata=the_min][founditems][ratio][/founditems][/search][/countchars]=0][then]No Data[/then]
+[else]		
+		<div style="background:#a0138e;text-align:right; width:[!]
+		[/!][math]([search table=the_budget&eqthe_classdata=the_capex][founditems][!]
+		[/!][ratio]/[max_ratio][!]
+		[/!][/founditems][/search])*100[/math]%;">[format thousands .2f][capex][/format] &nbsp; </div>
+		<div style="background:#ffcc3b;width:[!]
+		[/!][math](([themonth]/12)*([search table=the_budget&eqratiodata=1][founditems][math]([ratio]/[max_ratio])[/math][/founditems][/search]))*100[/math]%;">[!]
+		[/!]<div style="padding:4px;"></div></div>
+[/else][/if]
+</td></tr>
+======[/!]
+
+
+</table>
+
+
+
+
+
+<p>
+
+<div style="padding:15px;"></div>
+<div id="chartContainer2" style="width:100%; height: 300px;background:none;" class="top right bottom left"></div>
+
+
+
+
+
+

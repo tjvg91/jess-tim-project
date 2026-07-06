@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950653437	09/12/2024	14:50:37	Walk in			walk-in												
+2									y	Flower B.		1	399						
+3									y	Flower B.		1	119						
+4									y	Postcard F.		7	39						
+5									y	Metal straw		1	79						

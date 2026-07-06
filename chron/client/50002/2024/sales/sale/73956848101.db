@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956848101	11/13/2024	13:21:41	T5			walk-in												
+2	73956848101	11/13/2024	13:22:01							Spicy Beef Caldereta	10062	1	230						
+3	73956848101	11/13/2024	13:22:16							Plain Rice	10041	1	25						
+4	73956848101	11/13/2024	13:22:25							Yakult - Lemon Shake	10020	1	120						

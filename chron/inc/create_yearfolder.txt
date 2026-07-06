@@ -1,0 +1,77 @@
+
+
+
+[showif "[client_action]"="create_yearfolder"]
+[text]404=<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+<title>Page Not Found</title>
+</head>
+<body>
+<h1>
+Not Found
+</h1>
+</body>
+</html>[/text]
+
+[table name=clientfiles&fields=seq,file_name,file_type,col_count,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10]
+1	notes	folder	0										
+2	ledger	folder	0										
+3	sub	folder	0										
+4	sales	folder	0										
+5	budget.db	dbase	7	seq	item	tag	exp	acct_id	side	amount			
+6	cashflow.db	dbase	10	seq	entry_date	cash_flow_acct	doc	doc_no	indirect	until	amount	section	fund_column
+7	hide.db	dbase	1	hide									
+8	images.db	dbase	5	seq	picture	doc	doc_no	dimension					
+9	journal_entry.db	dbase	7	entry	col	tag	doc	doc_no	acct_id	side	amount		
+10	voucher.db	dbase	8	seq	entry_date	doc	doc_no	cancel	check_no	payee	desc		
+11	notes_no.db	dbase	7	note_seq	file_id	header_note	acct_id	sub_acct	page_break	custom_title			
+12	notes_ref.db	dbase	3	ref	fs_label	fsnote_item							
+13	notes.txt	text	0										
+14	leave.db	dbase	5	ref	emp_id	leave_type	leave_date	tran_no					
+15	overtime.db	dbase	8	seq	team_no	ot_date	start_hr	end_hr	emp_id	tran_no	remark		
+16	dtr_error.db	dbase	3	seq	dtr_date	dtr_error							
+17	half_sn.db	dbase	10	seq	draw_date	req_id	half_sn	q_sn	concode	end_no	srs_ref	srs_no	remarks
+18	sales.db	dbase	8	seq	sales_order	sales_date	p_ledger	sales_time	pay_mode	pay_ref	sales_amount		
+[/table]
+
+[createfolder [fldr]/client/[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][client_id][/founditems][/search]/[tuig_folder]]
+[waitforfile file=[fldr]/client/[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][client_id][/founditems][/search]/[tuig_folder]]
+[tuig_folder] done writefiles now...wait
+[writefile [fldr]/client/[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][client_id][/founditems][/search]/[tuig_folder]/index.html][404][/writefile]
+[/waitforfile]
+
+
+[search table=clientfiles&neseqdata=[blank]&seqsort=1&seqtype=number]
+[founditems]
+[if "[file_type]"="folder"][then]
+[createfolder [fldr]/client/[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][client_id][/founditems][/search]/[tuig_folder]/[file_name]]
+[wait]
+
+[writefile [fldr]/client/[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][client_id][/founditems][/search]/[tuig_folder]/[file_name]/index.html][404][/writefile]
+[/wait]
+[/then][else]
+[writeFile [fldr]/client/[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][client_id][/founditems][/search]/[tuig_folder]/[file_name]][!]
+[/!][loop start=1&end=[col_count]&advance=1][!]
+[/!][interpret][col_[index]][/interpret][hideif [index]=[col_count]]	[/hideif][!]
+[/!][/loop]
+[/writefile]
+[/else][/if]
+[/founditems]
+[/search]
+
+[!]===for restaurant===[/!]
+[createfolder [fldr]/client/[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][client_id][/founditems][/search]/[tuig_folder]/sales/order]
+[createfolder [fldr]/client/[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][client_id][/founditems][/search]/[tuig_folder]/sales/pre_order]
+[createfolder [fldr]/client/[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][client_id][/founditems][/search]/[tuig_folder]/sales/sale]
+[writefile [fldr]/client/[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][client_id][/founditems][/search]/[tuig_folder]/sales/invty.db][!]
+[/!]seq	supp_date	bin_no	qty
+[/writefile]
+
+
+
+redirecting... [redirect url=[url][thispage]?[security]&c=[c]&theyear=[tuig_folder]]
+[/showif]

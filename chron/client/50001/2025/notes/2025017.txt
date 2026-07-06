@@ -1,0 +1,103 @@
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+Expenditures for Property and Equipment exceeding <small>PHP</small> 5,000 and expected to provide economic benefits for more than one year are generally capitalized. 
+However, flexibility is allowed in capitalization decisions, considering materiality, useful life, and specific circumstances. 
+Expenditures below this threshold are recognized as operating expenses in the period incurred.
+<p>
+
+
+
+To maintain due procedural diligence, propriety, order and transparency, any approved, non-budgeted expenditure 
+that either exceeds a certain threshold (say, <small>PHP</small> 300k) 
+or is deemed qualitatively significant should at least make the information readily available to 
+the general membership, to provide an efficient opportunity for informed feedback as a timely part of the payment process.
+<p>
+The Capital Expenses for this period are comprised of the following items:
+</div>
+
+
+
+
+
+
+
+
+[!]===table name=2025_capex Table in Library====[/!]
+
+<p>
+<ul>
+<table cellpadding=7 cellspacing=0 border=0 width=100%>
+<tr><td colspan=7><b><u>Equipment & Tools:</u></b></td></tr>
+[!]===paste start==[/!]
+<tr><td valign=top>02/27/2025</td><td valign=top>[if "[confidential]"="yes"][then]2025100009[/then][else]
+<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=dv&doc_no=2025100009" class="printable">2025100009</a>[/else][/if]</td>
+<td valign=top>Asahi Industrial Fan PF-401</td><td align=center valign=top>1</td><td align=center valign=top>unit</td>
+<td align=right valign=top>[format thousands .2f]6999[/format]</td><td>&nbsp;</td></tr>
+<tr><td valign=top>03/12/2025</td><td valign=top>[if "[confidential]"="yes"][then]2025100012[/then][else]
+<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=dv&doc_no=2025100012" class="printable">2025100012</a>[/else][/if]</td>
+<td valign=top>Asahi Stand Fan</td><td align=center valign=top>1</td><td align=center valign=top>unit</td>
+<td align=right valign=top>[format thousands .2f]6499[/format]</td><td>&nbsp;</td></tr>
+<tr><td valign=top>03/17/2025</td><td valign=top>[if "[confidential]"="yes"][then]2025100013[/then][else]
+<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=dv&doc_no=2025100013" class="printable">2025100013</a>[/else][/if]</td>
+<td valign=top>Fujidenso Water Dispenser</td><td align=center valign=top>1</td><td align=center valign=top>unit</td>
+<td align=right valign=top>[format thousands .2f]7295[/format]</td><td>&nbsp;</td></tr>
+<tr><td valign=top>04/02/2025</td><td valign=top>[if "[confidential]"="yes"][then]2025100017[/then][else]
+<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=dv&doc_no=2025100017" class="printable">2025100017</a>[/else][/if]</td>
+<td valign=top>Makita Circular Saw HS701 (185-190mm) 1600W</td><td align=center valign=top>1</td><td align=center valign=top>unit</td>
+<td align=right valign=top>[format thousands .2f]7850[/format]</td><td>&nbsp;</td></tr>
+<tr><td valign=top>05/06/2025</td><td valign=top>[if "[confidential]"="yes"][then]2025100026[/then][else]
+<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=dv&doc_no=2025100026" class="printable">2025100026</a>[/else][/if]</td>
+<td valign=top>Hisense 20 cu.ft. 2-door, side-by-side Refrigerator (RC-65WS)</td><td align=center valign=top>1</td><td align=center valign=top>unit</td>
+<td align=right valign=top>[format thousands .2f]32995[/format]</td><td>&nbsp;</td></tr>
+
+<tr><td class="top thick">&nbsp;</td><td class="top thick">TOTAL</td><td colspan=3 class="top thick">
+([search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=2025004][!]
+[/!][founditems]<a href="#note_seq_[note_seq]" class="printable">see Note [note_seq], [custom_title]</a>[/founditems][/search])
+</td><td align=right class="top thick">[format thousands .2f]61638[/format]</td><td>
+
+[if [!]
+[/!][math][!]
+[/!]([search table=2025_capex&neacct_iddata=[blank]][founditems]+[amount][/founditems][/search])[!]
+[/!]-[!]
+[/!]([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100154&eqsidedatarq=dr&necoldatarq=utb][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search]-[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100154&eqsidedatarq=cr&necoldatarq=utb][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search])[!]
+[/!][/math][!]
+[/!]=61638][then][!]
+[/!]<i class="fa" style="color:#4caf50;font-size:14px;">&#xf00c;</i> [/then][else][!]
+[/!]<span class="blink"><span style="padding:0px 4px;background:red;border-radius:15px;padding:1px 8px;">Error</span></span>[/else][/if]</td></tr>
+
+[!]====paste ends====[/!]
+
+<tr><td colspan=7>&nbsp;</td></tr>
+
+<tr><td colspan=7><b><u>Improvements:</u></b></td></tr>
+<tr><tr><td class="top thick" colspan=5>
+<a href="acctg_ledger.tpl?[security]&theyear=2025&acct_id=100154" class="printable">Driveway Steel Canopy</a>
+</td><td align=right class="top thick">
+[format thousands .2f][!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100154&eqsidedatarq=dr&necoldatarq=utb][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search]-[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100154&eqsidedatarq=cr&necoldatarq=utb][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/math][/format]
+
+
+
+
+
+
+
+
+
+
+
+</td><td>&nbsp;</td></tr>
+</table>
+
+
+
+<p>
+
+
+</ul>
+

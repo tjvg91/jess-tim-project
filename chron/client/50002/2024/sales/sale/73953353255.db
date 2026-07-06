@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73953353255	10/09/2024	14:47:35	T4 152			walk-in												
+2	73953353255	10/09/2024	14:48:00							Iced Coffee	10002	2	100						
+3	73953353255	10/09/2024	14:48:09							Bottled Water	10028	4	50						
+4									y	Latte 		1	150						
+5									y	Lola P		5	100						

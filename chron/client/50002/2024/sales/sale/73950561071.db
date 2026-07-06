@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950561071	09/11/2024	16:57:51	T6 190			walk-in												
+2	73950561071	09/11/2024	16:58:13							Vietnamese	10005	1	150						
+3	73950561071	09/11/2024	16:58:24							Saba	10039	4	20						
+4									y	Korikohi		1	190						
+5	73950561071	09/11/2024	18:23:07							Binagoongang Pork	10052	1	210						
+6	73950561071	09/11/2024	18:23:15							Chicken Curry	10055	1	190						

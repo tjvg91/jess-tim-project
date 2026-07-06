@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958156461	11/26/2024	15:41:01	T5			walk-in												
+2	73958156461	11/26/2024	15:41:14							Grilled Cheese Sandwich, with Tomato	10071	1	90						
+3	73958156461	11/26/2024	15:41:24							Sagada Beans via V60	10007	1	120						

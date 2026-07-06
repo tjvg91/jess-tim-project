@@ -1,0 +1,258 @@
+<!HAS_WEBDNA_TAGS>
+
+[text]t=d[/text]
+<!--
+
+
+
+[text]fldr=../[if [ipaddress]=127.000.000.001 ][then]webdna[/then][else]chron[/else][/if][/text]
+
+[text]theclient=50009[/text]
+[listwords delimiters=/&words=[thisurl]]
+[text]thispage=[word][/text]
+[/listwords]
+[!]==detect if safari===[/!]
+
+[text]safari_ver=[showif [findstring source=[browsername]&find=safari]>0][!]
+[/!][showif [findstring source=[browsername]&find=Version/]>0][!]
+[/!][getchars start=[findstring source=[math][browsername]&find=version/]+7[/math]&end=[math][browsername]&find=version/]+7[/math]][browsername][/getchars][!]
+[/!][/showif][!]
+[/!][/showif][/text]
+-->
+
+[text]confidential=yes[/text]
+
+<!DOCTYPE html>
+
+
+<html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+
+
+
+<title>Water Meter Maintenance</title>
+
+
+
+
+<link rel="shortcut icon" type="image/x-icon" href="[search table=files&eqfilenamedata=favicon.ico][!]
+[/!][if [numfound]=0][then][fldr]/img/favicon.ico[!]
+[/!][/then][else][fldr]/client/[theclient]/files/favicon.ico[!]
+[/!][/else][/if][!]
+[/!][/search]">
+
+<link rel="stylesheet" href="[fldr]/css/font-awesome.min.css">
+
+
+
+[include [fldr]/inc/003_darktheme.txt]
+[include [fldr]/inc/004_header.txt]
+
+
+
+
+<body topmargin=0 leftmargin=0 rightmargin=0 bottommargin=0 bgcolor=#212121>
+
+[text]keywordLength=128[/text]
+[text]chars=abcdefghijkmprstuvwxyz0123456789~@$^*ABCDEFGHJKLMNPQRSTUVWXYZ[/text]
+[text]max=[countchars][chars][/countchars][/text]
+[text]key=[/text]
+[loop start=1&end=[keywordLength]]
+  [text]X=[math]ceil([random format=float]*[max])[/math][/text]
+  [text]key=[key][getchars start=[X]&end=[X]][Chars][/getchars][/text]
+[/loop]
+
+[text]security=[key][/text]
+
+<div class="noprint">
+<div class="selector navshadow" style="position:fixed;width:100%;z-index:1000;">
+<div class="nav_mobile">[include inc/navmobile.txt]</div>
+<div class="nav_tab">[include inc/navdesk.txt]</div>
+</div>
+<div style="padding-bottom:43px;"></div>
+<div class="nav_mobile"><div style="padding-bottom:13px;"></div></div>
+</div>
+
+[text]theyear=2025[/text]
+
+
+
+[search db=[fldr]/data/client.db&eqclient_iddata=[theclient]]
+[founditems]
+[text]c=[public_id][/text]
+
+[/founditems]
+[/search]
+
+
+
+
+
+
+
+[!]===
+<div style="max-width:600px;border:1px solid red;">
+<a href="[thispage]">Reload</a>
+</div>
+===[/!]
+
+<div style="padding:5px;">&nbsp;</div>
+
+
+
+<center>
+<div style="overflow-x:auto;">
+
+
+<center>
+
+[include [fldr]/inc/calendar_table.txt]
+
+[showif "[display]"="[raw][display][/raw]"]
+[table name=recon_meters&fields=month_data,mtr_qty]
+01	[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&rndraw_datedata=01/01/2025 01/31/2025][numfound][/search]
+02	[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&rndraw_datedata=02/01/2025 02/28/2025][numfound][/search]
+03	[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&rndraw_datedata=03/01/2025 03/31/2025][numfound][/search]
+04	[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&rndraw_datedata=04/01/2025 04/30/2025][numfound][/search]
+05	[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&rndraw_datedata=05/01/2025 05/31/2025][numfound][/search]
+06	[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&rndraw_datedata=06/01/2025 06/30/2025][numfound][/search]
+07	[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&rndraw_datedata=07/01/2025 07/31/2025][numfound][/search]
+08	[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&rndraw_datedata=08/01/2025 08/31/2025][numfound][/search]
+09	[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&rndraw_datedata=09/01/2025 09/33/2025][numfound][/search]
+10	[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&rndraw_datedata=10/01/2025 10/31/2025][numfound][/search]
+11	[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&rndraw_datedata=11/01/2025 11/30/2025][numfound][/search]
+12	[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&rndraw_datedata=12/01/2025 12/31/2025][numfound][/search]
+[/table]
+
+
+
+[table name=corr_team&fields=plumber_id,mtr_req]
+1623	[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&eqreq_iddata=1623][numfound][/search]
+952	[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&eqreq_iddata=952][numfound][/search]
+906	[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&eqreq_iddata=906][numfound][/search]
+[/table]
+
+
+[search table=recon_meters&nemonth_datadata=[blank]&month_datasort=1&month_datatype=number]
+[text]total_recon=[math]([founditems]+[mtr_qty][/founditems])[/math][/text]
+[text]recon_bar_h=350[/text]
+[!]
+[format .0f][math]([founditems]+[mtr_qty][/founditems])*1.1)[/math][/format]
+[/!]
+
+
+<h1>Reconditioned Arad � Water Meter (�")</h1>
+<table><tr><td>
+
+	
+	<table width=100 cellpadding=4 cellspacing=0 style="font-size:18px;" class="top">
+	[search table=corr_team&neplumber_iddata=[blank]&demtr_reqsort=1&mtr_reqtype=number]
+	[founditems]
+	<tr><td valign=center align=center class="bottom">
+	
+	<img src=[!]
+	[/!][if [countchars][listfiles path=[fldr]/client/[theclient]/files/emp/&name=[plumber_id]&exact=f][filename][/listfiles][/countchars]=0][then][!]
+	[/!][fldr]/img/male.png[/then][else][!]
+	[/!][fldr]/client/[theclient]/files/emp/[listfiles path=[fldr]/client/[theclient]/files/emp/&name=[plumber_id]&exact=f][filename][/listfiles][/else][/if] [!]
+	[/!]width=40 style="border-radius: 50%;">
+	
+	
+	</td><td valign=center align=center class="bottom">[format thousands .0f][mtr_req][/format]</td></tr>
+	[/founditems]
+	<tr><td class="bottom">Others</td><td valign=center align=center class="bottom">
+	[format thousands .0f][math][total_recon]-([founditems]+[mtr_req][/founditems])[/math][/format]
+	</td></tr>
+	[/search]
+	<tr><td class="bottom">Total</td><td class="bottom">[format thousands .0f][total_recon][/format]</td></tr>
+	</table>
+	
+	
+</td><td>
+	<table border=0 cellpadding=2 cellspacing=0><tr>
+	[founditems]
+	<td style="height:[recon_bar_h]px;" valign=bottom class="left top[showif [index]=[numfound]] right[/showif]" align=center>
+	[mtr_qty]<br>
+	<div style="[hideif [mtr_qty]=0]height:[format .0f][math](([mtr_qty]/[total_recon])*[recon_bar_h])*5[/math][/format]px;[/hideif][!]
+	[/!]background:#34c85a;width:50px;text-align:center;"></div></td>
+	[/founditems]
+	</tr><tr>
+	[founditems]
+	<td align=center class="top">
+	[search table=calendar&eqbuwandata=[month_data]]
+	[founditems][M_init][/founditems][/search]
+	
+	</td>
+	[/founditems]
+	</tr></table>
+</td><td>
+	
+	<table cellpadding=4 cellspacing=0 style="font-size:18px;" class="top">
+	[search db=[fldr]/client/[theclient]/[theyear]/half_sn.db&nehalf_sndata=[blank]&draw_datesumm=t]
+	
+	<tr><td class="bottom">[format .0f][math][total_recon]/[numfound][/math][/format] per day</td></tr>
+	<tr><td class="bottom">[format thousands .0f][math]([total_recon]/[numfound])*30[/math][/format] per month</td></tr>
+		
+	[/search]
+	</table>
+	
+</td></tr>
+</table>
+
+[/search]
+
+[/showif]
+
+
+
+
+
+
+</center>
+
+</div>
+
+</center>
+
+
+<div style="padding:25px;">
+
+&nbsp;
+
+</div>
+
+
+
+
+[!]====footer===[/!]
+
+
+<div style="background-color:#111111;padding:14px;color:#fff;font-size:12px;border-top:1px solid #333;" class="noprint">
+
+<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td>
+
+<a href="index.htm" style="color:#fff;">Login</a> &nbsp; | &nbsp; [!]
+[/!]<a href="../hymn" style="color:#fff;" target=_blank>Hymnal</a> &nbsp; | &nbsp; Copyright &copy; 2020 - [format days_to_date %Y][math]{[date]}[/math][/format]
+
+</td><td align=right>
+<div class="nav_tab">
+
+
+[!]
+[/!]<i class="fa">&#xf05a;</i> This site does not use cookies | [!]
+[/!] 
+
+
+<a href="https://www.webdna.us" target=_blank style="color:#fff;">WebDNA</a> | 
+<a href="https://www.digitalocean.com" target=_blank style="color:#fff;">DigitalOcean</a>
+
+
+</div>
+</td></tr></table>
+
+
+</div>
+
+
+</body>
+</html>

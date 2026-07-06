@@ -1,0 +1,16 @@
+
+<script src="jquery-3.7.0.min.js"></script>
+
+
+<p id='answer'> 100 </p>
+ <input type='number' max='10' min='0' name='num1' id=num1 class=sub>
+ <input type='number' max='5' min='0' name='num2' id=num2 class=sub>
+<script>
+$(".sub").focusout(function() {
+    $("#answer").html('');
+    var num1 = $("#num1").val();
+    var num2 = $("#num2").val();
+    var answer = num1 - num2;
+    $("#answer").html(answer);
+});
+</script>

@@ -1,0 +1,750 @@
+
+[!]==================================================
+<table border=1>
+<form method="post" action="[thispage]?[security]&listing=[listing]">
+<tr><td>
+		[!]=========
+		<select name="what_sy">
+		<option></option>
+		[loop start=0&end=10]
+		<option value="[math][theyear]-[index][/math]"[showif [math][theyear]-[index][/math]=[what_sy]] selected[/showif]>
+		[math][theyear]-[index][/math]-[math][theyear]-[index]+1[/math]
+		</option>
+		[/loop]
+		</select>
+		===========[/!]
+
+
+[search db=[fldr]/client/[theclient]/school_enroll.db&nesyeardata=accr]
+<select name="what_sy" style="padding:2px;">
+<option></option>
+[loop start=[min field=syear]&end=[max field=syear]]
+<option value="[index]"[showif [index]=[what_sy]] selected[/showif]>[index]-[math][index]+1[/math]</option>
+[/loop]
+</select>
+[/search]
+
+[search db=[fldr]/client/[theclient]/school_levels.db&neseqdata=[blank]&seqsort=1&seqtype=number]
+<select name="what_grade" style="padding:2px;">
+<option value="">All Grades</option>
+[founditems]
+<option value="[seq]"[showif [seq]=[what_grade]] selected[/showif]>[k12]</option>
+[/founditems]
+</select>
+[/search]
+
+[showif "[clf_update]"="y"]
+<select name="custom_display">
+<option value="">Custom</option>
+<option value="birthday_tab">Birthday</option>
+<option value="class_tab"[showif "[custom_display]"="class_tab"] selected[/showif]>Class Cards</option>
+<option value="character_tab"[showif "[custom_display]"="character_tab"] selected[/showif]>Character Grade</option>
+<option value="present_tab"[showif "[custom_display]"="present_tab"] selected[/showif]>Days Present</option>
+<option value="enroll_tab"[showif "[custom_display]"="enroll_tab"] selected[/showif]>Enroll</option>
+<option value="grade_tab"[showif "[custom_display]"="grade_tab"] selected[/showif]>Grade</option>
+</select>
+[/showif]
+
+<button style="cursor:pointer;">Go</button>
+</td>
+</form>
+<td style="padding-left:30px;">
+<button onclick="exportTableToExcel('tblData')" class="noprint">Export Table Data To Excel File</button>
+</td></tr></table>
+
+==================================================[/!]
+
+
+
+
+
+
+
+
+[search db=[fldr]/client/[theclient]/school_enroll.db&eqschooldatarq=clf&eqsyeardatarq=[what_sy]&eqleveldatarq=[what_grade]]
+[!][numfound] studs<br>[/!]
+[table name=stud_list&fields=seq,class,level,idno,lrn,lastname,firstname,mdlname,extn,sex,bmn,bdy,byr]
+[founditems][!]
+[/!][index]	[class]	[level]	[idno]	[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]][founditems][!]
+[/!][lrn]	[lastname]	[firstname]	[mdlname]	[extn]	[sex]	[bmn]	[bdy]	[byr][!]
+[/!][/founditems][/search]
+[/founditems]
+[/table]
+[/search]
+
+
+
+
+
+[!]====
+[text]sort_style=[!]
+[/!][showif "[custom_display]"="[raw][custom_display][/raw]"]&desexsort=1&lastnamesort=2&firstnamesort=3[/showif][!]
+[/!][showif "[custom_display]"="grade_tab"]&levelsort=1&leveltype=number&desexsort=2&lastnamesort=3&firstnamesort=4[/showif][!]
+[/!][showif "[custom_display]"="present_tab"]&levelsort=1&leveltype=number&desexsort=2&lastnamesort=3&firstnamesort=4[/showif][!]
+[/!][/text]
+===[/!]
+
+[text]sort_style=[!]
+[/!]&levelsort=1&leveltype=number&desexsort=2&lastnamesort=3&firstnamesort=4[!]
+[/!][/text]
+
+[table name=folder&fields=folder][listfiles path=[fldr]/client/[theclient]/files/photo_stud/]
+[hideif [isfolder]=f][filename][/hideif]
+[/listfiles][/table]
+
+
+[search table=stud_list&neseqdata=[blank][sort_style]]
+[!][numfound][/!]
+
+
+[!]==================latest_photo_of_this_batch================[/!]
+[founditems]
+[table name=[idno]_allpic&fields=tuig,litrato]
+[search table=folder&gefolderdata=0&defoldersort=1&foldertype=number][founditems][!]
+[/!][listfiles path=[fldr]/client/[theclient]/files/photo_stud/[folder]/&name=[idno]&exact=f][!]
+[/!][showif [countchars][filename][/countchars]>1][folder]	[filename]
+[/showif][/listfiles][!]
+[/!][/founditems][/search][/table]
+[/founditems]
+
+
+
+
+<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;" class="js-sort-table" id="tblData">
+<tr><th class="js-sort-number">Seq</th><th class="js-sort-none">ID No.</th><th class="js-sort-none"  align="center">LRN</th>
+<th class="js-sort-string" align="center">Name</th>
+<th class="js-sort-none">Sex</th><th class="js-sort-none">Birth Date</th><th class="js-sort-none" width=60 align=center>Age Today</th><th align="center">
+
+Character
+</th><th align="center" class="js-sort-none">
+
+[if "[custom_display]"=""][then]Custom[/then][else]
+	[showif "[custom_display]"="class_tab"]Grades[/showif]
+	[showif "[custom_display]"="present_tab"]Attendance<br>
+	([search db=[fldr]/client/[theclient]/calendar.db&eqsyearsdata=[what_sy]][!]
+	[/!][founditems][sdays][/founditems][/search] days)
+	[/showif]
+	[showif "[custom_display]"="character_tab"]Character Grade[/showif]
+	[showif "[custom_display]"="enroll_tab"]Enroll[/showif]
+	[showif "[custom_display]"="birthday_tab"]Birthdate[/showif]
+	
+	[showif "[custom_display]"="nso_tab"]Birth Cert[/showif]
+	[showif "[custom_display]"="grade_tab"]Grade[/showif]
+	
+	[showif "[custom_display]"="mass_enroll"]
+
+<form method="post" action="[thispage]?[security]&listing=[listing]&what_sy=[what_sy]&what_grade=[what_grade]&custom_display=[custom_display]">
+<input name="hello" value=""><input type="submit" value="okay">
+</form>
+		[showif [search db=[fldr]/client/[theclient]/school_enroll.db&nesyeardata=accr][math][max field=syear]-1[/math][/search]=[what_sy]]
+		
+		[!]
+		<a href="[thispage]?[security]&listing=[listing]&what_sy=[what_sy]&what_grade=[what_grade]&custom_display=[custom_display]">Test</a>
+		[/!]
+		<input type="checkbox" id="checkall">
+		
+		<form method="post" action="[thispage]?[security]&listing=[listing]&what_sy=[what_sy]&what_grade=[what_grade]&custom_display=[custom_display]">
+		[/showif]
+		[numfound]
+	Mass Level-up
+	
+	[search db=[fldr]/client/[theclient]/school_enroll.db&nesyeardata=accr][math][max field=syear]-1[/math][/search]=[what_sy]
+	
+	[/showif]
+	[showif "[custom_display]"="photo_tab"]Latest Photo[/showif]
+	
+	[showif "[custom_display]"="parent_tab"]Parent/s Data[/showif]
+[/else][/if]
+
+
+
+</th></tr>
+[founditems]
+<tr class="[!]
+	[/!][if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td align=center>[index]</td><td>
+[!]<a href="main.tpl?[security]&theyear=[theyear]&school_action=search&q=[idno]" class="printable">[idno]</a>[/!]
+
+<a href="student.tpl?[security]&idno=[idno]&school_action=form137" class="printable">[idno]</a>
+
+</td><td>[lrn]
+</td><td>
+
+	[if [findstring source=[lastname]&find=-]=0]
+	[then][capitalize][lastname][/capitalize][/then][else]
+	[getchars start=1&end=[findstring source=[lastname]&find=-]][capitalize][lastname][/capitalize][/getchars][!]
+	[/!][getchars start=[math][findstring source=[lastname]&find=-]+1[/math]&end=[countchars][lastname][/countchars]][!]
+	[/!][lowercase][lastname][/lowercase][/getchars]
+	[/else][/if], [firstname] [extn] [mdlname]</td><td align=center>[uppercase][sex][/uppercase]</td><td align=center>
+
+	[showif [math][if [countchars][bmn][/countchars]=0][then]+0[/then][else]+1[/else][/if][!]
+	[/!][if [countchars][bdy][/countchars]=0][then]+0[/then][else]+1[/else][/if][!]
+	[/!][if [countchars][byr][/countchars]=0][then]+0[/then][else]+1[/else][/if][/math]=3]
+	[math date]{[bmn]/[bdy]/[byr]}[/math] 
+	[/showif]
+
+
+
+</td><td align=right>
+
+[showif [math][if [countchars][bmn][/countchars]=0][then]+0[/then][else]+1[/else][/if][!]
+[/!][if [countchars][bdy][/countchars]=0][then]+0[/then][else]+1[/else][/if][!]
+[/!][if [countchars][byr][/countchars]=0][then]+0[/then][else]+1[/else][/if][/math]=3]
+	[math]
+	[showif [date %m]>[bmn]][date %Y]-[byr][/showif]
+	[showif [date %m]<[bmn]]([date %Y]-[byr])-1[/showif]
+	[showif [date %m]=[bmn]]
+		[showif [date %d]=[bdy]][date %Y]-[byr][/showif]
+		[showif [date %d]>[bdy]][date %Y]-[byr][/showif]
+		[showif [date %d]<[bdy]]([date %Y]-[byr])-1[/showif]
+	[/showif]
+	[/math] yrs. old
+[/showif]
+
+
+</td><td align=center>
+
+[search db=[fldr]/client/[theclient]/school_enroll.db&eqclassdata=[class]]
+[founditems][charac][/founditems][/search]
+
+</td><td>
+
+
+
+
+
+[showif "[custom_display]"="mass_enroll"]
+
+jess
+
+[if [search db=[fldr]/client/[theclient]/school_enroll.db&nesyeardata=accr][math][max field=syear]-1[/math][/search]=[what_sy]][then]
+<input type="checkbox" class="checkbox" name="enroll_[index]" value="[idno]">
+[idno]
+
+
+[math][what_sy]+1[/math]-[math][what_sy]+2[/math] 
+[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[math][level]+1[/math]][founditems][k12][/founditems][/search]
+
+[/then][else]
+n/a 
+get SY [search db=[fldr]/client/[theclient]/school_enroll.db&nesyeardata=accr][math][max field=syear]-1[/math][/search]
+
+[search db=[fldr]/client/[theclient]/school_enroll.db&nesyeardata=accr][max field=syear][/search]
+
+
+
+[/else][/if] 
+
+[/showif]
+
+
+
+[showif "[custom_display]"="nso_tab"]
+	<center>
+	[search table=nso&eqnsonamedata=[idno].jpg&skusort=1]
+	[if [numfound]=1][then][founditems]
+	<a href=[fldr]/client/[theclient]/files/nso/[idno].jpg target=_blank class="printable"><i style="font-size:22px;color:#4ed040;" class="fa">&#xf046;</i></a>
+	[/founditems][/then][else]<i class="fa">&#xf00d;</i>[/else][/if]
+	[/search]
+	</center>
+[/showif]
+
+[showif "[custom_display]"="parent_tab"]
+<table cellpadding=2 cellspacing=0 border=0><tr>
+[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]]
+
+[founditems]
+
+[if [math][if [countchars][father][/countchars]=0][then]0[/then][else]1[/else][/if]+[!]
+[/!][if [countchars][mother][/countchars]=0][then]0[/then][else]1[/else][/if][/math]=2]
+[then]
+	<td style="padding-right:5px;padding-top:7px;" valign=top><a href="[thispage]?[security]&listing=[listing]&what_sy=[what_sy]&what_grade=[what_grade]&custom_display=[custom_display][!]
+	[/!]&edit_parent_id=yes&the_idno=[idno]" class="printable"><i class="fa">&#xf040;</i></a></td>
+	<td style="line-height: 210%;"><span style="padding:1px 6px;border-radius:15px;" class="top right bottom left">[father]</span> &nbsp; 
+	<span style="padding:1px 6px;border-radius:15px;" class="top right bottom left">[mother]</span> &nbsp; 
+	
+	<span class="remarks">
+	<span style="padding:1px 6px;border-radius:15px;" class="top right bottom left">[bgy] [!]
+	[/!][hideif [countchars][city][/counchars]=0] [city] [/hideif][!]
+	[/!][hideif [countchars][prov][/counchars]=0] [prov] [/hideif][!]
+	[/!]</span>
+	</span>
+	
+	</td>
+	
+	
+[/then]
+[else]
+
+<form method="post" action="[thispage]?[security]&listing=[listing]&what_sy=[what_sy]&what_grade=[what_grade]&custom_display=[custom_display][!]
+[/!]&the_idno=[idno]&save_parent_add=yes">
+<td>Father</td><td><input type="text" name="this_father" value="[father]" placeholder="Surname, Firstname Middlename"></td>
+<td>Mother</td><td><input type="text" name="this_mother" value="[mother]" placeholder="Maidenname, Firstname Middlename">
+<input type="hidden" name="this_addr" value="[address]">
+<input type="hidden" name="this_bgy" value="[bgy]">
+<input type="hidden" name="this_city" value="[city]">
+<input type="hidden" name="this_prov" value="[prov]">
+</td>
+<td><button>Save</button></td></form>
+[/else][/if]
+
+
+[/founditems]
+[/search]
+</tr></table>
+
+[/showif]
+
+[showif "[custom_display]"="photo_tab"]
+
+<center>
+[search table=[idno]_allpic&netuigdata=[blank]&detuigsort=1&tuigtype=number&max=1]
+[if [numfound]=0][then]
+
+	[if "[sex]"="m"][then]
+	<img src=[fldr]/img/male.png title="[tuig]" height=40 style="border-radius:50%;">
+	[/then][else]
+	<img src=[fldr]/img/female.png title="[tuig]" height=40 style="border-radius:50%;">
+	[/else][/if]
+[/then][else]
+
+[founditems]
+<img src=[fldr]/client/[theclient]/files/photo_stud/[tuig]/[litrato] title="[tuig]" height=40 style="border-radius:50%;">
+[/founditems]
+[/else][/if]
+[/search] 
+</center>
+[/showif]
+
+[showif "[custom_display]"="enroll_tab"]
+
+	[showif [search db=[fldr]/client/[theclient]/school_enroll.db&eqsyeardatarq=2021&eqidnodatarq=[idno]][numfound][/search]=0]
+	<i class="fa">&#xf17a;</i> <a href="[thispage]?[security]&command=Append&db=[fldr]/client/[theclient]/school_enroll.db[!]
+	[/!]&class=[search db=[fldr]/client/[theclient]/school_enroll.db&neclassdata=[blank]][math][max field=class]+1[/math][/search][!]
+	[/!]&listing=all&what_sy=[what_sy]&what_grade=[what_grade]&custom_display=enroll_tab[!]
+	[/!]&idno=[idno]&school=clf&syear=2021&level=102">enroll as PG - 2021-2022</a>
+	[/showif]
+
+[/showif]
+
+[showif "[custom_display]"="grade_tab"]
+[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[level]][founditems][k12][/founditems][/search]
+[/showif]
+
+
+[showif "[custom_display]"="character_tab"]
+	<center>
+	[search db=[fldr]/client/[theclient]/school_enroll.db&eqsyeardatarq=[what_sy]&eqidnodatarq=[idno]]
+	[founditems]
+	
+	<form method="post" action="[thispage]?[security]&listing=all&what_sy=[what_sy]&what_grade=[what_grade][!]
+	[/!]&custom_display=[custom_display]&save_char=yes&class=[class]">
+	<input size="2" type="text" name="the_char" value="[charac]" [!]
+	[/!]style="width:100%;text-align:center;border:none;[showif [countchars][charac][/countchars]!0]background:#ccc;[/showif]" autocomplete="off">[!]
+	[/!]<button style="display:none;">save</button>
+	</form>
+	[/founditems][/search]
+	</center>
+[/showif]
+
+[showif "[custom_display]"="present_tab"]
+
+
+<center>
+	[search db=[fldr]/client/[theclient]/school_enroll.db&eqsyeardatarq=[what_sy]&eqidnodatarq=[idno]]
+	
+	[!]==========SIMULTANEOUS UPDATE start============[
+	[founditems]
+	<input name="present_[class]" type="text" size="2" value="[present]" style="text-align:center;width:40px;background:blue;" step="0.5" min="1" [!]
+		[/!]max="[search db=[fldr]/client/[theclient]/calendar.db&eqsyearsdata=[what_sy]][!]
+		[/!][founditems][sdays][/founditems][/search]" class="no_spin" autocomplete="off">
+	[/founditems]
+	==========SIMULTANEOUS UPDATE end============[/!]
+	
+	
+		<form method="post" action="[thispage]?[security]&listing=all&what_sy=[what_sy]&what_grade=[what_grade]&custom_display=[custom_display][!]
+		[/!]&theclass=[class]&savetheday=yes">
+		[if [countchars][founditems][present][/founditems][/countchars]=0][then]
+		<input name="present_days" type="number" size="2" value="[!]
+		[/!][search db=[fldr]/client/[theclient]/grades/[what_sy].db&eqidnodata=[idno]][founditems][present][/founditems][/search][!]
+		[/!]" style="text-align:center;width:40px;" step="0.5" min="1" [!]
+		[/!]max="[search db=[fldr]/client/[theclient]/calendar.db&eqsyearsdata=[what_sy]][!]
+		[/!][founditems][sdays][/founditems][/search]" class="no_spin" autocomplete="off">[/then][else]
+		[founditems]
+		[hideif "[interpret][edit_present_[idno]][/interpret]"="yes"]
+		<a href="[thispage]?[security]&listing=all&what_sy=[what_sy]&what_grade=[what_grade]&custom_display=[custom_display][!]
+		[/!]&edit_present_[idno]=yes" class="printable">[present]</a>
+		[/hideif]
+		[showif "[interpret][edit_present_[idno]][/interpret]"="yes"]
+		<input name="present_days" type="text" size="2" value="[present]" style="text-align:center;width:40px;" step="0.5" min="1" [!]
+		[/!]max="[search db=[fldr]/client/[theclient]/calendar.db&eqsyearsdata=[what_sy]][!]
+		[/!][founditems][sdays][/founditems][/search]" class="no_spin" autocomplete="off">[/showif]
+		[/founditems]
+		[/else][/if]
+		<button style="display:none;">Save</button>
+		</form>
+
+	[/search]
+<//center>
+[/showif]
+
+[showif "[custom_display]"="class_tab"]
+	[!]
+	search db=[fldr]/client/[theclient]/school_enroll.db&eqsyeardata=[what_sy]
+	included @ school_list.TPL table_school_cards
+	[/!]
+	[search db=[fldr]/client/[theclient]/school_enroll.db&eqsyeardatarq=[what_sy]&eqidnodatarq=[idno]]
+	[founditems]
+	
+		[if [search table=card&eqcarddata=[class].db][numfound][/search]=0][then]
+		[!]<button>create [what_grade] card</button>[/!]
+		<a href="[thispage]?[security]&idno=[idno]&listing=all&what_sy=[what_sy]&what_grade=[what_grade][!]
+		[/!]&class=[class]&level=[level]&generate_card=yes&custom_display=[custom_display]"><button>create card</button></a>
+		[/then][else]
+		<a href="school_list.tpl?[security]&idno=[idno]&listing=all&what_sy=[what_sy]&what_grade=[what_grade][!]
+		[/!]&class=[class]&mass_grade=yes&custom_display=[custom_display]" class="printable">[class]</a>
+		[/else][/if]
+	[/founditems]
+	[/search]
+[/showif]
+
+</td></tr>
+
+[/founditems]
+</table>
+
+	[showif [search db=[fldr]/client/[theclient]/school_enroll.db&nesyeardata=accr][math][max field=syear]-1[/math][/search]=[what_sy]]
+	<input type="submit" value="okay">
+	</form> end
+	[/showif]
+
+
+[showif "[mass_enroll]"="on"]
+[loop start=1&end=[numfound]]
+enroll_[index]=
+<br>
+[/loop]
+[/showif]
+
+
+
+
+[/search]
+
+
+
+[showif "[edit_parent_id]"="yes"]
+
+
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:90%;">
+	<div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Edit Parent Data</td><td align=right>
+		<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&listing=[listing]&what_sy=[what_sy]&what_grade=[what_grade]&custom_display=[custom_display]" [!]
+		[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+		</td></tr></table>
+		<div style="overflow-x:auto;">
+
+[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[the_idno]]
+[founditems]
+
+
+<table cellpadding=4 cellspacing=0>
+<tr><td colspan=2>[lastname], [firstname] [hideif [countchars][extn][/countchars]=0][extn][/hideif] [mdlname]
+
+</td></tr>
+
+<form method="post" action="[thispage]?[security]&listing=[listing]&what_sy=[what_sy]&what_grade=[what_grade]&custom_display=[custom_display][!]
+[/!]&the_idno=[the_idno]&save_parent_add=yes">
+
+<tr><td>Father's Name</td><td><input type="text" name="this_father" value="[father]" style="width:400px;" placeholder="Surname, Firstname Middlename"></td></tr>
+<tr><td>Mother's Maiden Name</td><td><input type="text" name="this_mother" value="[mother]" style="width:400px;" placeholder="Maidenname, Firstname Middlename"></td></tr>
+<tr><td>Address</td><td><input type="text" name="this_addr" value="[address]" style="width:400px;"></td></tr>
+
+<tr><td>Barangay*</td><td><input type="text" name="this_bgy" value="[bgy]" style="width:400px;"></td></tr>
+<tr><td>City*</td><td><input type="text" name="this_city" value="[city]" style="width:400px;"></td></tr>
+<tr><td>Province*</td><td><input type="text" name="this_prov" value="[prov]" style="width:400px;"></td></tr>
+
+
+<tr><td>&nbsp;</td><td><button class="b3d green fa" style="padding:12px 4px;width:100%;font-family:sans-serif;">Save</button></td></tr>
+</form>
+</table>
+[/founditems]
+[/search]
+
+<div style="padding:30px;"></div>
+		
+		</div>
+	</div>
+	</div>
+	</center>
+	</div>
+[/showif]
+
+[showif "[save_parent_add]"="yes"]
+[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[the_idno]]
+[replacefounditems]father=[capitalize][this_father][/capitalize]&mother=[capitalize][this_mother][/capitalize][!]
+[/!]&address=[hideif [countchars][this_addr][/countchars]=0][capitalize][this_addr][/capitalize][/hideif][!]
+[/!]&bgy=[hideif [countchars][this_bgy][/countchars]=0][capitalize][this_bgy][/capitalize][/hideif][!]
+[/!]&city=[hideif [countchars][this_city][/countchars]=0][capitalize][this_city][/capitalize][/hideif][!]
+[/!]&prov=[hideif [countchars][this_prov][/countchars]=0][capitalize][this_prov][/capitalize][/hideif][!]
+[/!][/replacefounditems] 
+[/search]
+[redirect url=[url][thispage]?[security]&listing=all&what_sy=[what_sy]&what_grade=[what_grade]&custom_display=[custom_display][/url]]
+[/showif]
+
+
+
+
+[showif "[savetheday]"="yes"]
+[flushcache] 
+[flushdatabases]
+[replace db=[fldr]/client/[theclient]/school_enroll.db&eqclassdata=[theclass]]present=[present_days][/replace]
+[redirect url=[url][thispage]?[security]&listing=all&what_sy=[what_sy]&what_grade=[what_grade]&custom_display=[custom_display][/url]]
+<a href="[thispage]?[security]&listing=all&what_sy=[what_sy]&what_grade=[what_grade]&custom_display=[custom_display]">loading...</a>
+[/showif]
+
+
+
+
+
+
+[showif "[save_char]"="yes"]
+[flushcache] 
+[flushdatabases]
+[replace db=[fldr]/client/[theclient]/school_enroll.db&eqclassdata=[class]]charac=[the_char][/replace]
+[redirect url=[url][thispage]?[security]&listing=all&what_sy=[what_sy]&what_grade=[what_grade]&custom_display=[custom_display][/url]]
+<a href="[thispage]?[security]&listing=all&what_sy=[what_sy]&what_grade=[what_grade]&custom_display=[custom_display]">loading...</a>
+[/showif]
+
+
+
+[showif "[mass_grade]"="yes"]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	 <div style="width:880px;;padding-left:10px;padding-right:10px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		[class]
+			[search db=[fldr]/client/[theclient]/school_enroll.db&eqclassdata=[class]]
+			[founditems]
+				[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[level]]
+				[founditems][k12][/founditems]
+				[/search]
+			[syear]-[math][syear]+1[/math] 
+			[/founditems]
+			[/search]
+		[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]][founditems]
+		[firstname] [lastname], [idno]
+		[/founditems][/search]
+				
+		</td><td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&listing=all&what_sy=[what_sy]&what_grade=[what_grade]&custom_display=[custom_display]" [!]
+        [/!]style="text-decoration:none;" class="printable">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+
+			<table width=100%><th>Source File</th><th>&nbsp;</th><th>Destination File (editable)</th></tr>	
+			<tr><td valign=top width=40%>
+
+[!]===========source file begin===========[/!]
+
+[text]this_syear=[what_sy][/text]
+
+[table name=grades&fields=grade][listfiles path=[fldr]/client/[theclient]/grades/]
+[filename][/listfiles]
+[/table]
+
+
+[showif [search table=grades&eqgradedata=[this_syear].db][numfound][/search]=0]
+<div style="font-size:64px;text-align:center;margin-top:100px;" class="printable"><i class="fa">&#xf0ee;</i></div>
+[/showif]
+
+[hideif [search table=grades&eqgradedata=[this_syear].db][numfound][/search]=0]
+
+		[search db=[fldr]/client/[theclient]/files/card/[class].db&neseriesdata=[blank]&seriessort=1]
+		<table border=1 style="border-collapse:collapse;" cellpadding=3 cellspacing=0 width=100%>
+		<tr><th>&nbsp;</th><th>Subject Code</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>FG</th></tr>
+		[founditems]
+		<tr><td><small style="color:gray;">[series]</small></td>
+				<td>
+				[!][subject][/!]
+				[search db=[fldr]/client/[theclient]/grades/[this_syear].db&eqgradedatarq=[!]
+				[/!][lowercase][search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[what_grade]][founditems][!]
+				[/!][grade][/founditems][/search][/lowercase][!]
+				[/!]&eqidnodatarq=11111][founditems]
+				[hideif "[interpret][[series]_fg][/interpret]"="[[series]_fg]"]
+				[interpret][[series]_fg][/interpret]
+				[/hideif]
+				[/founditems][/search]
+				</td>
+			[search db=[fldr]/client/[theclient]/grades/[this_syear].db&eqidnodata=[idno]]
+			[founditems]
+				<td align=center>[hideif "[interpret][[series]_q1][/interpret]"="[[series]_q1]"]
+				[interpret][[series]_q1][/interpret]
+				[/hideif]</td>
+				<td align=center>[hideif "[interpret][[series]_q2][/interpret]"="[[series]_q2]"]
+				[interpret][[series]_q2][/interpret]
+				[/hideif]</td>
+				<td align=center>[hideif "[interpret][[series]_q3][/interpret]"="[[series]_q3]"]
+				[interpret][[series]_q3][/interpret]
+				[/hideif]</td>
+				<td align=center>[hideif "[interpret][[series]_q4][/interpret]"="[[series]_q4]"]
+				[interpret][[series]_q4][/interpret]
+				[/hideif]</td>
+				<td align=center>[hideif "[interpret][[series]_fg][/interpret]"="[[series]_fg]"]
+				[interpret][[series]_fg][/interpret]
+				[/hideif]</td>
+			[/founditems]
+			[/search]
+		</tr>
+		[/founditems]
+		</table>
+		[/search]
+
+[/hideif]
+
+
+[!]===========source file ends============[/!]
+
+
+		
+			</td><td align=center>
+			[hideif [search table=grades&eqgradedata=[this_syear].db][numfound][/search]=0]
+			<a href="[thispage]?[security]&transfer_grades=yes&listing=all&what_sy=[what_sy]&what_grade=[what_grade]&mass_grade=yes&class=[class]&idno=[idno]&custom_display=[custom_display]">
+			<button>Transfer <i class="fa">&#xf061;</i></button></a>
+			[/hideif]
+			
+			[showif "[transfer_grades]"="yes"]
+				<br>grades transferred<br>
+				<a href="[thispage]?[security]&listing=all&what_sy=[what_sy]&what_grade=[what_grade][!]
+				[/!]&mass_grade=yes&class=[class]&idno=[idno]&custom_display=[custom_display]">Loading...</a>
+			[/showif]
+			
+			</td><td valign=top align=right width=40%>
+			
+[showif "[transfer_grades]"="yes"]
+
+[search db=[fldr]/client/[theclient]/files/card/[class].db&neseriesdata=[blank]&seriessort=1]
+[flushcache] 
+[flushdatabases]
+[replacefounditems][!]
+[/!]q1=[search db=[fldr]/client/[theclient]/grades/[this_syear].db&eqidnodata=[idno]][founditems][!]
+[/!][hideif "[interpret][[series]_q1][/interpret]"="[[series]_q1]"][interpret][[series]_q1][/interpret][/hideif][!]
+[/!][/founditems][/search][/replacefounditems]
+
+[replacefounditems][!]
+[/!]q2=[search db=[fldr]/client/[theclient]/grades/[this_syear].db&eqidnodata=[idno]][founditems][!]
+[/!][hideif "[interpret][[series]_q2][/interpret]"="[[series]_q2]"][interpret][[series]_q2][/interpret][/hideif][!]
+[/!][/founditems][/search][/replacefounditems]
+
+[replacefounditems][!]
+[/!]q3=[search db=[fldr]/client/[theclient]/grades/[this_syear].db&eqidnodata=[idno]][founditems][!]
+[/!][hideif "[interpret][[series]_q3][/interpret]"="[[series]_q3]"][interpret][[series]_q3][/interpret][/hideif][!]
+[/!][/founditems][/search][/replacefounditems]
+
+[replacefounditems][!]
+[/!]q4=[search db=[fldr]/client/[theclient]/grades/[this_syear].db&eqidnodata=[idno]][founditems][!]
+[/!][hideif "[interpret][[series]_q4][/interpret]"="[[series]_q4]"][interpret][[series]_q4][/interpret][/hideif][!]
+[/!][/founditems][/search][/replacefounditems]
+
+[replacefounditems][!]
+[/!]fg=[search db=[fldr]/client/[theclient]/grades/[this_syear].db&eqidnodata=[idno]][founditems][!]
+[/!][hideif "[interpret][[series]_fg][/interpret]"="[[series]_fg]"][interpret][[series]_fg][/interpret][/hideif][!]
+[/!][/founditems][/search][/replacefounditems]
+
+[/search]
+
+
+[redirect url=[url][thispage]?[security]&listing=all&what_sy=[what_sy]&what_grade=[what_grade]&mass_grade=yes&class=[class]&idno=[idno]&custom_display=[custom_display][/url]]
+			
+			[/showif]			
+			
+				[!]====new data form=====[/!]
+				[search db=[fldr]/client/[theclient]/files/card/[class].db&geseriesdata=0&seriessort=1&seriestype=number]
+				<table cellpadding=7 cellspacing=0 border=1 style="border-collapse:collapse;">
+				<tr><th>Subject</th>
+				<th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th>
+				<th>Final</th><th>Credit</th><th>&nbsp;</th></tr>
+
+<form method="post" action="[thispage]?[security]&listing=all&what_sy=[what_sy]&what_grade=[what_grade]&level=[what_grade][!]
+[/!]&mass_grade=yes&class=[class]&idno=[idno]&saveallgrade=yes&custom_display=[custom_display]">
+
+				[founditems]
+				<tr><input type="hidden" name="series[index]" value="[series]">
+					<td style="padding:0px;"><input name="subject[index]" value="[subject]" style="border:none;padding-left:5px;"></td>
+					<td style="padding:0px;"><input size=2 name="q1[index]" value="[q1]" style="border:none;text-align: center;"></td>
+					<td style="padding:0px;"><input size=2 name="q2[index]" value="[q2]" style="border:none;text-align: center;"></td>
+					<td style="padding:0px;">
+					[showif "[grade]"="pg"]n/a[/showif]
+					[showif "[grade]"!"pg"]<input size=2 name="q3[index]" value="[q3]" style="border:none;text-align: center;">[/showif]
+					</td>
+					<td style="padding:0px;">
+					[showif "[grade]"="pg"]n/a[/showif]
+					[showif "[grade]"!"pg"]<input size=2 name="q4[index]" value="[q4]" style="border:none;text-align: center;">[/showif]
+					</td>
+					<td style="padding:0px;"><input size=3 name="fg[index]" value="[fg]" style="border:none;text-align: center;"></td>
+					<td style="padding:0px;"><input size=4 name="credits[index]" value="[credits]" style="border:none;text-align: center;"></td>
+					<td style="padding:0px;"><span style="color:gray;">[series]</span></td>
+					</tr>
+				[/founditems]
+				</table>
+				[/search]
+				<button>Save</button>
+	</form>
+				[!]====new data form=====[/!]
+			</td></tr></table>
+[showif "[saveallgrade]"="yes"]
+save edit<br>
+[table name=bulkgrade&fields=series,subject,q1,q2,q3,q4,fg,credits]
+[loop start=1&end=14][interpret][series[index]][/interpret]	[interpret][subject[index]][/interpret]	[interpret][q1[index]][/interpret]	[!]
+[/!][interpret][q2[index]][/interpret]	[interpret][q3[index]][/interpret]	[interpret][q4[index]][/interpret]	[!]
+[/!][interpret][fg[index]][/interpret]	[interpret][credits[index]][/interpret]
+[/loop]
+[/table]
+[search table=bulkgrade&neseriesdata=[blank]&seriessort=1&seriestype=number]
+[founditems]
+[replace db=[fldr]/client/[theclient]/files/card/[class].db&eqseriesdata=[series]][!]
+[/!]subject=[subject]&q1=[q1]&q2=[q2]&q3=[q3]&q4=[q4]&fg=[fg]&credits=[credits][!]
+[/!][/replace]
+[/founditems]
+[/search]
+<a href="[thispage]?[security]&listing=all&what_sy=[what_sy]&what_grade=[what_grade]&mass_grade=yes&class=[class]&idno=[idno]&custom_display=[custom_display]">Loading...</a>
+
+[redirect url=[url][thispage]?[security]&listing=all&what_sy=[what_sy]&what_grade=[what_grade]&mass_grade=yes&class=[class]&idno=[idno]&custom_display=[custom_display][/url]]
+
+[/showif]			
+			
+			
+		</td></tr>
+		</table>
+		
+
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+
+
+
+[showif "[generate_card]"="yes"]
+
+[Writefile [fldr]/client/[theclient]/files/card/[class].db]Series	Subject	Q1	Q2	Q3	Q4	FG	Credits
+[search db=[fldr]/client/[theclient]/subjects.db&gelinedata=0&linesort=1][!]
+[/!][founditems][!]
+[/!][line]	[interpret][[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[level]][!]
+[/!][founditems][grade][/founditems][/search]][/interpret]						[search db=[fldr]/client/[theclient]/credits.db&eqseqdata=[line]][!]
+[/!][founditems][interpret][[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[level]][!]
+[/!][founditems][grade][/founditems][/search]][/interpret][/founditems][/search]
+[/founditems][/search][!]
+[/!][/writefile]
+
+[redirect url=[url][thispage]?[security]&idno=[idno]&listing=all&what_sy=[what_sy]&what_grade=[what_grade]&class=[class]&level=[level]&custom_display=[custom_display][/url]]
+
+<small><a href="[thispage]?[security]&idno=[idno]&listing=all&what_sy=[what_sy]&what_grade=[what_grade]&class=[class]&level=[level]&custom_display=[custom_display]">Loading...</a></small>
+
+[/showif]

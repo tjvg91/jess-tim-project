@@ -1,0 +1,9 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957443135	11/19/2024	11:58:55	T4			walk-in												
+2	73957443135	11/19/2024	11:59:07							Pork Sinigang	10054	1	290						
+3	73957443135	11/19/2024	11:59:15							Spicy Beef Caldereta	10062	1	230						
+4	73957443135	11/19/2024	11:59:23							Buwad	10044	2	25						
+5	73957443135	11/19/2024	12:58:31							Plain Rice	10041	2	25						
+6	73957443135	11/19/2024	13:16:18							Four Seasons Glass	10013	1	60						
+7	73957443135	11/19/2024	13:16:26							Iced Tea Glass	10012	1	60						
+8	73957443135	11/19/2024	13:16:32							Canned Soda	10029	1	80						

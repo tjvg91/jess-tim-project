@@ -1,0 +1,370 @@
+
+	<div style="z-index:300;display:block;padding-top:60px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:100%;">
+	<div style="max-width:800px;padding-left:20px;padding-right:20px;" class="modal_bg">
+	<div style="overflow-x:auto;">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Meter Replacement:
+		[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]]
+		[founditems]JO# [jo_no] - Concode - [concode]
+		[/founditems][/search]
+
+		<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&meter_test=yes" class="printable"><button>Meter Test</button></a>
+		
+		</td><td align=right><span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]" [!]
+		[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+		</td></tr>
+		<tr><td colspan=2 style="padding:10px;" class="top">
+		
+		
+		
+[!]=====profile section starts=============[/!]
+[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]]
+[founditems]
+
+<table cellpadding=4 cellspacing=0 border=0>
+
+
+<form method="post" action="[thispage]?[security]&ref_id=[ref_id]&thesku=[sku]&save_meter_rep=yes&thesku=[thesku]">
+[!]==save_meter_rep @ 01_job_order.txt=[/!]
+
+<tr><td>MSSD Job Order</td><td><input type=text name="thejo_no" value="[jo_no]" class="select"> 
+
+
+(MSSD JO only) (SKU [sku])
+<input type="text" name="thejo_date" value="[jo_date]" id="datepicker1" placeholder="JO Preparation Date" autocomplete="off">
+
+</td></tr>
+<tr><td>Team - "[team]"</td><td>
+[search db=[fldr]/client/[theclient]/db/team.db&neteam_iddata=[blank]&team_idsort=1]
+<select name="theteam" class="select">
+[founditems]
+<option value="[team_tag]"[if [countchars][team][/countchars]=0][then][showif "[active]"="yes"] selected[/showif][/then][!]
+[/!][else][showif "[team_tag]"="[team]"] selected[/showif][/else][/if]>[!]
+[/!][team_name][showif "[active]"="yes"] (Default)[/showif]</option>
+[/founditems]
+<option value="SCID">SCID</option>
+<option value="">BLANK</option>
+</select>
+[/search]
+<a href="teams.tpl">+ Add team</a> 
+
+<select name="thejob" class="select" [showif [countchars][jo_no][/countchars]>8][showif "[job]"!"corr"] style="background:red;color:#fff;"[/showif][/showif]>
+	<option value=""></option>
+	<option value="corr"[showif "[job]"="corr"] selected[/showif]>CORRECTIVE</option>
+	<option value="prev"[showif "[job]"="prev"] selected[/showif]>PREVENTIVE</option>
+	<option value="new"[showif "[job]"="new"] selected[/showif]>NEW SETUP</option>
+	</select>
+	
+[text]thisyear=[format days_to_date %Y][math]{[date]}[/math][/format][/text]
+check if for PM
+</td></tr>
+
+<tr><td>Accom / Install Date</td><td>
+<input type=text autocomplete="off" name="theins_date" value="[ins_date]" id="datepicker" class="select" placeholder="Date Installed" tabindex="6"> LR:
+<input type=text name="thelast_rdg" autocomplete="off" value="[last_rdg]" class="select" placeholder="Last Reading" tabindex="7">
+[brand_1]-[size_1]"-#
+[serial_1]</td></tr>
+
+
+<tr><td class="top">New Meter</td><td class="top">
+<select name="thebrand" class="select" tabindex="8">
+<option value=""></option>
+[text]thisbrand=[brand][/text]
+	[search db=[fldr]/client/[theclient]/db/brands.db&nerefdata=[blank]&brandsort=1]
+	[founditems]
+	<option value="[brand]"[showif "[brand]"="[thisbrand]"] selected[/showif]>[brand_name]</option>
+	[/founditems]
+	[/search]
+</select>
+
+<select name="thesize" class="select" tabindex="9">
+<option value=""></option>
+[text]thissize=[size][/text]
+[search db=[fldr]/client/[theclient]/db/sizes.db&nesizedata=0.5&sizesort=1&sizetype=number]
+[founditems]
+<option value="[size]"[showif "[size]"="[thissize]"] selected[/showif]>[sign]"</option>
+[/founditems][/search]
+</select>"&#216; (default=[size_1]")
+</td></tr>
+
+<tr><td>&nbsp;</td><td>
+SN <input type=text list="sn" name="thesn" value="[sn]" class="select" placeholder="Serial Number" tabindex="10">
+<datalist id="sn">
+[search db=[fldr]/client/[theclient]/db/replace.db&neskudata=[blank]&snsumm=t&snsort=1]
+[founditems]
+<option>[sn]</option>
+[/founditems]
+[/search]
+</datalist>
+
+Condition: 
+<select name="themtr_cond" tabindex="11">
+<option></option>
+<option value="rec"[showif "[mtr_cond]"="rec"] selected[/showif]>Recon</option>
+<option value="new"[showif "[mtr_cond]"="new"] selected[/showif]>Brand New</option>
+<option value="sam"[showif "[mtr_cond]"="sam"] selected[/showif]>Sample/Test</option>
+</select>
+Initial Reading:<input size=10 type=text name="theinit_rdg" value="[init_rdg]" class="select" placeholder="Initial Reading" tabindex="12" autocomplete="off">
+</td></tr>
+</table>
+
+<table>
+
+<tr><td valign=top>Acknowledgment</td><td>
+
+
+[!]===========
+<input type=text name="acknow" value="[acknow]" class="select">
+<input type="checkbox" name="acknow" value="[acknow]"> 
+otherwise "NO" | "Yes (illegible)"<br>
+===========[/!]
+
+        <input type="radio" name="r" id="radio1" onclick="enableTxtBox1()" tabindex="13">
+
+        <input type="text" list="acknow" name="theacknow" id="text1" disabled="disabled" value="[unurl][acknow][/unurl]" autocomplete="off" tabindex="14">
+[showif "[group]"="prod"]
+[search db=[fldr]/client/[theclient]/db/employ.db&neid_nodata=[blank]]
+<datalist id="acknow" size=50>[!]
+[/!][founditems][!]
+[/!]<option>[capitalize][surname], [first_name] [mi][/capitalize] ([id_no])</option>[!]
+[/!][/founditems][!]
+[/!]</datalist>
+[/search]
+[/showif]
+
+[showif "[group]"="comm"]
+[search db=[fldr]/client/[theclient]/db/replace.db&eqconcodedatarq=[concode]&neacknowdatarq=[blank]&acknowsumm=t]
+<datalist id="acknow" size=50>[!]
+[/!][founditems][!]
+[/!]<option>[capitalize][hideif "[acknow]"="yes"][acknow][/hideif][/capitalize]</option>[!]
+[/!][/founditems][!]
+[/!]</datalist>
+[/search]
+[/showif]
+
+        otherwise "Unsigned" 
+        <input type="radio" name="r" id="radio2" onclick="enableTxtBox1()"[showif "[acknow]"="No"]checked="checked"[/showif] tabindex="15">
+        [!]==this will show here if acknow contain html code instead in input for======[showif "[acknow]"="No"][acknow][/showif]==[/!]
+        
+        [showif "[url][acknow][/url]"="No"][acknow][/showif]
+        
+        <input type="hidden" name="theacknow" id="text2" disabled="disabled" Value="No"> 
+    <script>
+        function enableTxtBox1()
+        {
+            document.getElementById("text1").disabled = !document.getElementById("radio1").checked;
+            document.getElementById("text2").disabled = document.getElementById("radio1").checked;
+        }
+        function enableTxtBox()
+        {
+            if (document.getElementById("radio1").checked)
+            {
+                document.getElementById("text1").disabled = false;
+                document.getElementById("text2").disabled = true;
+            }
+            else if (document.getElementById("radio2").checked)
+            {
+                document.getElementById("text1").disabled = true;
+                document.getElementById("text2").disabled = false;
+            }
+        }
+    </script>
+
+<br>
+	<small>eg.: 
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqconcodedatarq=[concode]&neacknowdatarq=[blank]&acknowsumm=t&max=5]
+	
+	[founditems][capitalize]
+	[hideif "[acknow]"="no"]
+	[hideif "[acknow]"="yes"][acknow][hideif [index]=[numfound]], [/hideif][/hideif]
+	[/hideif]
+	[/capitalize]
+	[/founditems]
+	[showif [numfound]>5]<b>...</b>[/showif]
+	[/search]
+	</small>
+</td></tr>
+
+[/founditems]
+[/search]
+
+
+<tr><td>Defect</td><td>
+
+[if [search db=[fldr]/client/[theclient]/db/corr_comp.db&eqskudata=[sku]][numfound][/search]=1][then]
+
+<select name="init_comp" required>
+  <option value=""></option>
+  [search db=[fldr]/client/[theclient]/db/complaint.db&necomp_nodata=[blank]&comp_nosort=1&comp_notype=number]
+  [founditems]
+  <option value="[comp_no]"[!]
+  [/!][showif [search db=[fldr]/client/[theclient]/db/corr_comp.db&eqskudata=[sku]][founditems][init_comp][/founditems][/search]=[comp_no]][!]
+  [/!]	selected[/showif]>[the_complaint] </option>
+  [/founditems]
+  [/search]
+</select>
+(this section is used for tagging)
+[/then][else]
+
+
+	[if [search db=[fldr]/client/[theclient]/db/corr_comp.db&eqskudata=[sku]][numfound][/search]=0][then]
+	<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&meter_rep=yes&create_complaint=yes" [!]
+	[/!]class="printable[showif "[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]][!]
+	[/!][founditems][job][/founditems][/search]"="corr"] blink[/showif]">Create Complaint</a>
+	[/then][else]error (found more than 1 entry)[/else][/if]
+
+[/else][/if]
+
+[showif "[create_complaint]"="yes"]
+[append db=[fldr]/client/[theclient]/db/corr_comp.db]sku=[sku]&ref_id=[ref_id][/append]
+[redirect url=[url][thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&meter_rep=yes[/url]]
+[/showif]
+
+</td></tr>
+
+
+
+[!]=========REMARKS SECTION========[/!]
+
+[search db=[fldr]/client/[theclient]/db/remarks.db&eqskudata=[sku]]
+[founditems]
+<tr><td valign=top>Remarks sku=[sku]
+<p>
+
+	[search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[size_1]]
+	Test Fee PHP for size [size_1]" = 
+	
+	[founditems][format .2f][test_fee][/format][/founditems]
+	[/search]
+
+
+<p>
+
+<script>
+function eraseText() {
+    document.getElementById("erase").value = "";
+}
+</script>
+
+
+<input type="button" value="Clear" onclick="javascript:eraseText();"> 
+
+
+<a href="meter_label.tpl?[security]" class="printable">Labels</a>
+
+</td><td valign=top>
+<table><tr><td valign=top>
+
+
+
+
+<div style="width:300px;height:140px;overflow:scroll;padding:5px;overflow-x: hidden;" class="top right bottom left">
+
+[search db=[fldr]/client/[theclient]/db/label.db&neRefData=[blank]&RefSort=1&RefType=number]
+<script type="text/javascript">
+function add_sub(el)
+{
+   if (el.checked)
+   {
+	var total = el;
+	total.form.elements['theremarks'].value+=el.value;
+    }
+else
+{
+var re=new RegExp('(.*)'+el.value+'(.*)$');
+	el.form.elements['remarks'].value=el.form.elements['type'].value.replace(re,'$1$2');
+		}
+}
+</script>
+
+
+
+[!]
+[founditems]
+<input type="checkbox" value="<i class='fa'>[fa_icon]</i> &nbsp; [label]" onclick="add_sub(this);"><i class='fa'>[fa_icon]</i> &nbsp; [label] 
+<input type="checkbox" value="<br>" onclick="add_sub(this);">&#60;br&#62;<br>
+[/founditems]
+[/!]
+
+<input type="text" id="myInput" onkeyup="myFunction()" placeholder="Search for names.." title="Type in a name" autocomplete="off" tabindex="17">
+
+
+<div id="myUL">
+  
+
+
+[founditems]
+<li style="list-style-type: none;">
+<a href="#" style="text-decoration:none;" class="printable">
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>[fa_icon]</i> [label]</span></span> " onclick="add_sub(this);">
+<i class='fa'>[fa_icon]</i> &nbsp; [label]
+</a></li>
+
+
+[/founditems]
+
+</div>
+
+<script>
+function myFunction() {
+    var input, filter, ul, li, a, i, txtValue;
+    input = document.getElementById("myInput");
+    filter = input.value.toUpperCase();
+    ul = document.getElementById("myUL");
+    li = ul.getElementsByTagName("li");
+    for (i = 0; i < li.length; i++) {
+        a = li[i].getElementsByTagName("a")[0];
+        txtValue = a.textContent || a.innerText;
+        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+            li[i].style.display = "";
+        } else {
+            li[i].style.display = "none";
+        }
+    }
+}
+</script>
+
+[/search]
+
+</div>
+[!]
+<input type="checkbox" value="<br>" onclick="add_sub(this);">&#60;br&#62;
+[/!]
+</td><td valign=top>
+
+<textarea id="erase" name="theremarks" cols=40 rows=8>[remarks]</textarea>
+
+</td>
+</tr></table>
+
+<br>
+</td></tr>
+[/founditems]
+[/search]
+
+
+</table>
+
+
+
+[!]=====profile section ends=====[/!]
+<button style="cursor:pointer;">Save</button>
+
+[!]
+<input type="button" value="cancel" onclick="window.location.href='[thispage]?[security]&ref_id=[ref_id]&thissku=[thissku]&sku=[sku]&jo_no=[jo_no]&tab=[tab]'"> 
+[/!]
+</form>
+
+
+
+
+[!]================modal ends====[/!]
+		</td></tr></table>
+	</div>
+	</div>
+	</div>
+	</center>
+	</div>

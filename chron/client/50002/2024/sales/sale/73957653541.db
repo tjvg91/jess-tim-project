@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957653541	11/21/2024	14:52:21	T10			walk-in												
+2	73957653541	11/21/2024	14:52:34							Spaghetti Filipina	10047	1	140						
+3	73957653541	11/21/2024	14:52:41							Bintana Burger	10046	1	130						
+4	73957653541	11/21/2024	14:52:50							Mango Shake	10022	2	120						

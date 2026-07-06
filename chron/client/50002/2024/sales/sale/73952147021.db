@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952147021	09/27/2024	13:03:41	T1 105			walk-in												
+2	73952147021	09/27/2024	13:03:59							The Negra	10051	1	200						
+3	73952147021	09/27/2024	13:04:07							Thick Bestek	10050	1	190						
+4	73952147021	09/27/2024	13:04:15							Spaghetti Filipina	10047	1	140						
+5	73952147021	09/27/2024	13:04:25							Iced Calamansi	10019	1	120						

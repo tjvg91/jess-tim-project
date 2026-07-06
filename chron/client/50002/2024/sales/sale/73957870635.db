@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957870635	11/23/2024	19:37:15	G4			walk-in												
+2	73957870635	11/23/2024	19:37:27							Spicy Beef Caldereta	10062	1	230						
+3	73957870635	11/23/2024	19:37:35							All-day Breakfast Bangus, medium cut	10066	1	210						
+4	73957870635	11/23/2024	19:37:42							Egg	10043	1	25						
+5	73957870635	11/23/2024	19:37:57							Vietnamese	10005	1	150						

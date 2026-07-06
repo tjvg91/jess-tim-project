@@ -1,0 +1,36 @@
+
+[table name=cib&fields=line,acct_id][!]
+[/!][search db=[fldr]/client/[theclient]/cash.db&neacct_iddata=[blank]][founditems]
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][!]
+[/!][founditems][line][/founditems][/search]	[!]
+[/!][acct_id]
+[/founditems][/search][!]
+[/!][/table]
+
+
+[table name=dated_journal&fields=acct_id,side,amount,entry_date]
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&neacct_iddata=[blank]][founditems]
+[acct_id]	[side]	[amount]	[math date]{[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodatarq=[doc_no]][founditems][entry_date][/founditems][/search]}[/math]
+[/founditems][/search]
+[/table]
+
+
+[table name=cash_end&fields=acct_id,line,default_bal,acct_title,sub_ledger]
+[search table=cib&neacct_iddata=[blank]][founditems][acct_id]	[!]
+[/!][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][!]
+[/!][founditems][!]
+[/!][line]	[default_bal]	[acct_title]	[url][sub_ledger][/url]
+[/founditems][/search][!]
+[/!][/founditems][/search]
+[/table]
+
+[text]cash_end=[math][!]
+[/!][search table=cib&neacct_idData=[blank]][!]
+[/!][founditems][!]
+[/!]+[search table=dated_journal&eqacct_iddatarq=[acct_id]&rnEntry_dateDatarq=01/01/[THEYEAR] [DATE_END]&EntryDateType=date][!]
+[/!][math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][!]
+[/!][founditems][showif "[side]"="cr"]-[amount][/showif][/founditems][/math][!]
+[/!][/search][!]
+[/!][/founditems][!]
+[/!][/search][!]
+[/!][/math][/text]

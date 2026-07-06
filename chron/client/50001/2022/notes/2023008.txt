@@ -1,0 +1,16 @@
+<table border=0 cellpadding=7 cellspacing=0 style="padding-left:25px;" class="content">
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top bottom">&nbsp;</td><td align=right class="top bottom"><b>2022</b></td><td align=right class="top bottom"><b>2021</b></td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Land Titles (3 parcels)</td><td align=right>4,710,435.89</td><td align=right>4,710,435.89</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Improvement</td><td align=right>239,573.75</td><td align=right>239,573.75</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Equipment</td><td align=right>369,540.75</td><td align=right>369,540.75</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>E-books</td><td align=right>16,664.60</td><td align=right>16,664.60</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top">Balance, beginning</td><td align=right class="top">5,336,214.99</td><td align=right class="top">5,336,214.99</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Additions</td><td align=center>&#151;</td><td align=center>&#151;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Retired</td><td align=center>&#151;</td><td align=center>&#151;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top bottom">Balance, end</td><td align=right class="top bottom">5,336,214.99</td><td align=right class="top bottom">5,336,214.99</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Accumulated Depreciation Balance:</td><td colspan=2>&nbsp;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Beginning Balance</td><td align=right>221,444.00</td><td align=right>126,844.39</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Annual Depreciation</td><td align=right>175,403.43</td><td align=right>94,599.60</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top bottom">Ending Balance</td><td align=right class="top bottom">396,847.43</td><td align=right class="top bottom">221,444.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="thick">Net Book Value</td><td align=right class="thick">4,939,367.56</td><td align=right class="thick">5,114,770.99</td></tr>
+</table>

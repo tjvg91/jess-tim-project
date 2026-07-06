@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952647099	10/02/2024	13:04:59	T4 139			walk-in												
+2	73952647099	10/02/2024	13:05:18							Binagoongang Pork	10052	1	210						
+3	73952647099	10/02/2024	13:05:37							Four Seasons Glass	10013	1	60						

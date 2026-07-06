@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948071717	08/17/2024	19:55:17	T3 143	gcash		walk-in												
+2	73948071717	08/17/2024	19:55:49							Spicy Chicken	10056	1	190						
+3	73948071717	08/17/2024	19:56:07							Kare-kare Bowl	10063	1	320						
+4	73948071717	08/17/2024	19:56:17							Pork Sinigang	10054	1	290						
+5	73948071717	08/17/2024	19:56:34							Cheese Sticks	10068	2	80						

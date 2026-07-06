@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949962094	09/05/2024	17:14:54	T6 40			walk-in												
+2									y	Iced Latte 		1	150						
+3	73949962094	09/05/2024	17:15:31							Hot Chocolate	10026	1	120						

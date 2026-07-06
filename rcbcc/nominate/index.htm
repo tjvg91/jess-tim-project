@@ -1,0 +1,364 @@
+<!HAS_WEBDNA_TAGS>
+
+<!DOCTYPE html>
+<html>
+
+<title>Nomination Committee</title>
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+
+<!--
+[text]t=d[/text]
+[text]fldr=../../[if [ipaddress]=127.000.000.001][then]webdna[/then][else]chron[/else][/if][/text]
+
+[text]theclient=50001[/text]
+[listwords delimiters=/&words=[thisurl]]
+[text]thispage=[word][/text]
+[/listwords]
+[!]==detect if safari===[/!]
+
+[text]safari_ver=[showif [findstring source=[browsername]&find=safari]>0][!]
+[/!][showif [findstring source=[browsername]&find=Version/]>0][!]
+[/!][getchars start=[findstring source=[math][browsername]&find=version/]+7[/math]&end=[math][browsername]&find=version/]+7[/math]][browsername][/getchars][!]
+[/!][/showif][!]
+[/!][/showif][/text]
+-->
+
+
+[text]theyear=[format days_to_date %Y][math]{[date]}[/math][/format][/text]
+
+[text]confidential=yes[/text]
+
+[text]themonth=[!]
+[/!][showif [theyear]=[format days_to_date %Y][math]{[date]}[/math][/format]][format days_to_date %m][math]{[date]}[/math][/format][/showif][!]
+[/!][showif [theyear]<[format days_to_date %Y][math]{[date]}[/math][/format]]12[/showif][!]
+[/!][/text]
+
+
+
+
+
+
+<link rel="shortcut icon" type="image/x-icon" href="[search table=files&eqfilenamedata=favicon.ico][!]
+[/!][if [numfound]=0][then][fldr]/img/favicon.ico[!]
+[/!][/then][else][fldr]/client/[theclient]/files/favicon.ico[!]
+[/!][/else][/if][!]
+[/!][/search]">
+
+<link rel="stylesheet" href="[fldr]/css/font-awesome.min.css">
+
+
+
+[include [fldr]/inc/003_darktheme.txt]
+[include [fldr]/inc/004_header.txt]
+
+<style>
+
+.zebra2:nth-child(even) {background-color: #111;}
+
+.bg {
+  background-image: url(background.jpg);
+  background-color:#000;
+  /* Full height */
+  height: 100%; 
+  /* Center and scale the image nicely */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+</style>
+
+
+<body topmargin=0 leftmargin=0 rightmargin=0 bottommargin=0 bgcolor=#212121>
+
+<div id="fb-root"></div>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v24.0&appId=287266461412556"></script>
+
+
+
+[text]keywordLength=128[/text]
+[text]chars=abcdefghijkmprstuvwxyz0123456789~@$^*ABCDEFGHJKLMNPQRSTUVWXYZ[/text]
+[text]max=[countchars][chars][/countchars][/text]
+[text]key=[/text]
+[loop start=1&end=[keywordLength]]
+  [text]X=[math]ceil([random format=float]*[max])[/math][/text]
+  [text]key=[key][getchars start=[X]&end=[X]][Chars][/getchars][/text]
+[/loop]
+
+[text]security=[key][/text]
+
+
+
+
+
+
+
+<div class="noprint">	
+	<div class="selector navshadow" style="position:fixed;width:100%;z-index:1000;">
+	<div class="nav_mobile">[include navmobile.txt]</div>
+	<div class="nav_tab">[include navdesk.txt]</div>
+	</div>
+	<div style="padding-bottom:43px;"></div>
+	<div class="nav_mobile"><div style="padding-bottom:13px;"></div></div>
+</div>
+
+
+
+
+
+
+
+[search db=[fldr]/data/client.db&eqclient_iddata=[theclient]]
+[founditems]
+[text]c=[public_id][/text]
+[/founditems]
+[/search]
+
+[include [fldr]/inc/members_table.txt]
+
+
+
+[showif "[nominate_form]"="yes"]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:90%;">
+	<div style="max-width:720px;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Nomination Form</td><td align=right>
+		<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]" [!]
+		[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+		</td></tr></table>
+		<div style="overflow-x:auto;">
+
+
+[!]====nomination form start====[/!]
+
+[include nominate_form.txt]
+
+[!]====nomination form ends=====[/!]
+
+		</div>
+	</div>
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+
+
+<center>
+<div style="overflow-x:hidden;" class="[!]scrollbar[/!][hideif [ipaddress]=127.000.000.001] noprint[/hideif]">
+
+[!]=============start report======[/!]
+
+
+<div class="bg">
+
+<div style="padding:5px;">&nbsp;</div>
+
+<table border=0 cellpadding=4 cellspacing=0 style="max-width:800px;background-color: rgba(17, 17, 17, 0.8);padding:2px 20px;">
+<tr><td><h1>Church Officer Nomination:</h1></td></tr>
+<tr><td>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1]
+	[text]thelimit=[numfound][/text]
+	<table border=0 width=100% class="top right bottom left"><tr>
+	<td style="vertical-align: center; text-align: center;width:30px;" class="right">
+	<span style="-ms-writing-mode: tb-rl; -webkit- writing-mode: vertical-tb; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;font-size:18px;">
+	The Alpha List of [numfound] Men</span>
+	</td>
+	
+	<td>
+	<div style="text-align:center;padding:7px;">
+	[founditems]
+	<img src="[fldr]/client/[theclient]/files/id_photo/[avatar]" width=60 style="border-radius:50%;margin:2px;" [!]
+	[/!]title ="[if [countchars][nick][/countchars]=0][then][firstname][/then][else][nick][/else][/if]">
+	[/founditems]
+	</div>
+	</td></tr></table>
+	[/search]
+</td></tr>
+<tr><td>
+[!]===tally=====[/!]
+[table name=nomination_tally&fields=nominate_id,elder_max,elder_min,deacon_max,deacon_min,total_tally][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&neseqdata=[blank]&nominated_idsumm=t][founditems]
+[nominated_id]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominated_id]&eqcatdatarq=elder_max][numfound][/search]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominated_id]&eqcatdatarq=elder_min][numfound][/search]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominated_id]&eqcatdatarq=deacon_max][numfound][/search]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominated_id]&eqcatdatarq=deacon_min][numfound][/search]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddata=[nominated_id]][numfound][/search][!]
+[/!][/founditems][/search]
+[/table]
+
+[search table=nomination_tally&nenominate_iddata=[blank][!]
+[/!]&detotal_tallysort=1&total_tallytype=number[!]
+[/!]&deelder_maxsort=2&elder_maxtype=number[!]
+[/!]&deelder_minsort=3&elder_mintype=number[!]
+[/!]&dedeacon_maxsort=4&deacon_maxtype=number[!]
+[/!]&dedeacon_minsort=5&deacon_mintype=number[!]
+[/!]]
+
+[text]overall_tally=[math][founditems]+[total_tally][/founditems][/math][/text]
+
+[table name=nominators&fields=seq,nominator_id,nominators,date_subm]
+[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&neseqdata=[blank]&nominator_idsumm=t][founditems]
+[index]	[nominator_id]	[search db=[fldr]/client/[theclient]/members.db&eqentryiddata=[nominator_id]][!]
+[/!][founditems][surname][hideif [countchars][ext][/countchars]=0] [ext][/hideif]&comma; [firstname][/founditems][/search]	[date_subm]
+[/founditems][/search][/table]
+
+[table name=count_submissions&fields=nominator_id,count]
+[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&neseqdata=[blank]&nominator_idsumm=t][founditems][!]
+[/!][nominator_id]	[!]
+[/!][if [nominator_id]=000][then][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&neanondata=[blank]&anonsumm=t][numfound][/search][!]
+[/!][/then][else]1[/else][/if]
+[/founditems]
+[/search][/table]
+
+
+[search table=count_submissions&nenominator_iddata=[blank]]
+[text]respondents=[math][founditems]+[count][/founditems][/math][/text]
+[/search]
+
+	<table cellpadding=7 cellspacing=0 border=0 width=100% class="top right">
+	<tr><td colspan=5 class="left bottom">
+		For the [theyear] survey, [numfound] names were brought forward from 
+		
+		
+		<div class="drop_it">
+		<span style="padding: 1px 6px; border-radius:15px;cursor:pointer;" class="top right bottom left">[!]
+		[/!][respondents] submission[!]
+		[/!][showif [numfound]>1]s[/showif] <i class="fa">&#xf0d7;</i></span>
+		<div class="drop_it-content top right bottom left" style="text-align:left;right: 0;width: 300px;max-height:300px;overflow-y:auto;[!]
+		[/!]background:[if "[t]"="d"][then]#111[/then][else]#fff[/else][/if];padding:7px;">
+		
+		<table cellpadding=4 cellspacing=0 border=1 width=100% style="border-collapse:collapse;">
+		[search table=nominators&neseqdata=[blank]&nominatorssort=1]
+		[founditems]
+			<tr><td>[index]</td><td>
+			[if [nominator_id]=000][then]NO NAME 
+			([search db=[fldr]/client/[theclient]/[theyear]/nominate.db&neanondata=[blank]&anonsumm=t][numfound][/search])[/then][else]
+			[nominators][/else][/if]
+			</td><td align=center>[hideif [nominator_id]=000][date_subm][/hideif]</td></tr>
+		[/founditems]
+		[/search]
+		</table>
+		
+		
+		</div> 
+		</div>	
+		
+		
+		
+		:
+	</td></tr>
+	[founditems]
+	<tr><td class="left bottom" align=center>[index].</td>
+	<td class="left bottom">[search table=allmembers&eqentryiddata=[nominate_id]][founditems][firstname] [surname][/founditems][/search]</td>
+	<td class="left bottom" align=center>[total_tally]</td>
+	<td width=300 class="left bottom">
+	<div style="width:[math](([total_tally]/[overall_tally])*100)+0[/math]%;background-color:#34c85a;">&nbsp;</div>
+	</td><td class="left bottom" align=center>
+
+		<table border=1 style="border-collapse:collapse;">
+		<td>[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominate_id]&eqcatdatarq=elder_max][numfound][/search]</td>
+		<td>[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominate_id]&eqcatdatarq=elder_min][numfound][/search]</td>
+		<td>[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominate_id]&eqcatdatarq=deacon_max][numfound][/search]</td>
+		<td>[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominate_id]&eqcatdatarq=deacon_min][numfound][/search]</td>
+		</table>
+		
+	</td></tr>
+	[/founditems]
+	</table>
+
+[/search]
+[!]===tally=====[/!]
+</td></tr>
+<tr><td style="padding:10px 0px;">
+
+[text]due_date=01/28/2026[/text]
+
+[if [math]{[date]}[/math]>[math]{[due_date]}[/math]][then]
+
+<button class="b3d grey" style="width:100%;cursor:not-allowed;color:#555;">Nominate</button>
+
+[/then][else]
+<a href="index.htm?[security]&the_tool=[the_tool]&theyear=[theyear]&nominate_form=yes">[!]
+[/!]<button class="b3d blue" style="width:100%;">Nominate</button></a>
+[/else][/if]
+
+</td></tr>
+
+</table>
+
+
+
+
+
+
+[showif "[nominate_officer]"="yes"]
+
+[table name=nominees&fields=categ,candidate]
+[loop start=1&end=[thelimit]&advance=1][hideif [interpret][elder_max[index]][/interpret]=[elder_max[index]]]
+elder_max	[interpret][elder_max[index]][/interpret][/hideif][/loop]
+[loop start=1&end=[thelimit]&advance=1][hideif [interpret][elder_min[index]][/interpret]=[elder_min[index]]]
+elder_min	[interpret][elder_min[index]][/interpret][/hideif][/loop]
+[loop start=1&end=[thelimit]&advance=1][hideif [interpret][deacon_max[index]][/interpret]=[deacon_max[index]]]
+deacon_max	[interpret][deacon_max[index]][/interpret][/hideif][/loop]
+[loop start=1&end=[thelimit]&advance=1][hideif [interpret][deacon_min[index]][/interpret]=[deacon_min[index]]]
+deacon_min	[interpret][deacon_min[index]][/interpret][/hideif][/loop]
+[/table]
+[search table=nominees&necategdata=[blank]]
+<pre>
+[founditems]
+[append db=[fldr]/client/[theclient]/[theyear]/nominate.db][!]
+[/!]seq=[math][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&neseqdata=[blank]][!]
+[/!][if [numfound]=0][then]0[/then][else][max field=seq][/else][/if][/search][!]
+[/!]+[index][/math]&nominator_id=[nominator]&date_subm=[nom_date]&cat=[categ]&nominated_id=[candidate][!]
+[/!][/append]
+[/founditems]
+</pre>
+[/search]
+appended...[wait]
+[redirect url=[url][thispage]?[security]&the_tool=[the_tool]&theyear=[theyear][/url]]
+
+[/showif]
+
+
+
+
+
+
+
+
+
+<div style="padding:25px;" class="noprint">&nbsp;</div>
+</div>
+
+
+
+
+[!]=============end report======[/!]	
+
+
+</div>
+
+</center>
+
+
+
+
+
+
+
+<div class="noprint">
+[include footer.txt]
+</div>
+</body>
+</html>

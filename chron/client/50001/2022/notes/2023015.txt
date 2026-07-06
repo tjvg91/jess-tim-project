@@ -1,0 +1,22 @@
+This account consist of:
+<p>
+<table cellpadding=4 cellspacing=0 style="padding-left:25px;" width=368 class="content">
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Re-wiring for genset power</td><td align=right>6,963.00</td><td>&nbsp;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Genset fuel</td><td align=right>3,595.00</td><td>&nbsp;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Tarpaulin for tent</td><td align=right>2,500.00</td><td>&nbsp;</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Church bldg repairs</td><td align=right>26,814.00</td><td>&nbsp;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top">Sub-total (during Odette)</td><td align=right class="top">
+<a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100039" class="printable">39,872.00</a></td><td>&nbsp;</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>
+<a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100040" class="printable">Cleaning Supplies</a>
+</td><td align=right>20,065.16</td><td>&nbsp;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100042" class="printable">Janitorial</a> </td><td align=right>16,009.97</td><td>&nbsp;</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100178" class="printable">Occupancy</a> </td><td align=right>92,720.00</td><td>*</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100043" class="printable">Aircon Maintenance</a> </td><td align=right>14,792.87</td><td>&nbsp;</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100168" class="printable">Garbage Truck</a> </td><td align=right>700.00</td><td>&nbsp;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top thick">TOTAL</td><td align=right class="top thick">184,660.00</td><td>&nbsp;</td></tr>
+</table>

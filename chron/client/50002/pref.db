@@ -1,0 +1,17 @@
+seq	section	section_title	section_value
+1	fs_bs	Balance Sheet Title	BALANCE SHEET - in house
+2	fs_is	Profit & Loss Title	statement of activities
+3	fs_cf	Cash Flow Title	statement of cash flow
+4	voucher_header	Voucher Header Line 1	Bintana
+5	voucher_header	Voucher Header Line 2	Coffee
+6	voucher_header	Voucher Header Line 3	House
+7	voucher_addr	Voucher Address Line 1	181K Elizabeth Pond
+8	voucher_addr	Voucher Address Line 2	Cebu City, Cebu
+9	voucher_addr	Voucher Address Line 3	Philippines 6000
+10	voucher_tel	Landline Phone	(032) 324-0004
+11	voucher_web	Web URL Address	@bintanacebu
+12	voucher_email	Emaill Address	mzedchristianschoolcebu@gmail.com
+13	facebook	Facebook URL	https://facebook.com/bintanacebu
+14	gps	latitude	10.31526759
+15	gps	longitude	123.895998
+16	tag_line	voucher footer	@bintanaCebu

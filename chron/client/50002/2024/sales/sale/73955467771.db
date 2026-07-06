@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73955467771	10/30/2024	18:49:31	Grabfood			walk-in												
+2	73955467771	10/30/2024	18:49:48							Pork Sinigang	10054	1	290						
+3	73955467771	10/30/2024	18:49:59							Spaghetti Filipina	10047	1	140						
+4	73955467771	10/30/2024	18:50:07							Corn 	10040	1	20						
+5	73955467771	10/30/2024	18:50:17							Kare-kare Bowl	10063	1	320						
+6	73955467771	10/30/2024	18:50:26							Cheese Sticks	10068	2	80						
+7	73955467771														232.5				

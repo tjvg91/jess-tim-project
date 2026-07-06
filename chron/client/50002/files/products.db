@@ -1,0 +1,72 @@
+seq	sku	cat1	cat2	cat3	product_item	price	tag	description
+1	10001	Drinks	Cold Coffee		Iced Mocha	100		
+2	10002	Drinks	Cold Coffee		Iced Coffee	100		
+3	10003	Drinks	Cold Coffee		Cold Brew - Puti	120		
+4	10004	Drinks	Cold Coffee		Cold Brew - Itom	120		
+5	10005	Drinks	Cold Coffee		Vietnamese	150		
+6	10006	Drinks	Hot Coffee		Sagada Beans via Press	120		
+7	10007	Drinks	Hot Coffee		Sagada Beans via V60	120		
+8	10008	Drinks	Hot Coffee		Single Origin via Press	160		
+9	10009	Drinks	Hot Coffee		Single Origin via V60	160		
+10	10010	Drinks	Hot Coffee		Bulletproof - Senorita	140		
+11	10011	Drinks	Hot Coffee		Bulletproof - Magnum	240		
+12	10012	Drinks	Tea and Juice		Iced Tea Glass	60		
+13	10013	Drinks	Tea and Juice		Four Seasons Glass	60		
+14	10014	Drinks	Tea and Juice		Iced Tea Pitcher	160		
+15	10015	Drinks	Tea and Juice		Four Seasons Pitcher	160		
+16	10016	Drinks	Tea and Juice		Hot Tea Pot - Tea Bags	120		
+17	10017	Drinks	Tea and Juice		Hot Tea Pot - Loose Leaf	150		
+18	10018	Drinks	Fruit		Hot Calamasi	120		
+19	10019	Drinks	Fruit		Iced Calamansi	120		
+20	10020	Drinks	Fruit		Yakult - Lemon Shake	120		
+21	10021	Drinks	Fruit		Watermelon Shake	120		
+22	10022	Drinks	Fruit		Mango Shake	120		
+23	10023	Drinks	Fruit		Banana Shake	120		
+24	10024	Drinks	Fruit		Mango-Banana Shake	120		
+25	10025	Drinks	Fruit		Avocado Shake	120		
+26	10026	Drinks	Chocolate		Hot Chocolate	120		
+27	10027	Drinks	Chocolate		Iced Chocolate	120		
+28	10028	Drinks	Bottled/Canned		Bottled Water	50		
+29	10029	Drinks	Bottled/Canned		Canned Soda	80		
+30	10030	Desserts			Ice Cream	80		
+31	10031	Desserts			Brownie ala Mode	120		
+32	10032	Desserts			Banana Cue ala Mode	120		
+33	10033	Desserts			Blueberry Cheesecake	140		
+34	10034	Desserts			Nutella Cheesecake	140		
+35	10035	Extras			Atchara	20		
+36	10036	Extras			Bread	20		
+37	10037	Extras			Bagoong	20		
+38	10038	Extras			Cucumber	20		
+39	10039	Extras			Saba	20		
+40	10040	Extras			Corn & Carrot	20		
+41	10041	Extras			Plain Rice	25		
+42	10042	Extras			Mashed Potato	25		
+43	10043	Extras			Egg	25		
+44	10044	Extras			Buwad	25		
+45	10045	Extras			Egg Fried Rice	65		
+46	10046	Menu	Pork	9006	Bintana Burger	130		Sweet & savory
+47	10047	Menu	Pork	9017	Spaghetti Filipina	140		Ground meat in red sauce with toasted buttered bread
+48	10048	Menu	Pork	9008	Burger Steak	180		
+49	10049	Menu	Pork	9011	The Basic Porkchop	190		
+50	10050	Menu	Pork	9014	Thick Bestek	190		
+51	10051	Menu	Pork	9007	The Negra	200		
+52	10052	Menu	Pork	9005	Binagoongang Pork	210		
+53	10053	Menu	Pork	9013	Paksiw na Liempo	210		
+54	10054	Menu	Pork	9016	Pork Sinigang	290		
+55	10055	Menu	Chicken	9010	Chicken Curry	190		
+56	10056	Menu	Chicken		Spicy Chicken	190		
+57	10057	Menu	Chicken		Wings & Fries Platter	280		
+58	10058	Menu	Beef	9015	Bintana Roast Beef, with rice or mash	200		
+59	10059	Menu	Beef	9015	Bintana Roast Beef, with mash & bread	210		
+60	10060	Menu	Beef	9015	Bintana Roast Beef, with mash & rice	220		
+61	10061	Menu	Beef	9015	Bintana Roast Beef, with rice, mash & bread	230		
+62	10062	Menu	Beef	9009	Spicy Beef Caldereta	230		Tender beef simmered in chicken liver, cheese and tomato sauce
+63	10063	Menu	Beef	9012	Kare-kare Bowl	320		
+64	10064	Menu	Fish		Tuna Omelette	150		
+65	10065	Menu	Fish	9003	All-day Breakfast Bangus, small cut	190		
+66	10066	Menu	Fish	9002	All-day Breakfast Bangus, medium cut	210		
+67	10067	Menu	Fish	9001	All-day Breakfast Bangus, whole	300		
+68	10068	Menu	Snacks		Cheese Sticks	80		
+69	10069	Menu	Snacks		Thick Fries	120		
+70	10070	Menu	Snacks		Grilled Cheese Sandwich, Original	80		
+71	10071	Menu	Snacks		Grilled Cheese Sandwich, with Tomato	90		

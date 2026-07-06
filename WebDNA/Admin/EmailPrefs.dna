@@ -1,0 +1,182 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"
+        "http://www.w3.org/MarkUp/Wilbur/HTML32.dtd">
+<!--
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+        "http://www.w3.org/TR/html4/loose.dtd">
+-->
+<!--HAS_WEBDNA_TAGS-->
+<!--[protect admin]-->
+<!--
+[showif |[raw][WebDNA_Not_Configured][/raw]||^|[WebDNA_Not_Configured]|]
+	[text]WebDNA_Not_Configured=Welcome[/text]
+[/showif]
+-->
+[include file=incs/admn_head.inc&WebDNA_Not_Configured=Admin - Emailer]
+
+[ShowIf [lookup db=../Users.db&value=UPDATEDONE&lookInField=user&returnField=user&notFound=]!UPDATEDONE]
+[!]
+
+<h3>If you can see this text, then your web server is not configured properly, or you are not viewing this page through your web server.  You can solve this problem yourself right now.</h3>
+<OL>
+<LI>Make sure your web server has a suffix mapping set up for ".dna" files to use WebDNA.  Refer to your web server documentation for details on how to set up a suffix mapping
+<LI>On a Windows web server, make sure you shut down and then restart your web server software after installing WebDNA, and make sure either WebDNA Standalone program is running (DBServer.exe) or the WebCat Service is installed and running in the Services Control Panel
+<LI>In your web browser window, look at the "Location" textbox and make sure that the URL begins with "http://".  If it begins with "file://" then you are <span style="font-weight:700;">not</span> using your web server, and you should proceed to step 4.
+<LI>Use your web browser to go to the URL http://www.<span style="font-weight:700;">&lt;your server&gt;</span>.com/WebCatalog
+</OL>
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+[/!]
+
+WebDNA encrypts passwords in the Users.db database.  You are seeing this message because WebDNA has determined that the passwords in Users.db have not been encrypted yet.  In order to ensure that your administration pages and [raw][Protect][/raw] tags work, it is necessary to encrypt the passwords now, by clicking the link below.  Only the passwords will be encrypted -- the other fields will remain unchanged.<br /><br />
+If you want to make a backup copy of your original Users.db file, you should do that now before clicking this link.<br />
+<h3><a href="update_users.dna[showif [passthru]=T]?username=[url][username][/url]&password=[url][password][/url][/showif]">Encrypt Passwords in Users.db Now</a></h3>
+[/ShowIf]
+
+[ShowIf [lookup db=../Users.db&value=UPDATEDONE&lookInField=user&returnField=user&notFound=]=UPDATEDONE]
+	[!] ** Orderfile Security Welcome ** [/!]
+[!] Decide if we need to pass username/password through every link [/!]
+[text]passthru=[FileInfo file=^../AuthenticateChecker][Exists][/FileInfo][/text]
+
+<form method="POST" action="WriteEmailPrefs.dna">
+<input type="hidden" name="command" value="AdminPut">
+
+[showif Macintosh=[platform]]
+<a href="RestartEmailer.dna">Restart Emailer Application</a><br />
+<a href="QuitEmailer.dna">Quit Emailer Application</a><br />
+<a href="StartEmailer.dna">Run Emailer Application</a><br />
+[/showif]
+
+<table border="0" cellpadding="3" cellspacing="0" width="100%">
+      <col width="30%">
+      <col width="70%">
+	<tr valign="top">
+		<th colspan="2" class="pageHead"><h3>Email Setup</h3></th>
+	</tr>
+	<tr valign="top">
+		<td>
+			<div class="pageSubHead">SMTP Mail Server</div>
+		</td>
+		<td>
+			<input name="POPMailServer" value="[lookup db=[PrefsDB]&lookInField=preference&value=POPMailServer&returnField=value&notFound=mail.yourdomain.com]" type="text" size="40">
+			<br />
+[hideif [platform]~Unix]
+You must set this before attempting to send any emails!  Typically this is the same mail server you use in Eudora's SMTP account preference
+[/hideif]
+[showif [platform]~Unix]
+This specifies your SMTP server. Enter a remote SMTP server or 'localhost' if you want to use the local machine to send e-mails.
+[/showif]
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<div class="pageSubHead">SMTP Mail Server Port</div>
+		</td>
+		<td>
+			<input name="MailSMTPPort" value="[lookup db=[PrefsDB]&lookInField=preference&value=MailSMTPPort&returnField=value&notFound=25]" type="text" size="10">
+			<br />
+		</td>
+	</tr>
+        <tr valign="top">
+                <td>
+                        <div class="pageSubhead">Enable Email Authentication</div>
+                </td>
+                <td>
+			[Text Show=F]MailAuthValid=[lookup db=[PrefsDB]&lookInField=preference&value=MailAuthValid&returnField=value&notFound=][/Text]
+			<select name="MailAuthValid">
+                        	<option value="0" [ShowIf 0=[MailAuthValid]]selected[/ShowIf]>No
+                        	<option value="1" [ShowIf 1=[MailAuthValid]]selected[/ShowIf]>Yes
+			</select>
+                </td>
+        </tr>
+
+	<tr valign="top">
+		<td>
+			<div class="pageSubhead">Authentication Username</div>
+		</td>
+		<td>
+			<input name="MailAuthUser" value="[lookup db=[PrefsDB]&lookInField=preference&value=MailAuthUser&returnField=value&notFound=]" type="text" size="40">
+		</td>
+	</tr>
+
+	<tr valign="top">
+		<td>
+			<div class="pageSubhead">Authentication Password</div>
+		</td>
+		<td>
+			<input name="MailAuthPassword" value="[Loop start=1&end=[CountChars][lookup db=[PrefsDB]&lookInField=preference&value=MailAuthPassword&returnField=value&notFound=][/CountChars]] [/Loop]" type="password" size="40">
+		</td>
+	</tr>
+
+	<tr valign="top">
+		<td colspan="2">
+			<div class="pageSubHead"><h3>The following information typically never changes</h3></div>
+		</td>
+	</tr>
+	<tr valign="top">
+		<td align="RIGHT"><div class="pageSubHead">Outgoing Email Folder</div></td>
+		<td>
+			<input name="EMailFolder" value="[lookup db=[PrefsDB]&lookInField=preference&value=EMailFolder&returnField=value&notFound=:EMailFolder:]" type="text" size="40">
+			<br />
+			No need to change this unless you move the EMailer Application outside of WebCatalog's folder
+		</td>
+	</tr>
+	<tr valign="top">
+		<td align="RIGHT"><div class="pageSubHead">Completed Email Folder</div></td>
+		<td>
+			<input name="CompletedEMailFolder" value="[lookup db=[PrefsDB]&lookInField=preference&value=CompletedEMailFolder&returnField=value&notFound=:EMailCompleted:]" type="text" size="40">
+			<br />
+			No need to change this unless you move the EMailer Application outside of WebCatalog's folder
+		</td>
+	</tr>
+	<tr valign="top">
+		<td align="RIGHT"><div class="pageSubHead">Email Log Folder</div></td>
+		<td>
+			<input name="EmailLogFolder" value="[lookup db=[PrefsDB]&lookInField=preference&value=EMailLogFolder&returnField=value&notFound=:EMailLog:]" type="text" size="40">
+			<br />
+			No need to change this unless you move the EMailer Application outside of WebCatalog's folder
+		</td>
+	</tr>
+	<tr valign="top">
+		<td align="RIGHT"><div class="pageSubHead">Send Mail Every</div></td>
+		<td>
+			<input name="EmailSeconds" size="3" value="[lookup db=[PrefsDB]&lookInField=preference&value=EMailSeconds&returnField=value&notFound=300]" type="text">
+			 ticks.  Do not lower this number unless your mail server can handle a faster load.
+		</td>
+	</tr>
+	<tr><td colspan="2"><input type="submit" value="Save Email Preferences"></td></tr>
+</table>
+</form>
+
+[/ShowIf] [!] ** UPDATE DONE ** [/!]
+
+[include file=incs/admn_foot.inc]

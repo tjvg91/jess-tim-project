@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958147024	11/26/2024	13:03:44	T1			walk-in												
+2	73958147024	11/26/2024	13:04:00							Thick Bestek	10050	1	190						
+3	73958147024	11/26/2024	13:04:07							Spicy Chicken	10056	1	190						
+4	73958147024	11/26/2024	13:04:17							Bintana Roast Beef, with mash 	10060	1	220						
+5	73958147024	11/26/2024	13:04:29							Thick Fries	10069	1	120						
+6	73958147024	11/26/2024	13:04:37							Four Seasons Pitcher	10015	1	160						

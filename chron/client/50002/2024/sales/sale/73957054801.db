@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957054801	11/15/2024	15:13:21	Joe			walk-in												
+2	73957054801	11/15/2024	15:13:48							Spaghetti Filipina	10047	2	140						
+3	73957054801	11/15/2024	15:13:58							Cheese Sticks	10068	1	80						
+4	73957054801	11/15/2024	20:24:53							Spicy Chicken	10056	1	190						

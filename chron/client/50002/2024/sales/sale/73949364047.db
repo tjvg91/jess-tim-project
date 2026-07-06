@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949364047	08/30/2024	17:47:27	T1'98			walk-in												
+2	73949364047	08/30/2024	17:48:11							Bintana Burger	10046	1	130						
+3	73949364047	08/30/2024	17:48:22							Cheese Sticks	10068	1	80						
+4	73949364047	08/30/2024	17:48:36							Spaghetti Filipina	10047	1	140						
+5	73949364047	08/30/2024	17:48:46							Avocado Shake	10025	2	120						
+6	73949364047	08/30/2024	17:49:00							Cold Brew - Puti	10003	1	120						
+7	73949364047														28				

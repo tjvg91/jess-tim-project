@@ -1,0 +1,141 @@
+seq	entry_date	doc	doc_no	cancel	check_no	payee	desc
+1	01/02/2023	rv	2023200001		[next_check_no]	100001	Tithes & Offerings for Jan 01
+2	01/09/2023	rv	2023200002		[next_check_no]	100001	Tithes & Offerings for Jan 08
+3	01/11/2023	dv	2023100001		3301394867	Jess Villamor	Salary JAN
+4	01/18/2023	rv	2023200003		[next_check_no]	100001	Tithes & Offerings for Jan 15
+5	01/18/2023	rv	2023200004		[check_no]	100002	Loans & advances
+6	01/23/2023	rv	2023200005		[next_check_no]	100001	Tithes & Offerings for Jan 22
+7	01/30/2023	dv	2023100002		3301394868	Jess Villamor	Accruals, OPEX
+8	01/31/2023	dv	2023100003		3301394869	Jess Villamor	Revolving Fund Replenishment
+9	01/31/2023	rv	2023200006		[next_check_no]	100001	Tithes & Offerings for Jan 29
+10	02/06/2023	rv	2023200007		[next_check_no]	100001	Tithes & Offerings for Feb 05
+11	02/08/2023	dv	2023100004		3301394870	Jess Villamor	Salary FEB
+12	02/11/2023	dv	2023100005		3301394871	Jess Villamor	Revolving Fund Replenishment
+13	03/07/2023	dv	2023100006		3301394872	Jess Villamor	Salary MAR
+14	03/07/2023	dv	2023100007	yes	3301394873		CANCELLED CHECK
+15	03/08/2023	dv	2023100008		3301394874	Jess Villamor	Revolving Fund Replenishment
+16	03/08/2023	dv	2023100009		3301394875	Jess Villamor	Revolving Fund Replenishment
+17	03/08/2023	dv	2023100010		3301394876	Jess Villamor	Revolving Fund Replenishment
+18	02/13/2023	rv	2023200008		[check_no]	100001	Tithes & Offerings for Feb 12
+19	02/20/2023	rv	2023200009		[next_check_no]	100001	Tithes & Offerings for Feb 19
+20	02/27/2023	rv	2023200010		[next_check_no]	100001	Tithes & Offerings for Feb 26
+21	01/02/2023	jv	2023300001		[next_check_no]		beginning balances
+22	03/06/2023	rv	2023200011		[next_check_no]	100001	Tithes & Offerings for Mar 05
+23	03/14/2023	rv	2023200012		[next_check_no]	100001	Tithes & Offerings for Mar 12
+24	03/20/2023	rv	2023200013		[next_check_no]	100001	Tithes & Offerings for Mar 19
+25	01/03/2023	jv	2023300002		[next_check_no]		reversing entry
+26	01/31/2023	jv	2023300003		[next_check_no]		expiration of zoom prepaid
+27	03/31/2023	dv	2023100011		3301394877	Jess Villamor	Revolving Fund Replenishment
+28	03/31/2023	dv	2023100012		3301394878	Jess Villamor	Revolving Fund Replenishment
+29	03/31/2023	dv	2023100013		3301394879	Jess Villamor	Revolving Fund Replenishment
+30	04/01/2023	dv	2023100014	yes	3301224506		damaged check | Cancelled
+31	04/01/2023	dv	2023100015		3301394880	Jess Villamor	Salary APR
+32	03/26/2023	rv	2023200014		[next_check_no]	100001	Tithes & Offerings for Mar 26
+33	04/04/2023	rv	2023200015		[next_check_no]	100001	Tithes & Offerings for Apr 02
+34	04/05/2023	dv	2023100016	yes	3301224507		CANCELLED
+35	04/05/2023	dv	2023100017		3301224508	RCBCCI	Fund Transfer
+36	04/10/2023	dv	2023100018		3301394881	Eflida P. Nillo	Audit Fee
+37	04/11/2023	rv	2023200016		[check_no]	100001	Tithes & Offerings for Apr 09
+38	04/17/2023	rv	2023200017		[next_check_no]	100001	Tithes & Offerings for Apr 16
+39	04/18/2023	rv	2023200018		[next_check_no]	100002	Mabua Covenant Baptist Church
+40	04/24/2023	rv	2023200019		[next_check_no]	100001	Tithes & Offerings for Apr 23
+41	04/25/2023	dv	2023100019		3301394882	Eflida P. Nillo	Audit Fee 2020
+42	04/25/2023	dv	2023100020	yes	3301394883		CANCELLED
+43	04/28/2023	dv	2023100021		3301394884	Jess Villamor	Revolving Fund Replenishment
+44	04/28/2023	dv	2023100022		3301394885	Jess Villamor	Revolving Fund Replenishment
+45	04/29/2023	dv	2023100023		3301394886	Jess Villamor	Revolving Fund Replenishment
+46	05/05/2023	dv	2023100024		3301394887	Paul G. Cuevas	Salaries, May
+47	04/30/2023	rv	2023200020		[next_check_no]	100001	Tithes & Offerings for Apr 30
+48	05/09/2023	rv	2023200021		[next_check_no]	100001	Tithes & Offerings for May 07
+49	05/09/2023	dv	2023100025		3301394888	Jose Francis Martinez	Salary May 2023
+50	05/09/2023	dv	2023100026		3301394889	Jose Francis Martinez	Salaries, May
+51	05/15/2023	rv	2023200022		[next_check_no]	100001	Tithes & Offerings for May 14
+52	05/23/2023	rv	2023200023		[next_check_no]	100001	Tithes & Offerings for May 21
+53	05/29/2023	rv	2023200024		[check_no]	100001	Tithes & Offerings for May 28
+54	05/29/2023	dv	2023100027	yes	3301394890		cancelled
+55	05/29/2023	dv	2023100028	yes	3301394891		Cancelled
+56	05/29/2023	dv	2023100029		3301394892	Jess Villamor	Revolving Fund Replenishment
+57	05/31/2023	dv	2023100030	yes	3301394893		Cancelled
+58	05/31/2023	dv	2023100031		3301394894	Jess Villamor	Revolving Fund Replenishment
+59	06/01/2023	dv	2023100032		3301394895	Jess Villamor	Revolving Fund Replenishment
+60	06/05/2023	rv	2023200025		[next_check_no]	100001	Tithes & Offerings for Jun 04
+61	06/14/2023	rv	2023200026		[next_check_no]	100001	Tithes & Offerings for Jun 11
+62	06/19/2023	rv	2023200027		[next_check_no]	100001	Tithes & Offerings for Jun 18
+63	07/01/2023	dv	2023100033		3301394896	Jess Villamor	Revolving Fund Replenishment
+64	07/01/2023	dv	2023100034		3301394897	Jess Villamor	Revolving Fund Replenishment
+65	07/01/2023	dv	2023100035		3301394898	Jess Villamor	Revolving Fund Replenishment
+66	07/01/2023	dv	2023100036	yes	3301394899		Cancelled
+67	07/01/2023	rv	2023200028		[next_check_no]	100001	Tithes & Offerings for Jun 25
+68	07/03/2023	dv	2023100037		3301394900	Paul G. Cuevas	 salaries, JUL 
+69	07/04/2023	rv	2023200029		[next_check_no]	100001	Tithes & Offerings for Jul 02
+70	07/26/2023	dv	2023100038		3301394901	Jess Villamor	Revolving Fund Replenishment
+71	07/29/2023	dv	2023100039		3301394902	Jess Villamor	Revolving Fund Replenishment
+72	07/31/2023	rv	2023200030		[next_check_no]	100001	Tithes & Offerings for Jul 09
+73	07/31/2023	rv	2023200031		[next_check_no]	100001	Tithes & Offerings for Jul 16
+74	07/31/2023	rv	2023200032		[next_check_no]	100001	Tithes & Offerings for Jul 23
+75	07/31/2023	rv	2023200033		[next_check_no]	100001	Tithes & Offerings for Jul 30
+76	08/02/2023	dv	2023100040		3301394903	Jess Villamor	Revolving Fund Replenishment
+77	08/02/2023	dv	2023100041		3301394904	RCBCCI	Advances: Fraternal
+78	08/02/2023	dv	2023100042		3301394905	Jess Villamor	Revolving Fund Replenishment
+79	08/02/2023	dv	2023100043		3301394906	RCBCCI	scaffoldings
+80	08/09/2023	rv	2023200034		[next_check_no]	100001	Tithes & Offerings for Aug 06
+81	08/14/2023	rv	2023200035		[next_check_no]	100001	Tithes & Offerings for Aug 13
+82	08/21/2023	rv	2023200036		[next_check_no]	100001	Tithes & Offerings for Aug 20
+83	08/24/2023	dv	2023100044		3301394907	Jess Villamor	Revolving Fund Replenishment
+84	08/30/2023	rv	2023200037		[next_check_no]	100001	Tithes & Offerings for Aug 27
+85	08/31/2023	dv	2023100045		3301394908	Jess Villamor	CLF Reimbursement
+86	08/31/2023	dv	2023100046		3301394909	Jess Villamor	Veco
+87	09/05/2023	rv	2023200038		[next_check_no]	100001	Tithes & Offerings for Sep 03
+88	09/05/2023	dv	2023100047		3301394910	Jess Villamor	Salaries Sep
+89	03/31/2023	jv	2023300004		[next_check_no]		bank interest
+90	04/11/2023	jv	2023300005		[next_check_no]		Ms. M, covid kit
+91	06/30/2023	jv	2023300006		[next_check_no]		bank interest
+92	09/11/2023	rv	2023200039		[next_check_no]	100001	Tithes & Offerings for Sep 10
+93	09/19/2023	rv	2023200040		[next_check_no]	100001	Tithes & Offerings for Sep 17
+94	09/18/2023	dv	2023100048		3301394911	Jess Villamor	Revolving Fund Replenishment
+95	09/20/2023	dv	2023100049		3301394912	Jess Villamor	Books for PGC
+96	07/26/2023	jv	2023300007		[next_check_no]		attorney's fee / transf 50%
+97	08/05/2023	jv	2023300008		[check_no]		JFM salary- AUG
+98	09/22/2023	dv	2023100050		3301394913	Jess Villamor	Revolving Fund Replenishment
+99	09/26/2023	jv	2023300009		[next_check_no]		overage
+100	09/27/2023	rv	2023200041		[next_check_no]	100001	Tithes & Offerings for Sep 24
+101	09/27/2023	dv	2023100051		3301394914	Jess Villamor	CLF & JFM OCT salary
+102	09/27/2023	jv	2023300010		[next_check_no]		overage CLF chk# 3301394908
+103	10/02/2023	dv	2023100052		3301394915	Jess Villamor	PGC Oct Salary
+104	10/05/2023	rv	2023200042		[next_check_no]	100001	Tithes & Offerings for Oct 01
+105	09/30/2023	jv	2023300011		[next_check_no]		bank interest
+106	10/07/2023	dv	2023100053		3301394916	Jess Villamor	Revolving Fund Replenishment
+107	10/09/2023	rv	2023200043		[next_check_no]	100001	Tithes & Offerings for Oct 08
+108	10/18/2023	rv	2023200044		[next_check_no]	100001	Tithes & Offerings for Oct 15
+109	10/20/2023	dv	2023100054	yes	3301394917		CANCELLED
+110	10/21/2023	rv	2023200045		[next_check_no]	100001	Accounts Receivable
+111	10/23/2023	rv	2023200046		[next_check_no]	100001	Tithes & Offerings for Oct 22
+112	10/21/2023	dv	2023100055		3301394918	Jess Villamor	MCWD, Jesmar, DO
+113	10/28/2023	dv	2023100056		3301394919	Jess Villamor	CLF reimbursement
+114	11/06/2023	dv	2023100057		3301394920	Jess Villamor	Veco, Support, Jesmar, camp
+115	11/06/2023	dv	2023100058		3301394921	Jess Villamor	Salaries, NOV
+116	10/31/2023	rv	2023200047		[next_check_no]	100001	Tithes & Offerings for Oct 29
+117	11/06/2023	rv	2023200048		[next_check_no]	100001	Tithes & Offerings for Nov 05
+118	11/14/2023	rv	2023200049		[next_check_no]	100001	Tithes & Offerings for Nov 12
+119	11/20/2023	rv	2023200050		[next_check_no]	100001	Tithes & Offerings for Nov 19
+120	11/21/2023	dv	2023100059	yes	3301394922		CANCELLED
+121	11/21/2023	dv	2023100060		3301394923	Jess Villamor	DO, Jesmar, MCWD
+122	11/23/2023	dv	2023100061		3301394924	Jess Villamor	Veco, Support
+123	11/29/2023	dv	2023100062		3301394925	Jess Villamor	CLF Reimbursement
+124	11/30/2023	dv	2023100063		3301394926	Jess Villamor	Jesmar, 13th month
+125	12/01/2023	dv	2023100064		3301394927	Jess Villamor	Salaries, DEC
+126	11/27/2023	rv	2023200051		[next_check_no]	100001	Tithes & Offerings for Nov 26
+127	12/07/2023	rv	2023200052		[next_check_no]	100001	Tithes & Offerings for Dec 03
+128	12/14/2023	rv	2023200053		[next_check_no]	100001	Tithes & Offerings for Dec 10
+129	12/01/2023	jv	2023300012		[next_check_no]		Nemar repayment
+130	12/02/2023	jv	2023300013		[next_check_no]		Covenant Baptist Church
+131	12/20/2023	rv	2023200054		[next_check_no]	100001	Tithes & Offerings for Dec 17
+132	12/20/2023	dv	2023100065		3301394928	Jess Villamor	Jesmar, Digital ocean, tissue
+133	12/27/2023	dv	2023100066	yes	3301394929		CANCELLED
+134	12/27/2023	dv	2023100067		3301394930	Jess Villamor	MCWD, Veco, Jesmar
+135	12/27/2023	dv	2023100068		3301394931	Jess Villamor	CLF
+136	12/27/2023	rv	2023200055		[next_check_no]	100001	Tithes & Offerings for Dec 24
+137	12/30/2023	dv	2023100069		3301394932	Jess Villamor	Jesmar, aircon clean-up
+138	12/31/2023	rv	2023200056		[next_check_no]	100001	Tithes & Offerings for Dec 31
+139	12/30/2023	jv	2023300014		[check_no]		Depreciaition & Accruals
+140	12/31/2023	jv	2023300015		[next_check_no]		bank interest

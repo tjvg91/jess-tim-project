@@ -1,0 +1,200 @@
+
+
+[!]======================replaced with hotlink================
+
+green bg = #C5E8B7
+#5D9788 @michigan state, canr.msu.edu/outreach/event-submission
+
+============================================================[/!]
+
+
+
+
+<div style="padding:20px 70px 50px 70px;">
+[!]========copy letter start=====[/!]
+
+[search db=[fldr]/client/[theclient]/form137_req.db&eqreqdata=[thisreq]]
+[founditems]
+	[format days_to_date %d %B %Y][math]{[req_date]}[/math][/format]
+	<br><br><br>
+	
+
+	
+	
+	
+	[search db=[fldr]/client/[theclient]/school_names.db&eqschool_iddata=[school_id]]
+	[founditems]
+
+		[if [countchars][school_head][/countchars]=0][then]
+		<b>The Principal or Registrar</b>
+		[/then][else]<b>[school_head]</b><br>[position][/else][/if]
+
+	<br>
+	
+	[capitalize][school_name]<br>
+	[address]<br>
+	[/capitalize]
+	[hideif [countchars][tel_no][/countchars]=0]
+	Tel. No.: [tel_no]<br>[/hideif]
+	
+	[hideif [countchars][website][/countchars]=0]Website: [website][/hideif]
+	
+	
+
+	
+		
+	
+	[if [countchars][s_email][/countchars]=0]
+	[then]
+	<br><br><br>
+	[/then][else]
+	<br><br><table cellpadding=0 cellspcing=0 border=0><tr><td valign=top width=130>
+	Email Address:</td><td valign=top><code>[s_email]</code></td></tr></table>
+	<br><br><br><br>
+	[/else][/if]
+	[/founditems][/search]
+		
+	<div style="text-align:center;font-weight:bold;">REQUEST FOR SF10/FORM 137</div>
+	<br><br><br>
+
+		[search db=[fldr]/client/[theclient]/school_names.db&eqschool_iddata=[school_id]]
+		[founditems][if [countchars][school_head][/countchars]=0][then]
+		Sir / Madam:[/then][else]Dear <b>[school_head]</b>:[/else][/if]
+		[/founditems][/search]
+
+	<br><br><br>
+
+[table name=myrequests&fields=req_ref,the_req,the_req_date]
+[search db=[fldr]/client/[theclient]/form137_req.db&eqidnodata=[idno]&req_datesort=1&req_datetype=date][founditems]
+[index]	[req]	[req_date]
+[/founditems][/search]
+[/table]
+
+
+
+
+
+[!]====
+[showif "[role]"="author"]
+[thisreq]
+<p>
+[search table=myrequests&nereq_refdata=[blank]]
+[founditems]
+[req_ref] - [the_req]	[the_req_date]<br>
+[/founditems]
+[/search]
+<p>
+
+[search table=myrequests&eqreq_refdata=[thisreq]]
+[founditems]
+<span class="noprint">[req_ref]</span>
+[/founditems]
+[/search]
+
+[if [search table=myrequests&eqreq_refdata=[thisreq]][founditems][req_ref][/founditems][/search]>1][then]
+This refers to the request of a Certified True Copy of <b>SF 10</b> or <b>Form 137</b> sent last
+
+[thisreq] of [numfound]
+
+[/then][else]
+xxx
+[/else][/if]
+<hr>
+
+[/showif]
+=[/!]
+
+
+
+	Greetings!<br><br>
+	[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]]
+	[founditems]
+	<div style="line-height:1.8;text-align:justify;text-justify:inter-word;">
+	We would like to [hideif [search table=myrequests&eqthe_reqdata=[thisreq]][founditems][req_ref][/founditems][/search]=1] follow-up the [/hideif] request 
+	for a Certified True Copy of <b>SF 10</b> or <b>Form 137</b> of 
+	<u>[uppercase][firstname] [mdlname] [lastname][hideif [countchars][extn][/countchars]=0] [extn][/hideif][/uppercase]</u> (LRN-[lrn])
+	who is temporarily enrolled
+	in our school upon presentation of 
+	[if "[sex]"="m"][then]his[/then][else][if "[sex]"="f"][then]her[/then][else]his/her[/else][/if][/else][/if] Form 138.
+	</div>
+	<br>
+	<div style="line-height:1.8;text-align:justify;text-justify:inter-word;">
+	For reference, 
+	[if "[sex]"="m"][then]his[/then][else][if "[sex]"="f"][then]her[/then][else]his/her[/else][/if][/else][/if] 
+	last enrollment at your school 
+	was in <u>&nbsp;[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[grade_id]][founditems][k12][/founditems][/search]&nbsp;</u> 
+	of School Year [syear]-[math][syear]+1[/math].
+	</div>
+	<br>
+		[/founditems][/search]
+	<div style="line-height:1.8;text-align:justify;text-justify:inter-word;">
+	Your immediate response on this matter is highly appreciated.
+	</div>
+	<br>
+	<div style="line-height:1.8;text-align:justify;text-justify:inter-word;">
+	If however, [!]the afore-mentioned [/!] such form cannot be duly released, 
+	
+	[if [search table=myrequests&eqthe_reqdata=[thisreq]][founditems][req_ref][/founditems][/search]=1][then]also[/then][else]again[/else][/if]
+	
+	please let us know.
+	[!]thru email at registrar.clfinc@gmail.com[/!]
+	</div>
+	<br>
+	Thank you.
+	<br><br><br>
+	<table cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td style="font-family:courier;" >
+	Sincerely,<br>
+	<br><br><br>
+	<b>Cristina B. Villamor</b><br>
+	Child Learning Foundation, Inc.<br>
+	School Registrar<br>
+	<span>registrar.clfinc</span><span>&#64;</span><span>gmail</span>.<span>com</span></code><br><br>
+	[!]===
+	<span style="border:1px solid #000;padding:10px; border-radius:7px;background:#4949ff;">
+	<a href="https://web.facebook.com/messages/t/100000758368701/" target="_blank" style="text-decoration:none;color:#fff;">Messenger</a></span>
+	===[/!]
+	</td><td width=50>&nbsp;&nbsp;</td><td style="font-family:courier;" align=center>
+
+
+
+		<table border=1 cellpadding=10 cellspacing=0 style="border-collapse:collapse;"><tr><td>
+		[loop start=1&end=3]
+		[showif [index]=1][!]
+		[/!][search table=myrequests&eqreq_refdatarq=[index]][!]
+		[/!][[if [numfound]=1][then]x[/then][else]&nbsp;[/else][/if]][!]
+		[/!] First Request[hideif [numfound]=0][founditems][!]
+		[/!][hideif "[req_date]"="[the_req_date]"], [the_req_date][/hideif][!]
+		[/!][/founditems][/hideif][/search][!]
+		[/!][/showif][!]
+		
+		[/!][showif [index]=2] [!]
+		[/!][search table=myrequests&eqreq_refdatarq=[index]][!]
+		[/!][[if [numfound]=1][then]x[/then][else]&nbsp;[/else][/if]][!]
+		[/!] Second Request[hideif [numfound]=0][founditems][!]
+		[/!][hideif "[req_date]"="[the_req_date]"], [the_req_date][/hideif][!]
+		[/!][/founditems][/hideif][/search][!]
+		[/!][/showif][!]
+		
+		[/!][showif [index]=3][!]
+		[/!][search table=myrequests&eqreq_refdatarq=[index]][!]
+		[/!][[if [numfound]=1][then]x[/then][else]&nbsp;[/else][/if]][!]
+		[/!] Urgent Request[hideif [numfound]=0][founditems][!]
+		[/!][hideif "[req_date]"="[the_req_date]"], [the_req_date][/hideif][!]
+		[/!][/founditems][/hideif][/search][!]
+		[/!][/showif][!]
+		[/!]<br>
+		[/loop]
+		</td></tr></table>
+	</td></tr></table>
+
+		<div class="noprint">
+		<br><br><br>
+		<br><br><br></div>
+
+
+	
+[/founditems]
+[/search]
+[!]========copy letter end=====[/!]
+</div>
+

@@ -1,0 +1,64 @@
+
+
+	<table>
+	<form method="post" action="[thispage]?[security]&create_new_batch=yes&append_newbatch=yes">
+	
+<script>
+function fun() {
+    /*Getting the number of text fields*/
+    var no = document.getElementById("idname").value;
+    /*Generating text fields dynamically in the same form itself*/
+    for(var i=0;i<no;i++) {
+        var textfield = document.createElement("input");
+        textfield.type = "text";
+        textfield.value = "";
+        document.getElementById('form').appendChild(textfield);
+    }
+}
+</script>
+
+<br>
+<input type="type" id="idname" oninput="fun()" value=""><br>
+
+<hr>	
+	<tr><td>Date</td><td>:</td><td><input type="text" name="petsa" value="[date]" id="datepicker"></td></tr>
+	<tr><td>Tester</td><td>:</td><td>[emp_id]</td></tr>	
+	<tr><td>No. of meters to be tested</td><td>:</td><td><input type="number" name="meter_count" value="12"></td></tr>
+	<tr><td>No. of Flows</td><td>:</td><td>
+	<select name="test_type">
+	<option value="3_flow">3 Flows</option>
+	<option value="4_flow">4 Flows</option>
+	</select>
+	</td></tr>
+	<tr><td>Custom Label</td><td>:</td><td><input tyep="text" name="test_label" value="" placeholder="eg. preventive, corrective etc..."</td></tr>
+	<tr><td>Qmax Volume</td><td>:</td><td><input type="number" name="vol1" value="400"></td></tr>
+	<tr><td>QN Volume</td><td>:</td><td><input type="number" name="vol2" value="40"></td></tr>
+	<tr><td>QT Volume</td><td>:</td><td><input type="number" name="vol3" value="20"></td></tr>
+	<tr><td>Qmin Volume</td><td>:</td><td><input type="number" name="vol4" value="20"></td></tr>
+	<tr><td colspan=3><button style="width:100%;cursor=pointer;">Create</button></td></tr>
+	</form>
+	</table>
+
+ 
+				
+				
+				[showif "[append_newbatch]"="yes"]
+
+				[text]pahina=[format .2d][math][search db=[fldr]/client/[theclient]/testing/[currentyear]/[emp_id].db&eqtest_datedata=[petsa]&petsatype=[date]][!]
+				[/!][numfound][/search]+1[/math][/format][/text]
+				
+				[text]test_file=[emp_id][format days_to_date %Y%m%d][math]{[petsa]}[/math][/format][!]
+				[/!][pahina][/text]
+				[append db=[fldr]/client/[theclient]/testing/[currentyear]/[emp_id].db][!]
+				[/!]test_date=[petsa]&pahina=[pahina]&test_file=[test_file]&test_type=[test_type]&test_label=[test_label][!]
+				[/!][hideif [countchars][vol1][/countchars]=0]&vol1=[vol1][/hideif][!]
+				[/!][hideif [countchars][vol2][/countchars]=0]&vol2=[vol2][/hideif][!]
+				[/!][hideif [countchars][vol3][/countchars]=0]&vol3=[vol3][/hideif][!]
+				[/!][hideif [countchars][vol4][/countchars]=0]&vol4=[vol4][/hideif][!]
+				[/!][/append]
+[writefile [fldr]/client/[theclient]/testing/[currentyear]/[emp_id]/[test_file].db][!]
+[/!]line	concode	brand	size	sn	qmax1	qmax2	qn1	qn2	qt1	qt2	qmin1	qmin2	remarks
+[loop start=1&end=[meter_count]][index]
+[/loop][/writefile]
+				[redirect url=[url][thispage]?[security][/url]]
+				[/showif]

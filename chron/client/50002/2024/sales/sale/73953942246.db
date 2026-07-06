@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73953942246	10/15/2024	11:44:06	T4 157			walk-in												
+2	73953942246	10/15/2024	11:44:23							Iced Mocha	10001	1	100						
+3	73953942246	10/15/2024	11:44:33							Cheese Sticks	10068	1	80						

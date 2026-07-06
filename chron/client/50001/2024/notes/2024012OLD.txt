@@ -1,0 +1,113 @@
+[!]=========extracted from embedded in Note 2024001.txt as [fldr]/inc/fs/cash_flow_specs.txt (table=cash_flow)=========[/!]
+[!]==
+capex=[search table=cash_flow&eqsectiondata=invest_minus&ranksort=1&ranktype=number][math][founditems][!]
+[/!]+[unrest][hideif [countchars][rest][/countchars]=0]+[rest][/hideif][!]
+[/!][/founditems][/math][/search]
+===[/!]
+
+
+
+<table cellpadding=7 cellspacing=0 class="content" width=500 border=0>
+[search table=cash_flow&eqsectiondata=invest_minus&ranksort=1&ranktype=number]
+
+[founditems]
+<tr><td>[unurl][cash_flow_acct][/unurl]</td><td align=right>[format thousands .2f][unrest][/format]</td></tr>
+[/founditems]
+
+<tr><td class="top thick">Total</td><td align=right class="top thick">[format thousands .2f][math][founditems]+[unrest][/founditems][/math][/format]</td></tr>
+
+[/search]
+</table>
+
+
+
+
+
+[!]====[math][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqcoldatarq=trn&eqacct_iddatarq=100154&sidedatarq=dr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!]-[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqcoldatarq=trn&eqacct_iddatarq=100154&sidedatarq=cr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!][/math]====[/!]
+
+
+<h3>Parking Area Construction (status/progress)</h3>
+
+<style type="text/css">
+.photo_touch {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    width: 600px;
+    max-width: 100%;
+    border: 1px solid #333;
+    border-radius: 5px;
+    padding: 2px;
+    font-size: 0;
+}
+.magnifier_touch {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-block;
+    vertical-align: middle;
+    width: calc(20% - 8px);
+    margin: 4px;
+}
+.magnifier_touch img {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    height: auto;
+}
+</style>
+<link rel="stylesheet" href="[fldr]/lib/touch/touchTouch.css">
+
+
+[table name=park_photo&fields=slidename]
+1
+2
+3
+4
+5
+6
+7
+8
+[/table]
+
+
+<div id="gallery1" class="photo_touch">
+[search table=park_photo&neslidenamedata=[blank]&slidenamesort=1&slidenametype=number]
+[founditems]
+<a class="magnifier_touch" href="[fldr]/client/[theclient]/[theyear]/notes/2024012/[slidename].jpg"><img src="[fldr]/client/[theclient]/[theyear]/notes/2024012/thumbs/[slidename].jpg"></a>
+[/founditems]
+[/search]
+</div>
+
+
+<script src="[fldr]/lib/touch/touchTouch.js"></script>
+<script>
+// multiple instances
+touchTouch(document.getElementById('gallery1').querySelectorAll('.magnifier_touch'), {showCaption:false,customCaption:true});
+</script>
+
+
+<h3>Contributed Materials</h3>
+
+Raw materials supplied for the parking lot renovation-expansion includes roofing sheets from Gelson Estolas
+<a href="https://web.facebook.com/jelson.estolas" target=_blank class="printable"><i class="fa">&#xf230;</i></a>
+<p>
+
+
+<h3>Parking Lot Expansion Project:</h3>
+
+<table cellpadding=7 cellspacing=0 class="content" width=500 border=0>
+
+<tr><td>Direct Materials</td><td align=right>53,844.94</td><td>73.7%</td></tr>
+<tr><td>Direct Labor</td><td align=right>16,400.00</td><td>22.4%</td></tr>
+<tr><td>Indirect Costs</td><td align=right>2,825.00</td><td>3.9%</td></tr>
+<tr><td class="top thick">Total Construction Cost, as of Wed, Jul 31, 2024</td><td align=right class="top thick">73,069.94</td><td class="top thick">100.%</td></tr>
+
+
+
+</table>

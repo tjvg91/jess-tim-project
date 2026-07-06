@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950765125	09/13/2024	18:05:25	T6 205 			walk-in												
+2	73950765125	09/13/2024	18:21:27							The Negra	10051	1	200						
+3	73950765125	09/13/2024	18:21:39							Spicy Beef Caldereta	10062	1	230						
+4	73950765125	09/13/2024	18:21:49							Binagoongang Pork	10052	1	210						
+5	73950765125	09/13/2024	18:21:59							Mashed Potato	10042	1	25						
+6	73950765125	09/13/2024	18:22:08							Bagoong	10037	1	20						

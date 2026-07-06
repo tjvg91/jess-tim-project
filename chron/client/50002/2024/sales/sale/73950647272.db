@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950647272	09/12/2024	13:07:52	T4 193			walk-in												
+2	73950647272	09/12/2024	13:09:52							The Basic Porkchop	10049	2	190						
+3	73950647272	09/12/2024	13:10:05							Bintana Roast Beef, with rice, mash 	10061	1	230						
+4	73950647272	09/12/2024	13:10:13							Pork Sinigang	10054	1	290						
+5									y	Bangus Large		1	230						
+6	73950647272	09/12/2024	13:23:03							Iced Tea Pitcher	10014	1	160						
+7	73950647272	09/12/2024	13:23:21							Thick Fries	10069	1	120						

@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958253971	11/27/2024	14:59:31	Food panda			walk-in												
+2	73958253971	11/27/2024	14:59:55							Spicy Beef Caldereta	10062	1	230						
+3	73958253971	11/27/2024	15:00:05							Plain Rice	10041	1	25						
+4	73958253971	11/27/2024	15:00:14							Mango-Banana Shake	10024	1	120						
+5	73958253971	11/27/2024	15:00:41							Saba	10039	2	20						
+6	73958253971														103.75				

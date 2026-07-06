@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952459464	09/30/2024	16:31:04	T1 128			walk-in												
+2	73952459464	09/30/2024	16:31:23							Pork Sinigang	10054	1	290						
+3	73952459464	09/30/2024	16:31:35							Paksiw na Liempo	10053	1	210						

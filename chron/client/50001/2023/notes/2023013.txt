@@ -1,0 +1,85 @@
+
+
+
+<div style="width: 100%;height: 30px;border-radius: 15px;background-color: red;color: white;">
+    <div style="width: 78%;height: 100%;background-color: green;float: left;border-top-left-radius: 15px;border-bottom-left-radius: 15px;text-align:right;">
+        
+    </div>
+
+    <div style=" width: 10%;height: 100%;background-color: red;float:right;font-size:20px;border-top-right-radius: 15px;border-bottom-right-radius: 15px;">
+       132%
+    </div>
+</div>
+
+<p>
+
+
+<table cellpadding=7 cellspacing=0 border=0 width=500>
+
+<tr><td class="thick">&nbsp;</td><td align=right class="thick">Actual</td><td align=right class="thick">Budget</td></tr>
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=2023&acct_id=100037" class="printable">Building</a></td><td align=right>20,457.45</td><td align=right>6,000.00</td></tr>
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=2023&acct_id=100038" class="printable">Parsonage</a></td><td align=right>3,258.55</td><td align=right>12,000.00</td></tr>
+<tr><td class="top thick">TOTAL</td><td align=right class="top thick">23,716.00</td><td align=right class="top thick">18,000.00</td></tr>
+
+</table>
+<p>
+<table><tr><td style="font-size:36px;"><i class="fa">&#xf0d8;</i></td><td style="padding-left:7px;">
+Water expense exceeded the budget by 32%.  This was due to the high water bill which was caused by a leak from the 
+comfort rooms discovered during the Pastors' Fraternal held last Aug 2 & 3.
+</td></tr></table>	
+
+[!]=============================================
+	
+
+[table name=water&fields=acct_id,acct_name,budget,dr,cr]
+100037	Church Building	6000	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100037&eqsidedatarq=dr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100037&eqsidedatarq=cr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]
+100038	Parsonage	12000	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100038&eqsidedatarq=dr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100038&eqsidedatarq=cr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]
+[/table]
+
+
+[search table=water&neacct_iddata=[blank]]
+[text]water_budget=[math][founditems]+[budget][/founditems][/math][/text]
+[text]water_incurred=[math][founditems]+[dr]-[cr][/founditems][/math][/text]
+[/search]
+
+
+
+<div style="position:relative;width:100%;height:15px;text-align:right;">
+	<div style="position: absolute;width:[!]
+	[/!][math][water_incurred]/[water_budget]*100[/math]%[!]
+	[/!];height:15px;text-align:right;">
+	[format thousands .2f][water_incurred][/format]&nbsp;
+	</div><span style="padding-right:10px;">[!][format thousands .2f][water_budget][/format]&nbsp;[/!]18k</span>
+</div>
+<div style="background: rgb(192,192,192);width:100%; border-radius:15px;">
+<div style="width:[math][water_incurred]/[water_budget]*100[/math]%;[!]
+[/!]background-color: green;color:#fff;border-radius:15px;text-align:right;padding:2px 5px;font-size:20px;">[!]
+[/!][format .0f][math][water_incurred]/[water_budget]*100[/math][/format]%</div>
+</div>
+
+
+
+
+
+<table cellpadding=7 cellspacing=0 border=0>
+
+<tr><td>Months</td><td align=right>Building</td><td align=right>Parsonage</td><td align=right>TOTAL</td></tr>
+<tr><td>JAN</td><td align=right>231.53</td><td align=right>217.58</td><td align=right>449.11</td></tr>
+<tr><td>FEB</td><td align=right>203.68</td><td align=right>233.11</td><td align=right>436.79</td></tr>
+<tr><td>MAR</td><td align=right>183.53</td><td align=right>267.99</td><td align=right>451.52</td></tr>
+<tr><td>APR</td><td align=right>176.08</td><td align=right>310.74</td><td align=right>486.82</td></tr>
+<tr><td>MAY</td><td align=right>180.76</td><td align=right>350.50</td><td align=right>531.26</td></tr>
+<tr><td>JUN</td><td align=right>198.46</td><td align=right>281.29</td><td align=right>479.75</td></tr>
+<tr><td>JUL</td><td align=right>11,670.24</td><td align=right>219.48</td><td align=right>11,889.72</td></tr>
+<tr><td>AUG</td><td align=right>1,600.41</td><td align=right>411.51</td><td align=right>2,011.92</td></tr>
+<tr><td>SEP</td><td align=right>1,958.10</td><td align=right>223.93</td><td align=right>2,182.03</td></tr>
+<tr><td>OCT</td><td align=right>&#151;</td><td align=right>&#151;</td><td align=right>&#151;</td></tr>
+<tr><td>NOV</td><td align=right>&#151;</td><td align=right>&#151;</td><td align=right>&#151;</td></tr>
+<tr><td>DEC</td><td align=right>&#151;</td><td align=right>&#151;</td><td align=right>&#151;</td></tr>
+<tr><td class="top thick">Total</td><td align=right class="top thick">16,402.79</td><td align=right class="top thick">2,516.13</td><td align=right class="top thick">18,918.92</td></tr>
+<tr><td class="bottom">Budget</td><td align=right class="bottom">6,000.00</td><td align=right class="bottom">12,000.00</td><td align=right class="bottom">18,000.00</td></tr>
+
+
+</table>
+
+================[/!]

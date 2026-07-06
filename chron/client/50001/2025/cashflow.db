@@ -1,0 +1,153 @@
+seq	entry_date	cash_flow_acct	doc	doc_no	indirect	until	amount	section	fund_column
+1	01/06/2025	Cash Receipts from Tithes & Offerings	rv	2025200001			43938	oper_plus	unrestricted
+2	01/13/2025	Payment of Accrued Expenses	dv	2025100001	yes		4601.06+4416.49	oper_minus	unrestricted
+3	01/13/2025	Payment of Cash Operating Expenses	dv	2025100001			13297.74-9017.55	oper_minus	unrestricted
+4	01/01/2025	beginning balance	jv	2025300001			6115040.16	beg_bal	unrestricted
+5	01/01/2025	beginning balance	jv	2025300001			803340.89	beg_bal	restricted
+6	01/14/2025	Payment of Cash Operating Expenses	dv	2025100002			57500	oper_minus	unrestricted
+7	01/13/2025	Cash Receipts from Tithes & Offerings	rv	2025200002			47101	oper_plus	unrestricted
+8	01/22/2025	Cash Receipts from Tithes & Offerings	rv	2025200003			46792	oper_plus	unrestricted
+9	01/21/2025	Payment of Cash Operating Expenses	dv	2025100003			16200.5	oper_minus	unrestricted
+10	01/31/2025	Payment of Cash Operating Expenses	dv	2025100004			23471.9	oper_minus	unrestricted
+11	01/31/2025	Payment of Cash Operating Expenses	dv	2025100005			63400	oper_minus	unrestricted
+12	01/27/2025	Cash Receipts from Tithes & Offerings	rv	2025200004			52332	oper_plus	unrestricted
+13	02/01/2025	Payment of Cash Operating Expenses	dv	2025100006			12083.21	oper_minus	unrestricted
+14	02/03/2025	Cash Receipts from Tithes & Offerings	rv	2025200005			64425	oper_plus	unrestricted
+15	02/26/2025	Decrease in Loan Receivables	rv	2025200009	yes		10000	oper_plus	unrestricted
+16	02/27/2025	Payment of Cash Operating Expenses	dv	2025100008			24678.71	oper_minus	unrestricted
+17	02/27/2025	Payment of Cash Operating Expenses	dv	2025100009			12286.5-6999	oper_minus	unrestricted
+18	02/27/2025	Payment of Cash Operating Expenses	dv	2025100010			23685	oper_minus	unrestricted
+19	02/12/2025	Cash Receipts from Tithes & Offerings	rv	2025200006			28715	oper_plus	unrestricted
+20	02/18/2025	Cash Receipts from Tithes & Offerings	rv	2025200007			73304.5	oper_plus	unrestricted
+21	03/05/2025	Payment of Cash Operating Expenses	dv	2025100011			65525	oper_minus	unrestricted
+22	02/25/2025	Cash Receipts from Tithes & Offerings	rv	2025200008			53618	oper_plus	unrestricted
+23	03/04/2025	Cash Receipts from Tithes & Offerings	rv	2025200010			53520	oper_plus	unrestricted
+24	03/10/2025	Cash Receipts from Tithes & Offerings	rv	2025200011			31076.25	oper_plus	unrestricted
+25	03/12/2025	Purchase of (2) Standfans	dv	2025100012			6499	invest_minus	unrestricted
+26	03/12/2025	Payment of Cash Operating Expenses	dv	2025100012			13414-6499	oper_minus	unrestricted
+27	03/17/2025	Payment of Cash Operating Expenses	dv	2025100014			10340.9	oper_minus	unrestricted
+28	02/27/2025	Purchase of (2) Standfans	dv	2025100009			6999	invest_minus	unrestricted
+29	03/17/2025	Cash Receipts from Tithes & Offerings	rv	2025200012			73221	oper_plus	unrestricted
+30	03/24/2025	Cash Receipts from Tithes & Offerings	rv	2025200014			48302	oper_plus	unrestricted
+31	03/17/2025	Purchase of Water Dispenser	dv	2025100013			11190	invest_minus	unrestricted
+32	03/17/2025	Payment of Cash Operating Expenses	dv	2025100013			17330.42-11190	oper_minus	unrestricted
+33	03/25/2025	Payment of Cash Operating Expenses	dv	2025100015			5868+3895	oper_minus	unrestricted
+34	03/25/2025	Purchase of Water Dispenser	dv	2025100015			-3895	invest_minus	unrestricted
+35	03/25/2025	Payment of Cash Operating Expenses	dv	2025100016			20094.39	oper_minus	unrestricted
+36	04/02/2025	Purchase of Circular Saw	dv	2025100017			7850	invest_minus	unrestricted
+37	04/02/2025	Payment of Cash Operating Expenses	dv	2025100017			15127-7850	oper_minus	unrestricted
+38	04/07/2025	Payment of Cash Operating Expenses	dv	2025100018			64400	oper_minus	unrestricted
+39	03/31/2025	Interest from bank deposits, net of tax	jv	2025300004			541.98	finance_plus	unrestricted
+40	03/31/2025	Interest from banks, reclassed as Financing Activity	jv	2025300004	yes		541.98	minus_from	unrestricted
+41	04/02/2025	Cash Receipts from Tithes & Offerings	rv	2025200015			44896	oper_plus	unrestricted
+42	04/10/2025	Payment of Cash Operating Expenses	dv	2025100019			39209	oper_minus	unrestricted
+43	04/06/2025	Cash Receipts from Tithes & Offerings	rv	2025200016			55505	oper_plus	unrestricted
+44	04/18/2025	Cash Receipts from Tithes & Offerings	rv	2025200017			47688	oper_plus	unrestricted
+45	04/10/2025	Payment of Cash Operating Expenses	dv	2025100020			11983.08	oper_minus	unrestricted
+46	04/25/2025	Decrease in Loan Receivables	rv	2025200019	yes		50000	oper_plus	unrestricted
+47	04/28/2025	Payment of Cash Operating Expenses	dv	2025100021			11341.88	oper_minus	unrestricted
+48	04/30/2025	Payment of Cash Operating Expenses	dv	2025100022			22620.57	oper_minus	unrestricted
+49	04/20/2025	Cash Receipts from Tithes & Offerings	rv	2025200018			35713	oper_plus	unrestricted
+50	05/01/2025	Payment of Cash Operating Expenses	dv	2025100024			62525	oper_minus	unrestricted
+51	05/06/2025	Purchase of Refrigerator	dv	2025100026			32995	invest_minus	unrestricted
+52	04/30/2025	Cash Receipts from Tithes & Offerings	rv	2025200020			44419	oper_plus	unrestricted
+53	05/06/2025	Cash Receipts from Tithes & Offerings	rv	2025200021			62175	oper_plus	unrestricted
+54	05/15/2025	Cash Receipts from Tithes & Offerings	rv	2025200022			42253	oper_plus	unrestricted
+55	05/16/2025	Payment of Cash Operating Expenses	dv	2025100027			15032	oper_minus	unrestricted
+56	05/28/2025	Payment of Cash Operating Expenses	dv	2025100028			4102.1	oper_minus	unrestricted
+57	05/28/2025	Payment of Cash Operating Expenses	dv	2025100029			18873.73	oper_minus	unrestricted
+58	05/22/2025	Cash Receipts from Tithes & Offerings	rv	2025200023			52972	oper_plus	unrestricted
+59	06/02/2025	Payment of Cash Operating Expenses	dv	2025100030			66554	oper_minus	unrestricted
+60	05/29/2025	Cash Receipts from Tithes & Offerings	rv	2025200024			37262	oper_plus	unrestricted
+61	03/18/2025	Court of Appeals, Donation	rv	2025200013			8000	oper_plus	unrestricted
+62	06/10/2025	Payment of Cash Operating Expenses	dv	2025100032			13259.57	oper_minus	unrestricted
+63	06/14/2025	Payment of Cash Operating Expenses	dv	2025100034			13696.81	oper_minus	unrestricted
+64	06/02/2025	Cash Receipts from Tithes & Offerings	rv	2025200025			72788	oper_plus	unrestricted
+65	06/09/2025	Cash Receipts from Tithes & Offerings	rv	2025200026			48875	oper_plus	unrestricted
+66	05/29/2025	Decrease in Loan Receivables	jv	2025300005	yes		10000	oper_plus	unrestricted
+67	06/30/2025	Interest from bank deposits, net of tax	jv	2025300007			576.47	finance_plus	unrestricted
+68	06/30/2025	Interest from banks, reclassed as Financing Activity	jv	2025300007	yes		576.47	minus_from	unrestricted
+69	06/30/2025	Payment of Cash Operating Expenses	dv	2025100035			12395.88	oper_minus	unrestricted
+70	07/01/2025	Payment of Cash Operating Expenses	dv	2025100037			64623	oper_minus	unrestricted
+71	07/15/2025	Payment of Cash Operating Expenses	dv	2025100038			22551.75	oper_minus	unrestricted
+72	06/30/2025	Cash Receipts from Tithes & Offerings	rv	2025200027			51160	oper_plus	unrestricted
+73	06/30/2025	Cash Receipts from Tithes & Offerings	rv	2025200028			31901	oper_plus	unrestricted
+74	06/30/2025	Cash Receipts from Tithes & Offerings	rv	2025200029			32451	oper_plus	unrestricted
+75	07/15/2025	Payment of Cash Operating Expenses	dv	2025100039			49025	oper_minus	unrestricted
+76	07/16/2025	Increase in Receivables 	dv	2025100041	yes		50000	oper_minus	unrestricted
+77	07/16/2025	Payment of Cash Operating Expenses	dv	2025100040			16195.86	oper_minus	unrestricted
+78	07/22/2025	Payment of Cash Operating Expenses	dv	2025100042			5259.71	oper_minus	unrestricted
+79	07/07/2025	Cash Receipts from Tithes & Offerings	rv	2025200030			43016	oper_plus	unrestricted
+80	07/16/2025	Cash Receipts from Tithes & Offerings	rv	2025200031			40194	oper_plus	unrestricted
+81	07/30/2025	Payment of Cash Operating Expenses	dv	2025100044			50438.6-30000	oper_minus	unrestricted
+82	07/30/2025	Facility Improvements	dv	2025100044			30000	invest_minus	unrestricted
+83	08/01/2025	Payment of Cash Operating Expenses	dv	2025100045			65325	oper_minus	unrestricted
+84	07/22/2025	Cash Receipts from Tithes & Offerings	rv	2025200032			42380	oper_plus	unrestricted
+85	07/30/2025	Cash Receipts from Tithes & Offerings	rv	2025200033			43115	oper_plus	unrestricted
+86	08/04/2025	Cash Receipts from Tithes & Offerings	rv	2025200034			47659	oper_plus	unrestricted
+87	08/11/2025	Cash Receipts from Tithes & Offerings	rv	2025200035			47894	oper_plus	unrestricted
+88	08/18/2025	Cash Receipts from Tithes & Offerings	rv	2025200036			32727	oper_plus	unrestricted
+89	08/26/2025	Cash Receipts from Tithes & Offerings	rv	2025200037			48352	oper_plus	unrestricted
+90	09/02/2025	Cash Receipts from Tithes & Offerings	rv	2025200038			49260	oper_plus	unrestricted
+91	08/20/2025	Facility Improvements	dv	2025100047			31536.2	invest_minus	unrestricted
+92	08/20/2025	Payment of Cash Operating Expenses	dv	2025100047			42127.15-31536.2	oper_minus	unrestricted
+93	09/01/2025	Facility Improvements	dv	2025100048			18400-11500	invest_minus	unrestricted
+94	09/01/2025	Payment of Cash Operating Expenses	dv	2025100048			35209.7-6900	oper_minus	unrestricted
+95	09/01/2025	Facility Improvements	dv	2025100049			4830	invest_minus	unrestricted
+96	09/01/2025	Payment of Cash Operating Expenses	dv	2025100049			71667.86-4830	oper_minus	unrestricted
+97	09/17/2025	Payment of Cash Operating Expenses	dv	2025100050			23342.28	oper_minus	unrestricted
+98	09/19/2025	Payment of Cash Operating Expenses	dv	2025100051			13345	oper_minus	unrestricted
+99	09/20/2025	Facility Improvements	dv	2025100052			14277.62	invest_minus	unrestricted
+100	09/20/2025	Payment of Cash Operating Expenses	dv	2025100052			38291.2-14277.62	oper_minus	unrestricted
+101	09/20/2025	Facility Improvements	dv	2025100053			13918.75	invest_minus	unrestricted
+102	09/20/2025	Payment of Cash Operating Expenses	dv	2025100053			16245.19-13918.75	oper_minus	unrestricted
+103	07/31/2025	Donation	jv	2025300008			7100	finance_plus	restricted
+104	07/31/2025	Reclassification of donation as Financing Activity	jv	2025300008	yes		7100	minus_from	restricted
+105	07/31/2025	Facility Improvements	jv	2025300008			10093.03*-1	invest_minus	unrestricted
+106	07/31/2025	Payment of Cash Operating Expenses	jv	2025300008			10093.03	oper_minus	unrestricted
+107	08/20/2025	Facility Improvements	jv	2025300009			14691.8*-1	invest_minus	unrestricted
+108	08/20/2025	Payment of Cash Operating Expenses	jv	2025300009			14691.8	oper_minus	unrestricted
+109	09/08/2025	Cash Receipts from Tithes & Offerings	rv	2025200039			25411	oper_plus	unrestricted
+110	09/27/2025	Facility Improvements	dv	2025100054			30275	invest_minus	unrestricted
+111	09/27/2025	Payment of Cash Operating Expenses	dv	2025100054			35980-30275	oper_minus	unrestricted
+112	10/01/2025	Payment of Cash Operating Expenses	dv	2025100055			59225	oper_minus	unrestricted
+113	10/06/2025	Payment of Cash Operating Expenses	dv	2025100056			20005.61	oper_minus	unrestricted
+114	09/15/2025	Cash Receipts from Tithes & Offerings	rv	2025200040			66407	oper_plus	unrestricted
+115	09/30/2025	Interest from bank deposits, net of tax	jv	2025300010			591.53	finance_plus	unrestricted
+116	09/30/2025	Interest from banks, reclassed as Financing Activity	jv	2025300010	yes		591.53	minus_from	unrestricted
+117	09/21/2025	Cash Receipts from Tithes & Offerings	rv	2025200041			22239	oper_plus	unrestricted
+118	09/30/2025	Cash Receipts from Tithes & Offerings	rv	2025200042			25440	oper_plus	unrestricted
+119	10/08/2025	Cash Receipts from Tithes & Offerings	rv	2025200043			80751	oper_plus	unrestricted
+120	10/13/2025	Payment of Cash Operating Expenses	dv	2025100057			9887.43	oper_minus	unrestricted
+121	10/15/2025	Facility Improvements	dv	2025100058			25728.88	invest_minus	unrestricted
+122	10/15/2025	Payment of Cash Operating Expenses	dv	2025100058			4277.39	oper_minus	unrestricted
+123	10/22/2025	Payment of Cash Operating Expenses	dv	2025100059			22340.08	oper_minus	unrestricted
+124	10/31/2025	Payment of Cash Operating Expenses	dv	2025100060			61725	oper_minus	unrestricted
+125	11/12/2025	Installation of Signage	dv	2025100061			16784.5	invest_minus	unrestricted
+126	11/12/2025	Payment of Cash Operating Expenses	dv	2025100061			33342.5-16784.5	oper_minus	unrestricted
+127	11/19/2025	Purchase of Tables	dv	2025100062			11339.3	invest_minus	unrestricted
+128	11/19/2025	Payment of Cash Operating Expenses	dv	2025100062			20942.3-11339.3	oper_minus	unrestricted
+129	12/01/2025	Payment of Cash Operating Expenses	dv	2025100063			120950	oper_minus	unrestricted
+130	12/04/2025	Payment of Cash Operating Expenses	dv	2025100064			31903.59	oper_minus	unrestricted
+131	10/12/2025	Cash Receipts from Tithes & Offerings	rv	2025200044			37084.25	oper_plus	unrestricted
+132	10/22/2025	Cash Receipts from Tithes & Offerings	rv	2025200045			29710	oper_plus	unrestricted
+133	10/27/2025	Cash Receipts from Tithes & Offerings	rv	2025200046			31723	oper_plus	unrestricted
+134	11/03/2025	Cash Receipts from Tithes & Offerings	rv	2025200047			35645	oper_plus	unrestricted
+135	06/14/2025	Payment of Cash Operating Expenses	dv	2025100033			26799.15	oper_minus	unrestricted
+136	11/10/2025	Cash Receipts from Tithes & Offerings	rv	2025200048			37700	oper_plus	unrestricted
+137	11/20/2025	Cash Receipts from Tithes & Offerings	rv	2025200049			44854.25	oper_plus	unrestricted
+138	11/24/2025	Cash Receipts from Tithes & Offerings	rv	2025200050			42770	oper_plus	unrestricted
+139	12/01/2025	Cash Receipts from Tithes & Offerings	rv	2025200051			60600	oper_plus	unrestricted
+140	12/11/2025	Cash Receipts from Tithes & Offerings	rv	2025200052			49110	oper_plus	unrestricted
+141	12/22/2025	Cash Receipts from Tithes & Offerings	rv	2025200053			80750	oper_plus	unrestricted
+142	12/22/2025	Cash Receipts from Tithes & Offerings	rv	2025200054			71421	oper_plus	unrestricted
+143	12/28/2025	Cash Receipts from Tithes & Offerings	rv	2025200055			31480	oper_plus	unrestricted
+144	12/24/2025	Payment of Cash Operating Expenses	dv	2025100066			16000	oper_minus	unrestricted
+145	12/24/2025	Payment of Cash Operating Expenses	dv	2025100067			24470.18	oper_minus	unrestricted
+146	12/31/2025	Increase in Receivables	dv	2025100068	yes		30000	oper_minus	unrestricted
+147	12/31/2025	Payment of Cash Operating Expenses	dv	2025100068			8432.55	oper_minus	unrestricted
+148	10/31/2025	Decrease in Loan Receivables	jv	2025300011	yes		20000	oper_plus	unrestricted
+149	12/31/2025	Interest from bank deposits, net of tax	jv	2025300012			589.89	finance_plus	unrestricted
+150	12/31/2025	Interest from banks, reclassed as Financing Activity	jv	2025300012	yes		589.89	minus_from	unrestricted
+151	12/31/2025	Increase in Accrued Expense	jv	2025300013	yes		7597.25	add_to	unrestricted
+152	12/31/2025	Depreciation	jv	2025300014	yes		140515.09	add_to	unrestricted

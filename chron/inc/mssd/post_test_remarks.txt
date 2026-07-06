@@ -1,0 +1,220 @@
+
+[if [countchars][search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[this_sku]][founditems][ins_date][/founditems][/search][/countchars]=0][then]
+
+	<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td width=1><img src=[fldr]/img/indent.gif height=73 width=1 border=0></td>
+	<td valign=top class="space" width=60>Remarks:<br>
+	
+	
+	<div style="text-align:center;padding:2px;">
+		<div style="padding:2px; border:1px solid #000;border-radius:5px;">
+		<small>TERM</small><br>
+		[search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[defaultsize]][founditems]
+		[term] year[showif [term]>1]s[/showif][/founditems][/search]</div>
+		</div>
+	</td>
+	<td valign=top>
+	
+	[!]====
+	[table name=prev_acknow&fields=seq,acknow_names][search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&neacknowdatarq=[blank]&acknowsumm=t][founditems]
+	[hideif "[acknow]"="no"][hideif "[acknow]"="yes"][index]	[acknow][/hideif][/hideif]
+	[/founditems][/search]
+	[/table]
+	
+	[search table=prev_acknow&neseqdata=[blank]&seqsort=1&seqtype=number]
+	[text]prev_contacts=[capitalize][founditems][!]
+	[/!][acknow_names][hideif [index]=[numfound]], [/hideif][showif [index]=7]xxx[/showif][!]
+	[/!][/founditems][/capitalize][/text]
+	[/search]
+	====[/!]
+
+		<table border=0><tr><td width=65>&nbsp;</td><td width=155 align=center>
+		
+		[showif [countchars][search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[old_sku]][founditems][mtr_cond][/founditems][/search][/countchars]=0]
+		[ &nbsp; ] Brand New  [ &nbsp; ] Recon[/showif]
+		</td><td width=200 style="padding-left:20px;">[ &nbsp; ] Brand New  [ &nbsp; ] Recon</td></tr></table>
+
+
+	<div style="height:60px;" class="hide-scrollbar_y">
+	
+	
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]][founditems]
+	[hideif [countchars][jo_date][/countchars]=0]
+	<span class='remarks'><span class='remarks_p'>
+		<i class='fa'>&#xf073;</i>&nbsp; [if "[job]"="prev"][then]
+		
+		
+		[if [math]{[jo_date]}+60[/math]<[math]{[date]}[/math]][then]This JO is EXPIRED[/then][else]
+		JO Expires : [math date]{[jo_date]}+60[/math]
+		[/else][/if]
+		
+		[/then]
+	[else]JO Created: [jo_date][/else][/if]</span></span> &nbsp; 
+	[/hideif][/founditems][/search]
+	
+
+	[hideif [search db=[fldr]/client/[theclient]/db/pending.db&eqref_iddata=[ref_id]][numfound][/search]=0]
+	<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf0ad;</i> for Rehab </span></span> &nbsp;
+	[/hideif]
+	
+	
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&nesndatarq=[blank]&deins_datesort=1&ins_datetype=date]
+	[founditems]
+	[showif [index]=1]
+	[text]tuig=[format days_to_date %Y][math]{[ins_date]}[/math][/format][/text]
+	[!]REDUNDANT?[text]defaultsize=[size][/text][/!]
+	[/showif]
+	[/founditems]
+	[/search]
+
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[this_sku]][founditems]
+		[showif "[job]"="corr"]
+			[showif [search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&nesndata=[blank]&deins_datesort=1&ins_datetype=date&max=1][!]
+			[/!][founditems][math]([theyear]-[format days_to_date %Y][math]{[ins_date]}[/math][/format])-[!]
+			[/!][search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[size]][founditems][term][/founditems][/search][/math][!]
+			[/!][/founditems][/search]>-1]
+			<span class='remarks'><span style="background-color:#666;color:#fff;" class='remarks_p'>[!]
+			[/!]<i class='fa'>&#xf071;</i>&nbsp; Due for Preventive Maintenance</span></span> &nbsp;
+			[/showif]
+		[/showif]
+	[/founditems][/search]
+
+
+
+	[showif [math]{[date]}-{[!]
+	[/!][search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[old_sku]][founditems][ins_date][/founditems][/search][!]
+	[/!]}[/math]<350][!]
+	[/!]<span class='remarks'><span class='remarks_p' style="background: #000;color: #fff;" ><i class='fa'>&#xf0f3;</i> Newly installed </span></span> &nbsp;[/showif]
+
+	[hideif [search table=prev_acknow&neseqdata=[blank]&seqsort=1&seqtype=number][numfound][/search]=0][!]
+	[/!]<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf0c0;</i> [!]
+	[/!][search table=prev_acknow&neseqdata=[blank]&seqsort=1&seqtype=number&max=5][!]
+	[/!][capitalize][founditems][!]
+	[/!][acknow_names][hideif [index]=[if [numfound]<5][then][numfound][/then][else]5[/else][/if]], [/hideif][!]
+	[/!][/founditems][/capitalize][!]
+	[/!][/search] </span></span>&nbsp; [!]
+	[/!][/hideif]
+
+	[search db=[fldr]/client/[theclient]/db/corr_comp.db&eqskudata=[sku]][!]
+	[/!][hideif [numfound]=0][!]
+	[/!][founditems]<span class='remarks'><span class='remarks_p'> <i class="fa">&#xf02e;</i> [!]
+	[/!][search db=[fldr]/client/[theclient]/db/complaint.db&eqcomp_nodata=[init_comp]][founditems][the_complaint][/founditems][/search][!]
+	[/!]</span></span>[/founditems]&nbsp;[/hideif][/search]
+
+	[search db=[fldr]/client/[theclient]/db/remarks.db&eqskudata=[this_sku]][founditems]
+	[remarks][/founditems][/search]
+
+	</div>
+
+	</td><td align=center width=60 style="padding-right:10px;">
+
+		
+		<table cellpadding=2 cellspacing=0 border=0 style="border:1px solid #333;border-radius:4px;min-width:120px;">
+		<tr><td align=center style="background-color:#333;color:#fff;padding:4px;">
+		
+		
+		[!]
+		[/!][if "[serial_1]"="[raw][serial_1][/raw]"][then]No Data[/then][else]
+		<a href="meter_sn.tpl?[security]&sn=[serial_1]" style="color:#fff;text-decoration:none;">SN-[serial_1]</a>
+		[/else][/if]</td></tr>
+		<tr><td align=center>
+		<i class="fa">&#xf087;</i> [search table=pila_pasar&eqt_resultdata=p][numfound][/search]
+		&nbsp; 
+		<i class="fa">&#xf088;</i> 
+		[math][search table=pila_pasar&eqt_resultdata=f][numfound][/search]+[!]
+		[/!][search table=pila_pasar&eqt_resultdata=su][numfound][/search][/math]
+		</td></tr>
+		<tr><td colspan=2 align=center style="border-top:1px solid #000;font-size:10px;"><i class="fa">&#xf00c;</i> <b>ISO 4064-1</b></td></tr>
+		</table>
+	
+	
+	</td></tr></table>
+
+[/then][else]
+
+	<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td width=1><img src=[fldr]/img/indent.gif height=73 width=1 border=0></td>
+	<td valign=top style="padding:2px;" width=60>Remarks:<br>
+		<div style="text-align:center;padding:2px;">
+		<div style="padding:2px; border:1px solid #000;border-radius:5px;">
+		<small>TERM</small><br>
+		[search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[defaultsize]][founditems]
+		[term] year[showif [term]>1]s[/showif][/founditems][/search]</div>
+		</div>
+	</td><td valign="top">
+
+[!]=================remove center orientation option in JO#258501===============
+[if [math][countchars][search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[old_sku]][founditems][mtr_cond][/founditems][/search][/countchars]+[!]
+	[/!][countchars][search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[this_sku]][founditems][mtr_cond][/founditems][/search][/countchars][/math]=0][then]center[/then][!]
+	[/!][else]top[/else][/if]
+=================[/!]	
+	[if [math][countchars][search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[old_sku]][founditems][mtr_cond][/founditems][/search][/countchars]+[!]
+	[/!][countchars][search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[this_sku]][founditems][mtr_cond][/founditems][/search][/countchars][/math]=0]
+	[then]
+
+		<table border=0><tr><td width=70>&nbsp;</td><td width=148>&nbsp; 
+		[showif [countchars][search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[old_sku]][founditems][mtr_cond][/founditems][/search][/countchars]=0]
+			[hideif [countchars][serial_1][/countchars]=0][ &nbsp; ] Brand New  [ &nbsp; ] Recon[/hideif]
+		[/showif]
+		</td><td width=200 style="padding-left:20px;">
+		[showif [countchars][search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[this_sku]][founditems][mtr_cond][/founditems][/search][/countchars]=0]
+		[ &nbsp; ] Brand New  [ &nbsp; ] Recon[/showif]</td></tr></table>
+
+	[/then][else]
+		<div style="padding-left:26px;">
+		<table border=0 cellspadding= cellspacing=0><tr><td width=50>&nbsp;</td><td width=148>
+		[showif [countchars][search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[old_sku]][founditems][mtr_cond][/founditems][/search][/countchars]=0]
+			[hideif [countchars][serial_1][/countchars]=0][ &nbsp; ] Brand New  [ &nbsp; ] Recon[/hideif]
+		[/showif]
+		</td><td width=200 style="padding-left:20px;">
+		[showif [countchars][search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[this_sku]][founditems][mtr_cond][/founditems][/search][/countchars]=0]
+		[ &nbsp; ] Brand New  [ &nbsp; ] Recon[/showif]</td></tr></table>
+		</div>
+	[/else][/if]
+
+
+	[hideif [search db=[fldr]/client/[theclient]/db/pending.db&eqref_iddata=[ref_id]][numfound][/search]=0]
+	<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf0ad;</i> for Rehab </span></span> &nbsp;
+	[/hideif]
+	
+
+	[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]][!]
+	[/!][founditems][hideif [countchars][status][/countchars]=0][!]
+	[/!]<span class='remarks'><span style="background-color:#666;color:#fff;" class='remarks_p'>[!]
+	[/!]<i class='fa'>&#xf071;</i>&nbsp; [status] ACCT[hideif [countchars][stat_date][/countchars]=0], [stat_date][/hideif]</span></span> &nbsp;[!]
+	[/!][/hideif][/founditems][/search]
+	
+	[search db=[fldr]/client/[theclient]/db/remarks.db&eqskudata=[this_sku]][founditems]
+	[remarks]
+	[/founditems][/search]
+	
+	[search db=[fldr]/client/[theclient]/db/corr_comp.db&eqskudata=[sku]][!]
+	[/!][hideif [numfound]=0][!]
+	[/!][founditems]<span class='remarks'><span class='remarks_p'> <i class="fa">&#xf02e;</i> [!]
+	[/!][search db=[fldr]/client/[theclient]/db/complaint.db&eqcomp_nodata=[init_comp]][founditems][the_complaint][/founditems][/search][!]
+	[/!]</span></span>[/founditems]&nbsp;[/hideif][/search]
+	
+
+	
+	
+	</td><td align=right width=150 style="padding-right:10px;">
+		
+		<table cellpadding=2 cellspacing=0 border=0 style="border:1px solid #333;border-radius:4px;min-width:120px;">
+		<tr><td align=center style="background-color:#333;color:#fff;padding:4px;">&nbsp;[!]
+		[/!][if [countchars][serial_1][/countchars]=0][then]No Data[/then][else]
+		[hideif [countchars][serial_1][/countchars]=0][!]
+		[/!]<a href="meter_sn.tpl?[security]&sn=[serial_1]" style="color:#fff;text-decoration:none;">SN-[serial_1]</a>[/hideif]
+		[/else][/if][!]
+		[/!]&nbsp;</td></tr>
+		<tr><td align=center>
+
+		<i class="fa">&#xf087;</i> [search table=pila_pasar&eqt_resultdata=p][numfound][/search]
+		&nbsp; 
+		<i class="fa">&#xf088;</i> 
+		[math][search table=pila_pasar&eqt_resultdata=f][numfound][/search]+[!]
+		[/!][search table=pila_pasar&eqt_resultdata=su][numfound][/search][/math]
+		</td></tr>
+		<tr><td colspan=2 align=center style="border-top:1px solid #000;font-size:10px;"><i class="fa">&#xf00c;</i> <b>ISO 4064-1</b></td></tr>
+		</table>
+
+	</td></tr></table>
+
+[/else][/if]

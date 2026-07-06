@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956269816	11/07/2024	19:23:36	T4			walk-in												
+2	73956269816	11/07/2024	19:24:07							The Negra	10051	1	200						
+3	73956269816	11/07/2024	19:24:25							Vietnamese	10005	1	150						
+4	73956269816	11/07/2024	19:24:32							Mango-Banana Shake	10024	1	120						

@@ -1,0 +1,3 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954062325	10/16/2024	17:18:45	Sheena E.			walk-in												
+2	73954062325	10/16/2024	17:19:09							The Basic Porkchop	10049	1	190						

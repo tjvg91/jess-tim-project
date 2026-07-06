@@ -1,0 +1,150 @@
+<!HAS_WEBDNA_TAGS>
+
+[text]t=d[/text]
+<!--
+
+
+
+[text]fldr=../[if [ipaddress]=127.000.000.001 ][then]webdna[/then][else]chron[/else][/if][/text]
+
+[text]theclient=50009[/text]
+[listwords delimiters=/&words=[thisurl]]
+[text]thispage=[word][/text]
+[/listwords]
+[!]==detect if safari===[/!]
+
+[text]safari_ver=[showif [findstring source=[browsername]&find=safari]>0][!]
+[/!][showif [findstring source=[browsername]&find=Version/]>0][!]
+[/!][getchars start=[findstring source=[math][browsername]&find=version/]+7[/math]&end=[math][browsername]&find=version/]+7[/math]][browsername][/getchars][!]
+[/!][/showif][!]
+[/!][/showif][/text]
+
+
+[text]keywordLength=128[/text]
+[text]chars=abcdefghijkmprstuvwxyz0123456789~@$^*ABCDEFGHJKLMNPQRSTUVWXYZ[/text]
+[text]max=[countchars][chars][/countchars][/text]
+[text]key=[/text]
+[loop start=1&end=[keywordLength]]
+  [text]X=[math]ceil([random format=float]*[max])[/math][/text]
+  [text]key=[key][getchars start=[X]&end=[X]][Chars][/getchars][/text]
+[/loop]
+
+[text]security=[key][/text]
+-->
+
+
+<!DOCTYPE html>
+
+
+<html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+
+
+
+<title>Water Meter Maintenance</title>
+
+
+
+
+<link rel="shortcut icon" type="image/x-icon" href="[search table=files&eqfilenamedata=favicon.ico][!]
+[/!][if [numfound]=0][then][fldr]/img/favicon.ico[!]
+[/!][/then][else][fldr]/client/[theclient]/files/favicon.ico[!]
+[/!][/else][/if][!]
+[/!][/search]">
+
+<link rel="stylesheet" href="[fldr]/css/font-awesome.min.css">
+
+
+
+[include [fldr]/inc/003_darktheme.txt]
+[include [fldr]/inc/004_header.txt]
+
+
+
+
+<body topmargin=0 leftmargin=0 rightmargin=0 bottommargin=0 bgcolor=#212121>
+<div id="container" style="[!]
+[/!]background-image: url([fldr]/client/[theclient]/files/bg/custom_main.jpg);[!]
+[/!]background-repeat: no-repeat; background-size: cover; background-attachment: fixed;">
+
+
+<div class="selector navshadow" style="position:fixed;width:100%;z-index:1000;">
+<div class="nav_mobile">[include inc/navmobile.txt]</div>
+<div class="nav_tab">[include inc/navdesk.txt]</div>
+</div>
+
+<div class="nav_mobile">
+<div style="padding-bottom:43px;"></div>
+<div style="padding-bottom:13px;"></div>
+</div>
+
+[text]confidential=yes[/text]
+[text]theyear=2025[/text]
+[text]themonth=12[/text]
+
+
+[search db=[fldr]/data/client.db&eqclient_iddata=[theclient]]
+[founditems]
+[text]c=[public_id][/text]
+
+[/founditems]
+[/search]
+
+
+
+
+<div style="overflow-x:auto;">
+<center>
+
+
+[include [fldr]/client/[theclient]/inc/default.txt]
+	
+
+</center>
+</div>
+
+
+
+
+<div style="padding:25px;">
+
+&nbsp;
+
+</div>
+
+
+
+
+[!]====footer===[/!]
+
+
+<div style="background-color:#111111;padding:14px;color:#fff;font-size:12px;border-top:1px solid #333;">
+
+<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td>
+
+<a href="index.htm" style="color:#fff;">Login</a> &nbsp; | &nbsp; [!]
+[/!]<a href="../hymn" style="color:#fff;" target=_blank>Hymnal</a> &nbsp; | &nbsp; Copyright &copy; 2020 - [format days_to_date %Y][math]{[date]}[/math][/format]
+
+</td><td align=right>
+<div class="nav_tab">
+
+
+[!]
+[/!]<i class="fa">&#xf05a;</i> This site does not use cookies | [!]
+[/!] 
+
+
+<a href="https://www.webdna.us" target=_blank style="color:#fff;">WebDNA</a> | 
+<a href="https://www.digitalocean.com" target=_blank style="color:#fff;">DigitalOcean</a>
+
+
+</div>
+</td></tr></table>
+
+
+</div>
+
+
+</div></body>
+</html>

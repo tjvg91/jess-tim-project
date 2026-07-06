@@ -1,0 +1,52 @@
+<!--HAS_WEBDNA_TAGS-->
+[include folder.txt]
+<html>
+
+<div style="padding:10px;background-color:[if "[t]"="d"][then]#191919[/then][else]#fff[/else][/if];
+[showif "[t]"="d"]color:#fff;[/showif]font-family:sans-serif;">
+
+[theclient] = [t]
+
+<a href="sharefolder.tpl?key=[key]&session=[session]&c=[c]" target=_parent>Reload</a>
+
+[text]thename=[/text]
+
+[formvariables]
+[showif [url][name][/url]^[url]"thename"[/url]]
+[text]thename=[value][/text]
+[/showif]
+[/formvariables]
+
+
+	
+[hideif [thename]=]
+
+
+
+[formvariables]
+[showif [url][name][/url]^[url]"theFile"[/url]]
+[writefile file=[fldr]/share/[thename]&secure=F][value][/writefile]
+[/showif]
+[/formvariables]
+
+ <a href="[fldr]/share/[thename]">[thename]</a> has been uploaded
+ 
+ <a href="upload_file.dna">Reload</a>
+ 
+[/hideif]
+
+
+
+
+[showif [thename]=]
+	<form method="post" ENCTYPE="multipart/form-data" action="upload_file.dna">
+	<input type="hidden" name="action" value="upload">
+	Select the file: <input type="file" name="thefile" value=""><br>
+	Name the file: <input name="thename" value="" required placeholder="Filename.Extention"><br>
+	<input type="submit" name="after" value="Upload">
+	</form>
+[/showif]
+
+
+</div>
+</html>

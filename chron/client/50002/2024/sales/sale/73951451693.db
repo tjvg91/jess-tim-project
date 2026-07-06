@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951451693	09/20/2024	14:21:33	T5 152			walk-in												
+2	73951451693	09/20/2024	14:22:09							Brownie ala Mode	10031	4	120						
+3	73951451693	09/20/2024	14:22:39							Four Seasons Pitcher	10015	1	160						
+4	73951451693														24				

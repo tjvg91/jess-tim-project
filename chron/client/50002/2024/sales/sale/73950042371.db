@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950042371	09/06/2024	11:46:11	T3 50			walk-in												
+2									y	Americano 		1	150						
+3	73950042371	09/06/2024	12:20:21							All-day Breakfast Bangus, whole	10067	1	300						
+4	73950042371	09/06/2024	13:07:26							Plain Rice	10041	1	25						

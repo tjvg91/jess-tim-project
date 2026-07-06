@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73953943494	10/15/2024	12:04:54	Leslie 			walk-in												
+2	73953943494	10/15/2024	12:05:10							The Negra	10051	1	200						
+3	73953943494	10/15/2024	12:05:17							Egg	10043	1	25						

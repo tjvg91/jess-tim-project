@@ -1,0 +1,16 @@
+<!HAS_WEBDNA_TAGS>
+<form method="post" action="mssd_personnel.dna?fldr=[fldr]&theclient=[theclient]">
+<input type="text" name="emp_id" value="">
+<button>Find</button>
+</form>
+
+fldr=[fldr], [theclient] ,[emp_id]
+
+[search db=[fldr]/client/[theclient]/db/employees.db&eqemp_iddata=1372]
+[founditems]
+
+[emp_id]	[surname], [first_name] "[nick]"	[b_day]
+[/founditems]
+[/search]
+
+[include .../[fldr]/client/[theclient]/db/employees.db]

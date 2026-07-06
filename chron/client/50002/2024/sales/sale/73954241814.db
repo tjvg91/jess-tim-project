@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954241814	10/18/2024	11:36:54	T5			walk-in												
+2	73954241814	10/18/2024	11:37:27							Tuna Omelette	10064	1	150						
+3	73954241814	10/18/2024	11:37:39							Bintana Roast Beef, with rice or mash	10058	1	200						

@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954363737	10/19/2024	17:42:17	Shang 			walk-in												
+2	73954363737	10/19/2024	17:42:51							Spaghetti Filipina	10047	1	140						
+3	73954363737	10/19/2024	19:42:07							Cheese Sticks	10068	2	80						
+4	73954363737	10/19/2024	19:42:30							Thick Fries	10069	1	120						
+5	73954363737	10/19/2024	19:42:49							Grilled Cheese Sandwich, with Tomato	10071	1	90						

@@ -1,0 +1,185 @@
+<!HAS_WEBDNA_TAGS>
+[listwords delimiters=/&words=[thisurl]]
+[text]thispage=[word][/text]
+[/listwords]
+
+[text]fldr=../[if [ipaddress]=127.000.000.001 ][then]webdna[/then][else]chron[/else][/if][/text]
+<!DOCTYPE html>
+<html>
+<head>
+
+<link rel="shortcut icon" href="favicon.ico">
+
+
+<title>[if [search db=data/lyrics.db&eqhymndata=[q]][numfound][/search]=0][!]
+[/!][then]Hymns[/then][else][!]
+	[/!][search db=data/lyrics.db&eqhymndata=[q]][founditems][!]
+	[/!][if [countchars][alt_title][/countchars]=0][then][!]
+	[/!][wording][!]
+	[/!][/then][else][alt_title][/else][/if][!]
+	[/!][/founditems][/search][!]
+[/!][/else][/if]</title>
+
+[!]
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+[/!]
+
+<meta charset="ISO-8859-1">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta property="og:image" content="http://157.230.9.81/hymn/file/fb_hymnal.png">
+
+<style>
+
+.printable {color:#000;}
+
+body {
+  /* Location of the image */
+
+  background-image: url(data/bg.jpg);
+  
+  /* Image is centered vertically and horizontally at all times */
+  background-position: center center;
+  
+  /* Image doesn't repeat */
+  background-repeat: no-repeat;
+  
+  /* Makes the image fixed in the viewport so that it doesn't move when 
+     the content height is greater than the image height */
+  background-attachment: fixed;
+  
+  /* This is what makes the background image rescale based on its container's size */
+  background-size: cover;
+  
+  /* Pick a solid background color that will be displayed while the background image is loading */
+  background-color:#1b120d;
+
+[!]====
+  /* SHORTHAND CSS NOTATION
+   * background: url(background-photo.jpg) center center cover no-repeat fixed;
+   */
+====[/!]
+}
+.focus_hymn {
+background-color: yellow;color:#000;
+padding:0px 1x 0px 1px;
+}
+
+</style>
+
+
+<link rel="stylesheet" href="css/font-awesome.min.css">
+<body>
+
+
+[!]
+<span class="fa">&#xf001;</span><a href=[thispage]>Reload</a>
+[/!]
+
+[text]security=[hideif "[r]"="[raw][r][/raw]"]r=[r]&[/hideif][/text]
+
+
+[table name=respect&fields=from,to]
+god	God
+lord	Lord
+jesus	Jesus
+jehovah	Jehovah
+ his	His
+him	Him
+ he	He
+[/table]
+[text]wordsearch=1[/text]
+
+[text]how_many=20[/text]
+
+[table name=audio_gccsatx&fields=mp3file][listfiles path=audio/gccsatx/]
+[filename]
+[/listfiles][/table]
+
+[table name=track&fields=hymn_track][listfiles path=data/sync/gccsatx/]
+[filename]
+[/listfiles][/table]
+
+
+
+[showif "[s]"="[raw][s][/raw]"][text]s=ws[/text][/showif]
+[if "[q]"="[raw][q][/raw]"][then]
+	
+	[include inc/main.txt]
+	
+	
+[/then][else]
+
+[!]Display Lyrics & search[/!]
+<center>
+<div style="max-width:500px; padding:10px; background:#fff;opacity: 0.6;text-align:left;">
+
+[include inc/display_lyrics.txt]
+
+
+<p></p>
+
+[!]===<hr>
+<img src="[fldr]/img/svg/write.png">
+<img src="[fldr]/img/svg/aldus.svg">
+<img src="../webdna/img/svg/aldus.svg">
+<HR>====[/!]
+
+
+[search table=audio_gccsatx&eqmp3filedata=[q].mp3]
+<div style="text-align:center;">
+
+[showif [numfound]=1]
+
+<audio controls muted preload="none" preload="metadata" id="song">
+<source src="audio/gccsatx/[q].mp3" type="audio/mpeg">
+Your browser does not support the audio element.
+</audio>
+
+
+
+[hideif [search table=track&eqhymn_trackdata=[q].db][numfound][/search]=0]
+<script>
+const audio = document.getElementById('song');
+const lyrics = document.getElementById('lyrics');
+const lineLyrics = lyrics.querySelectorAll('.line_lyric');
+
+audio.addEventListener('timeupdate', function() {
+  const currentTime = audio.currentTime;
+
+  for (const lineLyric of lineLyrics) {
+    const dataStart = parseInt(lineLyric.dataset.start);
+    const dataEnd = parseInt(lineLyric.dataset.end);
+
+    if (currentTime >= dataStart && currentTime < dataEnd) {
+      lineLyric.classList.add('focus_hymn');
+    } else {
+      lineLyric.classList.remove('focus_hymn');
+    }
+  }
+});
+</script>
+[/hideif]
+
+[/showif]
+</div>
+[/search]
+
+
+</div>
+</center>
+[/else]
+[/if]
+
+
+
+
+
+
+
+
+
+</body>
+</html>

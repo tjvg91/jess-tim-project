@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948266497	08/19/2024	18:28:17	Food panda	foodpanda		walk-in												
+2	73948266497	08/19/2024	18:29:09							Burger Steak	10048	1	180						
+3	73948266497	08/19/2024	18:29:34							Saba	10039	1	20						
+4	73948266497	08/19/2024	18:30:05							Hot Chocolate	10026	1	120						

@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957871533	11/23/2024	19:52:13	G1			walk-in												
+2	73957871533	11/23/2024	19:52:27							Kare-kare Bowl	10063	1	320						
+3	73957871533	11/23/2024	19:52:35							Plain Rice	10041	1	25						
+4	73957871533	11/23/2024	19:52:45							Canned Soda	10029	1	80						

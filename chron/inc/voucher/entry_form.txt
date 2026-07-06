@@ -1,0 +1,339 @@
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]]
+[text]balance=[if [math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][/math]=[!]
+[/!][math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math]][then]yes[/then][else]no[/else][/if][/text]
+[/search]
+
+<div style="overflow:auto;max-height:300px;">
+
+<table border=1 width=100%[showif "[balance]"="no"] id="error"[/showif]>
+<tr><th colspan=6 align=left style="font-size:14px;padding:2px;">
+
+[!]=====================DELETE ALL ENTRIES START===================[/!]
+
+[!]==[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]&desidesort=1&acct_idsort=2]===[/!]
+
+[search table=doc_entry&nelinedata=[blank]&desidesort=1&linesort=2&linetype=number]
+[showif [numfound]=0]
+Return <a href="jv_ledger.tpl?[security]&theyear=[theyear]">General Ledger / Journal Voucher</a>
+[/showif]
+[hideif [numfound]=0]
+	[hideif "[action]"="confirm_del_entries"]
+	<span class='fa'>&#xf014;</span>
+	<a href="[thispage]?[security]&theyear=[theyear]&action=confirm_del_entries&doc_no=[doc_no]&doc=[doc]&modal=voucher_entry" style="text-decoration:none;" [!]
+	[/!]class="printable">Delete all [numfound] entries</a>
+	[/hideif]
+[/hideif]
+[showif "[action]"="confirm_del_entries"]
+<span class='fa' style="color:red;">&#xf071;</span> &nbsp; sure to delete? <a href="[thispage]?[security]&theyear=[theyear]&doc_no=[doc_no]&doc=[doc]&subaction=del_entries&modal=voucher_entry">YES</a> | 
+<a href="[thispage]?[security]&theyear=[theyear]&doc_no=[doc_no]&doc=[doc]&modal=voucher_entry">NO</a>
+[/showif]
+[showif "[subaction]"="del_entries"]
+<br>refresh / 
+[founditems]
+[delete db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqentrydata=[entry]]
+[/founditems]
+
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=voucher_entry[/url]]
+[/showif]
+[!]=====================DELETE ALL ENTRIES ENDS===================[/!]
+
+<span class="top right bottom left" style="padding:0px 10px;border-radius:15px;">
+[if "[bulk_entry]"="yes"][then]
+<i class="fa">&#xf205;</i> <a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=voucher_entry" class="printable">Bulk Entry</a>
+[/then][else]
+<i class="fa">&#xf204;</i> <a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=voucher_entry&bulk_entry=yes" class="printable">Bulk Entry</a>
+
+[/else][/if]
+</span>
+
+</th><th>Debit</th><th>Credit</th><th>&nbsp;</th></tr>
+</tr>
+
+[founditems]
+<tr id="view_[entry]">
+<td align=center>[entry]-[index]</td>
+<td align=center><a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[acct_id]</a></td>
+<td align=center>[showif "[side]"="dr"]Dr[/showif][showif "[side]"="cr"]Cr[/showif]</td>
+<td align=center>[col]</td>
+<td align=center><a href="javascript:ReverseContentDisplay('view_[entry]'); ReverseContentDisplay('edit_[entry]');">
+<span class="fa printable">&#xf023;</span></a></td>
+
+<td[showif "[side]"="Cr"] style="padding-left:10px;"[/showif]>
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]
+[founditems][acct_title][showif [countchars][sub_ledger][/countchars]>0]-[sub_ledger][/showif]
+[/founditems][/search]
+</td><td align=right>
+
+
+
+[showif "[side]"="dr"][format thousands .2f][math][amount][/math][/format][/showif]
+</td><td align=right>
+
+[showif "[side]"="cr"][format thousands .2f][math][amount][/math][/format][/showif]
+</td>
+<td colspan=3 align=center>
+
+[!]=======DELETE?
+[hideif "[sub_action]"="confirm_del_[entry]"]
+[hideif "[action]"="remove_[entry]"]
+<a href="[thispage]?[security]&theyear=[theyear]&action=remove_[entry]&doc=[doc]&doc_no=[doc_no]">remove</a>
+[/hideif][/hideif]
+=================[/!]
+
+[showif "[action]"="remove_[entry]"]
+Are you sure?
+<a href="[thispage]?[security]&modal=voucher_entry&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&sub_action=confirm_del_[entry]">Y</a> | 
+<a href="[thispage]?[security]&modal=voucher_entry&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]">No</a>
+[/showif]
+
+[showif "[sub_action]"="confirm_del_[entry]"]
+
+DELETED! [doc_no]
+<a href="[thispage]?[security]&modal=voucher_entry&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]">OK</a>
+[delete db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqentrydata=[entry]]
+[/showif]
+
+
+[hideif "[action]"="remove_[entry]"]
+<div class="optiondown fa" style="cursor:pointer;"> &nbsp; <span style="font-size:16px;">&#xf141;</span> &nbsp;
+<div class="optiondown-content" style="text-align:left;">
+<a href="javascript:ReverseContentDisplay('view_[entry]'); ReverseContentDisplay('edit_[entry]');"><span class="fa">&#xf040;</span> &nbsp; Edit</a>
+<a href="[thispage]?[security]&theyear=[theyear]&modal=voucher_entry&action=remove_[entry]&doc=[doc]&doc_no=[doc_no]" style="text-decoration:none;" class="fa">[!]
+[/!]&#xf1f8; &nbsp;  Delete</a>
+</div></div>
+[/hideif]
+
+
+</td></tr>
+
+
+<tr id="edit_[entry]" style="display:none;">
+
+<form method="post" action="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=voucher_entry[!]
+[/!]&save_edited_entry=yes&col=[col]#entry_port">
+[!]=====
+	<input type="hidden" name="command" value="replace">
+	<input type="hidden" name="template" value="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]#entry_port">
+	<input type="hidden" name="db" value="[fldr]/client/[theclient]/[theyear]/journal_entry.db">
+======[/!]
+<input type="hidden" name="this_entry" value="[entry]">
+<td>[entry]</td><td>[acct_id]</td><td>
+<select name="side">
+<option value=""></option>
+<option value="Dr"[showif "[side]"="dr"] selected[/showif]>Dr</option>
+<option value="Cr"[showif "[side]"="cr"] selected[/showif]>Cr</option>
+</select>
+</td><td>
+[if "[bulk_entry]"="yes"][then]Bulk[/then][else]
+<select name="col">
+<option	value="UTB"[showif "[col]"="utb"] selected[/showif]>UTB</option>
+<option	value="REV"[showif "[col]"="rev"] selected[/showif]>REV</option>
+<option	value="TRN"[showif "[col]"="trn"] selected[/showif]>TRN</option>
+<option	value="ADJ"[showif "[col]"="adj"] selected[/showif]>ADJ</option>
+<option	value="ATB"[showif "[col]"="atb"] selected[/showif]>ATB</option>
+</select>
+[/else][/if]
+</td><td>
+<a href="javascript:ReverseContentDisplay('view_[entry]'); ReverseContentDisplay('edit_[entry]');"><span class="fa printable">&#xf13e;</span></a>
+</td><td>
+	<select name="acct_id">
+	[text]this_acct_id=[acct_id][/text]
+	[search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]&linesort=1&linetype=number]
+	[founditems]
+	[hideif [search db=[fldr]/client/[theclient]/[theyear]/hide.db&eqhidedata=[acct_id]][numfound][/search]>0]
+	 <option value="[acct_id]"[showif [acct_id]=[this_acct_id]] selected[/showif]>
+	 [search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_idData=[acct_id]][founditems]
+	 [acct_title][showif [countchars][sub_ledger][/countchars]>0]-[sub_ledger][/showif][/founditems][/search]
+	 
+	 </option>
+	[/hideif]
+	[/founditems]
+	[/search]
+	</select>
+
+</td><td colspan=2><input type="text" name="amount" value="[amount]"></td>
+<td colspan=3 align=center>
+[!]
+<input type="submit" value="save">
+<button class="fa">&#xf0c7;</button>
+<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]#entry_port"><button class='fa'>&#xf00d;</button>
+[/!]
+
+<span style="white-space: nowrap;">[!]
+[/!]<button style="border:none;width:25px;padding:0px;background:none;cursor:pointer;font-size:18px;"><i class="fa awesome_link">&#xf14a;</i></button>&nbsp;[!]
+[/!]<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&entrybox=open&modal=voucher_entry">[!]
+[/!]<span class="fa" style="font-size:18px;color:#000;">&#xf2d3;</span></a>[!]
+[/!]</span>
+
+</td>
+</form>
+</tr>
+
+
+[/founditems]
+
+
+<tr><td colspan=6>Balance<td align=right>
+[format thousands .2f][math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][/math][/format]
+</td><td align=right>
+[format thousands .2f][math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math][/format]
+</td><td>&nbsp;</td></tr>
+
+
+
+
+
+
+
+<tr><td colspan=9>
+
+[text]entry_limit=[if "[doc]"="jv"][then]100[/then][else][!]
+	[/!][if "[bulk_entry]"="yes"][then]100[/then][else]7[/else][/if][!]
+[/!][/else][/if][/text]
+
+<a href="#entry_port">Back to entry_port</a>
+
+
+[if [numfound]<[entry_limit]][then]New entry:[/then][else]Cannot add more new entry[/else][/if]
+
+</td></tr>
+
+
+
+
+
+[if [numfound]<[entry_limit]][then]
+
+[!]==========new entry starts=============[/!]
+	<tr>
+	<form method="post" action="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=voucher_entry&action=post_entry">
+	<td>
+	
+	[math][numfound]+1[/math]/[entry_limit]</td>
+	<td>
+	<select name="side" required>
+	<option value=""></option>
+	<option value="Dr">Debit</option>
+	<option value="Cr">Credit</option>
+	</select>
+	</td>
+	<td colspan=2 align=center>
+	[showif "[doc]"="JV"]
+	<select name="col" required>
+	<option	value=""></option>
+	<option	value="UTB">UTB</option>
+	<option	value="REV">REV</option>
+	<option	value="TRN">TRN</option>
+	<option	value="ADJ">ADJ</option>
+	<option	value="TB">TB</option>
+	</select>
+	[/showif]
+
+	[hideif "[doc]"="JV"]
+		[!]=====
+		[if "[col]"="sum"][then]<input type="hidden" name="col" value="sum">SUM[/then][else]
+		<input  type="hidden" name="col" value="TRN">TRN[/else][/if]
+		===[/!]
+		<input  type="hidden" name="col" value="TRN">TRN
+	[/hideif]
+	</td><td colspan=2>
+
+	
+		<select name="acct_id" required style="border:none;">
+		<option>Select Account</option>
+		[text]this_acct_id=[acct_id][/text]
+		[search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]&linesort=1&linetype=number]
+		[founditems]
+
+		[hideif [search db=[fldr]/client/[theclient]/[theyear]/hide.db&eqhidedata=[acct_id]][numfound][/search]>0]
+		 <option value="[acct_id]"[showif [acct_id]=[this_acct_id]] selected[/showif]>
+		 [search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_idData=[acct_id]][founditems]
+		 [acct_title][showif [countchars][sub_ledger][/countchars]>0]-[sub_ledger][/showif][/founditems][/search]
+		 </option>
+		[/hideif]
+		
+[!]===========remove for new entry=========
+
+
+		[hideif [search db=[fldr]/client/[theclient]/[theyear]/hide.db&eqhidedata=[acct_id]][numfound][/search]>0]
+		 <option value="[acct_id]"[showif [acct_id]=[this_acct_id]] selected[/showif]>
+		 [search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_idData=[acct_id]][founditems]
+		 [acct_title][showif [countchars][sub_ledger][/countchars]>0]-[sub_ledger][/showif][/founditems][/search]
+		 </option>
+		[/hideif]
+
+		 <option value="[acct_id]"[showif [acct_id]=[this_acct_id]] selected[/showif]>
+		 [search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_idData=[acct_id]][founditems]
+		 [acct_title][showif [countchars][sub_ledger][/countchars]>0]-[sub_ledger][/showif][/founditems][/search]
+		 </option>
+========================[/!]		
+
+
+		 
+
+		[/founditems]
+		[/search]
+		</select>
+		
+	</td><td colspan=2 align=right>
+
+<a href="coa.tpl?[security]&theyear=[theyear]" class="fa printable" style=text-decoration:none;" title="Chart of accounts">&#xf022;</a>
+
+<script type="text/javascript">
+function SelectAll(id)
+{
+    document.getElementById(id).focus();
+    document.getElementById(id).select();
+}
+</script>
+
+[if "[doc]"="JV"][then]
+	<input type="text" name="amount" value="" style="text-align:right;border:1px solid gray;width:100px;">
+[/then][else]
+	<input id="txtfld" onClick="SelectAll('txtfld');" type="text" name="amount" [!]
+	[/!]value="[voucher_amount]" style="text-align:right;border:1px solid gray;width:100px;">
+[/else][/if]
+	
+	
+	</td>
+	<td><input type="submit" value="post"></td>
+	</form>
+	</tr>
+[!]==========new entry ends=============[/!]
+[loop start=[math][numfound]+2[/math]&end=[entry_limit]]
+<tr><td colspan=9>[index]/[entry_limit] 
+
+
+</td></tr>
+[/loop]
+[/then][else]
+<tr><td colspan=9>The seven-(7)-entry limit has been reached. Please create another voucher to continue.</td></tr>
+[/else][/if]
+
+</table>
+[/search]
+</div>
+
+[showif "[save_edited_entry]"="yes"]
+updating...
+
+
+
+[replace db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqentrydata=[this_entry]]doc=[doc]&doc_no=[doc_no]&side=[side]&col=[col][!]
+[/!]&acct_id=[acct_id]&amount=[url][grep search= &replace=][grep search=,&replace=][amount][/grep][/grep][/url][/replace]
+
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=voucher_entry&col=[col][/url]]
+
+
+[/showif]
+
+[showif "[action]"="post_entry"]
+Posting... 
+
+
+[append db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&autonumber=entry]doc=[doc]&doc_no=[doc_no][!]
+[/!]&side=[side]&col=[col]&acct_id=[acct_id]&amount=[url][grep search= &replace=][grep search=,&replace=][amount][/grep][/grep][/url][/append]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=voucher_entry&col=[col][/url]]
+[/showif]
+<p></p>
+

@@ -1,0 +1,52 @@
+<div style="padding-left:25px;">
+
+<table border=0 cellspacing=0 cellpadding=7 width=500>
+<tr><td><a href="acctg_ledger.tpl?[security]&&theyear=[theyear]&acct_id=100084" class="printable top right bottom left" style="padding:2px 10px;border-radius:15px;text-decoration:none;">Internal</a></td><td>Budget Allowance</td><td>&nbsp;</td><td align=right>30,000.00</td></tr>
+<tr><td>&nbsp;</td><td>LESS:</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>Love, (Jan-Dec) 1,500 x 12 months</td><td align=right>18,000.00</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>Nita (vaccine)</td><td align=right>1,200.00</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>Nita (HMO)</td><td align=right>8,000.00</td><td align=right>(27,200.00)</td></tr>
+<tr><td>&nbsp;</td><td class="top thick">Remaining Balance</td><td class="top thick">&nbsp;</td><td align=right  class="top thick">2,800.00</td></tr>
+<tr><td colspan=4>&nbsp;</td></tr>
+<tr><td><a href="acctg_ledger.tpl?[security]&&theyear=[theyear]&acct_id=100083" class="printable top right bottom left" style="padding:2px 10px;border-radius:15px;text-decoration:none;">External</a></td><td>Budget Allowance</td><td>&nbsp;</td><td align=right>25,000.00</td></tr>
+<tr><td>&nbsp;</td><td>LESS:</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>Dialysis assistance, Ptr. Fernando</td><td align=right>12,500.00</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>Jefferson assistance (bike accident)</td><td align=right>2,000.00</td><td align=right>(14,500.00)</td></tr>
+<tr><td>&nbsp;</td><td class="top thick">Remaining Balance</td><td class="top thick">&nbsp;</td><td align=right  class="top thick">10,500.00</td></tr>
+
+</table>
+
+
+
+[!]==============remove
+
+	<div style="padding:25px;"></div>
+
+	<table><tr><td>
+		<div style="border-radius:15px;padding:20px;width:400px;" class="top right bottom left">
+		<i class="fa">&#xf067;</i> &nbsp; Available funds, thru special offerings.<p>
+		<table border=0 cellspacing=0 cellpadding=7 width=100% style="padding-left:25px;">
+		<tr><td>For Arnel / cataract operation (remitted, see  below)</td><td align=center width=70>-</td></tr>
+		<tr><td>For Ptr Fernando (04/23/2023)</td><td align=right>1,000.00</td></tr>
+		<tr><td class="top thick">TOTAL</td><td class="top thick" align=right>1,000.00</td></tr>
+		</table>
+		</div>
+	</td><td style="padding-left:30px;" valign=top><i class="fa" style="font-size:48px;">&#xf06a;</i></td></tr></table>
+
+
+	<div style="padding:10px;"></div>
+
+	<div id="close_bonite">
+	<a href="javascript:ReverseContentDisplay('close_bonite'); ReverseContentDisplay('open_bonite');" class="printable">For Arnel / cataract operatio <i class="fa">&#xf078;</i></a></div>
+	<div id="open_bonite" style="display:none;">
+	<a href="javascript:ReverseContentDisplay('close_bonite'); ReverseContentDisplay('open_bonite');" class="printable">For Arnel / cataract operatio <i class="fa">	&#xf077;</i></a>
+	<br><br>
+	<div style="padding:25px;background:#fff;">
+	<img src=[fldr]/client/[theclient]/[theyear]/arnel_total.png><br>
+	
+	<img src=[fldr]/client/[theclient]/[theyear]/arnel_bonite.jpg>
+	</div>
+	</div>
+
+</div>
+=========[/!]

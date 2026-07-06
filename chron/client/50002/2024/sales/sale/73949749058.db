@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949749058	09/03/2024	13:37:38	T6 23			walk-in												
+2	73949749058	09/03/2024	13:38:13							Sagada Beans via V60	10007	1	120						
+3	73949749058	09/03/2024	15:17:10							Brownie ala Mode	10031	1	120						

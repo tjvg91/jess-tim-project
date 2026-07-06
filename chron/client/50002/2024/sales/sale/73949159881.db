@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949159881	08/28/2024	16:38:01	T6 79			walk-in												
+2	73949159881	08/28/2024	16:38:31							Paksiw na Liempo	10053	1	210						
+3	73949159881	08/28/2024	16:38:58							Egg	10043	1	25						

@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957562048	11/20/2024	17:14:08	T3			walk-in												
+2	73957562048	11/20/2024	17:14:26							Spicy Beef Caldereta	10062	1	230						
+3	73957562048	11/20/2024	17:14:37							Kare-kare Bowl	10063	1	320						
+4	73957562048	11/20/2024	18:22:51							Brownie ala Mode	10031	1	120						
+5	73957562048	11/20/2024	18:22:59							Vietnamese	10005	1	150						
+6	73957562048	11/20/2024	18:24:44							Sagada Beans via V60	10007	1	120						

@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949067673	08/27/2024	18:47:53	Grabfood 002			walk-in												
+2	73949067673	08/27/2024	18:48:20							Grilled Cheese Sandwich, with Tomato	10071	1	90						
+3	73949067673	08/27/2024	18:48:32							Cheese Sticks	10068	1	80						
+4	73949067673	08/27/2024	19:55:02							The Negra	10051	2	200						
+5	73949067673	08/27/2024	19:55:17							Thick Fries	10069	1	120						

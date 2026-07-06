@@ -1,0 +1,193 @@
+
+<style>
+
+@media screen {
+.bg_sie {background-color:#017cff;}
+.bg_nsie {background-color:#888;}
+.bdr_sie {border-bottom:2px solid #017cff;}
+.bdr_nsie {border-bottom:2px solid #888;}
+
+}
+@media print {
+.bg_sie {background-color:#017cff;}
+.bg_nsie {background-color: #ccc;}
+.bdr_sie {border-bottom:2px solid #017cff;}
+.bdr_nsie {border-bottom:2px solid #ccc;}
+.acct_name {width:200px;white-space: nowrap;overflow: hidden; text-overflow: ellipsis;}
+}
+
+</style>
+	
+	
+	[text]the_bar_height=50[/text]
+
+
+
+
+[showif "[export_xls]"="yes"]
+[text]seimens_file=[math]{[date]}[/math][math]{[time]}[/math][/text]
+[writefile [fldr]/temp/[seimens_file].xls][!]
+[/!][search db=[fldr]/client/[theclient]/custom/siemens.db&nerefdata=[blank]&refsort=1&reftype=number][!]
+[/!]seq	Concode	Brand	Size	serial	Date	Reading Data[founditems]
+[index]	[concode]	[uppercase][mtr_brand][/uppercase]	[m_size]	[serial_no]	[rdg_date]	[rdg_data][/founditems]
+[/search][/writefile]
+[/showif]
+
+<p>
+	<table border=0 cellpadding=4 cellspacing=0>
+	<tr><td colspan=4 class="bottom">
+		<table cellpadding=0 cellspaicng=0 border=0 width=100%><tr><td>
+		<h1>
+		<div style="cursor:pointer;" class="optiondown"><span class="bg_sie" style="padding:2px 10px;">Siemens</span> &#9660; &nbsp;
+		<div class="optiondown-content" style="font-family:arial;background-color: #f9f9f9; padding-top:5px;border:1px solid gray; text-align:left;left: 0;min-width: 135px;">
+		<a href="[thispage]?[security]&meter_monitor=hydrus" style="text-decoration:none;color:#000;">Hydrus</a>
+		</div> 
+		</div>
+		 Meter Volume (<small>CBM</small>)  Performance Evaluation</h1>
+		</td><td align=right>
+		[if "[export_xls]"="yes"][then]
+		Download: <a href="[fldr]/temp/[seimens_file].xls" target=_blank class="printable">[seimens_file].xls</a> &nbsp; 
+		<a href="[thispage]?[security]" class="printable"><i class="fa" style="color:red;" title="Close">&#xf00d;</i></a>
+		[/then][else]
+		<a href="[thispage]?[security]&export_xls=yes" class="printable"><button style="cursor:pointer;" title="Download">Export Raw Data to XLS</button></a>
+		[/else][/if]
+		</td></tr></table>
+	</td></tr>
+
+	[search db=[fldr]/client/[theclient]/custom/siemens.db&nerefdata=[blank]&refsort=1&reftype=number&concodesumm=t]
+	[founditems]
+	<tr><td class="left bottom">[format .2d][index][/format]</td>
+	<td style="line-height: 1.4;" class="left bottom">
+	[search db=[fldr]/client/[theclient]/db/profile.db&eqconcodedatarq=[concode]&eqstatusdatarq=[blank]]
+	[founditems]
+	Account Code: 
+	[if "[confidential]"="yes"][then]<span style="cursor:not-allowed;">[concode]</span>
+	[/then][else]<a href="mssd.tpl?[security]&ref_id=[ref_id]" class="printable">[concode]</a>[/else][/if]
+
+	<div class="acct_name">[account_name]</div>
+	
+	
+	[/founditems]
+	[/search]
+
+	<small>
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqconcodedatarq=[concode]&nesndatarq=[blank]&deins_datesort=1&ins_datetype=date&max=1]
+	[founditems]
+	[ins_date] [brand]-[size] SN-[sn]
+	[/founditems]
+	[/search]
+	</small>
+
+	</td><td valign=bottom class="bottom">
+
+<span onclick="document.getElementById('details_[concode]').style.display='block'" [!]
+[/!]style="cursor:pointer;font-size:18px;padding-bottom:7px;"><i class="fa" title="Details">&#xf055;</i></span> 
+
+<div id="details_[concode]" style="z-index:3;display:none;padding-top:50px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);">
+<div style="padding:25px;">
+<div style="margin:auto;position:relative;padding:0;outline:0;width:700px;" class="modal_bg">
+<div style="padding:0.01em 16px;">
+
+	<table width=100% cellpadding=7 cellspacing=0 border=0><tr><td>
+	[search db=[fldr]/client/[theclient]/db/profile.db&eqconcodedatarq=[concode]&eqstatusdatarq=[blank]]
+	[founditems]
+	Account Code: [concode] - 
+
+	[account_name]
+	
+	
+	[/founditems]
+	[/search]
+	</td><td align=right>
+	<span onclick="document.getElementById('details_[concode]').style.display='none'" style="font-size:32PX;cursor:pointer;">&times;</span>
+	</td></tr>
+	<tr><td colspan=2>
+	
+	<div style="overflow-x:auto;height:300px;" class="top right bottom left">
+	<div style="padding:7px;">
+	[search db=[fldr]/client/[theclient]/custom/siemens.db&eqconcodedata=[concode]&derdg_datesort=1&rdg_datetype=date&derefsort=1&reftype=number]
+	<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;">
+	<tr><th>#</th><th>Date</th><th>Meter</th>
+	<th>Reading</th>
+	<th>Meter<br>Difference</th>
+	<th>Final<br>Difference</th>
+	<th>Remarks</th>
+	</tr>
+	[founditems]
+	<tr><td>[rdg_log]</td><td align=center>[rdg_date]</td>
+	<td>[uppercase][mtr_brand][/uppercase] ([m_size]") [serial_no]</td>
+
+	<td align=center>[rdg_data]</td>
+	<td align=center>[rdg_diff]</td>
+	<td align=center>[adj_diff]</td>
+	<td>[remarks]</td>
+
+	</tr>
+	[/founditems]
+	</table>
+	[/search]
+	</div>
+	</div>
+	
+	</td></tr>
+	</table>
+
+<div style="padding:15px;"></div>
+
+</div></div></div></div>
+
+
+	</td><td class="left bottom right" align=right>
+		[search db=[fldr]/client/[theclient]/custom/siemens.db&eqconcodedata=[concode]&rdg_datesort=1&rdg_datetype=date&refsort=1&reftype=number]
+		<table border=0 cellpadding=1 cellspacing=0><tr>
+		[founditems]
+		<td style="height:[the_bar_height]px;width:25px;" valign=bottom>
+		
+		
+		<div style="text-align:center;">
+		[if [adj_diff]=0][then]
+		[showif "[mtr_chg]"="y"]&#9650;[/showif]
+		[/then][else]<span style="font-size:7px;">[adj_diff]</span>[/else][/if]
+
+
+
+		</div>
+
+
+
+
+		
+		
+		
+		<div class="[if "[mtr_brand]"="sie"][then]bg_sie[/then][else]bg_nsie[/else][/if][!] 
+		[/!][hideif "[mtr_chg]"="y"][showif [adj_diff]=0] [if "[mtr_brand]"="sie"][then]bdr_sie[/then][else]bdr_nsie[/else][/if][/showif][/hideif]" [!]
+		[/!]style="height:[math]([adj_diff]/([max field=adj_diff]*1.2))*[the_bar_height][/math]px;[!]
+		[/!]" title="[rdg_date], [rdg_data]">&nbsp;</div>
+		</td>
+		
+		[/founditems]
+		
+		</tr></table>
+	
+		[/search]
+	</td>
+	</tr>
+	[/founditems]
+	[/search]
+	<tr><td colspan=4>
+	
+	Last Compiled on: May 7, 2025  &nbsp; | &nbsp; 
+	&#9650; <small>Meter Replacement &nbsp; 
+	<span class="bg_nsie" style="padding: 1px 6px;">Non-Siemens Meter Brand</span> &nbsp; 
+	<span class="bg_sie" style="padding: 1px 6px;color:#000;">SIEMENS Meter Brand</span> 
+	</small>
+	</td></tr>
+	<tr><td colspan=4 class="printthis">
+	<p>
+	<span style="font-size:16px;padding:4px 12px;border-radius:15px;" class="top right bottom left">
+	&nbsp;<i class="fa">&#xf245;</i> http://157.230.9.81/mssd/darwin.htm
+	</span>
+	</td></tr>
+	
+	</table>

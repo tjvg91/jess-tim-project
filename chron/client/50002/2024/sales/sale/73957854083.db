@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957854083	11/23/2024	15:01:23	G1			walk-in												
+2	73957854083	11/23/2024	15:01:55							Bintana Burger	10046	1	130						
+3	73957854083	11/23/2024	15:02:02							Thick Fries	10069	1	120						
+4	73957854083	11/23/2024	15:02:17							Banana Cue ala Mode	10032	1	120						
+5	73957854083	11/23/2024	15:02:28							Bintana Roast Beef, with mash 	10059	1	210						
+6	73957854083	11/23/2024	15:02:36							Vietnamese	10005	1	150						
+7	73957854083	11/23/2024	15:02:46							Iced Tea Glass	10012	1	60						

@@ -1,0 +1,8 @@
+Mozilla/1.0	1	F
+Mozilla/1.1	1	T
+Mozilla/1.2	2	F
+Mozilla/1.	2	T
+Mozilla/2.	3	T
+Mozilla/3.	3	T
+Mozilla/4.	3	T
+Microsoft Internet Explorer	3	T

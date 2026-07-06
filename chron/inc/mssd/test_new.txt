@@ -1,0 +1,27 @@
+[!]========testing sheet begins======[/!]
+
+	<table>
+	<form method="post" action="[thispage]?[security]&new_test_sheet=yes&append_newtest=yes">
+	<tr><td>Date</td><td>:</td><td><input type="text" name="petsa" value="[date]" id="datepicker"></td></tr>
+	<tr><td>Tester</td><td>:</td><td>
+	[search table=all_testers&neemp_iddata=[blank]&surnamesort=1&first_namesort=2]
+	<select name="emp_id">[founditems]
+	<option value="[emp_id]">[surname], [first_name]</option>
+	[/founditems]</select>[/search]</td></tr>
+	<tr><td>Qmax Volume</td><td>:</td><td><input type="number" name="vol1" value="400"></td></tr>
+	<tr><td>QN Volume</td><td>:</td><td><input type="number" name="vol2" value="40"></td></tr>
+	<tr><td>QT Volume</td><td>:</td><td><input type="number" name="vol3" value="20"></td></tr>
+	<tr><td>Qmin Volume</td><td>:</td><td><input type="number" name="vol4" value="20"></td></tr>
+	<tr><td colspan=3><button style="width:100%;cursor=pointer;">Create</button></td></tr>
+	</form>
+	</table>
+	[showif "[append_newtest]"="yes"]
+	
+	[emp_id]-[format days_to_date %Y%m%d][math]{[petsa]}[/math][/format]-page
+	<br>
+	emp_id=[emp_id]
+	
+	
+	
+	[/showif]
+[!]========testing sheet ends======[/!]

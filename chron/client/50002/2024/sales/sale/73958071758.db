@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958071758	11/25/2024	19:55:58	T4			walk-in												
+2	73958071758	11/25/2024	19:56:11							Kare-kare Bowl	10063	1	320						
+3	73958071758	11/25/2024	19:56:20							Burger Steak	10048	1	180						
+4	73958071758	11/25/2024	19:56:29							Yakult - Lemon Shake	10020	1	120						
+5	73958071758	11/25/2024	19:56:37							Watermelon Shake	10021	1	120						

@@ -1,0 +1,9 @@
+This account consists of the following:
+<p>
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" width=350 class="content">
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top">Audit & consulting</td><td class="top" align=right>25,810.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Realty Tax</td><td align=right>4,141.31</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Income Tax</td><td align=right>5,388.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>License to marry</td><td align=right>3,315.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top thick">TOTAL</td><td align=right class="top thick">38,654.31</td></tr>
+</table>

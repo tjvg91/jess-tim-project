@@ -1,0 +1,138 @@
+seq	entry_date	doc	doc_no	cancel	check_no	payee	desc
+1	01/01/2025	jv	2025300001				Beginning Balances
+2	01/06/2025	rv	2025200001			100001	Tithes & Offerings for Jan 05
+3	01/13/2025	rv	2025200002			100001	Tithes & Offerings for Jan 12
+4	01/13/2025	dv	2025100001		3301539963	Jess Villamor	retreat, water, tissue
+5	01/14/2025	dv	2025100002		3301539964	Jess Villamor	salary JAN
+6	01/02/2025	jv	2025300002				reversal of accrued expenses
+7	01/22/2025	rv	2025200003			100001	Tithes & Offerings for Jan 19
+8	01/21/2025	dv	2025100003		3301539965	Jess Villamor	tracks, Jesmar
+9	01/27/2025	rv	2025200004			100001	Tithes & Offerings for Jan 26
+10	02/03/2025	rv	2025200005			100001	Tithes & Offerings for Feb 02
+11	02/12/2025	rv	2025200006			100001	Tithes & Offerings for Feb 09
+12	02/18/2025	rv	2025200007			100001	Tithes & Offerings for Feb 16
+13	01/31/2025	dv	2025100004		3301539966	Jess Villamor	mcwd, veco, converge JAN
+14	01/31/2025	dv	2025100005		3301539967	Jess Villamor	FEB salary, Jesmar, benevolence
+15	02/01/2025	dv	2025100006		3301539968	Jess Villamor	zoom, wine, tissue, garbage
+16	02/25/2025	rv	2025200008			100001	Tithes & Offerings for Feb 23
+17	02/25/2025	dv	2025100007		3301799304	RCBCCI	fund transfer
+18	02/26/2025	rv	2025200009			100002	Mabua
+19	02/27/2025	dv	2025100008		3301539969	Jess Villamor	mcwd, veco, Feb benevolence
+20	02/27/2025	dv	2025100009		3301539970	Jess Villamor	fan, Jesmar 1st half
+21	02/27/2025	dv	2025100010		3301539971	Jess Villamor	plywood, PGC books, nursery
+22	03/04/2025	rv	2025200010			100001	Tithes & Offerings for Mar 02
+23	03/05/2025	dv	2025100011		3301539972	Jess Villamor	salary Mar, Jesmar Feb 2nd half
+24	03/10/2025	rv	2025200011			100001	Tithes & Offerings for Mar 09
+25	03/12/2025	dv	2025100012		3301539973	Jess Villamor	door repair, fan
+26	03/17/2025	rv	2025200012			100001	Tithes & Offerings for Mar 16
+27	03/18/2025	rv	2025200013			100001	from court of appeals
+28	03/19/2025	jv	2025300003				adjusment, parsonage
+29	03/17/2025	dv	2025100013		3301539974	Jess Villamor	evangelistic, dispenser
+30	03/17/2025	dv	2025100014		3301539975	Jess Villamor	converge, mcwd, Mar benev
+31	03/24/2025	rv	2025200014			100001	Tithes & Offerings for Mar 23
+32	03/25/2025	dv	2025100015		3301539976	Jess Villamor	water, nursery, pardillo, dispenser (adj)
+33	03/25/2025	dv	2025100016		3301539977	Jess Villamor	veco, digital ocean, hilongos
+34	04/02/2025	rv	2025200015			100001	Tithes & Offerings for Mar 30
+35	04/06/2025	rv	2025200016			100001	Tithes & Offerings for Apr 06
+36	04/02/2025	dv	2025100017		3301539978	Jess Villamor	makita, Jesmar Mar
+37	04/07/2025	dv	2025100018		3301539979	Jess Villamor	salary increase Apr
+38	04/10/2025	dv	2025100019		3301539980	Jess Villamor	audit fee
+39	03/31/2025	jv	2025300004				bank interest
+40	04/10/2025	dv	2025100020		3301539981	Jess Villamor	Converge, notarial, LPG
+41	04/18/2025	rv	2025200017			100001	Tithes & Offerings for Apr 13
+42	04/20/2025	rv	2025200018			100001	Tithes & Offerings for Apr 20
+43	04/25/2025	rv	2025200019			100002	Payment of loans receivable
+44	04/28/2025	dv	2025100021		3301539982	Jess Villamor	Surigao camp, Jesmar APR, MCWD
+45	04/30/2025	rv	2025200020			100001	Tithes & Offerings for Apr 27
+46	04/30/2025	dv	2025100022		3301539983	Jess Villamor	Veco, support APR
+47	04/30/2025	dv	2025100023	yes	3301539984		Cancelled check
+48	05/01/2025	dv	2025100024		3301539985	Jess Villamor	Salary May, Jesmar G (apr)
+49	05/03/2025	dv	2025100025	yes	3301539986		Cancelled
+50	05/06/2025	rv	2025200021			100001	Tithes & Offerings for May 04
+51	05/06/2025	dv	2025100026		3301539987	Jess Villamor	Refrigerator
+52	05/15/2025	rv	2025200022			100001	Tithes & Offerings for May 11
+53	05/16/2025	dv	2025100027		3301539988	Jess Villamor	Stand, Jesmar, Surigao
+54	05/22/2025	rv	2025200023			100001	Tithes & Offerings for May 18
+55	05/29/2025	rv	2025200024			100001	Tithes & Offerings for May 25
+56	05/28/2025	dv	2025100028		3301539989	Jess Villamor	converge, mcwd
+57	05/28/2025	dv	2025100029		3301539990	Jess Villamor	Veco, digital ocean
+58	06/02/2025	rv	2025200025			100001	Tithes & Offerings for Jun 01
+59	06/02/2025	dv	2025100030		3301539991	Jess Villamor	salary (June), benev support, Jesmar (May) overstatement
+60	06/09/2025	rv	2025200026			100001	Tithes & Offerings for Jun 08
+61	06/10/2025	dv	2025100031	yes	3301539992		cancelled
+62	06/10/2025	dv	2025100032		3301539993	Jess Villamor	Converge, repairs
+63	06/14/2025	dv	2025100033		3301539994	Jess Villamor	conference
+64	06/14/2025	dv	2025100034		3301539995	Jess Villamor	registration materials frank benevolence
+65	06/30/2025	rv	2025200027			100001	Tithes & Offerings for  Jun 15
+66	06/30/2025	rv	2025200028			100001	Tithes & Offerings for Jun22
+67	06/30/2025	rv	2025200029			100001	Tithes & Offerings for Jun 29
+68	06/30/2025	dv	2025100035		3301539996	Jess Villamor	mabua, wreath, bulletin
+69	06/30/2025	dv	2025100036	yes	3301539997		damaged check
+70	07/01/2025	dv	2025100037		3301539998	Jess Villamor	July salaries
+71	05/29/2025	jv	2025300005				mabua
+72	06/27/2025	jv	2025300006				reclass from repair to supplies
+73	06/30/2025	jv	2025300007				bank interest
+74	07/15/2025	dv	2025100038		3301539999	Jess Villamor	Veco, Mcwd
+75	07/15/2025	dv	2025100039		3301540000	Jess Villamor	JNC Cnsultancy
+76	07/16/2025	dv	2025100040		3301540001	Jess Villamor	surigao, wine
+77	07/07/2025	rv	2025200030			100001	Tithes & Offerings for Jul 06
+78	07/16/2025	rv	2025200031			100001	Tithes & Offerings for Jul 13
+79	07/16/2025	dv	2025100041		3301540002	Jess Villamor	loan to member
+80	07/22/2025	dv	2025100042		3301540003	Jess Villamor	Jesmar, MCWD, water
+81	07/22/2025	rv	2025200032			100001	Tithes & Offerings for Jul 20
+82	07/22/2025	dv	2025100043		3301799305	RCBCCI	bank transfer
+83	07/30/2025	dv	2025100044		3301540004	Jess Villamor	veco, nenber support
+84	07/30/2025	rv	2025200033			100001	Tithes & Offerings for Jul 27
+85	08/01/2025	dv	2025100045		3301540005	Jess Villamor	salaries AUG
+86	07/31/2025	jv	2025300008				Joshua, reclassification improve, supplies
+87	08/04/2025	rv	2025200034			100001	Tithes & Offerings for Aug 03
+88	08/11/2025	rv	2025200035			100001	Tithes & Offerings for Aug 10
+89	08/13/2025	dv	2025100046	yes	3301540006		cancelled
+90	08/18/2025	rv	2025200036			100001	Tithes & Offerings for Aug 17
+91	08/26/2025	rv	2025200037			100001	Tithes & Offerings for Aug 24
+92	09/02/2025	rv	2025200038			100001	Tithes & Offerings for Aug 31
+93	09/08/2025	rv	2025200039			100001	Tithes & Offerings for Sep 07
+94	09/15/2025	rv	2025200040			100001	Tithes & Offerings for Sep 14
+95	08/20/2025	dv	2025100047		3301540007	Jess Villamor	Jelson, Ozamis
+96	09/01/2025	dv	2025100048		3301540008	Jess Villamor	paintworks, Jelson payrolls
+97	09/01/2025	dv	2025100049		3301540009	Jess Villamor	Salaries (Sep), Converge, Libho, wine
+98	09/17/2025	dv	2025100050		3301540010	Jess Villamor	Veco, MCWD
+99	09/19/2025	dv	2025100051		3301540011	Jess Villamor	MCWD, evangelistic, aircon
+100	09/20/2025	dv	2025100052		3301540012	Jess Villamor	Construction, Support, Jesmar
+101	09/20/2025	dv	2025100053		3301540013	Jess Villamor	water, digital ocean
+102	09/21/2025	rv	2025200041			100001	Tithes & Offerings for Sep 21
+103	08/20/2025	jv	2025300009				reclass gutter as repair
+104	09/27/2025	dv	2025100054		3301540014	Jess Villamor	Support, Jesmar, Jelson Adv
+105	10/01/2025	dv	2025100055		3301540015	Jess Villamor	Salary- Oct
+106	10/06/2025	dv	2025100056		3301540016	Jess Villamor	Veco
+107	09/30/2025	rv	2025200042			100001	Tithes & Offerings for Sep 28
+108	10/08/2025	rv	2025200043			100001	Tithes & Offerings for Oct 05
+109	09/30/2025	jv	2025300010				bank interest
+110	10/13/2025	dv	2025100057		3301540017	Jess Villamor	converge, RefCon
+111	10/12/2025	rv	2025200044			100001	Tithes & Offerings for Oct 12
+112	10/15/2025	dv	2025100058		3301540018	Jess Villamor	Jelson, mcwd, Jesmar
+113	10/22/2025	rv	2025200045			100001	Tithes & Offerings for Oct 19
+114	10/27/2025	rv	2025200046			100001	Tithes & Offerings for Oct 26
+115	11/03/2025	rv	2025200047			100001	Tithes & Offerings for Nov 02
+116	11/10/2025	rv	2025200048			100001	Tithes & Offerings for Nov 09
+117	10/22/2025	dv	2025100059		3301540019	Jess Villamor	veco, mayor's permit
+118	10/31/2025	dv	2025100060		3301540020	Jess Villamor	salaries, monthly benevolence
+119	11/12/2025	dv	2025100061		3301540021	Jess Villamor	signage, sportsfest LPG, Jesmar
+120	11/20/2025	rv	2025200049			100001	Tithes & Offerings for Nov 16
+121	11/24/2025	rv	2025200050			100001	Tithes & Offerings for  Nov 23
+122	11/19/2025	dv	2025100062		3301540022	Jess Villamor	converge, kanangga
+123	12/01/2025	dv	2025100063		3301540023	Jess Villamor	Dec salary, 13th month, member support
+124	12/04/2025	dv	2025100064		3301540024	Jess Villamor	Veco, Mcwd, Benevolence
+125	12/01/2025	rv	2025200051			100001	Tithes & Offerings for Nov 30
+126	12/11/2025	rv	2025200052			100001	Tithes & Offerings for Dec 07
+127	12/22/2025	rv	2025200053			100001	Tithes & Offerings for Dec 14
+128	12/22/2025	rv	2025200054			100001	Tithes & Offerings for Dec 21
+129	12/28/2025	rv	2025200055			100001	Tithes & Offerings for Dec 28
+130	12/24/2025	dv	2025100065	yes	3301540025		cancelled
+131	12/24/2025	dv	2025100066		3301540026	Jess Villamor	Jesmar, Evang (Cristy), Kitcharao Benev
+132	12/24/2025	dv	2025100067		3301540027	Jess Villamor	Veco, Mcwd, Retreat
+133	12/31/2025	dv	2025100068		3301540028	Jess Villamor	watre, loan, sound system
+134	10/31/2025	jv	2025300011				mabua
+135	12/31/2025	jv	2025300012				bank interest
+136	12/31/2025	jv	2025300013				accruals
+137	12/31/2025	jv	2025300014				depreciation

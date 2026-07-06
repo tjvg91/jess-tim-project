@@ -1,0 +1,3 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954151813	10/17/2024	14:23:33	T6			walk-in												
+2	73954151813	10/17/2024	14:23:46							Yakult - Lemon Shake	10020	1	120						

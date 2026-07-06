@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957542910	11/20/2024	11:55:10	T5			walk-in												
+2	73957542910	11/20/2024	11:55:31							Iced Calamansi	10019	1	120						
+3	73957542910	11/20/2024	11:55:41							Iced Mocha	10001	1	100						
+4	73957542910	11/20/2024	11:55:50							Grilled Cheese Sandwich, with Tomato	10071	1	90						

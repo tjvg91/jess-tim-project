@@ -1,0 +1,19 @@
+[table name=invoice_order&fields=sku,qty,price,prod_name][search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&neskudata=[blank]&skusumm=t][founditems]
+[sku]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&eqskudata=[sku]][math][founditems]+[qty][/founditems][/math][/search][!]
+[/!]	[!]
+[/!][search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]][founditems][price]	[product_item][/founditems][/search][!]
+[/!][/founditems][/search]
+[/table]
+
+[showif "[inv_type]"="[raw][inv_type][/raw]"]
+[include [fldr]/inc/resta/invoice_simple.txt]
+[/showif]
+
+[showif "[inv_type]"="inv_simple"]
+[include [fldr]/inc/resta/invoice_simple.txt]
+[/showif]
+
+[showif "[inv_type]"="inv_orig"]
+[include [fldr]/inc/resta/invoice_orig.txt]
+[/showif]

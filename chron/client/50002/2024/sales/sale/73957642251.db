@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957642251	11/21/2024	11:44:11	Shang			walk-in												
+2	73957642251	11/21/2024	11:44:26							Thick Bestek	10050	1	190						
+3	73957642251	11/21/2024	11:44:33							Mashed Potato	10042	1	25						

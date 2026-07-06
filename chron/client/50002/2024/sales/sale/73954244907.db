@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954244907	10/18/2024	12:28:27	T5			walk-in												
+2	73954244907	10/18/2024	12:31:25							Tuna Omelette	10064	1	150						
+3	73954244907	10/18/2024	12:31:44							Egg	10043	1	25						
+4	73954244907	10/18/2024	12:31:52							Iced Coffee	10002	1	100						

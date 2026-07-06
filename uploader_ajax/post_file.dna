@@ -1,0 +1,5 @@
+[formvariables]
+[Showif [URL][name][/URL]^pic][TEXT]_FILENAME=[MIDDLE startafter=Content-Dispositionform-datanamepicfilename&endbefore=Content-Typeapplicationoctet-stream][grep search=[URL][^a-zA-Z0-9\._+-][/URL]&replace=][NAME][/grep][/MIDDLE][/TEXT][/showif]
+[Showif [URL][name][/URL]^pic][WriteFile Secure=F&File=uploads/[_FILENAME]][value][/WriteFile][/showif]
+[/Formvariables]
+{"status":"File was uploaded successfuly!"}

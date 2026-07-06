@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948446988	08/21/2024	13:03:08	T4 153			walk-in												
+2	73948446988	08/21/2024	13:03:56							Binagoongang Pork	10052	1	210						
+3	73948446988	08/21/2024	13:04:10							Spicy Beef Caldereta	10062	1	230						
+4	73948446988	08/21/2024	13:04:27							Chicken Curry	10055	1	190						
+5	73948446988	08/21/2024	13:04:49							Bintana Roast Beef, with mash 	10060	1	220						
+6	73948446988	08/21/2024	13:04:59							Yakult - Lemon Shake	10020	1	120						
+8	73948446988	08/21/2024	13:05:18							Avocado Shake	10025	3	120						

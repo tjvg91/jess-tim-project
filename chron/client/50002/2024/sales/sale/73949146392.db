@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949146392	08/28/2024	12:53:12	T7 78			walk-in												
+2	73949146392	08/28/2024	12:53:35							Chicken Curry	10055	1	190						
+3	73949146392	08/28/2024	12:53:44							The Negra	10051	1	200						
+4	73949146392	08/28/2024	12:53:58							Iced Chocolate	10027	1	120						
+5	73949146392	08/28/2024	12:54:07							Four Seasons Glass	10013	1	60						

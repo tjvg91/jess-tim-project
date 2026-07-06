@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956343842	11/08/2024	12:10:42	Grabfood			walk-in												
+2	73956343842	11/08/2024	12:10:59							Thick Bestek	10050	1	190						
+3	73956343842	11/08/2024	12:11:09							Thick Fries	10069	1	120						
+4	73956343842	11/08/2024	12:11:55							Vietnamese	10005	1	150						
+5	73956343842														115				

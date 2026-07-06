@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957771320	11/22/2024	19:48:40	T3			walk-in												
+2	73957771320	11/22/2024	19:48:55							The Basic Porkchop	10049	1	190						
+3	73957771320	11/22/2024	19:49:02							Spaghetti Filipina	10047	1	140						
+4	73957771320	11/22/2024	19:49:14							Thick Fries	10069	1	120						
+5	73957771320	11/22/2024	19:49:22							Yakult - Lemon Shake	10020	1	120						
+6	73957771320	11/22/2024	19:49:32							Iced Mocha	10001	1	100						
+7	73957771320	11/22/2024	19:49:49							Brownie ala Mode	10031	1	120						

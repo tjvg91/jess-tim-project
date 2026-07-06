@@ -1,0 +1,220 @@
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+For traceability, all disbursements including fund transfers are done through a commercial bank check, signed by two signatories (elders). 
+This covers large capital expense, operating, and petty cash replenishments. 
+Any damaged / cancelled checks are also filed & voided (eg. marked cancelled, hole-punched), 
+along with the corresponding cancelled voucher. This ensures that all checks (number series) have been accounted for.
+<p>
+</div>
+
+
+[table name=untrimmed_disbursement&fields=line,acct_id,tag,amount,budget]
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqclassificationdata=Disbursement&linesort=1&linetype=num][founditems][!]
+[/!][line]	[acct_id]	[tag]	[!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][if [math][founditems]+[amount][/founditems][/math]=0][then]0[/then][else][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/else][/if][/search]-[!]
+
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+[/!][if [math][founditems]+[amount][/founditems][/math]=0][then]0[/then][else][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/else][/if][/search][/math]	[!]
+
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=[acct_id]][!]
+[/!][hideif [math]([founditems]+[amount][/founditems])[/math]=0][!]
+[/!][math]([founditems]+[amount][/founditems])[/math][!]
+[/!][/hideif][!]
+[/!][/search]
+[/founditems][/search]
+[/table]
+
+[table name=trimmed_disbursement&fields=line,acct_id,acct_title,tag,amount,budget,hide_zero][!]
+[/!][search table=untrimmed_disbursement&nelinedata=[blank]&linesort=1&linetype=number][founditems]
+[line]	[acct_id]	[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][!]
+[/!][founditems][url][acct_title][/url][/founditems][/search]	[tag]	[amount]	[!]
+[/!][if [countchars][budget][/countchars]=0][then]0[/then][else][budget][/else][/if]	[math][amount]+[!]
+[/!][if [countchars][budget][/countchars]=0][then]0[/then][else][budget][/else][/if][/math][/founditems]
+[/search][/table]
+
+
+
+
+
+[!]====
+<pre>[search table=trimmed_disbursement&nehide_zerodata=0&linesort=1&linetype=number][!]
+[/!]Expense Accounts	Budget	Actual	Variance[founditems]
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][!]
+[/!][founditems][acct_title][!]
+	[/!][hideif [countchars][sub_ledger][/countchars]=0], [sub_ledger][/hideif][!]
+	
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/notes_ref.db&eqfs_labeldata=[acct_title]][!]
+		[/!][hideif [numfound]=0]	[!]
+		[/!]Note[showif [numfound]>1]s[/showif]: [!]
+		[/!][founditems][!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[fsnote_item]][!]
+			[/!][founditems][note_seq][/founditems][/search][hideif [index]=[numfound]], [/hideif][!]
+			[/!][/founditems]</small>[!]
+		[/!][/hideif][!]
+		[/!][/search][!]
+	
+	[/!][/founditems][!]
+	[/!][/search]	[format thousands .2f][budget][/format]	[format thousands .2f][amount][/format]	[!]
+[/!][format thousands .2f][math][budget]-[amount][/math][/format][!]
+[/!][/founditems]
+TOTALS		[format thousands .2f][math][founditems]+[budget][/founditems][/math][/format]	[!]
+[/!][format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]	[!]
+[/!][format thousands .2f][math]([founditems]+[budget][/founditems])-([founditems]+[amount][/founditems])[/math][/format]
+[/search]</pre>
+====[/!]
+
+   
+[search table=trimmed_disbursement&nehide_zerodata=0&linesort=1&linetype=number]
+[hideif "[confidential]"="yes"]
+<button onclick="exportTableToExcel('disbursement')" class="noprint">Export detailed version to Excel</button><p>
+[/hideif]
+
+<div style="display:none;">
+<table cellpadding=0 cellspacing=0 border=1 id="disbursement">
+<tr><td width=500>Expense Accounts</td><td align=right>Budget</td>
+<td align=right>Actual</td><td align=right>Variance</td></tr>
+[founditems]
+<tr><td class="left bottom">
+	[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]
+	[founditems]
+	[acct_title][hideif [countchars][sub_ledger][/countchars]=0], [sub_ledger][/hideif]
+		
+		
+			[search db=[fldr]/client/[theclient]/[theyear]/notes_ref.db&eqfs_labeldata=[acct_title]]
+			[hideif [numfound]=0]<span style="float:right;">&nbsp;[!]
+			[/!](<small>Note[showif [numfound]>1]s[/showif]: [!]
+			[/!][founditems][!]
+				[/!][search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[fsnote_item]][!]
+				[/!][founditems][note_seq][/founditems][/search][hideif [index]=[numfound]], [/hideif][!]
+				[/!][/founditems]</small>)[!]
+			[/!][/hideif]
+			[/search]
+	[/founditems]
+	[/search]
+</td><td align=right>
+[format thousands .2f][budget][/format]
+</td><td align=right>
+[format thousands .2f][amount][/format]
+</td><td align=right>
+[format thousands .2f][math][budget]-[amount][/math][/format]
+</td></tr>
+[/founditems]
+<tr><td><b>T O T A L S</b></td><td align=right>
+[format thousands .2f][math][founditems]+[budget][/founditems][/math][/format]
+</td><td align=right>
+[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+</td><td align=right>
+[format thousands .2f][math]([founditems]+[budget][/founditems])-([founditems]+[amount][/founditems])[/math][/format]
+</td></tr>
+
+</table>
+[/search]
+
+</div>
+
+
+
+[search table=trimmed_disbursement&nehide_zerodata=0&linesort=1&linetype=number&acct_titlesumm=t]
+<table width=620 cellpadding=7 cellspacing=0 border=0 class="top">
+<tr><td class="left bottom">Expense Accounts</td><td align=right class="left bottom">Budget</td>
+<td align=right class="left bottom">Actual</td><td align=right class="left bottom right">Variance</td><td class="bottom right" align=center>Status</td></tr>
+[founditems]
+<tr><td class="left bottom">
+[search table=trimmed_disbursement&eqacct_titledata=[url][acct_title][/url]]
+[if [numfound]=1][then]
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[founditems][acct_id][/founditems]" class="printable">[unurl][acct_title][/unurl]</a> 
+<i class="fa">&#xf0f6;</i>
+[/then][else]
+[unurl][acct_title][/unurl]
+[/else][/if][/search]
+
+		[search db=[fldr]/client/[theclient]/[theyear]/notes_ref.db&eqfs_labeldata=[acct_title]]
+		[hideif [numfound]=0]<span style="float:right;">&nbsp;[!]
+		[/!](<small>Note[showif [numfound]>1]s[/showif]: [!]
+		[/!][founditems][!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[fsnote_item]][!]
+			[/!][founditems][note_seq][/founditems][/search][hideif [index]=[numfound]], [/hideif][!]
+			[/!][/founditems]</small>)[!]
+		[/!][/hideif]
+		[/search]
+</td>
+[search table=trimmed_disbursement&eqacct_titledata=[url][acct_title][/url]]
+<td align=right class="left bottom">
+[format thousands .2f][math][founditems]+[budget][/founditems][/math][/format]
+</td><td align=right class="left bottom">
+[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+</td><td align=right class="left bottom right">
+
+[!]====
+[format thousands .2f][!]
+[/!][math][!]
+[/!]([math][founditems]+[budget][/founditems][/math])-[!]
+[/!]([math][founditems]+[amount][/founditems][/math])[!]
+[/!][/math][!]
+[/!][/format]
+=====[/!]
+
+[if [math][!]
+[/!]([math][founditems]+[budget][/founditems][/math])-[!]
+[/!]([math][founditems]+[amount][/founditems][/math])[!]
+[/!][/math]<0][then]
+<q class="neg">[format thousands .2f][math][math][!]
+[/!]([math][founditems]+[budget][/founditems][/math])-[!]
+[/!]([math][founditems]+[amount][/founditems][/math])[!]
+[/!][/math]*-1[/math][/format]</q>
+[/then][else]
+[format thousands .2f][math][!]
+[/!]([math][founditems]+[budget][/founditems][/math])-[!]
+[/!]([math][founditems]+[amount][/founditems][/math])[!]
+[/!][/math][/format]&nbsp;[/else][/if]
+
+</td><td class="bottom right">
+<small>[if [math][!]
+[/!]([math][founditems]+[budget][/founditems][/math])-[!]
+[/!]([math][founditems]+[amount][/founditems][/math])[!]
+[/!][/math]<0][then]Unfavorable[/then][else]Favorable[/else][/if]</small>
+
+[/search]
+</td></tr>
+
+[/founditems]
+
+[/search]
+[search table=trimmed_disbursement&nehide_zerodata=0&linesort=1&linetype=number]
+<tr><td class="left thick"><b>T O T A L S</b></td><td align=right class="left thick">
+[format thousands .2f][math][founditems]+[budget][/founditems][/math][/format]
+</td><td align=right class="left thick">
+[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+</td><td align=right class="left thick right">
+[format thousands .2f][math]([founditems]+[budget][/founditems])-([founditems]+[amount][/founditems])[/math][/format]
+</td><td class="thick right">
+<small>[if [math]([founditems]+[budget][/founditems])-([founditems]+[amount][/founditems])[/math]<0][then]
+Unfavorable[/then][else]Favorable[/else][/if]</small>
+
+</td></tr>
+
+<tr><td colspan=2>&nbsp;</td><td align=center>
+
+[!]======as copied from proforma_is.txt============[/!]
+[table name=proformadisbursement&fields=line,tag,acct_id,default_bal,classification,acct_title,sub_ledger,amount]
+[search table=trial_balance&neamountdatarq=0&eqclassificationdatarq=disbursement&linesort=1&linetype=number][founditems]
+[line]	[tag]	[acct_id]	[default_bal]	[classification]	[!]
+[/!][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems][!]
+[/!][url][acct_title][/url]	[url][sub_ledger][/url][!]
+[/!][/founditems][/search][!]
+[/!]	[amount][/founditems][/search]
+[/table]
+
+
+
+[if [math]([math][founditems]+[amount][/founditems][/math])-[!]
+[/!]([math][search table=proformadisbursement&eqclassificationdatarq=disbursement&eqtagdatarq=gf][!]
+[/!][founditems]+[amount][/founditems][/search][/math])[/math]=0][then]
+<i class="fa" style="color:#4caf50;font-size:14px;">&#xf00c;</i>[/then][else]error[/else][/if]
+</td><td colspan=2>&nbsp;</td></tr>
+[/search]
+</table>

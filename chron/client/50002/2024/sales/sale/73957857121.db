@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957857121	11/23/2024	15:52:01	G4			walk-in												
+2	73957857121	11/23/2024	16:09:27							Chicken Curry	10055	1	190						
+3	73957857121	11/23/2024	16:09:33							Four Seasons Glass	10013	1	60						

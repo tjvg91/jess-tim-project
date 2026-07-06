@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957356524	11/18/2024	15:42:04	G2			walk-in												
+2	73957356524	11/18/2024	15:42:26							Iced Coffee	10002	2	100						
+3									y	Spanish S.		1	160						

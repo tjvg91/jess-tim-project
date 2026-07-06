@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948658027	08/23/2024	16:07:07	T6 177			walk-in												
+2	73948658027	08/23/2024	16:07:42							Thick Fries	10069	1	120						
+3	73948658027	08/23/2024	16:07:53							Brownie ala Mode	10031	1	120						
+4	73948658027	08/23/2024	16:08:17							Iced Mocha	10001	1	100						

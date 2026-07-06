@@ -1,0 +1,10 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952759056	10/03/2024	16:24:16	Grabfood			walk-in												
+2	73952759056	10/03/2024	16:25:04							Bintana Burger	10046	2	130						
+3	73952759056	10/03/2024	16:25:19							Thick Fries	10069	1	120						
+4	73952759056	10/03/2024	18:10:33							Spicy Beef Caldereta	10062	1	230						
+5	73952759056	10/03/2024	18:10:48							Spicy Chicken	10056	1	190						
+6	73952759056	10/03/2024	19:37:48							Thick Bestek	10050	1	190						
+7	73952759056	10/03/2024	19:38:05							Plain Rice	10041	1	25						
+8	73952759056	10/03/2024	19:38:15							Egg	10043	1	25						
+9	73952759056														260				

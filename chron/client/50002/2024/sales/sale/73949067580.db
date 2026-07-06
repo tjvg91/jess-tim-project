@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949067580	08/27/2024	18:46:20	Foodpanda 			walk-in												
+2	73949067580	08/27/2024	18:47:06							Burger Steak	10048	1	180						
+3	73949067580	08/27/2024	18:47:22							Cheese Sticks	10068	2	80						
+4	73949067580	08/27/2024	18:47:44							Pork Sinigang	10054	2	290						
+5	73949067580														230				

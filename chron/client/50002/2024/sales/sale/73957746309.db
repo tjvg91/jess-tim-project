@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957746309	11/22/2024	12:51:49	T6			walk-in												
+2	73957746309	11/22/2024	12:52:10							Burger Steak	10048	1	180						
+3	73957746309	11/22/2024	12:52:17							Thick Bestek	10050	1	190						
+4	73957746309	11/22/2024	12:52:24							Mango-Banana Shake	10024	1	120						
+5	73957746309	11/22/2024	12:52:32							Mango Shake	10022	1	120						

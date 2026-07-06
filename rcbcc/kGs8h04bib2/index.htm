@@ -1,0 +1,182 @@
+<!HAS_WEBDNA_TAGS>
+
+<!DOCTYPE html>
+<html>
+
+<title>Lunch Fellowship Meal</title>
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+
+<!--
+[text]t=d[/text]
+[text]fldr=../../[if [ipaddress]=127.000.000.001][then]webdna[/then][else]chron[/else][/if][/text]
+
+[text]theclient=50001[/text]
+[listwords delimiters=/&words=[thisurl]]
+[text]thispage=[word][/text]
+[/listwords]
+[!]==detect if safari===[/!]
+
+[text]safari_ver=[showif [findstring source=[browsername]&find=safari]>0][!]
+[/!][showif [findstring source=[browsername]&find=Version/]>0][!]
+[/!][getchars start=[findstring source=[math][browsername]&find=version/]+7[/math]&end=[math][browsername]&find=version/]+7[/math]][browsername][/getchars][!]
+[/!][/showif][!]
+[/!][/showif][/text]
+-->
+
+
+[text]theyear=[format days_to_date %Y][math]{[date]}[/math][/format][/text]
+
+[text]confidential=yes[/text]
+
+[text]themonth=[!]
+[/!][showif [theyear]=[format days_to_date %Y][math]{[date]}[/math][/format]][format days_to_date %m][math]{[date]}[/math][/format][/showif][!]
+[/!][showif [theyear]<[format days_to_date %Y][math]{[date]}[/math][/format]]12[/showif][!]
+[/!][/text]
+
+
+
+
+
+
+<link rel="shortcut icon" type="image/x-icon" href="[search table=files&eqfilenamedata=favicon.ico][!]
+[/!][if [numfound]=0][then][fldr]/img/favicon.ico[!]
+[/!][/then][else][fldr]/client/[theclient]/files/favicon.ico[!]
+[/!][/else][/if][!]
+[/!][/search]">
+
+<link rel="stylesheet" href="[fldr]/css/font-awesome.min.css">
+
+
+
+[include [fldr]/inc/003_darktheme.txt]
+[include [fldr]/inc/004_header.txt]
+
+<style>
+
+.zebra2:nth-child(even) {background-color: #111;}
+
+.bg {
+  background-image: url(background.jpg);
+  background-color:#000;
+  /* Full height */
+  height: 100%; 
+  /* Center and scale the image nicely */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+</style>
+
+
+<body topmargin=0 leftmargin=0 rightmargin=0 bottommargin=0 bgcolor=#212121>
+
+<div id="fb-root"></div>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v24.0&appId=287266461412556"></script>
+
+
+
+[text]keywordLength=128[/text]
+[text]chars=abcdefghijkmprstuvwxyz0123456789~@$^*ABCDEFGHJKLMNPQRSTUVWXYZ[/text]
+[text]max=[countchars][chars][/countchars][/text]
+[text]key=[/text]
+[loop start=1&end=[keywordLength]]
+  [text]X=[math]ceil([random format=float]*[max])[/math][/text]
+  [text]key=[key][getchars start=[X]&end=[X]][Chars][/getchars][/text]
+[/loop]
+
+[text]security=[key][/text]
+
+
+
+
+
+
+
+<div class="noprint">	
+	<div class="selector navshadow" style="position:fixed;width:100%;z-index:1000;">
+	<div class="nav_mobile">[include navmobile.txt]</div>
+	<div class="nav_tab">[include navdesk.txt]</div>
+	</div>
+	<div style="padding-bottom:43px;"></div>
+	<div class="nav_mobile"><div style="padding-bottom:13px;"></div></div>
+</div>
+
+
+
+
+
+
+
+[search db=[fldr]/data/client.db&eqclient_iddata=[theclient]]
+[founditems]
+[text]c=[public_id][/text]
+[/founditems]
+[/search]
+
+
+
+
+
+
+
+
+
+
+<center>
+<div style="overflow-x:hidden;" class="[!]scrollbar[/!][hideif [ipaddress]=127.000.000.001] noprint[/hideif]">
+
+[!]=============start report======[/!]
+
+[text]file_id=2026004[/text]
+
+[include [fldr]/client/[theclient]/[theyear]/notes/library.txt]
+
+<center>
+<div style="padding:25px;max-width:800px;text-align:left;">
+
+	<h1>NOTES & DISCLOSURES TO THE [theyear] FINANCIAL STATEMENTS (In-house)</h1>
+	<hr>
+	[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[file_id]]
+	[founditems]
+	<h2>Note #[note_seq] - [custom_title]</h2>
+	[/founditems]
+	[/search]
+	
+	<table border=0 cellpadding=0 cellspacing=0><tr><td>
+	[include [fldr]/client/[theclient]/[theyear]/notes/[file_id].txt]
+	</td></tr></table>
+	
+</div>
+</center>
+
+
+
+
+
+<div style="padding:25px;" class="noprint">&nbsp;</div>
+
+
+
+
+[!]=============end report======[/!]	
+
+
+</div>
+
+</center>
+
+
+
+
+
+
+
+<div class="noprint">
+[include footer.txt]
+</div>
+</body>
+</html>

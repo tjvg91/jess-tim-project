@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958050490	11/25/2024	14:01:30	T7			walk-in												
+2	73958050490	11/25/2024	14:01:47							Thick Bestek	10050	1	190						
+3	73958050490	11/25/2024	14:02:04							Spicy Chicken	10056	1	190						

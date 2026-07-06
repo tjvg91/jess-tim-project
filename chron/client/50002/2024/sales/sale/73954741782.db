@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954741782	10/23/2024	11:36:22	Jo			walk-in												
+2	73954741782	10/23/2024	11:37:03							Thick Bestek	10050	2	190						
+3	73954741782	10/23/2024	16:48:29							Spaghetti Filipina	10047	1	140						

@@ -1,0 +1,19 @@
+seq	section	section_title	section_value
+1	fs_bs	Balance Sheet Title	STATEMENT OF FINANCIAL CONDITION (In-house)
+2	fs_is	Profit & Loss Title	STATEMENT OF ACTIVITIES (In-house)
+3	fs_cf	Cash Flow Title	CASH FLOW STATEMENT (In-house)
+4	fs_note	Notes Ttitle	NOTES & DISCLOSURES TO THE FINANCIAL STATEMENTS (In-house)
+5	voucher_header	Voucher Header Line 1	REDEEMER'S
+6	voucher_header	Voucher Header Line 2	COVENANT
+7	voucher_header	Voucher Header Line 3	BAPTIST CHURCH
+8	voucher_header	Voucher Header Line 4	OF CEBU, INC.
+9	voucher_addr	Voucher Address Line 1	53 Pablo Abella St
+10	voucher_addr	Voucher Address Line 2	Labangon, Cebu City
+11	voucher_addr	Voucher Address Line 3	Cebu, Philippines 6000
+12	voucher_tel	Landline Phone	(032) 261-8831
+13	voucher_web	Web URL Address	https://rcbcc.net 
+14	voucher_email	Emaill Address	
+15	facebook	Facebook	
+16	gps	latitude	10.305556
+17	gps	longitude	123.877428
+18	tag_line	voucher footer	Righteousness exalts a nation, but sin is a disgrace to any people - <small>Prov. 14:34 NASB</small>

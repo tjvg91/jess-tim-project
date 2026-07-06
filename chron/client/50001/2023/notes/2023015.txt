@@ -1,0 +1,9 @@
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" width=500 class="content" border=0>
+
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Cash in Banks</td><td align=right>6,479,997.05</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>LESS; Unrestricted Fund</td><td align=right>(803,340.89)</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>LESS: Current Liabilities</td><td align=right>(15,000.00)</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top thick">Operating Reserve (Non-GAAP)</td><td align=right class="top thick">5,661,656.16</td></tr>
+
+</table>

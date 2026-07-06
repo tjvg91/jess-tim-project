@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949256419	08/29/2024	15:40:19	Grabfood 199			walk-in												
+2	73949256419	08/29/2024	15:41:08							Cheese Sticks	10068	1	80						
+3	73949256419														20				

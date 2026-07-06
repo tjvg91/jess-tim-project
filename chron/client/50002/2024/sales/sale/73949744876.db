@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949744876	09/03/2024	12:27:56	T3 19			walk-in												
+2	73949744876	09/03/2024	12:28:18							Mango Shake	10022	1	120						
+3	73949744876														12				

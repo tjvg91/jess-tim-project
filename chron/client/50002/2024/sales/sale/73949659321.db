@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949659321	09/02/2024	16:28:41	T3 117			walk-in												
+2	73949659321	09/02/2024	16:29:10							Cold Brew - Puti	10003	2	120						
+3	73949659321	09/02/2024	16:29:18							Grilled Cheese Sandwich, Original	10070	2	80						

@@ -1,0 +1,10 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952647152	10/02/2024	13:05:52	T1 138			walk-in												
+2	73952647152	10/02/2024	13:06:14							The Negra	10051	1	200						
+3	73952647152	10/02/2024	13:06:23							Thick Bestek	10050	1	190						
+4	73952647152	10/02/2024	13:06:32							All-day Breakfast Bangus, whole	10067	1	300						
+5	73952647152	10/02/2024	13:06:39							Avocado Shake	10025	1	120						
+6	73952647152	10/02/2024	13:06:48							Vietnamese	10005	1	150						
+7	73952647152	10/02/2024	13:06:57							Mango Shake	10022	1	120						
+8	73952647152	10/02/2024	13:13:08							Plain Rice	10041	2	25						
+9	73952647152	10/02/2024	13:42:23							Nutella Cheesecake	10034	1	140						

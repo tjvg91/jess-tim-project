@@ -1,0 +1,232 @@
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&neconcodedata=[blank]&zonesumm=t]
+<table border=0 cellpadding=14 cellspacing=0 class="top right">
+<tr>
+<td align=center class="left bottom">Zone</td>
+<td align=center class="left bottom">Job Orders</td>
+<td align=center class="left bottom">Replaced</td>
+<td align=center class="left bottom">Acted</td>
+<td align=center class="left bottom">Processed</td>
+<td align=center class="left bottom">Passed</td>
+<td align=center class="left bottom">Failed</td>
+<td align=center class="left bottom">Testable<br>Units *</td>
+<td align=cente class="left bottom"r>Weighted<br>Accuracy *</td>
+<td align=center class="left bottom">
+<a href="[thispage]?[security]" class="printable" title="Reload">Action</a>
+</td>
+</tr>
+
+[founditems]
+<tr>
+<td align=center class="left bottom">Zone [zone]</td>
+<td align=center class="left bottom">
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&eqzonedata=[zone]][numfound][/search]
+</td><td align=center class="left bottom">
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&eqzonedatarq=[zone]&nesn_newdatarq=[blank]]
+[if [numfound]=0][then]&nbsp;[/then][else][numfound][/else][/if][/search]
+</td><td align=center class="left bottom">
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&eqzonedatarq=[zone]&nerep_datedatarq=[blank]&eqsn_newdatarq=[blank]]
+[if [numfound]=0][then]&nbsp;[/then][else][numfound][/else][/if][/search]
+</td><td align=center class="left bottom">
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&eqzonedatarq=[zone]&nerep_datedatarq=[blank]]
+[if [numfound]=0][then]&nbsp;[/then][else][numfound][/else][/if][/search]
+</td>
+
+<td align=center class="left bottom">
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&eqzonedatarq=[zone]&eqresultdatarq=passed]
+[if [numfound]=0][then]&nbsp;[/then][else][numfound][/else][/if][/search]
+</td>
+<td align=center class="left bottom">
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&eqzonedatarq=[zone]&eqresultdatarq=failed]
+[if [numfound]=0][then]&nbsp;[/then][else][numfound][/else][/if][/search]
+</td>
+
+<td align=center class="left bottom">
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&eqzonedatarq=[zone]&netest_datedatarq=[blank]&eqremarksdatarq=[blank]&seqsort=1&seqtype=number]
+[if [numfound]=0][then]&nbsp;[/then][else][numfound][/else][/if][/search]
+</td><td align=right class="left bottom">
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&eqzonedatarq=[zone]&netest_datedatarq=[blank]&eqremarksdatarq=[blank]&seqsort=1&seqtype=number]
+[if [numfound]=0][then]&nbsp;[/then][else]
+[format .2f][math](([founditems]+[w_ave][/founditems])/[numfound])*100[/math][/format] %
+[/else][/if]
+[/search]
+</td><td class="left bottom">
+
+
+
+[if [the_ref_no]=[ref_no]][then]
+
+[!]==Functional Meters only (excluding su, blurred etc) ===[/!]
+
+<table id="tbl_exporttable_to_xls" border=1 style="display:none;">
+<tr>
+<td colspan=4>
+Preventive Maintenance Ref. No.</td>
+<td>[the_ref_no]</td>
+<td>Plumber</td>
+
+<td colspan=5>
+[hideif [countchars][plumber][/countchars]=0]
+[capitalize][search db=[fldr]/client/[theclient]/db/employees.db&eqemp_iddata=[plumber]]
+[founditems][first_name] [surname][/founditems][/search][/capitalize] ([plumber])
+[/hideif]
+</td>
+<td>
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&eqref_nodata=[ref_no]][numfound][/search] JO's
+</td>
+</tr>
+
+
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&eqref_nodata=[the_ref_no]&zonesort=1&zonetype=number&jo_nosort=2&jo_notype=number]
+<tr><td align=center>&nbsp;</td>
+<td align=center>Job Orders</td>
+<td align=center>Concode</td>
+<td align=center>Serial No</td>
+<td align=center>Reading</td>
+<td align=center>Date Replaced</td>
+<td align=center>Date Tested</td>
+<td align=center>Qmax</td><td align=center>Qt</td><td align=center>Qmin</td>
+<td align=center>Result</td>
+<td align=center>Remarks</td>
+</tr>
+[founditems]
+<tr><td>[index]</td><td>[jo_no]</td><td>[concode]</td>
+<td>[sn_old]</td>
+<td>[reading]</td>
+<td>[rep_date]</td>
+<td>[test_date]</td>
+<td>[qmax]</td>
+<td>[qt]</td>
+<td>[qmin]</td>
+<td>[result]</td>
+<td>[remarks]</td>
+</tr>
+[/founditems]
+</table>
+[/search]
+
+<button onclick="ExportToExcel()" style="cursor:pointer;">Download XLS</button>
+
+<script>
+function ExportToExcel() {
+var workbook = XLSX.utils.book_new();
+// 1. Reference only the single table you have
+var tbl1 = document.getElementById('tbl_exporttable_to_xls');
+// 2. Convert that table to a worksheet
+var ws = XLSX.utils.table_to_sheet(tbl1);
+// 3. Append only this one sheet to the workbook
+XLSX.utils.book_append_sheet(workbook, ws, '[the_ref_no]');
+// 4. Save the file (renamed to reflect it is now a single sheet)
+XLSX.writeFile(workbook, 'preventive_maint.xls');
+}
+</script>
+
+
+<a href="[thispage]?[security]"><button style="cursor:pointer;">Close</button></a>
+
+[/then][else]
+<a href="[thispage]?[security]&the_ref_no=[ref_no]" class="printable">Export Ref [ref_no] to Excel</a>
+[/else][/if]
+
+<a href="[thispage]?[security]&this_ref=[ref_no]&ref_graph=yes" class="printable">Graph</a>
+</td>
+</tr>
+
+[/founditems]
+
+[/search]
+<tr><td class="left thick">TOTAL</td><td align=center class="left thick">
+
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&nejo_nodata=[blank]][numfound][/search]
+</td><td align=center class="left thick">
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&nesn_newdata=[blank]][numfound][/search]
+</td><td align=center class="left thick">
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&eqsn_newdatarq=[blank]&nerep_datedatarq=[blank]][numfound][/search]
+</td><td align=center class="left thick">
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&nerep_datedata=[blank]][numfound][/search]
+</td><td align=center class="left thick">
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&eqresultdata=passed][numfound][/search]
+</td><td align=center class="left thick">
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&eqresultdata=failed][numfound][/search]
+</td><td align=center class="left thick">
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&&netest_datedatarq=[blank]&eqremarksdatarq=[blank]&seqsort=1&seqtype=number]
+[numfound][/search]
+</td><td align=right class="left thick">
+
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&&netest_datedatarq=[blank]&eqremarksdatarq=[blank]&seqsort=1&seqtype=number]
+
+[format .2f][math](([founditems]+[w_ave][/founditems])/[numfound])*100[/math][/format] %
+
+
+[/search]
+</td><td class="left thick">
+&nbsp;</td></tr>
+<tr><td colspan=10 class="left bottom" style="padding:0px;">
+<table><tr><td valign=top>*</td><td valign=top>Methodology:</td><td valign=top>
+Accuracy is calculated as a weighted average across three flow rates: Qmax (10%), Qt (70%) & Qmin (20%) for Testable Units only.<br> 
+Non-functional meters (e.g., stuck-up, damaged, or zero-flow etc) are excluded from the performance metric.</td></tr></table>
+</td></tr>
+</table>
+
+
+
+
+
+
+
+[text]height_mult=100[/text]
+
+
+[showif "[role]"="author"]
+[showif "[ref_graph]"="yes"]
+
+this_ref=[this_ref]
+
+<table border=1 cellpadding=0 cellspacing=0>
+[search db=[fldr]/client/[theclient]/[theyear]/small_prev.db&neseqdata=[blank]&seqsort=1&seqtype=number&max=10]
+
+<tr><td>Over</td>
+[founditems]
+<td valign=bottom>[showif [w_ave]>1.02]
+[w_ave]<br>
+[math]([w_ave]-1.02)*[height_mult][/math]
+
+
+[/showif]
+</td>
+[/founditems]
+</tr>
+
+
+<tr><td>Passed</td>
+[founditems]
+<td>
+[hideif [w_ave]>1.02][hideif [w_ave]<0.98]
+[w_ave]
+[/hideif][/hideif]
+
+</td>
+[/founditems]
+</tr>
+
+
+<tr><td>Under</td>
+[founditems]
+<td>
+[showif [w_ave]<0.98]
+[w_ave]<br>
+[math](0.98-[w_ave])*[height_mult][/math]
+
+
+[/showif]
+
+
+
+</td>
+[/founditems]
+</tr>
+[/search]
+</table>
+
+
+[/showif]
+[/showif]

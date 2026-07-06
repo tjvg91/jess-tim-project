@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954259710	10/18/2024	16:35:10	T3			walk-in												
+2	73954259710	10/18/2024	16:35:24							Thick Fries	10069	1	120						
+3	73954259710	10/18/2024	16:35:39							Mango Shake	10022	1	120						

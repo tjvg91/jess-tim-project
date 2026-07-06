@@ -1,0 +1,11 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948068911	08/17/2024	19:08:31	T6 142	cash		walk-in												
+2	73948068911	08/17/2024	19:09:08							Burger Steak	10048	1	180						
+3	73948068911	08/17/2024	19:09:35							Spicy Beef Caldereta	10062	1	230						
+4	73948068911	08/17/2024	19:09:53							All-day Breakfast Bangus, whole	10067	1	300						
+5	73948068911	08/17/2024	19:11:16							Bintana Roast Beef, with mash 	10060	1	220						
+6	73948068911	08/17/2024	19:45:09							Thick Fries	10069	1	120						
+7	73948068911	08/17/2024	19:45:20							Plain Rice	10041	1	25						
+8	73948068911	08/17/2024	19:45:35							Corn 	10040	2	20						
+9	73948068911	08/17/2024	19:46:10							Iced Chocolate	10027	1	120						
+10	73948068911	08/17/2024	19:46:21							Mango Shake	10022	1	120						

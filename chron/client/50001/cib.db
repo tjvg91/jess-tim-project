@@ -1,0 +1,10 @@
+ref	acct_id	desciption	bank_acct_no	prod_code	stat	bank_prod	bank_currency	branch	bank_name	bank_code	bank_acct_name
+1	100001	#1 MBTC-OFFERINGS	330-733051595-0	S/A		Savings	PHP	Capitol	Metrobank	MBTC	Redeemer's Covenant Bapttst Church Of Cebu Inc.
+2	100002	#2 MBTC-EXPENSES	330-733051594-1	S/A		Savings	PHP	Capitol	Metrobank	MBTC	Redeemer's Covenant Bapttst Church Of Cebu Inc.
+3	100003	#3 DONATION PESO	330-3-33042702-8	S/A		Savings	PHP	Capitol	Metrobank	MBTC	Redeemer's Covenant Bapttst Church Of Cebu Inc.
+4	100004	#4 DOLLAR ACCT	330-2-33000676-0	S/A		Savings	USD	Capitol	Metrobank	MBTC	Redeemer's Covenant Bapttst Church Of Cebu Inc.
+5	100005	#5 OFFERING	000-017355-330	S/A		Savings	PHP	Osmena	Security Bank	SBC	Redeemer's Covenant Bapttst Church Of Cebu Inc.
+6	100076	Capitol, checking	330-3-33090264-8	S/A		Savings	PHP	Capitol	Metrobank	MBTC	
+7	100077	Dollar-Parkmall	533-253300006-6	S/A	closed	Savings	USD	Parkmall	Metrobank	MBTC	Sovereign Grace Bible Church of Cebu Inc.
+8	100093	UBP-Fuente	101-12003-4615	S/A		Savings	PHP	Fuente	Union Bank	UBP	
+9	100094	BDO-Fuente	00231-023-5284	S/A	closed	Savings	PHP	Fuente	Banco De Oro	BDO	Sovereign Grace Bible Church of Cebu Inc.

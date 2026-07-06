@@ -1,0 +1,65 @@
+	Awards: 
+<a href="school_set.tpl?[security]&display_set=school_awards" class="printable">manage</a>
+
+	<table width=100%>
+	
+	[search db=[fldr]/client/[theclient]/awards.db&eqclassdatarq=[class]&eqidnodatarq=[idno]]
+	[founditems]
+	<tr><td>[index]</td><td>[search db=[fldr]/client/[theclient]/award_title.db&eqaward_codedata=[award_code]][founditems][award_label][/founditems][/search] 
+	</td><td>[showif "[clf_class]"="y"]
+		<a href="[thispage]?[security]&idno=[idno]&class=[class]&school_action=form137&school_subaction=edit_card&[!]
+		[/!]level=[level]&deletethisaward=yes&this_seq=[seq]"><i class="fa" title="Quick Delete" style="color:red;">&#xf1f8;</i></a>[/showif]
+	</td></tr>
+	[/founditems]
+	[/search]
+	</table>
+
+	[showif "[deletethisaward]"="yes"]
+	[delete db=[fldr]/client/[theclient]/awards.db&eqseqdata=[this_seq]]
+	[redirect url=[url][thispage]?[security]&idno=[idno]&class=[class]&school_action=[school_action]&school_subaction=[school_subaction]&level=[level][/url]]
+	[/showif]
+
+
+
+[hideif [search table=card&eqcarddata=[class].db][numfound][/search]=0]	
+	[if "[add_award]"="yes"][then]
+	<a href="[thispage]?[security]&idno=[idno]&class=[class]&school_action=[school_action]&school_subaction=[school_subaction][!]
+	[/!]&level=[level]"><button style="cursor:pointer;">Cancel</button></a>[/then][else]
+	<a href="[thispage]?[security]&idno=[idno]&class=[class]&school_action=[school_action]&school_subaction=[school_subaction][!]
+	[/!]&level=[level]&add_award=yes"><button [if "[clf_class]"="y"][then][!]
+	[/!]style="cursor:pointer;"[/then][else]class="disallow" disabled[/else][/if]><i class="fa">&#xf067;</i> Add Award</button></a>[/else][/if]
+[/hideif]
+
+			[showif "[add_award]"="yes"]
+			<form method="post" action="[thispage]?[security]&idno=[idno]&class=[class]&school_action=[school_action]&school_subaction=[school_subaction][!]
+			[/!]&level=[level]&setaward=yes">
+			<input type="text" name="thisaward" list="awards" placeholder="Add Award">
+				
+				[!]=====[search db=[fldr]/client/[theclient]/awards.db&neawarddata=[blank]&awardsort=1&awardsumm=t]
+				<datalist id="awards">[founditems]
+				<option value="[award]">[award] 
+				[/founditems]</datalist>
+				[/search]===========[/!]
+				
+				[search db=[fldr]/client/[theclient]/award_title.db&neaward_codedata=[blank]&award_codesort=1&award_codetype=number]
+				<select name="thisawardcode">
+				<option></option>
+				[founditems]
+				<option value="[award_code]">[award_label]</option>
+				[/founditems]
+				</select>
+				[/search]
+				
+				
+				<button style="cursor:pointer;">Add/Save</button>
+				</form>
+			[/showif]
+			
+			[showif "[setaward]"="yes"]
+			[append db=[fldr]/client/[theclient]/awards.db][!]
+			[/!]seq=[search db=[fldr]/client/[theclient]/awards.db&neseqdata=[blank]][math][max field=seq]+1[/math][/search][!]
+			[/!]&class=[class]&award_code=[thisawardcode][/append]
+			[redirect url=[url][thispage]?[security]&idno=[idno]&class=[class]&school_action=[school_action]&school_subaction=[school_subaction]&level=[level][/url]]
+			<a href="[thispage]?[security]&idno=[idno]&class=[class]&school_action=[school_action]&school_subaction=[school_subaction]&level=[level]">[!]
+			[/!]Loading...</a></small>
+			[/showif]

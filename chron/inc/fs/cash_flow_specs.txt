@@ -1,0 +1,330 @@
+[text]date_end=[!]
+[/!][if "[themonth]"="[raw][themonth][/raw]"][then]nedoc_nodata=[blank][!]
+[/!][/then][else][search table=calendar&eqbuwandata=[themonth]][founditems][!]
+[/!][cal_end][/founditems][/search][!]
+[/!][/else][/if][!]
+[/!][/text]
+[!][parameter][/!]
+
+[!]======CANCELL =========
+[text]cashflow_db=cashflow_[!]
+[/!][if [themonth]=[format days_to_date %m][math]{[date]}[/math][/format]][!]
+[/!][then][format days_to_date %m][math]{[last_entry_date]}[/math][/format][!]
+[/!][/then][else][format days_to_date %m][math]{[lastdate]}[/math][/format][!]
+[/!][/else][/if][!]
+[/!].db[/text]
+
+[text]cashflow_db=cashflow.db[/text]
+============[/!]
+
+
+
+
+[!]=====
+	<table border=1>
+	[search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&neseqdata=[blank]&cash_flow_acctsumm=t&seqsort=1&seqtype=number]
+	[founditems]
+	<tr><td>[index]</td><td>[cash_flow_acct]</td><td>
+	[search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&eqsectiondatarq=oper_plus&eqfund_columndatarq=unrestricted&rnentry_datedatarq=01/01/[theyear] [!]
+	[/!][date_end]&entrydatetype=date&eqcash_flow_acctdatarq=[url][cash_flow_acct][/url]][!]
+	[/!][founditems]
+	[if [countchars][until][/countchars]=0][then]+[amount][/then][else]
+	[hideif [until]<[lastdate]]+[amount][/hideif][/else]
+	[/if]
+	<br>
+	[/founditems][!]
+	[/!][/search]
+	</td></tr>
+	[/founditems]
+	[/search]
+	</table>
+
+
+	[search table=cash_flow&eqsectiondatarq=oper_plus&leend_date=[lastdate]&lastdatetype=date&RankSort=1&RankType=number]
+	[founditems]
+	[if [countchars][end_date][/countchars]=0][then]
+	[entry_date] -	[unurl][Cash_Flow_acct][/unurl] - ([end_date]) = [unrest]
+	[/then][else]
+	c
+	[entry_date] -	[unurl][Cash_Flow_acct][/unurl] - ([end_date]) = [unrest]
+	[/hideif]
+	[/else][/if]
+	<br>
+	[/founditems]
+	[/search]
+[Seq]	[entry_date]	[url][cash_flow_acct][/url]	[Desc]	[indirect]	[Until]	[Amount]	[Section]	[Fund_column]<br>
+
+============[/!]
+
+
+
+	
+	
+
+
+[!]==========filter out cashflow.db=======[/!]
+[table name=monthlycashflow&fields=seq,entry_date,cash_flow_acct,desc,indirect,until,amount,section,fund_column]
+[search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&neseqdata=[blank]&seqsort=1&seqtype=number][founditems][!]
+[/!][seq]	[if [countchars][until][/countchars]=0][then][!]
+[/!][entry_date]	[url][cash_flow_acct][/url]	[desc]	[indirect]	[until]	[amount]	[section]	[fund_column][!]
+[/!][/then][else][!]
+[/!][hideif [math]{[until]}[/math]<[math]{[lastdate]}[/math]][!]
+[/!][entry_date]	[url][cash_flow_acct][/url]	[desc]	[indirect]	[until]	[amount]	[section]	[fund_column][!]
+[/!][/hideif][!]
+[/!][/else][/if]
+[/founditems][/search][/table]
+
+[!]==========reformat cashflow.db as RECASHED table=======[/!]
+[table name=recashed&fields=seq,entry_date,cash_flow_acct,desc,indirect,until,amount,section,fund_column]
+[search table=monthlycashflow&neamountdata=[blank]&seqsort=1&seqtype=number][!]
+[/!][founditems][!]
+[/!][seq]	[entry_date]	[cash_flow_acct]	[desc]	[indirect]	[until]	[amount]	[section]	[fund_column]
+[/founditems][/search][!]
+[/!][/table]
+
+[!]========= OFF ===
+[search table=recashed&neamountdata=[blank]&cash_flow_acctsumm=t&entry_datesort=1&entry_datetype=date]
+<pre>[founditems]
+[seq]-[entry_date]	[cash_flow_acct],	[desc]	[indirect],[until] [amount] [section],[fund_column]
+[/founditems]</pre>
+[/search]
+================[/!]
+
+[!]======================================
+	copied to TABLE_TRIAL_BALANCE.txt
+	for use in cash flow indirect
+=========================================[/!]
+[!]==========compounding the RECASHED table=======[/!]
+
+
+
+[table name=cash_flow&fields=rank,entry_date,cash_flow_acct,section,indirect,unrest,rest]
+[!]
+[/!][search table=recashed&neamountdata=[blank]&cash_flow_acctsumm=t&entry_datesort=1&entry_datetype=date][founditems][!]
+[/!][index]	[entry_date]	[cash_flow_acct]	[section]	[indirect][!]
+[/!]	[!]==========UNRESTRICTED FUNDS COLUMN==============[/!][!]
+[/!][search table=recashed&eqsectiondatarq=oper_plus&eqfund_columndatarq=unrestricted&rnentry_datedatarq=01/01/[theyear] [!]
+[/!][date_end]&entrydatetype=date&eqcash_flow_acctdatarq=[url][cash_flow_acct][/url]][!]
+[/!][hideif [numfound]=0][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/hideif][!]
+[/!][/search][!]
+[/!][search table=recashed&eqsectiondatarq=oper_minus&eqfund_columndatarq=unrestricted&rnentry_datedatarq=01/01/[theyear] [!]
+[/!][date_end]&entrydatetype=date&eqcash_flow_acctdatarq=[url][cash_flow_acct][/url]][!]
+[/!][hideif [numfound]=0][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/hideif][!]
+[/!][/search][!]
+[/!][search table=recashed&eqsectiondatarq=invest_minus&eqfund_columndatarq=unrestricted&rnentry_datedatarq=01/01/[theyear] [!]
+[/!][date_end]&entrydatetype=date&eqcash_flow_acctdatarq=[url][cash_flow_acct][/url]][!]
+[/!][hideif [numfound]=0][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/hideif][!]
+[/!][/search][!]
+[/!][search table=recashed&eqsectiondatarq=finance_plus&eqfund_columndatarq=unrestricted&rnentry_datedatarq=01/01/[theyear] [!]
+[/!][date_end]&entrydatetype=date&eqcash_flow_acctdatarq=[url][cash_flow_acct][/url]][!]
+[/!][hideif [numfound]=0][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/hideif][!]
+[/!][/search][!]
+[/!]	[!]==========RESTRICTED FUNDS COLUMN==============[/!][!]
+[/!][search table=recashed&eqsectiondatarq=oper_plus&eqfund_columndatarq=restricted&rnentry_datedatarq=01/01/[theyear] [!]
+[/!][date_end]&entrydatetype=date&eqcash_flow_acctdatarq=[url][cash_flow_acct][/url]][!]
+[/!][hideif [numfound]=0][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/hideif][!]
+[/!][/search][!]
+[/!][search table=recashed&eqsectiondatarq=finance_plus&eqfund_columndatarq=restricted&rnentry_datedatarq=01/01/[theyear] [!]
+[/!][date_end]&entrydatetype=date&eqcash_flow_acctdatarq=[url][cash_flow_acct][/url]][!]
+[/!][hideif [numfound]=0][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/hideif][!]
+[/!][/search][!]
+[/!][search table=recashed&eqsectiondatarq=invest_minus&eqfund_columndatarq=restricted&rnentry_datedatarq=01/01/[theyear] [!]
+[/!][date_end]&entrydatetype=date&eqcash_flow_acctdatarq=[url][cash_flow_acct][/url]][!]
+[/!][hideif [numfound]=0][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/hideif][!]
+[/!][/search][!]
+[/!][search table=recashed&eqsectiondatarq=finance_minus&eqfund_columndatarq=restricted&rnentry_datedatarq=01/01/[theyear] [!]
+[/!][date_end]&entrydatetype=date&eqcash_flow_acctdatarq=[url][cash_flow_acct][/url]][!]
+[/!][hideif [numfound]=0][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/hideif][!]
+[/!][/search]
+[/founditems][/search][/table]
+
+
+
+
+
+
+[!]========= OFF ===
+[search table=cash_flow&nerankdata=[blank]&ranksort=1&ranktype=number]
+<pre>[founditems]
+[rank]	[cash_flow_acct] [section] = [unrest],[rest]
+[/founditems]</pre>
+[/search]
+========[/!]
+
+[!]===============================CASH BALANCE STARTS===================[/!]
+
+
+
+
+
+
+[table name=cib&fields=line,acct_id][!]
+[/!][search db=[fldr]/client/[theclient]/cash.db&neacct_iddata=[blank]][founditems]
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][!]
+[/!][founditems][line][/founditems][/search]	[!]
+[/!][acct_id]
+[/founditems][/search][!]
+[/!][/table]
+
+
+
+[!]===============OBSOLETE, REPLACED WITH BELOW================
+[text]cash_beginning=[search table=cib&neacct_iddata=[blank]][!]
+[/!][math][founditems]+[math][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr&eqcoldatarq=utb][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr&eqcoldatarq=utb][!]
+[/!][founditems]-[amount][/founditems][/search][!]
+[/!][/math][/founditems][/math][!]
+[/!][/search][/text]
+
+[text]cash_beginning=[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&eqsectiondata=beg_bal][!]
+[/!][if [numfound]=0][then][!]
+[/!][search table=cib&neacct_iddata=[blank]][!]
+[/!][math][founditems]+[math][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr&eqcoldatarq=utb][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr&eqcoldatarq=utb][!]
+[/!][founditems]-[amount][/founditems][/search][!]
+[/!][/math][/founditems][/math][!]
+[/!][/search][!]
+[/!][/then][else][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/else][/if][!]
+[/!][/search][/text]
+==============================================================[/!]
+
+
+
+[text]cash_beginning_unrestricted=[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&eqsectiondatarq=beg_bal&eqfund_columndatarq=unrestricted][!]
+[/!][founditems][amount][/founditems][!]
+[/!][/search][/text]
+
+[text]cash_beginning_restricted=[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&eqsectiondatarq=beg_bal&eqfund_columndatarq=restricted][!]
+[/!][founditems][amount][/founditems][!]
+[/!][/search][/text]
+
+
+
+
+[!]===============================hide============================
+Cash in bank, beginning
+[search table=cib&nelinedata=[blank]&acct_idsort=1&acct_idtype=number]
+<table border=1>
+[founditems]
+<tr><td>[acct_id]</td><td>
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]
+[founditems][Acct_Title] [Sub_Ledger][/founditems][/search]
+</td></tr>
+[/founditems]
+</table>
+[/search]
+===================================hide========================[/!]
+
+[table name=restricted_bal&fields=acct_id]
+100021
+100100
+100101
+[/table]
+
+
+[text]restricted=[math]([search table=restricted_bal&neacct_iddata=[blank]][!]
+[/!][founditems][math][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr&eqcoldatarq=utb][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr&eqcoldatarq=utb][!]
+[/!][founditems]-[amount][/founditems][/search][!]
+[/!][/math][/founditems][!]
+[/!][/search])*-1[/math][/text]
+
+
+[!]===
+pax=
+([search table=restricted_bal&neacct_iddata=[blank]][!]
+[/!][founditems][math][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr&eqcoldatarq=utb][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr&eqcoldatarq=utb][!]
+[/!][founditems]-[amount][/founditems][/search][!]
+[/!][/math][/founditems][!]
+[/!][/search])*-1
+====[/!]
+
+[table name=cash_end&Fields=acct_id,Line,default_bal,acct_title,sub_ledger]
+[search table=cib&neacct_iddata=[blank]][founditems][acct_id]	[!]
+[/!][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][!]
+[/!][founditems][!]
+[/!][line]	[default_bal]	[acct_title]	[url][sub_ledger][/url]
+[/founditems][/search][!]
+[/!][/founditems][/search]
+[/table]
+
+
+
+[table name=dated_journal&fields=acct_id,side,amount,entry_date]
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&neacct_iddata=[blank]][founditems]
+[acct_id]	[side]	[amount]	[math date]{[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodatarq=[doc_no]][founditems][entry_date][/founditems][/search]}[/math]
+[/founditems][/search]
+[/table]
+
+
+[text]cash_end=[math][!]
+[/!][search table=cIB&neacct_idData=[blank]][!]
+[/!][founditems][!]
+[/!]+[search table=dated_journal&eqacct_iddatarq=[acct_id]&rnEntry_dateDatarq=01/01/[THEYEAR] [DATE_END]&EntryDateType=date][!]
+[/!][math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][!]
+[/!][founditems][showif "[side]"="cr"]-[amount][/showif][/founditems][/math][!]
+[/!][/search][!]
+[/!][/founditems][!]
+[/!][/search][!]
+[/!][/math][/text]
+
+
+
+
+[!]===============================CASH BALANCE ENDS===================[/!]
+
+
+
+
+
+
+[text]zero=<span style="padding-right:10px;">&#151;</span>[/text]
+
+
+[text]indent_1=padding-left:10px;[/text]
+[text]indent_2=padding-left:20px;[/text]
+[text]indent_right=padding-right:10px;[/text]
+
+[text]positive=padding-right:7px;[/text]
+
+[!]===========for indirect method=============[/!]
+[table name=cf_operator&fields=cf_section,cf_oper]
+oper_plus	+
+oper_minus	-
+invest_plus	+
+invest_minus	-
+finance_plus	+
+finance_minus	-
+add_to	+
+minus_from	-
+[/table]

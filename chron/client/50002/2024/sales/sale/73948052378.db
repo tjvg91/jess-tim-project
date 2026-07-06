@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948052378	08/17/2024	14:32:58	GF-415	grab		walk-in												
+3	73948052378	08/17/2024	14:37:14							Spicy Beef Caldereta	10062	1	230						
+4	73948052378	08/17/2024	14:37:49							Saba	10039	1	20						
+5	73948052378	08/17/2024	14:39:22							Plain Rice	10041	2	25						
+6	73948052378	08/17/2024	14:40:21							Canned Soda	10029	1	80						

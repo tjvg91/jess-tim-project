@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949343624	08/30/2024	12:07:04	Foodpanda158			walk-in												
+2	73949343624	08/30/2024	12:08:37							The Basic Porkchop	10049	1	190						
+3	73949343624	08/30/2024	17:58:11							Pork Sinigang	10054	1	290						
+4	73949343624	08/30/2024	17:58:37							Hot Calamasi	10018	1	120						
+5	73949343624	08/30/2024	19:24:10							The Basic Porkchop	10049	1	190						
+6	73949343624	08/30/2024	19:24:20							Cheese Sticks	10068	1	80						
+7	73949343624														217.50				

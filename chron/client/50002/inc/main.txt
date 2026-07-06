@@ -1,0 +1,32 @@
+
+
+
+	
+	<div style="padding-top: 180px; overflow: hidden;">
+	<center>
+		<a href="restaurant.tpl?[security]">[!]=====&food_order=yes===
+		[/!]<button class="b3d green effect2" style="font-size: 32px; border-radius: 15px;">
+		<span style="white-space: nowrap;">Manage Store</span></button></a>
+		
+		<div style="font-size: 32px; padding: 30px 0px; overflow-x:auto;">
+		<table style="padding: 4px 12px; border-radius: 30px; background-color: #eee; border: 1px solid #555; color: #444;" class="effect2"><tr><td>
+			<table cellpadding=4 cellspacing=0 border=0><tr>
+			<td><a href="https://twitter.com/bintanacebu" target=_blank><i class="fa" style="color: #000;" title="Twitter">&#xf099;</i></a></td>
+			<td><a href="https://www.facebook.com/bintanacebu/" target=_blank><i class="fa" style="color:#000;" title="Facebook">&#xf230;</i></a></td>
+			<td><a href="https://www.instagram.com/bintanacebu/" target=_blank><i class="fa" style="color:#000;" title="Instagram">&#xf16d;</i></a></td>
+			<td><a href="https://www.youtube.com/@bintanacebu" target=_blank><i class="fa" style="color:#000;" title="Youtube">&#xf16a;</i></a></td>
+			<td><a href="https://goo.gl/maps/I9Wak" target=_blank><i class="fa" style="color:#000;" title="Google Map">&#xf041;</i></a></td>
+			<td><a href="https://www.foodpanda.ph/restaurant/q0bm/bintana-camputhaw" target=_blank><img src=[fldr]/img/icons/panda.png width=28 title="FoodPanda"></a></td>
+			<td><a href="https://www.tiktok.com/@bintanacebu" target=_blank><img src=[fldr]/img/icons/tiktok.png width=26 title="Tiktok"></a></td>
+			<td valign=center><a href="https://food.grab.com/ph/en/restaurant/bintana-coffee-house-camputhaw-delivery/PHGFSTI000003nf?sourceID=20240420_211009_3fce15576cd7daad_MEXMPS" target=_blank><img src=[fldr]/img/icons/grab.png width=28 title="GrabFood"></a></td>
+			<td valign=top class="left"><a href="bintana/order.tpl" target=_blank><i class="fa" style="color:#000;" title="Order">&#xf218;</i></a></td>
+			<td valign=top><a href="bintana/home.html" target=_blank><i class="fa" style="color:#000;" title="Experimental">&#xf0c3;</i></a></td>
+			</tr></table>
+		</td></tr></table>
+		</div>
+	</center>
+	</div>
+
+
+
+

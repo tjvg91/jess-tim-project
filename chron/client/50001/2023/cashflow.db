@@ -1,0 +1,137 @@
+seq	entry_date	cash_flow_acct	doc	doc_no	indirect	until	amount	section	fund_column
+1	01/02/2023	Beginning Balances	jv	2023300001			4857848.27	beg_bal	unrestricted
+2	01/02/2023	Beginning Balances	jv	2023300001			803340.89	beg_bal	restricted
+3	01/02/2023	Cash Receipts from Tithes, Offerings	rv	2023200001			22156	oper_plus	unrestricted
+4	01/09/2023	Cash Receipts from Tithes, Offerings	rv	2023200002			32405	oper_plus	unrestricted
+5	01/18/2023	Cash Receipts from Tithes, Offerings	rv	2023200003			46321.5	oper_plus	unrestricted
+6	01/18/2023	Decrease in Receivables	rv	2023200004	yes		10600	oper_plus	unrestricted
+7	01/23/2023	Cash Receipts from Tithes, Offerings	rv	2023200005			39658	oper_plus	unrestricted
+8	01/31/2023	Cash Receipts from Tithes, Offerings	rv	2023200006			30983	oper_plus	unrestricted
+9	02/06/2023	Cash Receipts from Tithes, Offerings	rv	2023200007			30981.25	oper_plus	unrestricted
+10	02/13/2023	Cash Receipts from Tithes, Offerings	rv	2023200008			26451	oper_plus	unrestricted
+11	02/20/2023	Cash Receipts from Tithes, Offerings	rv	2023200009			38503	oper_plus	unrestricted
+12	02/27/2023	Cash Receipts from Tithes, Offerings	rv	2023200010			58665.25	oper_plus	unrestricted
+13	03/06/2023	Cash Receipts from Tithes, Offerings	rv	2023200011			55799	oper_plus	unrestricted
+14	03/14/2023	Cash Receipts from Tithes, Offerings	rv	2023200012			44217	oper_plus	unrestricted
+15	01/11/2023	Payment of Cash Operating Expenses	dv	2023100001			59000	oper_minus	unrestricted
+16	01/30/2023	Payment of Accrued Expenses	dv	2023100002	yes		18791.71	oper_minus	unrestricted
+17	01/30/2023	Payment of Cash Operating Expenses	dv	2023100002			449.11	oper_minus	unrestricted
+18	01/31/2023	Payment of Cash Operating Expenses	dv	2023100003			30030.83	oper_minus	unrestricted
+19	02/08/2023	Payment of Cash Operating Expenses	dv	2023100004			64000	oper_minus	unrestricted
+20	02/11/2023	Payment of Cash Operating Expenses	dv	2023100005			10024.96	oper_minus	unrestricted
+21	03/07/2023	Payment of Cash Operating Expenses	dv	2023100006			34000	oper_minus	unrestricted
+22	03/08/2023	Payment of Cash Operating Expenses	dv	2023100008			34912.19	oper_minus	unrestricted
+23	03/08/2023	Payment of Cash Operating Expenses	dv	2023100009			15035.19	oper_minus	unrestricted
+24	03/08/2023	Payment of Cash Operating Expenses	dv	2023100010			3674.93	oper_minus	unrestricted
+25	03/31/2023	Payment of Cash Operating Expenses	dv	2023100011			13836.69	oper_minus	unrestricted
+26	03/31/2023	Payment of Cash Operating Expenses	dv	2023100012			13255.15	oper_minus	unrestricted
+27	03/31/2023	Payment of Cash Operating Expenses	dv	2023100013			15305.8	oper_minus	unrestricted
+28	04/01/2023	Payment of Cash Operating Expenses	dv	2023100015			61500	oper_minus	unrestricted
+29	03/20/2023	Cash Receipts from Tithes, Offerings	rv	2023200013			27809	oper_plus	unrestricted
+30	03/26/2023	Cash Receipts from Tithes, Offerings	rv	2023200014			55301	oper_plus	unrestricted
+31	04/04/2023	Cash Receipts from Tithes, Offerings	rv	2023200015			37653	oper_plus	unrestricted
+32	04/11/2023	Cash Receipts from Tithes, Offerings	rv	2023200016			39295	oper_plus	unrestricted
+33	04/18/2023	Decrease in Receivables	rv	2023200018	yes		10000	oper_plus	unrestricted
+34	04/10/2023	Payment of Cash Operating Expenses	dv	2023100018			30000	oper_minus	unrestricted
+35	04/25/2023	Payment of Cash Operating Expenses	dv	2023100019			30000	oper_minus	unrestricted
+36	04/25/2023	Payment of Cash Operating Expenses	dv	2023100023			10312.3	oper_minus	unrestricted
+37	04/28/2023	Payment of Cash Operating Expenses	dv	2023100021			10300.58	oper_minus	unrestricted
+38	04/28/2023	Payment of Cash Operating Expenses	dv	2023100022			31804.61	oper_minus	unrestricted
+39	05/05/2023	Payment of Cash Operating Expenses	dv	2023100024			30000	oper_minus	unrestricted
+40	05/09/2023	Payment of Cash Operating Expenses	dv	2023100025			25700	oper_minus	unrestricted
+41	04/17/2023	Cash Receipts from Tithes, Offerings	rv	2023200017			44999.09	oper_plus	unrestricted
+42	05/09/2023	Payment of Cash Operating Expenses	dv	2023100026			4000	oper_minus	unrestricted
+43	04/24/2023	Cash Receipts from Tithes, Offerings	rv	2023200019			18122	oper_plus	unrestricted
+44	04/30/2023	Cash Receipts from Tithes, Offerings	rv	2023200020			44650.25	oper_plus	unrestricted
+45	05/09/2023	Cash Receipts from Tithes, Offerings	rv	2023200021			30216	oper_plus	unrestricted
+46	05/29/2023	Payment of Cash Operating Expenses	dv	2023100029			5588.71	oper_minus	unrestricted
+47	05/15/2023	Cash Receipts from Tithes, Offerings	rv	2023200022			29742	oper_plus	unrestricted
+48	05/31/2023	Payment of Cash Operating Expenses	dv	2023100031			20913.14	oper_minus	unrestricted
+49	06/01/2023	Payment of Cash Operating Expenses	dv	2023100032			59591.26	oper_minus	unrestricted
+50	05/23/2023	Cash Receipts from Tithes, Offerings	rv	2023200023			79506.49	oper_plus	unrestricted
+51	05/29/2023	Cash Receipts from Tithes, Offerings	rv	2023200024			28704.5	oper_plus	unrestricted
+52	06/05/2023	Cash Receipts from Tithes, Offerings	rv	2023200025			69462	oper_plus	unrestricted
+53	06/14/2023	Cash Receipts from Tithes, Offerings	rv	2023200026			45593	oper_plus	unrestricted
+54	06/19/2023	Decrease in Receivables	rv	2023200027	yes		1200	oper_plus	unrestricted
+55	06/19/2023	Cash Receipts from Tithes, Offerings	rv	2023200027			36522	oper_plus	unrestricted
+56	07/01/2023	Payment of Cash Operating Expenses	dv	2023100033			17902.62	oper_minus	unrestricted
+57	07/01/2023	Payment of Cash Operating Expenses	dv	2023100034			32637.12	oper_minus	unrestricted
+58	07/01/2023	Payment of Cash Operating Expenses	dv	2023100035			12825.89	oper_minus	unrestricted
+59	07/03/2023	Payment of Cash Operating Expenses	dv	2023100037			30000	oper_minus	unrestricted
+60	07/01/2023	Cash Receipts from Tithes, Offerings	rv	2023200028			19810	oper_plus	unrestricted
+62	07/26/2023	Payment of Cash Operating Expenses	dv	2023100038			32897.39	oper_minus	unrestricted
+63	07/29/2023	Payment of Cash Operating Expenses	dv	2023100039			63420.62	oper_minus	unrestricted
+64	07/04/2023	Cash Receipts from Tithes, Offerings	rv	2023200029			57090	oper_plus	unrestricted
+65	08/02/2023	Payment of Cash Operating Expenses	dv	2023100040			48097.35	oper_minus	unrestricted
+66	08/02/2023	Payment of Cash Operating Expenses	dv	2023100042			16932.52	oper_minus	unrestricted
+67	07/31/2023	Cash Receipts from Tithes, Offerings	rv	2023200030			48792	oper_plus	unrestricted
+68	07/31/2023	Cash Receipts from Tithes, Offerings	rv	2023200031			33596	oper_plus	unrestricted
+69	07/31/2023	Cash Receipts from Tithes, Offerings	rv	2023200032			27907	oper_plus	unrestricted
+70	07/31/2023	Cash Receipts from Tithes, Offerings	rv	2023200033			30126	oper_plus	unrestricted
+71	08/09/2023	Cash Receipts from Tithes, Offerings	rv	2023200034			34953	oper_plus	unrestricted
+72	08/02/2023	Purchase of H-frame scaffolding	dv	2023100043			12700	invest_minus	unrestricted
+73	08/14/2023	Cash Receipts from Tithes, Offerings	rv	2023200035			55232	oper_plus	unrestricted
+74	08/24/2023	Payment of Cash Operating Expenses	dv	2023100044			9181.79	oper_minus	unrestricted
+75	08/31/2023	Payment of Cash Operating Expenses	dv	2023100045			13556.82	oper_minus	unrestricted
+76	08/21/2023	Cash Receipts from Tithes, Offerings	rv	2023200036			35314	oper_plus	unrestricted
+77	08/31/2023	Payment of Cash Operating Expenses	dv	2023100046			7812.53	oper_minus	unrestricted
+78	03/31/2023	Interest from bank deposits, net of tax	jv	2023300004			387.71	finance_plus	unrestricted
+79	04/11/2023	Decrease in Receivables	jv	2023300005	yes		600	oper_plus	unrestricted
+80	06/30/2023	Interest from bank deposits, net of tax	jv	2023300006			409.34	finance_plus	unrestricted
+81	07/31/2023	Decrease in Receivables	rv	2023200033	yes		10000	oper_plus	unrestricted
+82	08/30/2023	Cash Receipts from Tithes, Offerings	rv	2023200037			61862	oper_plus	unrestricted
+83	09/05/2023	Cash Receipts from Tithes, Offerings	rv	2023200038			38431	oper_plus	unrestricted
+84	09/11/2023	Cash Receipts from Tithes, Offerings	rv	2023200039			46344	oper_plus	unrestricted
+85	09/05/2023	Payment of Cash Operating Expenses	dv	2023100047			57500	oper_minus	unrestricted
+86	09/19/2023	Cash Receipts from Tithes, Offerings	rv	2023200040			47080	oper_plus	unrestricted
+87	09/20/2023	Payment of Cash Operating Expenses	dv	2023100049			10000	oper_minus	unrestricted
+88	09/18/2023	Payment of Cash Operating Expenses	dv	2023100048			11074.03	oper_minus	unrestricted
+89	09/22/2023	Payment of Cash Operating Expenses	dv	2023100050			8952.07	oper_minus	unrestricted
+90	09/27/2023	Payment of Cash Operating Expenses	dv	2023100051			42934.67	oper_minus	unrestricted
+91	09/27/2023	Cash Receipts from Tithes, Offerings	rv	2023200041			32506	oper_plus	unrestricted
+92	10/02/2023	Payment of Cash Operating Expenses	dv	2023100052			30000	oper_minus	unrestricted
+93	10/05/2023	Cash Receipts from Tithes, Offerings	rv	2023200042			38841	oper_plus	unrestricted
+94	09/30/2023	Interest from bank deposits, net of tax	jv	2023300011			437.05	finance_plus	unrestricted
+95	10/09/2023	Cash Receipts from Tithes, Offerings	rv	2023200043			41127	oper_plus	unrestricted
+96	10/07/2023	Payment of Cash Operating Expenses	dv	2023100053			10543.46	oper_minus	unrestricted
+97	10/21/2023	Payment of Cash Operating Expenses	dv	2023100055			5316.62	oper_minus	unrestricted
+98	10/28/2023	Payment of Cash Operating Expenses	dv	2023100056			26555.9	oper_minus	unrestricted
+99	11/06/2023	Payment of Cash Operating Expenses	dv	2023100057			17184.88	oper_minus	unrestricted
+100	11/06/2023	Payment of Cash Operating Expenses	dv	2023100058			57500	oper_minus	unrestricted
+101	10/18/2023	Cash Receipts from Tithes, Offerings	rv	2023200044			47446	oper_plus	unrestricted
+102	10/23/2023	Cash Receipts from Tithes, Offerings	rv	2023200046			40370	oper_plus	unrestricted
+103	10/31/2023	Cash Receipts from Tithes, Offerings	rv	2023200047			35677	oper_plus	unrestricted
+104	11/06/2023	Cash Receipts from Tithes, Offerings	rv	2023200048			25157	oper_plus	unrestricted
+105	11/21/2023	Payment of Cash Operating Expenses	dv	2023100060			4022.41	oper_minus	unrestricted
+106	11/14/2023	Cash Receipts from Tithes, Offerings	rv	2023200049			46637	oper_plus	unrestricted
+107	11/20/2023	Cash Receipts from Tithes, Offerings	rv	2023200050			48220	oper_plus	unrestricted
+108	11/23/2023	Payment of Cash Operating Expenses	dv	2023100061			6114.17	oper_minus	unrestricted
+109	11/29/2023	Payment of Cash Operating Expenses	dv	2023100062			15587.87	oper_minus	unrestricted
+110	12/01/2023	Payment of Cash Operating Expenses	dv	2023100064			57500	oper_minus	unrestricted
+111	11/30/2023	Payment of Cash Operating Expenses	dv	2023100063			45465	oper_minus	unrestricted
+112	11/27/2023	Cash Receipts from Tithes, Offerings	rv	2023200051			50976	oper_plus	unrestricted
+113	12/07/2023	Cash Receipts from Tithes, Offerings	rv	2023200052			48801.25	oper_plus	unrestricted
+114	12/14/2023	Cash Receipts from Tithes, Offerings	rv	2023200053			37746	oper_plus	unrestricted
+115	12/01/2023	Decrease in Receivables	jv	2023300012	yes		1000	oper_plus	unrestricted
+116	12/02/2023	Temporary cash deposit for Siargao	jv	2023300013			15000	finance_plus	restricted
+117	12/20/2023	Cash Receipts from Tithes, Offerings	rv	2023200054			60510	oper_plus	unrestricted
+118	10/21/2023	Decrease in Receivables	rv	2023200045	yes		10000	oper_plus	unrestricted
+119	12/27/2023	Cash Receipts from Tithes, Offerings	rv	2023200055			48353	oper_plus	unrestricted
+120	12/31/2023	Cash Receipts from Tithes, Offerings	rv	2023200056			21967	oper_plus	unrestricted
+121	12/20/2023	Payment of Cash Operating Expenses	dv	2023100065			5123.84	oper_minus	unrestricted
+122	08/02/2023	Payment of Cash Operating Expenses	dv	2023100041			11235	oper_minus	unrestricted
+123	12/27/2023	Payment of Cash Operating Expenses	dv	2023100067			11190.54	oper_minus	unrestricted
+124	12/27/2023	Payment of Cash Operating Expenses	dv	2023100068			5488.46	oper_minus	unrestricted
+125	12/30/2023	Payment of Cash Operating Expenses	dv	2023100069			14132.06	oper_minus	unrestricted
+126	12/31/2023	Interest from bank deposits, net of tax	jv	2023300015			468.83	finance_plus	unrestricted
+127	03/08/2023	Increase in Receivables	dv	2023100010	yes		7000	oper_minus	unrestricted
+128	07/26/2023	Increase in advances	dv	2023100038	yes		5000	oper_minus	unrestricted
+129	10/07/2023	Land Title processing	dv	2023100053			10000	invest_minus	unrestricted
+130	12/30/2023	Depreciation Expense	jv	2023300014	yes		80750	add_to	unrestricted
+131	01/31/2023	Prepaid expense	jv	2023300003	yes		642.34	add_to	unrestricted
+132	12/30/2023	Increase in accrued expenses	jv	2023300014	yes		1380	add_to	unrestricted
+133	05/09/2023	Non-cash expense, offsetted from covid receivables	dv	2023100025	yes		1800	add_to	unrestricted
+134	03/31/2023	Interest from banks, reclassed as Financing Activity	jv	2023300004	yes		387.71	minus_from	unrestricted
+135	06/30/2023	Interest from banks, reclassed as Financing Activity	jv	2023300006	yes		409.34	minus_from	unrestricted
+136	09/30/2023	Interest from banks, reclassed as Financing Activity	jv	2023300011	yes		437.05	minus_from	unrestricted
+137	12/31/2023	Interest from banks, reclassed as Financing Activity	jv	2023300015	yes		468.83	minus_from	unrestricted

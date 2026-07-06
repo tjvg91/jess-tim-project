@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952269735	09/28/2024	19:22:15	Leslie 			walk-in												
+2	73952269735	09/28/2024	19:22:34							Cold Brew - Puti	10003	1	120						
+3	73952269735	09/28/2024	19:52:38							Spicy Chicken	10056	1	190						
+4	73952269735	09/28/2024	20:27:18							Watermelon Shake	10021	1	120						

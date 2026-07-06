@@ -1,0 +1,517 @@
+
+
+[showif "[edit_ot_tran]"="yes"]
+
+<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+<center>
+<div style="max-width:90%;">
+ <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+ <div style="overflow-x:auto;">
+	<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+	Edit Transaction No.  [tran_no]:</td><td align=right>
+	<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]" [!]
+	[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+	</td></tr>
+	<tr><td colspan=2 style="padding:10px;" class="top">
+				
+	[search db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqtran_nodata=[tran_no]]
+	<table border=1>
+	[founditems]
+		[if  [interpret][change_name_[index]][/interpret]=[index]][then]
+			<tr><td>[index]</td><td>[ot_date]</td><td>[emp_id]</td>
+			<form method="post" action="[thispage]?[security]&tran_no=[tran_no]&edit_ot_tran=yes&save_change_name=yes">
+			<td>
+				[text]thisemp=[emp_id][/text]
+				[search db=[fldr]/client/[theclient]/db/employees.db&nedivdata=[blank]&surnamesort=1]
+				<input type="hidden" name="thisseq" value="[seq]">
+				<select name="thisemp_id">
+				<option></option>
+				[founditems]
+				<option value="[emp_id]"[showif [thisemp]=[emp_id]] selected[/showif]>[surname], [first_name]</option>
+				[/founditems]
+				</select>
+				[/search]
+			</td><td>[remark]</td><td><button>Save</button></form> &nbsp; [!]
+			[/!]<a href="[thispage]?[security]&tran_no=[tran_no]&edit_ot_tran=yes"><button>Cancel</button></a></td>
+			</tr>
+			[/then][else]
+			<tr><td>[index]</td><td>[ot_date]</td><td>[emp_id]</td><td>
+			[search db=[fldr]/client/[theclient]/db/employees.db&eqemp_iddata=[emp_id]][founditems][surname], [first_name][/founditems][/search]
+			</td><td>[remark]</td><td>
+			<a href="[thispage]?[security]&tran_no=[tran_no]&edit_ot_tran=yes&delete_otname=yes&delthisseq=[seq]"><i class="fa" style="color:red;">&#xf00d;</i></a>
+			<a href="[thispage]?[security]&tran_no=[tran_no]&edit_ot_tran=yes&change_name_[index]=[index]" class="printable"><button>Change Name</button></a>
+			 
+			</td></tr>
+		[/else][/if]
+	[/founditems]
+	</table>
+	[showif "[save_change_name]"="yes"]
+	
+	[replace db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqseqdata=[thisseq]]emp_id=[thisemp_id][/replace]
+	[redirect url=[url][thispage]?[security]&tran_no=[tran_no]&edit_ot_tran=yes[/url]]
+	[/showif]
+	
+	[showif "[delete_otname]"="yes"]
+	[delete db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqseqdata=[delthisseq]]
+	[redirect url=[url][thispage]?[security]&tran_no=[tran_no]&edit_ot_tran=yes[/url]]
+	[/showif]
+	
+	<a href="[thispage]?[security]&tran_no=[tran_no]&edit_ot_tran=yes&add_emp_ot=yes">ADD</a>
+	[showif "[add_emp_ot]"="yes"]
+		
+		<form method="post" action="[thispage]?[security]&tran_no=[tran_no]&edit_ot_tran=yes&more_emp_added=yes">
+		[search db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqtran_nodata=[tran_no]&ot_datesumm=t]
+		[founditems]
+		<input type="hidden" name="team_no" value="[team_no]">
+		<input type="hidden" name="ot_date" value="[ot_date]">
+		<input type="hidden" name="start_hr" value="[start_hr]">
+		<input type="hidden" name="end_hr" value="[end_hr]">
+		<input type="hidden" name="remark" value="[remark]">
+		[/founditems][/search]
+		[search db=[fldr]/client/[theclient]/db/employees.db&nedivdata=[blank]&surnamesort=1]
+		<select name="add_emp_id">
+		<option></option>
+		[founditems]
+		[showif [search db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqtran_nodatarq=[tran_no]&eqemp_iddatarq=[emp_id]][numfound][/search]=0]
+		<option value="[emp_id]">[surname], [first_name]</option>
+		[/showif]
+		[/founditems]
+		</select>
+		<button>Add</button></form>
+		[/search]
+	[/showif]
+	[/search]
+	[showif "[more_emp_added]"="yes"]
+	added:
+	[append db=[fldr]/client/[theclient]/[theyear]/overtime.db][!]
+	[/!]seq=[search db=[fldr]/client/[theclient]/[theyear]/overtime.db&neseqdata=[blank]][math][max field=seq]+1[/math][/search][!]
+	[/!]&emp_id=[add_emp_id]&tran_no=[tran_no][!]	
+	[/!]&team_no=[team_no][!]
+	[/!]&start_hr=[start_hr][!]
+	[/!]&end_hr=[end_hr][!]
+	[/!]&ot_date=[ot_date][!]
+	[/!]&remark=[remark][/append]
+	
+	
+[redirect url=[url][thispage]?[security]&tran_no=[tran_no]&edit_ot_tran=yes[/url]]
+	[/showif]
+	
+	<br>Edit:
+	[search db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqtran_nodata=[tran_no]&start_hrsumm=t]
+	[founditems]
+	
+		[if [start_hr]>12][then]
+		[format .2d][math][start_hr]-12[/math][/format]pm
+		[/then][else][format .2d][start_hr][/format]am
+		[/else][/if]
+		-
+		[if [end_hr]>12][then]
+		[format .2d][math][end_hr]-12[/math][/format]pm
+		[/then][else][format .2d][end_hr][/format]am
+		[/else][/if]
+	[/founditems]
+	[/search]
+	
+	<br>Remarks:
+	<form method="post" action="[thispage]?[security]&tran_no=[tran_no]&save_ot_rem=yes&ot_rem=yes">
+	<input type="text" name="theremark" value="" style="width:300px;">
+	<button>Save</button>
+	</form>
+	
+	Status = [search db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqtran_nodata=[tran_no]&remarksumm=t][founditems][remark][/founditems][/search]
+	[showif "[save_ot_rem]"="yes"]
+	[search db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqtran_nodata=[tran_no]]
+	[replacefounditems]remark=[theremark][/replacefounditems]
+	[/search]
+	[redirect url=[url][thispage]?[security]&tran_no=[tran_no]&ot_rem=yes[/url]]
+	[/showif]
+	</td></tr></table>
+</div>
+</div>
+</div>
+</center>
+</div>
+[/showif]
+
+
+[showif "[ot_rem]"="yes"]
+<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+<center>
+<div style="max-width:90%;">
+ <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+ <div style="overflow-x:auto;">
+	<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+	Update Remarks:</td><td align=right>
+	<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]" [!]
+	[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+	</td></tr>
+	<tr><td colspan=2 style="padding:10px;" class="top">
+	tran_no=[tran_no]<br>
+				
+	[search db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqtran_nodata=[tran_no]]
+	[founditems]
+	[ot_date] [emp_id] - [remark]<br>
+	[/founditems]
+	[/search]
+	<br>
+	<form method="post" action="[thispage]?[security]&tran_no=[tran_no]&save_ot_rem=yes&ot_rem=yes">
+	<input type="text" name="theremark" value="[remark]" style="width:300px;">
+	<button>Save</button>
+	</form>
+	Status = [search db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqtran_nodata=[tran_no]&remarksumm=t][founditems][remark][/founditems][/search]
+	[showif "[save_ot_rem]"="yes"]
+	[search db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqtran_nodata=[tran_no]]
+	[replacefounditems]remark=[theremark][/replacefounditems]
+	[/search]
+	[redirect url=[url][thispage]?[security]&tran_no=[tran_no]&ot_rem=yes[/url]]
+	[/showif]
+	</td></tr></table>
+</div>
+</div>
+</div>
+</center>
+</div>
+[/showif]
+
+
+
+
+[showif "[ot_stat]"="yes"]
+<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+<center>
+<div style="max-width:90%;">
+ <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+ <div style="overflow-x:auto;">
+	<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+	Update Status:</td><td align=right>
+	<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]" [!]
+	[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+	</td></tr>
+	<tr><td colspan=2 style="padding:10px;" class="top">
+	tran_no=[tran_no]<br>
+				
+	[search db=[fldr]/client/[theclient]/db/ot_stat.db&eqtran_nodata=[tran_no]]
+	
+	[numfound] items<br>
+	
+	[founditems]
+	[stat]	[team_no]	[ot_date]	[start_hr]	[end_hr]
+	<br>
+	[/founditems]
+
+	<br>
+	
+	[if [numfound]=0][then]
+
+	<form method="post" action="[thispage]?[security]&tran_no=[tran_no]&append_ot_stat=yes&ot_stat=yes">
+	<input type="hidden" name="tran_no" value="[tran_no]">
+		<select name="thestat">
+		<option></option>
+		[search db=[fldr]/client/[theclient]/db/ot_stat_label.db&necatdata=[blank]&catsort=1&cattype=number]
+		[founditems]
+		<option value="[cat]">[stat_label]</option>
+		[/founditems]
+		[/search]
+		</select>
+	<button>Save</button>
+	</form>
+	[/then][else]
+	
+	[founditems]
+		<form method="post" action="[thispage]?[security]&tran_no=[tran_no]&save_ot_stat=yes&ot_stat=yes">
+		
+		<select name="thestat">
+		[search db=[fldr]/client/[theclient]/db/ot_stat_label.db&necatdata=[blank]&catsort=1&cattype=number]
+		[founditems]
+		<option value="[cat]"[showif [cat]=[stat]] selected[/showif]>[stat_label]</option>
+		[/founditems]
+		[/search]
+		</select>
+		<button>Save</button>
+		</form>
+	[/founditems]
+	[/else][/if]
+
+	[/search]
+	
+	[showif "[append_ot_stat]"="yes"]
+	
+	[append db=[fldr]/client/[theclient]/db/ot_stat.db]tran_no=[tran_no]&stat=[thestat][/append] 
+	[redirect url=[url][thispage]?[security]&tran_no=[tran_no]&tran_selected=[tran_no][/url]]
+	[/showif]
+	
+	[showif "[save_ot_stat]"="yes"]
+	[replace db=[fldr]/client/[theclient]/db/ot_stat.db&eqtran_nodata=[tran_no]]stat=[thestat][/replace] 
+	[redirect url=[url][thispage]?[security]&tran_no=[tran_no]&tran_selected=[tran_no][/url]]
+	[/showif]
+	</td></tr></table>
+</div>
+</div>
+</div>
+</center>
+</div>
+[/showif]
+
+
+[showif "[add_overtime]"="yes"]
+<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+<center>
+<div style="max-width:90%;">
+ <div style="max-width:700px;padding-left:20px;padding-right:20px;" class="modal_bg">
+ <div style="overflow-x:auto;">
+	<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+	Overtime</td><td align=right>
+	<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]" [!]
+	[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+	</td></tr>
+	<tr><td colspan=2 style="padding:10px;font-size:12px;" class="top">
+
+
+
+
+[if "[ot_mode]"="team"][then]
+<span style="padding:2px 8px;border-radius:15px;" class="top right bottom left">Team</span>
+<span style="padding:2px 8px;border-radius:15px;background:blue;" class="top right bottom left">[!]
+[/!]<a href="[thispage]?[security]&add_overtime=yes" class="printable" style="text-decoration:none;">Individual</a></span>
+
+[/then][else]
+
+<span style="padding:2px 8px;border-radius:15px;background:blue;" class="top right bottom left">[!]
+[/!]<a href="[thispage]?[security]&add_overtime=yes&ot_mode=team" class="printable" style="text-decoration:none;">Team</a></span>
+<span style="padding:2px 8px;border-radius:15px;" class="top right bottom left">Individual</span>
+
+
+
+[/else][/if]
+
+<p>
+
+
+
+
+<form method="post" action="[thispage]?[security]&build_team=yes&ot_mode=[ot_mode]">
+<table border=0 cellapdding=2 cellspacing=0><tr><td valign=top>
+	<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;width:400px;">
+	<tr><td>Transaction No.</td><td>
+	<input type="text" name="tran_no" value="" placeholder="Transaction No." required>
+	</td></tr>
+	<tr><td>Date</td><td><input type="text" name="ot_date" id="datepicker1" value="" required placeholder="Date" autocomplete="off"></td></tr>
+	<tr><td>Time</td><td>
+	From 
+	<select name="start_hr" required>
+	<option></option>
+	[loop start=1&end=24]
+	[if [index]>12][then]
+	<option value="[index]">[format .2d][math][index]-12[/math][/format]pm</option>
+	[/then][else]
+	<option value="[index]">[format .2d][index][/format]am</option>
+	[/else][/if]
+	[/loop]
+	</select>
+	End 
+	<select name="end_hr" required>
+	<option></option>
+	[loop start=1&end=24]
+	[if [index]>12][then]
+	<option value="[index]">[format .2d][math][index]-12[/math][/format]pm</option>
+	[/then][else]
+	<option value="[index]">[format .2d][index][/format]am</option>
+	[/else][/if]
+	[/loop]
+	</select>
+	</td></tr>
+	
+	[showif "[ot_mode]"="team"]
+	<tr><td>Team No</td><td><input type="text" name="team_no" value="" placeholder="eg. 2161, 2243 (MT), 2098, 2165 (large)" required style="width:280px;">
+	
+	</td></tr>
+	[/showif]
+
+
+	<tr><td>Remarks</td><td><input type="text" name="remark" value=""></td></tr>
+	</table>
+</td><td>&nbsp;</td><td valign=top>
+	[hideif "[ot_mode]"="team"]Employee<p>[/hideif]
+	
+
+	[if "[ot_mode]"="team"][then]
+	
+	
+[!]=======
+		[search db=[fldr]/client/[theclient]/db/employees.db&nedivdata=[blank]&surnamesort=1]
+		<input type="hidden" name="all_emp" value="[numfound]" style="width:15px;">
+
+		<div style="height:210px;width:250px;overflow: auto">
+		[founditems]
+		<input type="checkbox" name="emp_[index]" value="[emp_id]">[emp_id] - [surname], [first_name]<br>
+		[/founditems]
+		</div>
+		[/search]
+=========[/!]
+
+<input type="text" id="myInput" onkeyup="myFunction()" placeholder="Search for names.." title="Type in a name" autocomplete="off">
+
+[search db=[fldr]/client/[theclient]/db/employees.db&nedivdata=[blank]&surnamesort=1]
+<input type="hidden" name="all_emp" value="[numfound]" style="width:15px;">
+<div id="myUL" style="height:210px;width:250px;overflow: auto">
+  
+
+
+[founditems]
+<li style="list-style-type: none;">
+<a href="#" style="text-decoration:none;" class="printable">
+<input type="checkbox" name="emp_[index]" value="[emp_id]">[emp_id] - [surname], [first_name]
+[!]<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>[fa_icon]</i> [label]</span></span> " onclick="add_sub(this);">[/!]
+</a></li>
+[/founditems]
+
+
+
+</div>
+[/search]
+
+<script>
+function myFunction() {
+    var input, filter, ul, li, a, i, txtValue;
+    input = document.getElementById("myInput");
+    filter = input.value.toUpperCase();
+    ul = document.getElementById("myUL");
+    li = ul.getElementsByTagName("li");
+    for (i = 0; i < li.length; i++) {
+        a = li[i].getElementsByTagName("a")[0];
+        txtValue = a.textContent || a.innerText;
+        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+            li[i].style.display = "";
+        } else {
+            li[i].style.display = "none";
+        }
+    }
+}
+</script>
+
+
+	[/then][else]
+		[search db=[fldr]/client/[theclient]/db/employees.db&nedivdata=[blank]&surnamesort=1]
+		
+		<select name="emp_id">
+		<option></option>
+		[founditems]
+		<option value="[emp_id]">[surname], [first_name] ([emp_id])</option>
+		[/founditems]
+		</select>
+		[/search]
+	[/else][/if]
+
+</td></tr>
+<tr><td colspan=2>
+<button style="border-radius:5px;cursor:pointer;padding:2px 8px;">Save</button>
+</td></tr>
+</table>
+
+
+</form>
+				
+
+	</td></tr></table>
+</div>
+</div>
+</div>
+</center>
+</div>
+[/showif]
+
+
+
+[showif "[build_team]"="yes"]
+
+[if "[ot_mode]"="team"][then]
+
+[text]next_seq=
+[search db=[fldr]/client/[theclient]/[theyear]/overtime.db&neseqdata=[blank]][!]
+[/!][if [numfound]=0][then]1[/then][else][!]
+[/!][math][max field=seq]+1[/math][/else][/if][/search][/text]
+
+
+[table name=ang_mo_over&fields=ot_date,team_no,start_hr,end_hr,emp_id,tran_no,remark]
+[loop start=1&end=[all_emp]][hideif [interpret][emp_[index]][/interpret]=[emp_[index]]][!]
+[/!][ot_date]	[team_no]	[start_hr]	[end_hr]	[interpret][emp_[index]][/interpret]	[!]
+[/!][if [countchars][tran_no][/countchars]=0][then]****[/then][else][tran_no][/else][/if]	[!]
+[/!][hideif [countchars][remark][/countchars]=0][remark][/hideif][/hideif]
+[/loop]
+[/table]
+
+[!]================<p>
+<table border=1>
+[search table=ang_mo_over&neot_datedata=[blank]]
+<tr><td>ot_date</td><td>emp_id</td><td>tran_no</td><td>team_no</td><td>start_hr</td><td>end_hr</td><td>remark</td></tr>
+[founditems]
+<tr><td>[ot_date]</td><td>[emp_id]</td><td>[tran_no]</td><td>[team_no]</td><td>[start_hr]</td><td>[end_hr]</td><td>[remark]</td></tr>
+[/founditems]
+[/search]
+</table>
+====================[/!]
+
+[search table=ang_mo_over&neot_datedata=[blank]]
+[if [numfound]<2][then]
+	
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto; height: 300px;">
+				
+				
+				<span style="font-size:48px;cursor:pointer; float: right;"><a href="[thispage]?[security]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				
+				<h1 style="padding-top: 70px;">
+				<i class="fa" style="font-size: 32px;">&#xf06a;</i><br>
+				[if [numfound]=0][then]
+				You've not chosen a personnel <br>to register for overtime[/then][else]
+				One (1) personnel is not enough for a team.<br> File this under individual.
+				[/else][/if]</h1>
+				
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/then][else]
+	
+	[founditems][append db=[fldr]/client/[theclient]/[theyear]/overtime.db][!]
+	[/!]seq=[math][next_seq]+[index][/math][!]
+	[/!]&emp_id=[emp_id][!]
+	[/!]&tran_no=[tran_no][!]
+	[/!]&team_no=[team_no][!]
+	[/!]&start_hr=[start_hr][!]
+	[/!]&end_hr=[end_hr][!]
+	[/!]&ot_date=[ot_date][!]
+	[/!]&remark=[remark][/append]
+	[/founditems]
+	
+	[redirect url=[url][thispage]?[security][/url]]
+[/else][/if]
+[/search]
+
+
+[/then][else]
+
+[append db=[fldr]/client/[theclient]/[theyear]/overtime.db][!]
+[/!]seq=[search db=[fldr]/client/[theclient]/[theyear]/overtime.db&neseqdata=[blank]][math][max field=seq]+1[/math][/search][!]
+[/!]&tran_no=[if [countchars][tran_no][/countchars]=0][then]****[/then][else][tran_no][/else][/if]&team_no=single[!]
+[/!]&start_hr=[start_hr]&end_hr=[end_hr][!]
+[/!]&ot_date=[ot_date][!]
+[/!]&emp_id=[emp_id][!]
+[/!]&remark=[remark][!]
+[/!][/append]
+[redirect url=[url][thispage]?[security][/url]]
+[/else][/if]
+
+
+
+[/showif]

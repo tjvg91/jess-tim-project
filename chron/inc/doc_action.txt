@@ -1,0 +1,26 @@
+
+
+[showif "[doc_action]"="add_thisvoucher"]
+[flushcache] 
+[flushdatabases]
+[append db=[fldr]/client/[theclient]/[theyear]/voucher.db]seq=[next_seq][!]
+[/!]&doc=[doc]&doc_no=[next_doc_no]&entry_date=[entry_date][showif "[doc]"="dv"]&check_no=[next_check_no][/showif]&desc=[url][desc][/url][!]
+[/!][hideif "[doc]"="jv"]&payee=[url][payee][/url][/hideif][/append]
+[writefile [fldr]/client/[theclient]/[theyear]/ledger/[next_doc_no].db]seq	particulars	amount	tag	taglink
+1
+[/writefile]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&doc=[doc][/url]]
+[/showif]
+
+
+
+
+
+
+[showif "[doc_action]"="savedocedit"]
+[replace db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no_edit]]entry_date=[entry_date][!]
+[/!][showif "[doc]"="dv"]&check_no=[check_no][/showif]&desc=[url][desc][/url]&payee=[url][payee][/url][/replace]
+[!]=
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&doc=[doc][/url]]
+=[/!]
+[/showif]

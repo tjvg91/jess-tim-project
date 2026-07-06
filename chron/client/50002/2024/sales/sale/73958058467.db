@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958058467	11/25/2024	16:14:27	T1			walk-in												
+2	73958058467	11/25/2024	16:14:43							Chicken Curry	10055	1	190						
+3	73958058467	11/25/2024	16:14:51							Sagada Beans via V60	10007	1	120						
+4	73958058467	11/25/2024	16:25:20							Egg	10043	2	25						

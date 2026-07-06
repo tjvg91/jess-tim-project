@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73955963051	11/04/2024	17:30:51	95			walk-in												
+2	73955963051	11/04/2024	17:31:26							Iced Coffee	10002	1	100						
+3	73955963051	11/04/2024	17:31:43							Vietnamese	10005	1	150						
+4	73955963051	11/04/2024	17:33:03							Cheese Sticks	10068	1	80						

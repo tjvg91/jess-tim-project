@@ -1,0 +1,165 @@
+
+
+<div style="background: rgb(192,192,192);width:100%; border-radius:15px;">
+<div style="width:57%;[!]
+[/!]background-color: green;color:#fff;border-radius:15px;text-align:right;padding:2px 5px;font-size:20px;">[!]
+[/!]57%</div>
+</div>
+
+<p>
+<table cellpadding=7 cellspacing=0 border=0 width=500>
+
+
+
+<tr><td class="thick">&nbsp;</td><td align=right class="thick">Actual</td><td align=right class="thick">Budget</td></tr>
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=2023&acct_id=100035" class="printable">VECO, JFM / Bldg</a></td><td align=right>23,154.21</td><td align=right>10,503.23</td></tr>
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=2023&acct_id=100036" class="printable">VECO, Annex</a></td><td align=right>42,745.09</td><td align=right>93,888.96</td></tr>
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=2023&acct_id=100143" class="printable">VECO, CLF</a></td><td align=right>143,341.12</td><td align=right>263,553.37</td></tr>
+<tr><td class="top thick">TOTAL</td><td align=right class="top thick">209,240.42</td><td align=right class="top thick">367,945.56</td></tr>
+
+</table>
+
+
+
+
+
+[!]============ 
+[text]veco_month=12[/text]
+[text]vecobarheight=17px;[/text]
+
+[text]veco_blue=[if "[t]"="d"][then]#005e7c[/then][else]#1bb6ec[/else][/if][/text]
+
+
+[math]([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100035][math][founditems]+[amount][/founditems][/math][/search])/10503.23*100[/math]%
+=
+		[format thousands .2f][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100035][math][founditems]+[amount][/founditems][/math][/search][/format]
+
+
+
+<table width=100% cellpadding=0 cellspacing=0>
+
+<tr><td width=100>
+<div style="height:[vecobarheight]padding-left:7px;">
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100035" class="printable">Church Building</a></div>
+<div style="width:100%;height:[vecobarheight]background:[veco_blue];"></div>
+</td><td>
+
+	<div style="position:relative;width:100%;height:[vecobarheight]text-align:right;">
+		<div style="position: absolute;width:[!]
+		[/!][math]([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100035][math][founditems]+[amount][/founditems][/math][/search])/10503.23*100[/math]%[!]
+		[/!];height:[vecobarheight]text-align:right;">
+		[format thousands .2f][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100035][math][founditems]+[amount][/founditems][/math][/search][/format]
+		</div>
+		<div style="position: absolute;border-right:3px solid red;width:[math]([veco_month]/12)*100[/math]%;height:[vecobarheight]text-align:right;">
+		[format thousands .2f][math]10503.23/12*[veco_month][/math][/format]&nbsp; </div>
+		10,503.23&nbsp;
+	</div>
+	<div style="position:relative;width:100%;height:[vecobarheight]background:#ddd;text-align:right;">
+		<div style="position: absolute;background:[veco_blue];width:[!]
+		[/!][math]([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100035][math][founditems]+[amount][/founditems][/math][/search])/10503.23*100[/math]%[!]
+		[/!];height:[vecobarheight]text-align:right;">actual&nbsp; &nbsp;</div>
+		<div style="position: absolute;border-right:3px solid red;width:[math]([veco_month]/12)*100[/math]%;height:[vecobarheight]text-align:right;color:#000;">budget&nbsp;</div>
+		<span style="color:#000;">Annual&nbsp;</span>
+	</div>
+</td></tr>
+
+<tr><td colspan=3>&nbsp;</td></tr>
+
+<tr><td>
+<div style="height:[vecobarheight]padding-left:7px;">
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100036" class="printable">Parsonage</a></div>
+<div style="width:100%;height:[vecobarheight]background:[veco_blue];"></div>
+</td><td>
+	<div style="position:relative;width:100%;height:[vecobarheight]text-align:right;">
+		<div style="position: absolute;width:[!]
+		[/!][math]([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100036][math][founditems]+[amount][/founditems][/math][/search])/93888.96*100[/math]%[!]
+		[/!];height:[vecobarheight]text-align:right;">
+		[format thousands .2f][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100036][math][founditems]+[amount][/founditems][/math][/search][/format]
+		</div>
+		<div style="position: absolute;border-right:3px solid red;width:[math]([veco_month]/12)*100[/math]%;height:[vecobarheight]text-align:right;">
+		<span style="position:absolute;right:-63px;">[format thousands .2f][math]93888.96/12*[veco_month][/math][/format]</span> &nbsp; </div>
+		93,888.96&nbsp;
+	</div>
+	<div style="position:relative;width:100%;height:[vecobarheight]background:#ddd;text-align:right;">
+		<div style="position: absolute;background:[veco_blue];width:[!]
+		[/!][math]([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100036][math][founditems]+[amount][/founditems][/math][/search])/93888.96*100[/math]%[!]
+		[/!];height:[vecobarheight]text-align:right;">
+		actual
+		&nbsp; &nbsp;</div>
+		<div style="position: absolute;border-right:3px solid red;width:[math]([veco_month]/12)*100[/math]%;height:[vecobarheight]text-align:right;color:#000;">
+		<span style="position:absolute;right:-45px;">budget</span>&nbsp;</div>
+		<span style="color:#000;">Annual&nbsp;</span>
+	</div>
+</td></tr>
+
+<tr><td colspan=3>&nbsp;</td></tr>
+
+<tr><td>
+<div style="height:[vecobarheight]padding-left:7px;">
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100143" class="printable">CLF</a></div>
+<div style="width:100%;height:[vecobarheight]background:[veco_blue];"></div>
+</td><td>
+	<div style="position:relative;width:100%;height:[vecobarheight]text-align:right;">
+		<div style="position: absolute;width:[!]
+		[/!][math]([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100143][math][founditems]+[amount][/founditems][/math][/search])/263553.37*100[/math]%[!]
+		[/!];height:[vecobarheight]text-align:right;">
+		[format thousands .2f][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100143][math][founditems]+[amount][/founditems][/math][/search][/format]
+		</div>
+		<div style="position: absolute;border-right:3px solid red;width:[math]([veco_month]/12)*100[/math]%;height:[vecobarheight]text-align:right;">
+		<span style="position:absolute;right:-68px;">[format thousands .2f][math]263553.37/12*[veco_month][/math][/format]</span> &nbsp; </div>
+		263,553.37&nbsp;
+	</div>
+	<div style="position:relative;width:100%;height:[vecobarheight]background:#ddd;text-align:right;">
+		<div style="position: absolute;background:[veco_blue];width:[!]
+		[/!][math]([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100143][math][founditems]+[amount][/founditems][/math][/search])/263553.37*100[/math]%[!]
+		[/!];height:[vecobarheight]text-align:right;">
+		actual
+		&nbsp; &nbsp;</div>
+		<div style="position: absolute;border-right:3px solid red;width:[math]([veco_month]/12)*100[/math]%;height:[vecobarheight]text-align:right;color:#000;">
+		<span style="position:absolute;right:-45px;">budget</span>&nbsp;</div>
+		<span style="color:#000;">Annual&nbsp;</span>
+	</div>
+</td></tr>
+
+
+</table>
+
+<br><br>
+
+
+<a href="[fldr]/client/[theclient]/2023/veco.png" target=_blank><img src=[fldr]/client/[theclient]/2023/veco.png width=640 border=0></a>
+
+
+
+
+
+
+
+
+
+<br><br>
+<div style="background:#ddd;">
+<div style="border-right:2px solid red; position: relative;width:80%;"></div>
+</div>
+
+<div class="budget_bar">
+<div class="budget_monitor" style="width:60%;">80%</div>
+</div>
+
+
+<table cellpadding=0 cellspacing=8 border=0 width=100%>
+<tr><td width=100>Church Building</td><td bgcolor=#ddd>
+	<table cellpadding=0 cellspacing=0 border=0><tr><td bgcolor=red style="padding:8px 2px;">7%</td>
+	<td style="color:#000;padding:4px;">1,245.00</td></tr></table>
+</td><td align=right width=50>123,456.00</td></tr>
+<tr><td width=100>Church Building</td><td bgcolor=#ddd>
+	<table cellpadding=0 cellspacing=0 border=0><tr><td bgcolor=red style="padding:8px 0px;">7%</td>
+	<td>1,245.00</td></tr></table>
+</td><td align=right width=50>123,456.00</td></tr>
+</table>
+
+<p>
+==========[/!]
+
+
+

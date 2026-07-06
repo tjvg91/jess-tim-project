@@ -1,0 +1,78 @@
+
+[table name=the_bot&fields=bot_rank,bot_name,bot_dob,ofc,ofcr_due,bot_tin,bot_desig,more_desig,bot_address]
+1	[url]Martinez, Jose Francis J.[/url]	08/21/1958	Elder	2027	284-093-264-000 	[url]President, Chairman[/url]	Chief Executive Officer (CEO)	[url]53 P. Abella St., Labangon, Cebu City, Cebu, Philippines[/url]
+2	[url]Cuevas, Paul G.[/url]	02/01/1970	Elder	2026	492-773-445-000 	Treasurer	Chief Financial Officer (CFO)	[url]Advent Homes Salvador Extension Labangon, Cebu City, Cebu, Philippines[/url]
+3	[url]Diores, Daniel M.[/url]	03/03/1987			278-623-191-000 	Secretary		[url]One Pavilion Place, Cebu City, Cebu, Philippines[/url]
+4	[url]Villamor, Jess[/url]	07/25/1970	Deacon	2029	145-677-845-000 	Member		[url]P Abella St., Labangon, Cebu City, Cebu, Philippines[/url]
+5	[url]Moralde, Francisco B. III[/url]	06/01/1994			434-229-661-000 	Member		[url]53 P. Abella St., Labangon, Cebu City, Cebu, Philippines[/url]
+[/table]
+
+
+
+[search table=the_bot&nebot_rankdata=[blank]&bot_ranksort=1&bot_ranktype=number]
+
+<table cellpadding=7 cellspacing=0 width=100% border=0>
+<tr><th class="bottom top">&nbsp;</th><th class="bottom top" width=140>Names / Birthdate</th>
+<th class="bottom top" width=170>Designation / TIN</th><th class="bottom top">Address 
+[showif "[confidential]"="yes"]<i class="fa">&#xf023;</i>[/showif]</th></tr>
+
+[founditems]
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td valign=top>[bot_rank]</td>
+<td valign=top>[unurl][bot_name][/unurl]<br>
+[if "[confidential]"="yes"][then]
+<span class="confidential">XX/XX/XXXX</span>[/then][else][bot_dob][/else][/if]
+[hideif [countchars][ofcr_due][/countchars]=0]
+<br>[capitalize][ofc][/capitalize] until [ofcr_due]
+[/hideif]
+</td>
+<td valign=top>
+[unurl][bot_desig][/unurl][!]
+[/!][showif [countchars][more_desig][/countchars]>0],<br>[unurl][more_desig][/unurl][/showif]
+<br>TIN [bot_tin]
+</td><td valign=top>
+[if "[confidential]"="yes"][then]
+<span class="confidential">[listwords words=[unurl][bot_address][/unurl]]
+[capitalize][loop start=1&end=[countchars][word][/countchars]]n[/loop][/capitalize] 
+[/listwords]</span>
+[/then][else]
+[unurl][bot_address][/unurl]
+[/else][/if]
+</td>
+
+</tr>
+[/founditems]
+</table>
+[/search]
+
+
+
+<p>
+
+
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+<b>Number of Board of Trustees:</b>
+<p>
+Without prejudice to the existing/registered Corporate Articles of Incorporation & By-laws, the church adopts its own Constitution to govern its affairs.
+<p>
+Regarding the Board of Trustees, the following provisions are set forth in Paragraph F, Sections 2 and 3 of the said Constitution, to wit:
+
+<p>
+
+<table border=0 cellpadding=7 cellspacing=0 style="padding-left:25px;" width=500>
+<tr><td valign=top>That,</td><td>
+<i>"The corporation shall have a board of trustees consisting of five members, each of whom shall be elected by the members 
+of the corporation (the church) at each annual congregational meeting"</i>, and;</td></tr>
+
+<tr><td valign=top>That,</td><td>"<i>...Any action taken or decision made by the Board of Trustees, however, shall not be considered 
+valid and binding to the corporation without the written consent of the elder/s...</i>"</td></tr>
+</table>
+<p>
+
+This is consistent with its filed Articles of Incorporation having specified it in Article 7a which reads:
+<p>
+<ul><i>
+"That the number of trustees of the religious society shall be Five (5)..."
+</i></ul>
+
+
+</div>

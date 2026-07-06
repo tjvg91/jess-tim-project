@@ -1,0 +1,12 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949254135	08/29/2024	15:02:15	T5 82			walk-in												
+2	73949254135	08/29/2024	15:02:36							The Negra	10051	1	200						
+3	73949254135	08/29/2024	15:02:47							Binagoongang Pork	10052	1	210						
+4									y	Bangus Large		1	230						
+5	73949254135	08/29/2024	15:17:34							Bintana Roast Beef, with rice or mash	10058	1	200						
+6	73949254135	08/29/2024	15:17:46							Bintana Roast Beef, with rice, mash 	10061	1	230						
+7	73949254135	08/29/2024	15:18:18							Egg	10043	1	25						
+8	73949254135	08/29/2024	15:18:29							Plain Rice	10041	1	25						
+9	73949254135	08/29/2024	15:18:38							Buwad	10044	1	25						
+10	73949254135	08/29/2024	15:18:50							Iced Tea Glass	10012	1	60						
+11	73949254135	08/29/2024	15:19:10							Iced Mocha	10001	1	100						

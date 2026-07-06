@@ -1,0 +1,143 @@
+[!]=================<table border=1>
+<tr><td>inactive </td><td>
+[showif "[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][status][/founditems][/search]"="off"]
+Inactive Account
+[/showif]
+</td></tr>
+<tr><td>client_folder exist</td><td>
+[showif [search table=client_datafolder&eqfoldersdata=[theclient]][numfound][/search]=0]
+No account file exist.  Refer to the webadmin.
+[/showif]
+</td></tr>
+<tr><td>year folder found</td><td>
+[!]==[if [search table=client_datafolder&eqfoldersdata=[theclient]][numfound][/search]=0][then]
+n/a[/then][else]
+[showif [search table=myyearfolder&neyr_folderdata=[blank]][numfound][/search]=0]No record create [currentyear] folder[/showif]
+[/else][/if]===[/!]
+[hideif [search table=client_datafolder&eqfoldersdata=[theclient]][numfound][/search]=0]
+[showif [search table=myyearfolder&neyr_folderdata=[blank]][numfound][/search]=0]No records found. Create for year [currentyear][/showif]
+[/hideif]
+</td></tr>
+<tr><td>current year found</td><td>
+	[hideif [search table=myyearfolder&neyr_folderdata=[blank]][numfound][/search]=0]
+		[showif [search table=myyearfolder&eqyr_folderdata=[currentyear]][numfound][/search]=0]
+		Create [currentyear]
+		[/showif]
+	[/hideif]
+</td></tr>
+</table>================[/!]
+
+
+
+
+
+
+
+<div class="noprint">[!]=noprint div=[/!]
+
+
+[showif "[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][status][/founditems][/search]"="off"]
+<div style="padding: 20px;background-color: #f44336;color: #fff;">
+<span style="margin-left: 15px;color: white;font-weight: bold;float: right;font-size:32px;line-height: 20px;cursor:pointer;transition: 0.3s;"[!]
+[/!] onclick="this.parentElement.style.display='none';">&times;</span> 
+<div style="font-size:18px;padding-left:5px;"><i class="fa">&#xf071;</i> Inactive Account</div>
+</div>
+<div style="padding:2px;"></div>
+[/showif]
+
+[showif [search table=client_datafolder&eqfoldersdata=[theclient]][numfound][/search]=0]
+<div style="padding: 20px;background-color: #f44336;color: white;">
+<span style="margin-left: 20px;color: white;font-weight: bold;float: right;font-size:32px;line-height: 20px;cursor:pointer;transition: 0.3s;"[!]
+[/!] onclick="this.parentElement.style.display='none';">&times;</span> 
+<div style="font-size:18px;padding-left:5px;">
+<a href="[thispage]?[security]&c=[c]" style="text-decoration:none;color:#fff;"><i class="fa">&#xf071;</i> No account file detected.  Refer to the webadmin.</a>
+</div>
+</div>
+<div style="padding:2px;"></div>
+[/showif]
+
+
+
+[hideif [search table=client_datafolder&eqfoldersdata=[theclient]][numfound][/search]=0]
+[showif [search table=myyearfolder&neyr_folderdata=[blank]][numfound][/search]=0]
+	<div style="padding: 20px;background-color: #f44336;color: white;">
+	<span style="margin-left: 15px;color: white;font-weight: bold;float: right;font-size:32px;line-height: 20px;cursor:pointer;transition: 0.3s;"[!]
+	[/!] onclick="this.parentElement.style.display='none';">&times;</span> 
+	<div style="font-size:24px;padding-left:7px;"><i class="fa">&#xf071;</i> No records found. 
+
+	[text]create_year=	Create accounting year [!]
+	[/!]<a href="[thispage]?[security]&c=[c]&client_action=create_yearfolder&tuig_folder=[format days_to_date %Y][math]{[date]}[/math][/format]" [!]
+	[/!]style="text-decoration:none;color:#fff;">[!]
+	[/!]<b style="border:1px solid #fff;padding-left:7px;padding-right:7px;border-radius:10px;">[currentyear]</b></a>[!]
+	[/!][/text]
+	
+	[showif "[set_up]"="edit"][create_year][/showif]
+	[showif "[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][site][/founditems][/search]"="demo"][create_year][/showif]
+
+
+	</div>
+	</div>
+<div style=padding:2px;"></div>
+[/showif]
+[/hideif]
+
+
+
+
+[table name=acctg_only&fields=pahina]
+voucher.tpl
+acctg_report.tpl
+acctg_ledger.tpl
+acctg_form.tpl
+acctg_journal.tpl
+coa.tpl
+manage.tpl
+mssd_leave.tpl
+[/table]
+
+
+
+[hideif [search table=acctg_only&eqpahinadata=[thispage]][numfound][/search]=0]
+
+	[hideif [search table=myyearfolder&neyr_folderdata=[blank]][numfound][/search]=0]
+	[showif [search table=myyearfolder&eqyr_folderdata=[currentyear]][numfound][/search]=0]
+	<div style="padding: 20px;background-color: #f44336;color: white;">
+	<span style="margin-left: 20px;color: white;font-weight: bold;float: right;font-size:32px;line-height: 20px;cursor:pointer;transition: 0.3s;"[!]
+	[/!] onclick="this.parentElement.style.display='none';">&times;</span> 
+	<div style="font-size:18px;padding-left:5px;"><i class="fa">&#xf071;</i> 
+	[if "[set_up]"="edit"][then]
+	<a href="[thispage]?[security]&c=[c]&client_action=create_yearfolder&tuig_folder=[format days_to_date %Y][math]{[date]}[/math][/format]" [!]
+	[/!]style="text-decoration:none;color:#fff;">Create [currentyear]</a>
+	[/then][else]No year [currentyear] records[/else][/if]
+	</div>
+	</div>
+	
+	<div style="padding:2px;"></div>
+	[/showif]
+	[/hideif]
+
+[/hideif]
+
+</div>[!]===noprint div===[/!]
+
+
+
+[include [fldr]/inc/create_yearfolder.txt]
+
+
+
+[!]===============create folder action================[/!]
+
+
+
+[!]==================
+<hr>
+[if [search table=client_datafolder&eqfoldersdata=[theclient][!]
+[/!]][numfound][/search]=0][then]
+xxx
+[/then][else]
+[include [fldr]/inc/006_setupprocess.txt]
+[/else][/if]
+==============[/!]
+
+[!]*--- check if voucher.db has 'prepared_by' field=====*[/!]

@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73955062373	10/26/2024	17:19:33	Event			walk-in												
+2	73955062373	10/26/2024	17:19:50							Vietnamese	10005	1	150						
+3	73955062373	10/26/2024	21:37:16							Hot Calamasi	10018	1	120						

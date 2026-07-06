@@ -1,0 +1,396 @@
+[table name=all_meter&fields=seq,ref_id,group,status,stat_date,zone,area,concode,ins_date,brand,size,sn,term,yeardue,buwan]
+[search db=[fldr]/client/[theclient]/db/profile.db&neref_iddata=[blank]][founditems]
+[index]	[ref_id]	[group]	[status]	[stat_date]	[math][getchars start=1&end=[math][!]
+[/!][findstring source=[acct_no]&find=-]-1[/math]][acct_no][/getchars][/math]	[area]	[concode]	[!]
+[/!][search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&nesndatarq=[blank]&deins_datesort=1&ins_datetype=date][!]
+[/!][founditems][!]
+[/!][showif [index]=1][!]
+[/!][text]ins_year=[format days_to_date %Y][math]{[ins_date]}[/math][/format][/text][!]
+[/!][text]ins_month=[format days_to_date %m][math]{[ins_date]}[/math][/format][/text][text]thissize=[size][/text][!]
+[/!][ins_date]	[brand]	[size]	[sn]	[!]
+[/!][/showif][!]
+[/!][/founditems][!]
+[/!][/search][!]
+[/!][!]
+[/!][search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[thissize]][!]
+[/!][founditems][text]theterm=[term][/text][term][!]
+[/!][/founditems][!]
+[/!][/search]	[!]
+[/!][math][ins_year]+[theterm][/math]	[!]
+[/!][ins_month][/founditems][/search]
+[/table]
+
+
+[table name=recent&fields=ref_id,concode,sku,ins_date,size]
+[search db=[fldr]/client/[theclient]/db/profile.db&neref_iddata=[blank]][founditems]
+[ref_id]	[concode]	[!]
+[/!][search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&eqjo_nodatarq=[blank]&nesndatarq=[blank]&deins_datesort=1&ins_datetype=date&max=1][!]
+[/!][founditems][sku]	[ins_date]	[size][!]
+[/!][/founditems][!]
+[/!][/search][!]==<br>==
+[/!][/founditems][!]
+[/!][/search]
+[/table]
+
+
+[table name=alltheseyears&fields=theseyears]
+2018
+2019
+2020
+2021
+2022
+2023
+2024
+2025
+2026
+[/table]
+
+
+
+[text]startyear=01/01/[if "[thisyear]"="[raw][thisyear][/raw]"][then][currentyear][/then][else][thisyear][/else][/if][/text]
+[text]endyear=12/31/[if "[thisyear]"="[raw][thisyear][/raw]"][then][currentyear][/then][else][thisyear][/else][/if][/text]
+
+
+
+
+
+
+[table name=perform&fields=seq,concode,ref_id,job,group,sku,brand,size,sn,days,installed,ins_date,qmax,qt,qmin,test_date,test_stat,result,bill,tech,status,score,p,or,nr,f,p_age,or_age,nr_age,f_age]
+[search db=[fldr]/client/[theclient]/db/replace.db&rnins_datedatarq=[startyear] [endyear]&ins_datetype=date&nesndatarq=[blank]&netest_datedatarq=[blank]&deins_datesort=1][!]
+[/!][founditems][index]	[concode]	[ref_id]	[lowercase][job][/lowercase]	[search db=[fldr]/client/[theclient]/db/profile.db&eqconcodedata=[concode]][founditems][group][/founditems][/search]	[!]
+[/!][search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&lsins_datedatarq=[math date]{[ins_date]}-{00/01/0000}[/math]&nesndatarq=[blank]&deins_datesort=1&ins_datetype=date&max=1][!]
+[/!][founditems][!]
+[/!][sku]	[brand]	[size]	[sn]	[!]
+[/!][text]installed=[ins_date][/text][!]
+[/!][/founditems][!]
+[/!][/search][!]
+[/!][text]days=[math]{[ins_date]}-{[installed]}[/math][/text][days]	[!]
+[/!][installed]	[ins_date]	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[sku]][founditems][!]***
+[/!][format .2f][math]([qmax])*100[/math][/format]	[!]
+[/!][format .2f][math]([qt])*100[/math][/format]	[!]
+[/!][format .2f][math]([qmin])*100[/math][/format]	[test_date]	[test_stat]	[!]
+[/!][text]B=[math][if [math]([qmax]+[qt])/2[/math]>0.98][then]1[/then][else]0[/else][/if]+[if [math]([qmax]+[qt])/2[/math]<1.02][!]
+[/!][then]1[/then][else]0[/else][/if][/math][/text][!]
+[/!][text]T=[math][if [math]([qmax]+[qt]+[qmin])/3[/math]>0.98][then]1[/then][else]0[/else][/if]+[if [math]([qmax]+[qt]+[qmin])/3[/math]<1.02][!]
+[/!][then]1[/then][else]0[/else][/if][/math][/text][!]
+[/!][text]result=[math][if [math][qmax][/math]>0.9799][then]1[/then][else]0[/else][/if]+[if [math][qmax][/math]<1.02001][then]1[/then][else]0[/else][/if]+[!]
+[/!][if [math][qt][/math]>0.9799][then]1[/then][else]0[/else][/if]+[if [math][qt][/math]<1.02001][then]1[/then][else]0[/else][/if]+[!]
+[/!][if [math][qmin][/math]>0.9499][then]1[/then][else]0[/else][/if]+[if [math][qmin][/math]<1.05001][then]1[/then][else]0[/else][/if][/math][/text][!]
+[/!][result]	[!]
+[/!][format .2f][math](([qmax]+[qt])/2)*100[/math][/format]	[!]
+[/!][format .2f][math](([qmax]+[qt]+[qmin])/3)*100[/math][/format]	[text]status=[!]
+[/!][if [result]=6][then]P[/then][!]
+[/!][else][!]
+	[/!][if [math][b]+[t][/math]=4][then]NR[/then][else][!]
+	[/!][text]rate=[if [T]=1][then][format .2f][math](([qmax]+[qt]+[qmin])/3)*100[/math][/format][/then][!]
+		[/!][else][format .2f][math](([qmax]+[qt])/2)*100[/math][/format][/else][/if][/text][!]
+	[/!][if [rate]>102][then]OR[/then][else]F[/else][/if][!]
+	[/!][/else][/if][!]
+[/!][/else][/if][!]
+[/!][/text][status]	[!]
+[/!][text]score=[!]
+[/!][if [result]=6][then][format .2f][math](([qmax]+[qt]+[qmin])/3)*100[/math][/format][/then][!]
+[/!][else][!]
+	[/!][if [math][b]+[t][/math]=4][then][!]
+	[/!][format .2f][math]([qt])*100[/math][/format][/then][else][!]
+	[/!][if [t]=1][then][format .2f][math](([qmax]+[qt]+[qmin])/3)*100[/math][/format][/then][!]
+		[/!][else][format .2f][math](([qmax]+[qt])/2)*100[/math][/format][/else][/if][!]
+	[/!][/else][/if][!]
+[/!][/else][/if][!]
+[/!][/text][score]	[!]
+[/!][showif "[status]"="P"][score][/showif]	[!]
+[/!][showif "[status]"="OR"][score][/showif]	[!]
+[/!][showif "[status]"="NR"][score][/showif]	[!]
+[/!][showif "[status]"="F"][score][/showif]	[!]
+[/!][showif "[status]"="P"][math][days]/365[/math][/showif]	[!]
+[/!][showif "[status]"="OR"][math][days]/365[/math][/showif]	[!]
+[/!][showif "[status]"="NR"][math][days]/365[/math][/showif]	[!]
+[/!][showif "[status]"="F"][math][days]/365[/math][/showif][!]***
+[/!][/founditems][/search]
+[/founditems]
+[/search]
+[/table]
+
+
+
+
+
+<center>
+<table><tr><td align=left>
+[!]===start centered content====[/!]
+
+
+
+
+
+
+[text]resultwidth=200[/text]
+[text]multiplier=.95[/text]
+[text]min_score=10[/text]
+[text]min_width=22[/text]
+
+[search db=[fldr]/client/[theclient]/db/sizes.db&nesizedata=.5&sizesort=1&sizetype=number]
+<table border=0 cellpadding=7 cellspacing=0>
+<tr><td colspan=16>
+
+	<table border=0 cellpadding=7 cellspacing=0><tr>
+	
+[!]===========	
+	<td class="left top bottom">
+	[search table=alltheseyears&netheseyearsdata=[blank]&theseyearssort=1&theseyearstype=number]
+	[founditems]
+	[if [thisyear]=[theseyears]][then][theseyears][/then][else]
+	<a href="[thispage]?[security]&thisyear=[theseyears]" class="printable">[theseyears]</a>
+	[/else][/if]
+	[/founditems]
+	[/search]
+	</td>
+==========[/!]
+
+
+
+	
+	<td style="font-size:18px;">
+<select onChange="location=this.options[this.selectedIndex].value" class="noprint">
+[search table=alltheseyears&netheseyearsdata=[blank]&detheseyearssort=1&theseyearstype=number]
+[founditems]
+<option value="[thispage]?[security]&thisyear=[theseyears]" [showif [theseyears]=[thisyear]] selected[/showif]>[theseyears]</option>
+[/founditems]
+[/search]
+</select>
+
+[showif "[thisyear]"="[raw][thisyear][/raw]"][text]thisyear=[currentyear][/text][/showif]
+
+<span class="printthis">[thisyear] </span>Meter Replacements Accuracy Performance</td><td align=right>
+	<a href="meter_prev.tpl?[security]&thisyear=[thisyear]" class="printable">Due for Preventive</a>
+	</td></tr>
+	</table>
+
+</td><td colspan=9 class="left top right" style="font-size:18px;" align=center>[currentyear] METER ASSETS INVENTORY</td></tr>
+<tr>
+<th class="left top bottom" colspan=2>Failed</th>
+<th class="left top bottom" colspan=2>Not-recom-<br>mended <sup>(1)</sup></th>
+<th class="left top bottom" colspan=2>Over-Register</th>
+<th class="left top bottom right" colspan=2>Passed</th>
+
+
+
+<th>&nbsp;</th><th width=[resultwidth] align=right class="left top bottom"><span style="font-size:20px;">&#8592;</span> Failed</th>
+<th class="left top bottom">Meter<br>Size</th><th width=[resultwidth] align=left class="left top bottom">Passed <span style="font-size:20px;">&#8594;</span></th>
+<th class="left right bottom top">Term <sup>(2)</sup></th>
+
+<th>&nbsp;</th><th class="left top bottom right">JOs <sup>(3)</sup></th>
+<th>&nbsp;</th>
+<th class="left top bottom">Comml</th>
+<th class="left top bottom">Prodn</th>
+<th class="left top bottom">Fire<br>Hydrant</th>
+<th class="left top bottom">DMA</th>
+<th class="left top bottom">Water<br>Levy</th>
+<th class="left top bottom">Loaned<br>Meters</th>
+<th class="left top bottom">Total<br>Active</th>
+<th class="left top bottom"><small>Activated</small><br>this Year</th>
+<th class="left top bottom right">Closed<br>this Year</th>
+</tr>
+
+[founditems]
+<tr>
+
+<td align=center class="left bottom">
+[search table=perform&eqsizedatarq=[size]&nefdatarq=[blank]&netest_datedatarq=[blank]&seqsort=1&seqtype=number]
+[showif [numfound]>0][numfound][/showif]</td><td align=right class="left bottom">
+[showif [numfound]>0]
+[format .2f][math]([founditems]+[F][/founditems])/[numfound][/math][/format]%
+[/showif]
+[/search]
+</td>
+
+<td align=center class="left bottom">
+[search table=perform&eqsizedatarq=[size]&nenrdatarq=[blank]&netest_datedatarq=[blank]&seqsort=1&seqtype=number][showif [numfound]>0][numfound][/showif]</td><td align=right class="left bottom">
+[showif [numfound]>0]
+[format .2f][math]([founditems]+[NR][/founditems])/[numfound][/math][/format]%
+[/showif]
+[/search]
+</td>
+
+
+<td align=center class="left bottom">
+[search table=perform&eqsizedatarq=[size]&neordatarq=[blank]&netest_datedatarq=[blank]&seqsort=1&seqtype=number][showif [numfound]>0][numfound][/showif]</td>
+<td align=right class="left bottom">
+[showif [numfound]>0]
+[format .2f][math]([founditems]+[OR][/founditems])/[numfound][/math][/format]%
+[/showif]
+[/search]
+</td>
+<td align=center class="left bottom">
+[search table=perform&eqsizedatarq=[size]&nepdatarq=[blank]&netest_datedatarq=[blank]&netest_datedatarq=[blank]&seqsort=1&seqtype=number][showif [numfound]>0][numfound][/showif]</td>
+<td align=right class="left bottom right">
+[showif [numfound]>0]
+[format .2f][math]([founditems]+[p][/founditems])/[numfound][/math][/format]%
+[/showif]
+[/search]
+</td>
+
+
+
+<td>&nbsp;</td><td align=right class="left bottom">
+
+[text]failed_[size]=[math][search table=perform&neordatarq=[blank]&eqsizedatarq=[size]&netest_datedatarq=[blank]][numfound][/search][!]
+[/!]+[search table=perform&nenrdatarq=[blank]&eqsizedatarq=[size]&netest_datedatarq=[blank]][numfound][/search][!]
+[/!]+[search table=perform&nefdatarq=[blank]&eqsizedatarq=[size]&netest_datedatarq=[blank]][numfound][/search][!]
+[/!][/math][/text]
+
+[text]passed_[size]=[search table=perform&nepdatarq=[blank]&eqsizedatarq=[size]&netest_datedatarq=[blank]][numfound][/search][/text]
+
+[!]xxxxxxxxxxxx[/!]
+
+[hideif [interpret][failed_[size]][/interpret]=0]
+<table><tr><td>
+[format .2d][math]([interpret][failed_[size]][/interpret]/[!]
+[/!]([interpret][passed_[size]][/interpret]+[interpret][failed_[size]][/interpret]))*100[/math][/format]%
+</td><td style="background-color:#DE1771;color:#fff; padding:4px;width:[!]
+[/!][if [interpret][failed_[size]][/interpret]<[min_score]][!]
+[/!][then][min_width][/then][else][math][interpret][failed_[size]][/interpret]*[multiplier][/math][/else][/if][!]
+[/!]px;text-align:left;max-width:[resultwidth]px;min-width:[min_width]px;">
+[interpret][failed_[size]][/interpret] 
+</td></tr></table>
+[/hideif]
+
+</td><td align=center class="left bottom" style="font-size:18px;">
+
+<b>[sign]"</b>
+
+</td>
+<td class="left bottom">
+
+[hideif [interpret][passed_[size]][/interpret]=0]
+<table><tr><td style="background-color:#4e8ef7;color:#fff; padding:4px;width:[!]
+[/!][if [interpret][failed_[size]][/interpret]<[min_score]][!]
+[/!][then][min_width][/then][else][math][interpret][passed_[size]][/interpret]*[multiplier][/math][/else][/if][!]
+[/!]px;text-align:left;max-width:[resultwidth]px;min-width:[min_width]px;text-align:right;">
+[interpret][passed_[size]][/interpret] 
+</td><td>
+[format .2d][math]([interpret][passed_[size]][/interpret]/[!]
+[/!]([interpret][passed_[size]][/interpret]+[interpret][failed_[size]][/interpret]))*100[/math][/format]%
+</td></tr></table>
+[/hideif]
+
+</td><td align=center class="left bottom right">[term] year[showif [term]>1]s[/showif]</td>
+<td>&nbsp;</td><td class="left bottom right" align=center style="padding:0px 7px;">
+
+<table width=100% height=100% cellpadding=2 cellspacing=0 style="font-size:10px;">
+<tr><td>Prev</td><td align=right>[search table=perform&eqsizedatarq=[size]&eqjobdatarq=prev][numfound][/search]</td></tr>
+<tr><td>Corr</td><td align=right>[search table=perform&eqsizedatarq=[size]&eqjobdatarq=corr][numfound][/search]</td></tr>
+</table>
+
+
+</td><td>&nbsp;</td>
+<td class="left bottom" align=center>
+[search table=all_meter&eqsizedatarq=[size]&eqstatusdatarq=[blank]&eqgroupdatarq=comm][hideif [numfound]=0][numfound][/hideif][/search]
+</td><td class="left bottom" align=center>
+[search table=all_meter&eqsizedatarq=[size]&eqstatusdatarq=[blank]&eqgroupdatarq=prod][hideif [numfound]=0][numfound][/hideif][/search]
+</td><td class="left bottom" align=center>
+[search table=all_meter&eqsizedatarq=[size]&eqstatusdatarq=[blank]&eqgroupdatarq=hyd][hideif [numfound]=0][numfound][/hideif][/search]
+</td><td class="left bottom" align=center>
+[search table=all_meter&eqsizedatarq=[size]&eqstatusdatarq=[blank]&eqgroupdatarq=dma][hideif [numfound]=0][numfound][/hideif][/search]
+
+
+</td><td class="left bottom" align=center>
+[search table=all_meter&eqsizedatarq=[size]&eqstatusdatarq=[blank]&eqgroupdatarq=levy][hideif [numfound]=0][numfound][/hideif][/search]
+</td><td class="left bottom" align=center>
+[search table=all_meter&eqsizedatarq=[size]&eqstatusdatarq=[blank]&eqgroupdatarq=supp][hideif [numfound]=0][numfound][/hideif][/search]
+
+</td><td class="left bottom" align=center>
+
+[search table=all_meter&eqsizedatarq=[size]&eqstatusdatarq=[blank]][numfound][/search]
+
+</td><td class="left bottom" align=center>
+
+[search table=recent&eqsizedatarq=[size]&rnIns_datedatarq=[startyear] [endyear]&Ins_datetype=date][hideif [numfound]=0][numfound][/hideif][/search]
+
+</td><td class="left bottom right" align=center>
+
+[search table=all_meter&eqsizedatarq=[size]&rnstat_datedatarq=[startyear] [endyear]&stat_datetype=date]
+[hideif [numfound]=0][numfound][/hideif]
+[/search]
+
+
+</td>
+</tr>
+[/founditems]
+<tr><td colspan=4>&nbsp;<td><td colspan=4 align=right style="font-size:14px;font-weight:bold;">
+
+TOTALS &nbsp; <i class="fa">&#xf061;</i>
+</td><td align=right>
+
+<div style="background-color:#DE1771;color:#fff; padding:4px;width:50px;text-align:center;">
+[math][search table=perform&neordata=[blank]][numfound][/search][!]
+[/!]+[search table=perform&nenrdata=[blank]][numfound][/search][!]
+[/!]+[search table=perform&nefdata=[blank]][numfound][/search][!]
+[/!][/math]</div>
+
+</td><td align=center style="font-size:20px;font-weight:bold;">+</td><td align=left>
+
+<div style="background-color:#4e8ef7;color:#fff; padding:4px;width:50px;text-align:center;">
+[search table=perform&nepdata=[blank]][numfound][/search]
+</div>
+
+</td><td colspan=2 align=center style="font-size:20px;font-weight:bold;">
+
+=
+
+</td><td align=center>
+
+<div style="background-color:#000;color:#fff; padding:4px;width:50px;text-align:center;">
+[math][search table=perform&neordata=[blank]][numfound][/search][!]
+[/!]+[search table=perform&nenrdata=[blank]][numfound][/search][!]
+[/!]+[search table=perform&nefdata=[blank]][numfound][/search][!]
+[/!]+[search table=perform&nepdata=[blank]][numfound][/search][/math]
+</div>
+
+</td><td>&nbsp;</td>
+<td class="left bottom">
+[search table=all_meter&eqstatusdatarq=[blank]&eqgroupdatarq=comm][format thousands .0f][numfound][/format][/search]
+</td><td class="left bottom" align=center>
+[search table=all_meter&eqstatusdatarq=[blank]&eqgroupdatarq=prod][hideif [numfound]=0][numfound][/hideif][/search]
+</td><td class="left bottom" align=center>
+[search table=all_meter&eqstatusdatarq=[blank]&eqgroupdatarq=hyd][hideif [numfound]=0][numfound][/hideif][/search]
+</td><td class="left bottom" align=center>
+[search table=all_meter&eqstatusdatarq=[blank]&eqgroupdatarq=dma][hideif [numfound]=0][numfound][/hideif][/search]
+
+
+</td><td class="left bottom" align=center>
+[search table=all_meter&eqstatusdatarq=[blank]&eqgroupdatarq=levy][hideif [numfound]=0][numfound][/hideif][/search]
+</td><td class="left bottom" align=center>
+[search table=all_meter&eqstatusdatarq=[blank]&eqgroupdatarq=supp][hideif [numfound]=0][numfound][/hideif][/search]
+</td><td class="left bottom" align=center>
+[search table=all_meter&eqstatusdatarq=[blank]][format thousands .0f][numfound][/format][/search]
+</td><td class="left bottom" align=center>
+[search table=recent&nesizedatarq=[blank]&rnIns_datedatarq=[startyear] [endyear]&Ins_datetype=date]
+[numfound][/search]
+</td><td class="left bottom right" align=center>
+[search table=all_meter&rnstat_datedata=[startyear] [endyear]&stat_datetype=date][numfound][/search]
+
+</td></tr>
+</table>
+[/search]
+<fieldset>
+<legend>Notes:</legend>
+<Ol type=1>
+<li> Not-recommended based results are meters that have been tested as "passed" but 
+contain one or more "failed" parameter/s (qmax, qn, qt, qmin)<p>
+<li> Changes made on the No. of year (term) of meter field service life:<p>
+<ul>
+a) 1"Ø = from 3 years to 2 years (effective 2019)<p>
+b.) 2"Ø = from 4 years to 3 years (effective 2020) - <i>need more reduction, to 2 yrs (2023)?</i>
+</ul>
+<li> Job order processed.
+</ol>
+
+
+
+</filedset>
+
+[!]===end centered content====[/!]
+</td></tr></table>
+</center>
+

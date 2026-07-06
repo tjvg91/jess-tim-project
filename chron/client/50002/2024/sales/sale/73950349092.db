@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950349092	09/09/2024	13:38:12	T6 177			walk-in												
+2	73950349092	09/09/2024	13:38:32							Spicy Beef Caldereta	10062	1	230						
+3	73950349092	09/09/2024	13:38:38							Tuna Omelette	10064	1	150						
+4	73950349092	09/09/2024	13:38:47							Spicy Chicken	10056	1	190						
+5	73950349092	09/09/2024	13:38:59							Canned Soda	10029	2	80						

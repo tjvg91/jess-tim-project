@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949842207	09/04/2024	11:43:27	Shang			walk-in												
+2	73949842207	09/04/2024	11:43:46							The Negra	10051	1	200						
+3	73949842207	09/04/2024	18:55:09							Iced Mocha	10001	1	100						

@@ -1,0 +1,117 @@
+
+        
+<hr>
+
+
+
+
+[include [fldr]/inc/school/table_school_profile.txt]
+<div style="overflow-x:auto;">
+<table border=0 cellpadding=0 cellspacing=0 width=100%><tr>
+<form method="post" action="student.tpl?[security]&theyear=[theyear]&school_action=search">
+
+
+<td>
+	
+	<table cellpadding=0 cellspacing=0 border=0><tr><td>
+		<span class="nav_tab">
+			<input name="q1" style="width:426px;" list="search_stud" type="text" class="school_searchbox left top right bottom" placeholder="ID No, LRN, Student Name" [!]
+			[/!]autocomplete="off" onfocus="this.value=''">
+			<datalist id="search_stud">
+			[search table=school_profile&neidnodata=[blank]]
+			[founditems]
+			<option>[query]</option>
+			[/founditems]
+			[/search]
+			</datalist>
+		</span>
+		<span class="nav_mobile"><input name="q2" type="text" class="school_searchbox left top right bottom" value=""></span>
+	</td><td>&nbsp;</td><td>
+		[!]<input type="submit" value="Find Student" class="tfbutton">[/!]
+		<button class="b3d blue">
+		<span class="nav_tab">Find Student</span><span class="nav_mobile fa">&#xf002;</span>
+		</button>
+	</td></tr></table>
+	
+</td></form>
+<td align=right>
+
+	<div class="for_desktop">
+	<table><tr>
+	<td><a href="school_list.tpl?[security]" style="text-decoration:none;color:#fff;"><button class="b3d deep-orange">Student Listing</button></a></td>
+	<td><a href="student.tpl?[security]&theyear=[theyear]&school_action=enroll" style="text-decoration:none;color:#fff;"><button class="b3d green">Enrollment</button></a></td>
+	<td><a href="school_set.tpl?[security]"><button class="b3d grey" style="padding: 8px 8px;" title="Class Settings">[!]
+	[/!]<i class="fa" style="font-size:22px;">&#xf013;</i></button></a></td></tr></table>
+	</div>
+	<div class="for_laptop">
+	<table><tr>
+	<td><a href="school_list.tpl?[security]" style="text-decoration:none;color:#fff;"><button class="b3d deep-orange fa">&#xf0c0;</button></a></td>
+	<td><a href="student.tpl?[security]&theyear=[theyear]&school_action=enroll" style="text-decoration:none;color:#fff;"><button class="b3d green fa">&#xf234;</button></a></td>
+	<td><a href="school_set.tpl?[security]" style="text-decoration:none;color:#fff;"><button class="b3d grey fa">&#xf013;</button></a></td>
+	</tr></table>
+	</div>
+	<div class="for_tab">
+	<table><tr>
+	<td><a href="school_list.tpl?[security]" style="text-decoration:none;color:#fff;"><button class="b3d deep-orange fa" style="padding:12px 4px;">&#xf0c0;</button></a></td>
+	<td><a href="student.tpl?[security]&theyear=[theyear]&school_action=enroll" style="text-decoration:none;color:#fff;"><button class="b3d green fa" style="padding:12px 4px;">&#xf234;</button></a></td>
+	<td><a href="school_set.tpl?[security]" style="text-decoration:none;color:#fff;"><button class="b3d grey fa" style="padding:12px 4px;">&#xf013;</button></a></td>
+	</tr></table>
+	</div>
+	<div class="for_mobile">
+	<table><tr>
+	<td><a href="school_list.tpl?[security]" style="text-decoration:none;color:#fff;"><button class="b3d deep-orange fa">&#xf0c0;</button></a></td>
+	<td><a href="student.tpl?[security]&theyear=[theyear]&school_action=enroll" style="text-decoration:none;color:#fff;"><button class="b3d green fa">&#xf234;</button></a></td>
+	<td><a href="school_set.tpl?[security]" style="text-decoration:none;color:#fff;"><button class="b3d grey fa">&#xf013;</button></a></td>
+	</tr></table>
+	</div>
+
+
+[!]==============
+<span class="for_desktop">desktop</span>
+<span class="for_laptop">laptop</span>
+<span class="for_tab">tab</span>
+<span class="for_mobile">mobile</span>
+
+<div class="nav_tab">tab
+<a href="school_list.tpl?[security]" style="text-decoration:none;color:#fff;"><button class="b3d deep-orange fa" style="padding:12px 4px;">&#xf0c0;</button></a>
+<a href="student.tpl?[security]&theyear=[theyear]&school_action=enroll" style="text-decoration:none;color:#fff;"><button class="b3d green fa" style="padding:12px 4px;">&#xf234;</button></a>
+<a href="school_set.tpl?[security]" style="text-decoration:none;color:#fff;"><button class="b3d grey fa" style="padding:12px 4px;">&#xf013;</button></a>
+</div>
+
+<div class="nav_mobile">
+<a href="school_list.tpl?[security]" style="text-decoration:none;color:#fff;"><button class="b3d deep-orange fa">&#xf0c0;</button></a>
+<a href="student.tpl?[security]&theyear=[theyear]&school_action=enroll" style="text-decoration:none;color:#fff;"><button class="b3d green fa">&#xf234;</button></a>
+<a href="school_set.tpl?[security]" style="text-decoration:none;color:#fff;"><button class="b3d grey fa">&#xf013;</button></a>
+</div>
+
+<div class="nav_mobile">
+<a href="school_list.tpl?[security]" style="text-decoration:none;color:#fff;"><button class="b3d deep-orange fa" style="padding:12px 4px;">&#xf0c0;</button></a>
+<a href="student.tpl?[security]&theyear=[theyear]&school_action=enroll" style="text-decoration:none;color:#fff;"><button class="b3d green fa" style="padding:12px 4px;">&#xf234;</button></a>
+<a href="school_set.tpl?[security]" style="text-decoration:none;color:#fff;"><button class="b3d grey fa" style="padding:12px 4px;">&#xf013;</button></a>
+</div>
+
+<div class="nav_laptop">
+<a href="school_list.tpl?[security]" style="text-decoration:none;color:#fff;"><button class="b3d deep-orange">Student Listing</button></a>
+<a href="student.tpl?[security]&theyear=[theyear]&school_action=enroll" style="text-decoration:none;color:#fff;"><button class="b3d green">Enrollment</button></a>
+<a href="school_set.tpl?[security]"><button class="b3d grey" style="padding: 8px 8px;" title="Class Settings">[!]
+[/!]<i class="fa" style="font-size:22px;">&#xf013;</i></button></a>
+</div>
+
+=================[/!]
+
+
+
+	
+
+</td></tr></table>
+</div>
+
+
+[!]ex. (21054, 404488150181, mary, gavin, 22121 (accel), 22278)<p>
+
+	<div class="nav_mobile">nav_mobile</div>
+	<div class="nav_tab">nav_tab</div>
+	<div class="nav_laptop">nav_laptop</div>
+	<div class="nav_desktop">nav_desktop</div>
+[/!]
+<hr>

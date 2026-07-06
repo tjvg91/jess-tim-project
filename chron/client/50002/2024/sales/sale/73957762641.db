@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957762641	11/22/2024	17:24:01	T6			walk-in												
+2	73957762641	11/22/2024	17:24:14							Spaghetti Filipina	10047	1	140						
+3	73957762641	11/22/2024	17:24:21							Iced Mocha	10001	1	100						

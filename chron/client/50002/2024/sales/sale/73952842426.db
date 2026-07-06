@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952842426	10/04/2024	11:47:06	T5 152			walk-in												
+2	73952842426	10/04/2024	11:48:25							Wings 	10057	1	280						
+3									y	Mocha E.		1	170						
+4	73952842426	10/04/2024	12:15:46							Canned Soda	10029	1	80						

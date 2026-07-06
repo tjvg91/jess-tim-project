@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73953851912	10/14/2024	14:25:12	G3 154			walk-in												
+2	73953851912	10/14/2024	14:25:38							Pork Sinigang	10054	1	290						
+3	73953851912	10/14/2024	14:25:45							Banana Cue ala Mode	10032	1	120						

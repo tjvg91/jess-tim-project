@@ -1,0 +1,160 @@
+<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td align=center>
+	<a href="[thispage][hideif "[r]"="[raw][r][/raw]"]?r=[r][/hideif]" style="text-decoration:none;color:white;">
+	<button style="border:0px;background-color:gray;border-radius:50%;padding:4px;color:white;font-size:18px;cursor:pointer;outline: none;"><i class="fa">[!]
+	[/!]&#xf015;</i></button></a>
+</td>
+<form method="post" action="[thispage][hideif "[r]"="[raw][r][/raw]"]?r=[r][/hideif]">
+<td align=center>
+<input type=text name="q" value=""  placeholder="Hymn # or Phrase" [!]autocomplete="off" autofocus
+	[/!]style="background-color: #eee;font-size:12px;border: 1px solid #ddd;border-radius: 25px; width:80%;[!]
+	[/!]padding-left: 20px;padding-right: 10px;padding-top: 10px;padding-bottom: 10px;outline: none;">
+[!]<input type=submit value="Search Hymns">[/!]
+</td><td align=center>
+	<button style="border:0px;background-color:gray;border-radius:50%;padding:4px;color:white;font-size:18px;cursor:pointer;outline: none;"><i class="fa">&#xf002;</i></button>
+</td></form></tr>
+</table>
+
+
+
+
+[if [search db=data/lyrics.db&eqhymndata=[q]][numfound][/search]=1][then]
+[!]=====if found=1 <h1>Ok Found</h1>=========[/!]
+
+
+<center>
+<table border=0 cellpadding=0 cellspacing=0 width=100% style="padding:25px 0px;">
+<tr><td width=25%>&nbsp;</td><td align=center style="text-align:center;font-size:16px;" width=50%>
+	<center>
+	<table width=80% border=0 cellpadding=0 cellspacing=0><tr><td width=10% align=left>
+	[if [q]=1][then]
+	<a href="[thispage][if "[r]"="[raw][r][/raw]"][then]?q=[/then][else]?r=[r]&q=[/else][/if][!]
+	[/!][search db=data/lyrics.db&skudata=[search db=data/lyrics.db&neskudata=[blank]][max field=sku][/search]]
+	[founditems][hymn][/founditems][/search]" [!]
+	[/!]class="printable"><i class="fa">&#xf060;</i></a>
+	
+	[/then][else]
+	<a href="[thispage][if "[r]"="[raw][r][/raw]"][then]?q=[/then][else]?r=[r]&q=[/else][/if][search db=data/lyrics.db&eqskudata=[!]
+	[/!][search db=data/lyrics.db&eqhymndata=[q]][founditems][math][sku]-1[/math][/founditems][/search]][founditems][hymn][/founditems][/search]" [!]
+	[/!]class="printable"><i class="fa">&#xf060;</i></a>
+	[/else][/if]
+	
+	</td><td width=80% align=center>
+		<a href="[thispage][if "[r]"="[raw][r][/raw]"][then]?q=[q][/then][else]?r=[r]&q=[q][/else][/if]" class="printable">Hymn No. [q]</a> &nbsp; 
+		
+		[hideif [search table=track&eqhymn_trackdata=[q].db][numfound][/search]=0][!]
+		[/!]<i class="fa" title="Synchronized Lyrics">&#xf022;</i>[/hideif]
+	
+[!]====	[showif "[hymn_editorXXX]"="y"]
+			[if "[hymn_editXXX]"="yes"][then]
+			<a href="[thispage]?[security]&q=[q]" class="printable"><i class="fa">&#xf2d3;</i></a>[/then]
+			[else]<a href="[thispage]?[security]&q=[q]&hymn_edit=yes" class="printable"><i class="fa">&#xf14b;</i></a>
+			[/else][/if]
+		[/showif]
+====[/!]
+		
+		[!]=======alternate=======[/!]
+		[search db=data/lyrics.db&eqhseqdata=[!]
+		[/!][search db=data/lyrics.db&eqhymndata=[q]][founditems][hseq][/founditems][/search][!]
+		[/!]][showif [numfound]>1]
+		([numfound] tunes: 
+		[founditems]
+		[if "[hymn]"="[q]"][then][hymn][/then][else]<a href="[thispage]?q=[hymn]">[hymn]</a>[/else][/if]
+		[hideif [index]=[numfound]],[/hideif]
+		[/founditems])[/showif][/search]
+		[!]=======alternate=======[/!]		
+	</td><td width=10% align=right>
+	
+	
+
+	
+	[if [search db=data/lyrics.db&eqhymndata=[q]][founditems][math][sku][/math][/founditems][/search]=[!]
+	[/!][search db=data/lyrics.db&neskudata=[blank]][max field=sku][/search]][then]
+	<a href="[thispage][if "[r]"="[raw][r][/raw]"][then]?q=[/then][else]?r=[r]&q=[/else][/if]1" class="printable"><i class="fa">&#xf061;</i></a>
+	[/then][else]
+	<a href="[thispage][if "[r]"="[raw][r][/raw]"][then]?q=[/then][else]?r=[r]&q=[/else][/if][search db=data/lyrics.db&eqskudata=[!]
+	[/!][search db=data/lyrics.db&eqhymndata=[q]][founditems][math][sku]+1[/math][/founditems][/search]][founditems][hymn][/founditems][/search]" [!]
+	[/!]class="printable"><i class="fa">&#xf061;</i></a>
+	[/else][/if]
+	
+	</td></tr></table>
+	</center>
+</td><td width=25%>
+<!-- Your share button code -->
+<div class="fb-share-button" data-href="http://157.230.9.81/hymn/index.htm?[security]q=[q]" data-layout="" data-size="">
+<i class="fa">&#xf1e0;</i> 
+<a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F157.230.9.81%2Fhymn%2Findex.htm%3Fq%3D[q]&amp;src=sdkpreparse" [!]
+[/!]class="fb-xfbml-parse-ignore printable">Share</a></div>
+</td></tr>
+</table>
+</center>
+
+
+		[!]====display now====[/!]
+<div style="text-align:center;font-size:18px;font-family:serif;" id="lyrics">
+
+					[search table=track&eqhymn_trackdata=[q].db]
+
+					[if [numfound]=1][then]
+			
+[!]---with song tracker---[/!]
+[search db=data/sync/gccsatx/[q].db&neseqdata=[blank]&seqsort=1&seqtype=number]
+[founditems]
+<span class="line_lyric"  data-start="[start]" data-end="[end]">
+[lyric_string]</span><br>
+[/founditems]
+[/search]
+					
+					[/then][else]
+
+
+[search db=data/lyrics.db&eqhymndata=[q]]
+[founditems][grep search=
+&replace=<br>][include data/lyrics/[lyrics]][/grep]
+[/founditems]
+[/search]
+
+
+					[/else][/if]
+					[/search]
+					<p>Amen.</p>
+[search db=data/lyrics.db&eqhymndata=[q]]
+<small><i>
+[founditems]
+[hideif [countchars][remark][/countchars]=0][remark]<br>[/hideif]
+[author] [metre]
+[/founditems]
+</i></small>
+[/search]
+</div>
+
+
+[/then][else]
+[!]=====if not found <h1>Not Found</h1>=========[/!]
+
+		
+			[if [countchars][q][/countchars]=0][then]
+			<h3>Its like you didn't search for anything yet  or is blank</h3>
+			[/then][else]
+
+				[if [math][q]-[search db=data/lyrics.db&neseqdata=[blank]][max field=hseq][/search][/math]<[!]
+				[/!][search db=hymn/data/lyrics.db&neseqdata=[blank]][max field=hseq][/search]][then]
+				<h1>Hymn #[q] is not available. <br>Last hymn no. is 
+					[search db=data/lyrics.db&eqskudata=[!]
+					[/!][search db=data/lyrics.db&neskudata=[blank]][max field=sku][/search]]
+					[founditems][hymn][/founditems][/search].</h1>
+				[/then][else]
+				[include inc/look_for_it.txt]
+				[/else][/if]
+
+			[/else][/if]
+
+
+
+[/else][/if]
+
+<div id="fb-root"></div>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0&appId=287266461412556" nonce="M910QB7L"></script>
+
+
+
+

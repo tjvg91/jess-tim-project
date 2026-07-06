@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954259649	10/18/2024	16:34:09	T3			walk-in												
+2	73954259649	10/18/2024	16:34:24							Spicy Beef Caldereta	10062	1	230						
+3	73954259649	10/18/2024	16:34:36							Grilled Cheese Sandwich, Original	10070	1	80						
+4	73954259649	10/18/2024	16:34:50							Mango-Banana Shake	10024	1	120						
+5	73954259649	10/18/2024	16:34:58							Cold Brew - Puti	10003	1	120						

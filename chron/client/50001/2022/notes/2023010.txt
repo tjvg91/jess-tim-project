@@ -1,0 +1,15 @@
+<table border=0 cellpadding=7 cellspacing=0 style="padding-left:25px;" width=350 class="content">
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Church officer's retreat</td><td align=right>6,420.48</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Office Expense, DigitalOcean Hosting</td><td align=right>3,954.03</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Office Expense, scanner</td><td align=right>3,850.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Transportation / Logistics</td><td align=right>1,008.00</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Web Domainname Hosting</td><td align=right>988.38</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Web File Hosting</td><td align=right>2,570.82</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top thick">Total</td><td align=right class="top thick">18,791.71</td></tr>
+
+</table>

@@ -1,0 +1,91 @@
+[!]======as copied from proforma_is.txt============[/!]
+[table name=proformadisbursement&fields=line,tag,acct_id,default_bal,classification,acct_title,sub_ledger,amount]
+[search table=trial_balance&neamountdatarq=0&eqclassificationdatarq=disbursement&linesort=1&linetype=number][founditems]
+[line]	[tag]	[acct_id]	[default_bal]	[classification]	[!]
+[/!][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems][!]
+[/!][url][acct_title][/url]	[url][sub_ledger][/url][!]
+[/!][/founditems][/search][!]
+[/!]	[amount][/founditems][/search]
+[/table]
+
+
+<table width=600 cellpadding=7 cellspacing=0 border=0>
+
+
+
+[search table=proformadisbursement&nelinedata=[blank]&linesort=1&linetype=number&acct_titlesumm=t]
+
+[founditems]
+<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]">
+<td style="padding-left:20px;">
+
+[search table=proformadisbursement&eqacct_titledatarq=[url][acct_title][/url]&eqtagdatarq=gf]
+[if [numfound]<2][then]
+	[if "[acctg_ledger.tpl]"=""][then]
+	[unurl][acct_title][/unurl]
+	[/then][else]
+		[if "[notes_to_fs]"="edit"][then]
+		<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[unurl][acct_title][/unurl]</a>
+		[/then][else][unurl][acct_title][/unurl][/else][/if]
+	[/else][/if]
+[/then][else][unurl][acct_title][/unurl][/else]
+[/if]
+
+
+
+[/search]
+
+
+
+</td><td align=right>
+
+
+<div [search table=proformadisbursement&eqacct_titledatarq=[url][acct_title][/url]&eqtagdatarq=gf]
+[hideif [numfound]<2]class="tooltip"[/hideif][/search]>
+[search table=proformadisbursement&eqacct_titledatarq=[url][acct_title][/url]&eqtagdatarq=gf]
+[hideif [math][founditems]+[amount][/founditems][/math]=0]
+[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+[/hideif]
+[/search]
+
+
+[search table=proformadisbursement&eqacct_titledatarq=[url][acct_title][/url]&eqtagdatarq=gf&linesort=1&linetype=number]
+[hideif [numfound]<2]
+
+<div class="tooltiptext">
+<table border=0 cellpadding=2 cellspacing=0 style="text-align:left;border-top:1px solid #ccc;" width=250>
+[founditems]
+<tr><td style="border-bottom:1px solid #ccc;">
+	[if "[acctg_ledger.tpl]"=""][then]
+	[unurl][sub_ledger][/unurl]
+	[/then][else]
+		[if [countchars][sub_ledger][/countchars]=0][then]
+		
+		[showif "[notes_to_fs]"="edit"]<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" style="text-decoration:none;color:white;">[!]
+		[/!][/showif][unurl][acct_title][/unurl][showif "[notes_to_fs]"="edit"]</a>[/showif]
+		[/then][else]
+		[showif "[notes_to_fs]"="edit"]<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" style="text-decoration:none;color:white;">[!]
+		[/!][/showif][unurl][sub_ledger][/unurl][showif "[notes_to_fs]"="edit"]</a>[/showif]
+		[/else][/if]
+	[/else][/if]
+</td><td align=right style="border-bottom:1px solid #ccc;">[format thousands .2f][amount][/format]</td></tr>[/founditems]
+</table>
+</div>
+[/hideif]
+[/search]
+</div>
+
+
+</td></tr>
+[/founditems]
+[/search]
+
+<tr><td class="top thick">Total Disbursements:</td><td align=right class="top thick">
+[search table=proformadisbursement&eqclassificationdatarq=disbursement&eqtagdatarq=gf]
+[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+[/search]
+</td></tr>
+
+
+</table>
+

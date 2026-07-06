@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958542611	11/30/2024	11:50:11	Food panda			walk-in												
+2	73958542611	11/30/2024	11:50:33							Pork Sinigang	10054	1	290						
+3	73958542611	11/30/2024	11:50:49							Thick Bestek	10050	1	190						
+4	73958542611	11/30/2024	11:50:58							Buwad	10044	1	25						
+5	73958542611	11/30/2024	11:51:08							Saba	10039	2	20						
+6	73958542611	11/30/2024	11:51:21							Binagoongang Pork	10052	2	210						
+7	73958542611														241.25				

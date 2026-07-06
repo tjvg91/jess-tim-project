@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73955070929	10/26/2024	19:42:09	G3			walk-in												
+2	73955070929	10/26/2024	19:42:26							Bintana Roast Beef, with rice or mash	10058	1	200						
+3	73955070929	10/26/2024	19:42:36							Bintana Burger	10046	1	130						

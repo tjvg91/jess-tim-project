@@ -1,0 +1,95 @@
+[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]]
+[founditems]
+[text]tag=[payee][/text]
+[/founditems][/search]
+
+[table name=cib&fields=doc_no,entry_date,side,amount][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=[tag]][founditems]
+[doc_no]	[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]][founditems][entry_date][/founditems][/search]	[side]	[amount]
+[/founditems][/search][/table]
+
+[text]this_doc_no=[doc_no][/text]
+
+[search table=cib&neentry_datedata=[blank]]
+[text]total_entries=[numfound][/text]
+[/search]
+
+
+[table name=running_bal&fields=seq,stop,entry_date,doc_no,side,amount,balance]
+[search table=cib&neentry_datedata=[blank]&entry_datesort=1&entry_datetype=date][founditems]
+[index]	[showif [doc_no]=[this_doc_no]][text]stop_at=[index][/text][/showif]	[!]
+[/!][entry_date]	[doc_no]	[side]	[amount]	[!]
+[/!][search table=cib&neentry_datedata=[blank]&entry_datesort=1&entry_datetype=date&max=[index]][!]
+[/!][math][founditems][if "[side]"="cr"][then]-[/then][else]+[/else][/if][amount][/founditems][/math][!]
+[/!][/search][/founditems][/search]
+[/table]
+
+
+[!]Stop at = [stop_at][/!]
+
+[table name=running_bal_stop&fields=seq,entry_date,side,doc_no,amount,balance]
+[search table=running_bal&neseqdata=[blank]&seqsort=1&seqtype=number&max=[stop_at]][founditems]
+[seq]	[entry_date]	[side]	[doc_no]	[amount]	[balance][/founditems][/search]
+[/table]
+
+[text]max_line=14[/text]
+
+[!]max line display =last [max_line] lines[/!]
+
+[table name=running_bal_page&Fields=seq,Entry_Date,Side,Doc_no,amount,balance]
+[search table=running_bal_stop&neSeqData=[blank]&deSeqSort=1&SeqType=number&max=[max_line]][founditems]
+[seq]	[entry_date]	[side]	[doc_no]	[amount]	[balance][/founditems][/search]
+[/table]
+
+
+
+[search table=running_bal_page&neseqdata=[blank]&seqsort=1&seqtype=number]
+<table border=0 cellpadding=2 cellspacing=0  style="font-size:9px;" width=100% class="right top">
+<tr><td colspan=3 class="left bottom v_particular" style="color:#fff; padding-top:10px;padding-bottom:10px;padding-left:5px;">
+[!][numfound] - [max_line] / [total_entries][/!]
+
+	[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[tag]]
+	[founditems]
+	<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" style="text-decoration:none;color:#fff;">[!]
+	[/!][acct_title][hideif [countchars][sub_ledger][/countchars]=0], [sub_ledger][/hideif][!]
+	[/!][search db=[fldr]/client/[theclient]/cash.db&eqacct_iddata=[acct_id]][!]
+	[/!][hideif [numfound]=0]<br>Acct No. [founditems]<b>SA# [bank_acct_no]</b>[/founditems][!]
+	[/!][/hideif][!]
+	[/!][/search][!]
+	[/!]</a>
+	[/founditems]
+	[/search]
+
+</td><td align=right style="padding-right:10px;" class="bottom v_particular">
+<span style="border-radius:50%; line-height: 1.6em; font-size: 9px; width: 1.7em; display: inline-block;  text-align: center; padding:2px; background:#fff; color:#000;">[max_line]</span>
+
+</td></tr>
+<tr><td align=center class="left bottom">Date</td><td align=center class="left bottom">Particulars</td>
+<td align=center class="left bottom" style="width:67px;">Dr/Cr</td><td align=center class="left bottom">Balance</td></tr>
+[founditems]
+<tr><td class="left bottom" valign=top>
+
+
+[format days_to_date %m/%d][math]{[entry_date]}[/math][/format] 
+
+
+</td><td class="left bottom">
+
+[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]]
+	[founditems]
+	[if "[this_doc_no]"="[doc_no]"][then][desc][/then][else]
+	<a href="acctg_form.tpl?[security]&doc=[doc]&doc_no=[doc_no]&theyear=[theyear]" class="printable">[desc]</a>
+	[/else][/if]
+	[/founditems][/search]
+</td>
+<td align=right class="left bottom" valign=top[showif "[side]"="cr"] style="color:#ff4181;"[/showif]>
+[showif "[side]"="cr"]([/showif][format thousands .2f][amount][/format][showif "[side]"="cr"])[/showif]
+
+
+</td>
+<td align=right class="left bottom" valign=top>[format thousands .2f][balance][/format]</td></tr>
+[/founditems]
+
+</table>
+[/search]
+
+

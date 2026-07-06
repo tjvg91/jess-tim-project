@@ -1,0 +1,692 @@
+
+[showif "[role]"="author"]
+<a href="#" onclick="document.getElementById('id01').style.display='block'">Progress Report</a>
+
+ | <a href="school_cal.tpl?[security]">Calendar</a>
+ | <a href="sandbox.tpl?[security]">Sanbox</a>
+
+[/showif]
+
+
+
+<div id="id01" class="w3-modal"><center>
+<div class="[!]w3-modal-content [/!]" style="width:800px;">
+	<div class="modal_bg" style="padding:0px 15px;">
+        	<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+			Progress Report:</td><td align=right>
+			<span onclick="document.getElementById('id01').style.display='none'" style="font-size:48px;cursor:pointer;" class="printable">&times;</span>
+			</td></tr>
+			<tr><td colspan=2>
+			<div style="padding:2px 20px;">
+			<h2>User interfacing & data update</h2>
+			<li> Enrollment, 216 students (SY 2022-2023) &#10003; <i>to be finalized</i><p>
+			<li> LRN update (100% complete) &#10003; <i>done</i><p>
+			<li> Excel Files: SY's 2016, 2017, 2019, 2020 (from: arjane/maryjane) -reformatted for db<p>
+			<li> Mass update: 2021 Days  present (from excel file) 9/29<p>
+			<li> Updating character grades fro SY 2016-2017 - ongoing<p>
+			<li> Waiting records (excel file) for SY 2021 source file<p>
+			<li> Form 137 request letter (new students) (due October)<p>
+			<li> LIS / FAPE encoding (Teena)<p>
+			<li> inclusion of SY 2022-2023 Q1 grades<p>
+			<li> ...<p>
+			
+			</div>
+			</td></tr>
+			</table>
+			<div style="padding:25px;"></div>
+    </div>
+</center></div>
+
+
+
+<table><tr><td valign=top width=500>
+
+
+
+
+
+<table border=0 cellpadding=0 cellspacing=0><tr><td valign=center class="left top right bottom">
+
+<style>
+.avatars {
+  transform-style:preserve-3d; /* here */
+}
+
+.avatar {
+  display: inline-block;
+  overflow: hidden;
+
+}
+.avatar:not(:first-child) {
+  margin-left: -24px;
+  transform:rotateY(-1deg); /* and here */
+}
+
+.avatar img {
+  width: 100%;
+  display: block;
+}
+</style>
+
+
+[include [fldr]/id_photo/id_pic_dir.txt]
+
+[showif "[role]"="author"]
+<div class="user_avatar_sl">small</div>
+<div class="user_avatar_fl">full</div>
+[/showif]
+
+
+[search db=[fldr]/data/client_u.db&eqclient_iddata=[theclient]]
+
+<div class="nav_mobile">
+	<div class="avatars" style="width:120px;text-align:center;padding-top:10px;>
+	[founditems]
+	<span class="avatar">
+	<img  style="width:32px;height:32px;border-radius:50%;border:2px solid #ddd;"src="[fldr]/id_photo/[!]
+	[/!][search table=id_pic&bwfilenamedata=[uid]][!]
+	[/!][if [numfound]=0][then][!]
+	[/!][if [search db="[fldr]/data/uid.db&equiddata=[uid]][founditems][sex][/founditems][/search]=][!]
+	[/!][then]noavatar.jpg[/then][else][!]
+	[/!][if "[search db="[fldr]/data/uid.db&equiddata=[uid]][founditems][sex][/founditems][/search]"="f"][then][!]
+		[/!]female.png[/then][else]male.png[/else][/if][!]
+		[/!][/else][/if][!]
+	[/!][/then][else][!]
+	[/!][founditems][filename][/founditems][/else][/if][!]
+	[/!][/search]">
+	
+
+	</span>
+	[/founditems]
+	</div>
+
+</div>
+
+<div class="nav_laptop">
+	<table border=0 cellpadding=7 cellspacing=0>
+	<tr><td valign=top align=center>
+	<div style="border-radius:50%;width:25px;padding:7px;font-size:9px;" class="top left right bottom">[numfound]<br>user[showif [numfound]>1]s[/showif]</div>
+	</td><td>
+	[founditems]
+	<span  style="position: relative;display: inline-block;">
+	<img style="width:30px;height:32px;padding:2px;border-radius:50%;"src="[fldr]/id_photo/[!]
+	[/!][search table=id_pic&bwfilenamedata=[uid]][!]
+	[/!][if [numfound]=0][then][!]
+	[/!][if [search db="[fldr]/data/uid.db&equiddata=[uid]][founditems][sex][/founditems][/search]=][!]
+	[/!][then]noavatar.jpg[/then][else][!]
+	[/!][if "[search db="[fldr]/data/uid.db&equiddata=[uid]][founditems][sex][/founditems][/search]"="f"][then][!]
+		[/!]female.png[/then][else]male.png[/else][/if][!]
+		[/!][/else][/if][!]
+	[/!][/then][else][!]
+	[/!][founditems][filename][/founditems][/else][/if][!]
+	[/!][/search]" [!]
+	[/!]title="[search db=[fldr]/data/uid.db&equiddata=[uid]][founditems][capitalize][first_name][/capitalize][/founditems][/search]">
+	[hideif [search table=uid_online&eqall_uidsdata=[uid]][numfound][/search]=0]
+<span style="position: absolute;bottom: 2px;right: 2px;border-radius: 50%;background-color: red;width:12px;height:12px;"></span>
+[/hideif]
+</span>
+	[/founditems]
+	</td></tr>
+	</table>
+</div>
+
+
+
+[/search]
+
+
+
+
+</td><td><img src="[fldr]/img/indent.gif" width="7" height="1" border="0">
+</td><td valign=top class="left top right bottom">
+
+	
+		[showif "[role]"="ext_aud"] / Authorized years for ext auditor[/showif]
+		[showif "[role]"="tax_mapper"]Authorized years for tax mapper[/showif]
+	
+		[hideif [search table=client_databases&eqclient_dbsdata=tuig.db][numfound][/search]=0]
+		[!]===table client_databases @ 002_profile.txt=====[/!]
+		
+		[search db=[fldr]/client/[theclient]/tuig.db&netuigdata=[blank]]
+	
+
+			<table cellpadding=7 cellspacing=0 width=260 border=0>
+			<tr><td colspan=2>
+			Record[showif [numfound]>1]s[/showif] for external audit</td></tr>
+			<tr><td>
+			[if [numfound]=0][then]None[/then][else]
+			[founditems]
+			<button style="background:#008cba;border:none;color:white;font-size:18px;text-decoration:none;[!]
+			[/!]cursor:pointer;padding:4px;border-radius:5px;">[tuig]</button>
+			[/founditems]
+			[/else][/if]
+			</td><td valign=bottom align=right>
+			<i class="fa">&#xf1de;</i> Manage
+			
+			</td></tr>
+			</table>
+
+		[/search]
+		[/hideif]
+	
+</td></tr></table>
+
+<div style="padding:7px;"></div>
+
+[include [fldr]/inc/school/table_all_studs.txt]
+
+[!]=====
+<div style="border-radius:7px;padding:18px;font-size:24px;background:#f08407;" class="top left right bottom">
+<a href="school_list.tpl?[security]" style="text-decoration:none;color:#fff;">
+School Year [theyear]-[math][theyear]+1[/math] enrollment: 
+<span style="font-size:32px;">[search table=all_studs&eqlatest_sydata=[theyear]][numfound][/search]</span></a>
+</div>
+<br>
+====[/!]
+
+
+[table name=count_new&fields=idno,new][search db=[fldr]/client/[theclient]/school_enroll.db&eqsyeardata=[theyear]][founditems]
+[idno]	[search db=[fldr]/client/[theclient]/school_enroll.db&eqsyeardatarq=[math][syear]-1[/math]&eqidnodatarq=[idno]][showif [numfound]=0]new[/showif][/search]
+[/founditems][/search][/table]
+[!]new stud / first timer = [search table=count_new&eqnewdata=new][numfound][/search][/!]
+
+[table name=returnees&fields=idno,returnee][search table=all_studs&eqlatest_sydatarq=[theyear]][founditems]
+[idno]	[search db=[fldr]/client/[theclient]/school_enroll.db&eqsyeardatarq=[math][theyear]-1[/math]&eqidnodatarq=[idno]][hideif [numfound]=0]y[/hideif][/search]
+[/founditems][/search][/table]
+[!]<br>returnees = [search table=returnees&eqreturneedata=y][numfound][/search][/!]
+
+[table name=enrolled_prev_sy&fields=seq,idno][search db=[fldr]/client/[theclient]/school_enroll.db&eqsyeardata=[math][theyear]-1[/math]][founditems]
+[index]	[idno]
+[/founditems][/search][/table]
+[table name=not_enrolled_thisyear&fields=idno,not_enrolled][search table=enrolled_prev_sy&neidnodata=[blank]][founditems]
+[idno]	[search db=[fldr]/client/[theclient]/school_enroll.db&eqsyeardatarq=[theyear]&eqidnodatarq=[idno]][showif [numfound]=0]y[/showif][/search]
+[/founditems][/search][/table]
+[!]<br>Not enrolled= [search table=not_enrolled_thisyear&eqnot_enrolleddata=y][numfound][/search][/!]
+
+
+<div style="border-radius:7px;padding:4px;" class="top right bottom left">
+<table width=100%" border=0 cellpadding=4 cellspacing=2>
+<tr><td valign=center align=center>
+	<table cellpadding=7 cellspacing=0 border=0>
+	<tr><td align=center>
+	
+	[search db=[fldr]/client/[theclient]/calendar.db&nesyearsdata=[blank]&desyearssort=1&syeartype=number&max=1]
+	[founditems]
+	[hideif [countchars][end][/countchars]=0]
+		[showif [math date]{[end]}[/math]<[math date]{[date]}[/math]]
+		[if "[clf_school_days]"="y"][then]
+		<a href="school_set.tpl?[security]&display_set=school_days">
+		<button>Add SY [math][max field=syears]+1[/math]-[math][max field=syears]+2[/math]</button></a>
+		[/then][else]
+		<span class="disallow">Add SY [math][max field=syears]+1[/math]-[math][max field=syears]+2[/math]</span>
+		[/else][/if]<br>
+		[/showif]
+	[/hideif]
+	[/founditems]
+	[/search]
+	
+	<a href="school_list.tpl?[security]" style="text-decoration:none;font-weight:bold;" class="printable">[!]
+	[/!]<span style="font-size:24px;">School Year <br>[theyear]-[math][theyear]+1[/math] <br>enrollment:</span>[!]
+	[/!]</a>
+	
+	</td></tr>
+	<tr><td align=center>
+	<span style="font-size:48px;padding:1px 8px;border-radius:7px;" class="top right bottom left">[search table=all_studs&eqlatest_sydata=[theyear]][numfound][/search]</span></a>
+	</td></tr>
+
+	<tr><td align=center style="font-size:16px; white-space: nowrap;">
+	<span style="padding:4px;border-radius:5%;white-space: nowrap;" class="top right bottom left" title="exclusions from last SY">
+	[search table=not_enrolled_thisyear&eqnot_enrolleddata=y][numfound][/search] <i class="fa">&#xf063;</i></span>
+	
+	<span style="padding:4px;border-radius:5%;white-space: nowrap;" class="top right bottom left" title="renew from last SY">
+
+	[search table=returnees&eqreturneedata=y][numfound][/search] <i class="fa">&#xf01e;</i></span>
+	
+	<span style="padding:4px;border-radius:5%;background:#3366cc;white-space: nowrap;" class="top right bottom left" title="new / returnees">
+	[search table=count_new&eqnewdata=new]<a href="school_list.tpl?[security]&tab=new" style="text-decoration:none;" class="printable">[numfound]</a>[/search] <i class="fa">&#xf062;</i></span>
+	
+	</td></tr>
+	</table>
+	
+</td><td valign=center align=center width=200>
+	<div>
+	<table border=0 cellpadding=2 cellspacing=0><tr><td>
+		<table border=1 cellpadding=4 cellspacing=0 style="border-collapse:collapse;">
+		[search db=[fldr]/client/[theclient]/school_levels.db&neseqdata=[blank]&max=8&seqsort=1&seqtype=number]
+		[founditems]
+		<tr><td style="white-space: nowrap;">
+		<a href="school_list.tpl?[security]&tab=grade&subtab=[seq]" style="text-decoration:none;" class="printable">[k12]</a></td><td align=center>
+		[search table=all_studs&eqlatest_sydatarq=[theyear]&eqlatest_grdatarq=[seq]][if [numfound]=0][then]&nbsp;[/then][else][numfound][/else][/if][/search]
+		</td></tr>
+		[/founditems]
+		[/search]
+		</table>
+	</td><td>
+		<table border=1 cellpadding=4 cellspacing=0 style="border-collapse:collapse;">
+		[search db=[fldr]/client/[theclient]/school_levels.db&neseqdata=[blank]&startat=9&seqsort=1&seqtype=number]
+		[founditems]
+		<tr><td style="white-space: nowrap;">
+		<a href="school_list.tpl?[security]&tab=grade&subtab=[seq]" style="text-decoration:none;" class="printable">[k12]</a></td><td align=center>
+		[search table=all_studs&eqlatest_sydatarq=[theyear]&eqlatest_grdatarq=[seq]][if [numfound]=0][then]&nbsp;[/then][else][numfound][/else][/if][/search]
+		</td></tr>
+		[/founditems]
+		[/search]
+		</table>
+	</td></tr>
+	</table>
+	</div>
+</td></tr>
+</table>
+</div>
+
+
+
+<div style="padding:5px;"></div>
+
+<table width=100% cellpadding=0 cellspacing=0 style="font-size:20px;"><tr><td width=49% align=center>
+<div class="left top right bottom" style="padding:20px;border-radius:7px;">
+<i class="fa">&#xf0c0;</i> 
+[format thousands .0f]
+[search db=[fldr]/client/[theclient]/school_profile.db&nerefdata=[blank]][numfound][/search][/format] Students
+</div>
+</td><td width=2%>&nbsp;</td><td width=49% align=center>
+<div class="left top right bottom" style="padding:20px;border-radius:7px;">
+<i class="fa">&#xf02d;</i> 
+[format thousands .0f]
+[search db=[fldr]/client/[theclient]/school_enroll.db&neclassdata=[blank]][numfound][/search][/format] enrollments
+</div>
+</td></tr></table>
+
+<div style="padding:5px;"></div>
+
+<table width=100% cellpadding=0 cellspacing=0><tr>
+<td align=center valign=center style="font-size:18px;border-radius:5px 0px 0px 5px;" class="top bottom left">
+<a href="school_list.tpl?[security]&listing=req_letter" class="printable" style="text-decoration:none;"><i class="fa">&#xf15c;</i> Request Letter Sent
+(Form 137)</a> <i class="fa">&#xf178;</i>
+</td><td style="font-size:48px;padding:7px;background:#3366cc;border-radius:0px 5px 5px 0px;" class="top right bottom left" align=center>
+[search db=[fldr]/client/[theclient]/form137_req.db&rnreq_datedata=01/01/[theyear] 12/31/[theyear]&req_datetype=date&grade_idsort=1&grade_idtype=number]
+[numfound]
+[/search]
+</td></tr>
+</table>
+
+<div style="padding:5px;"></div>
+
+	<table cellpadding=7 cellspacing=0 border=0><tr><td>
+		<a href="https://lis.deped.gov.ph/" target="_blank" style="text-decoration:none;">[!]
+		[/!]<table border=0 cellpadding=0 cellspacing=0 style="font-size:32px;font-family:arial;color:#fff;">[!]
+		[/!]<tr><td align=center valign=center style="padding:2px 10px;background:#919191;">L</td>[!]
+		[/!]<td align=center valign=center style="padding:2px 10px;background:#818183;">I</td>[!]
+		[/!]<td align=center valign=center style="padding:2px 10px;background:#727272;">S</td>[!]
+		[/!]</tr></table></a>
+	</td><td>
+		<table border=0 cellpadding=0 cellspacing=0 style="font-size:32px;padding:2px 8px;background:#10A0E2;font-family:arial;color:#fff;">
+		<tr><td align=center valign=center bgcolor=>EBEIS</td>
+		</tr></table>
+	</td><td>
+
+		<table border=0 cellpadding=0 cellspacing=0 style="font-size:32px;padding:0px 8px;border-radius:15px;" class="top right bottom left">
+		<tr><td align=center valign=center><a href="clf_award.tpl?[security]" style="text-decoration:none;font-size:28px;" class="printable"><i class="fa">&#xf091;</i> Awards</a></td>
+		</tr></table>
+			
+	
+
+	
+	[!]===
+		<table border=0 cellpadding=14 cellspacing=0 width=100% style="color:#000;border-radius:5px;" class="top right bottom left"><tr>
+		<td bgcolor=#cd7f32 align=center>
+			<table border=0><tr><td  rowspan=2><i class="fa" style="font-size:24px;padding:2px 4px;">&#xf091;</i></td><td>bronze</td></tr>
+			<tr><td>cd7f32</td></tr>
+			</table>
+		</td>
+		<td bgcolor=#c0c0c0 align=center>Silver<br>c0c0c0</td>
+		<td bgcolor=#ffd700 align=center>Gold<br>ffd700</td>
+		</tr></table>
+	====[/!]
+	
+	</td></tr></table>
+
+
+
+
+
+</td><td valign=top>
+
+
+
+
+
+
+
+
+<div style="overflow-y:auto;height:300px;width:308px;border-radius:5px;padding:5px;" class="left top right bottom">
+
+[!]---calendar table @ main.tpl--[/!]
+[search table=all_studs&eqlatest_sydatarq=[theyear]&eqbmndatarq=[format days_to_date %m][math]{[date]}[/math][/format]&bdysort=1&bdytype=number]
+
+
+<div style="padding:10px 0px;font-size:18px;">
+[numfound] birthday[hideif [numfound]<2]s[/hideif] for [search table=calendar&eqbuwandata=[format days_to_date %m][math]{[date]}[/math][/format]][founditems][m_full][/founditems][/search]
+</div>
+
+<table width=100% border=0 cellspacing=0 cellpadding=2>
+[founditems]
+
+<tr  class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]">
+<td><a href="student.tpl?[security]&idno=[idno]&school_action=getprofile" class="printable">[lastname], [firstname]</a>
+
+
+[showif [format days_to_date %m][math]{[date]}[/math][/format]/[format days_to_date %d][math]{[date]}[/math][/format]=[!]
+[/!][format .2d][bmn][/format]/[format .2d][bdy][/format]][!]
+[/!]<i class="fa" style="color:red;">&#xf06b;</i>[/showif]
+
+
+</td><td>
+
+[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[latest_gr]][founditems][grade][/founditems][/search]
+
+
+
+
+
+
+
+</td><td>[bmn]/[bdy]
+
+<small>
+(age [math]
+[showif [date %m]>[bmn]]
+[date %Y]-[byr]
+[/showif]
+[showif [date %m]<[bmn]]
+([date %Y]-[byr])-1
+[/showif]
+[showif [date %m]=[bmn]]
+[showif [date %d]=[bdy]]
+[date %Y]-[byr]
+[/showif]
+[showif [date %d]>[bdy]]
+[date %Y]-[byr]
+[/showif]
+[showif [date %d]<[bdy]]
+([date %Y]-[byr])-1
+[/showif]
+[/showif]
+[/math])</small>
+
+[showif [math date]{[bmn]/[bdy]/[bdy]}[/math]=[date]]*[/showif]
+
+</td>
+</tr>
+[/founditems]
+</table>
+[/search]
+
+</div>
+
+<div style="padding:5px;"></div>
+
+
+<div style="overflow-y:auto;height:230px;width:308px;border-radius:5px;padding:5px;" class="left top right bottom">
+
+[search db=[fldr]/client/[theclient]/notice.db&neseqdata=[blank]&date_stampsort=1&date_stamptype=date&time_stampsort=2&time_stamptype=time]
+<table cellpadding=4 cellspacing=0 border=0 width=100%>
+
+
+<tr><td class="bottom"><i class="fa" style="color:red;">&#xf0f3;</i> Pending Issues: </td><td class="bottom" align=right>
+<span style="padding:2px 4px;font-size:8px;border-radius:50%;" class="top right bottom left">[numfound]</span> &nbsp;
+[showif "[role]"="author"]<a href="[thispage]?[security]&edit_notice=yes" class="printable"><i class="fa">&#xf040;</i></a>[/showif]
+</td></tr>
+
+[founditems]
+
+<tr><td class="bottom">[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]][founditems]
+<a href="student.tpl?[security]&idno=[idno]&school_action=getprofile" class="printable">[firstname] [lastname]</a>
+[/founditems][/search]</td><td class="bottom">
+[listwords words=[message]&delimiters=%20]
+[showif [index]<6][word][/showif]
+[/listwords]
+[showif [countwords delimiters= ,][message][/countwords]>7]...[/showif]
+</td></tr>
+[/founditems]
+</table>
+[/search]
+
+
+</div>
+
+[showif "[edit_notice]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				School Alerts</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+					[search db=[fldr]/client/[theclient]/notice.db&neseqdata=[blank]&dedate_stampsort=1&date_stamptype=date&detime_stampsort=2&time_stamptype=time]
+					[founditems]
+					[seq]-[date_stamp]	time_stamp	[message]
+					<br>
+					[/founditems]
+					[/search]
+				</td</tr>
+				</table>
+				
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]
+
+
+
+[!]=======================================
+<style>
+.container {
+  width: 100%;
+  background-color: #ddd;
+}
+.skills {
+  text-align: right;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  color: white;
+}
+.html {width: 90%; background-color: #04AA6D;}
+.css {width: 80%; background-color: #2196F3;}
+.js {width: 65%; background-color: #f44336;}
+.php {width: 60%; background-color: #808080;}
+</style>
+<div style="padding:5px;"></div>
+Working Capital<br>
+<div class="container">
+  <div class="skills html">90%</div>
+</div>
+<div style="padding:5px;"></div>
+Cash<br>
+<div class="container">
+  <div class="skills css">80%</div>
+</div>
+<div style="padding:5px;"></div>
+Non-Current Assets<br>
+<div class="container">
+  <div class="skills js">65%</div>
+</div>
+<div style="padding:5px;"></div>
+Liabilities<br>
+<div class="container">
+  <div class="skills php">60%</div>
+</div>
+====================================[/!]
+
+
+
+[!]===============cash balance=========
+
+<p>
+[text]cash_beginning=[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&eqsectiondata=beg_bal][!]
+[/!][if [numfound]=0][then][!]
+[/!][search table=cib&neacct_iddata=[blank]][!]
+[/!][math][founditems]+[math][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr&eqcoldatarq=utb][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr&eqcoldatarq=utb][!]
+[/!][founditems]-[amount][/founditems][/search][!]
+[/!][/math][/founditems][/math][!]
+[/!][/search][!]
+[/!][/then][else][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/else][/if][!]
+[/!][/search][/text]
+
+[format thousands 0.2f][cash_beginning][/format]
+
+<br>
+
+<table border=1>
+[search db=[fldr]/client/[theclient]/cash.db&neacct_iddata=[blank]]
+<tr><td>Total Cash AVailable</td><td align=right>
+[format thousands 0.2f]
+[math][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][hideif [numfound]=0][founditems]+[amount][/founditems][/hideif][/search][!]
+[/!][/founditems][/math]
+[/format]
+</td></tr>
+<tr><td>Less: Cash outflows</td><td align=right>[format thousands 0.2f]
+[math][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+[/!][hideif [numfound]=0][founditems]+[amount][/founditems][/hideif][/search][!]
+[/!][/founditems][/math][/format]
+</td></tr>
+<tr><td>Cash Balance</td><td align=right>[format thousands 0.2f]
+[math]([math][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][hideif [numfound]=0][founditems]+[amount][/founditems][/hideif][/search][!]
+[/!][/founditems][/math])-([math][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+[/!][hideif [numfound]=0][founditems]+[amount][/founditems][/hideif][/search][!]
+[/!][/founditems][/math])[/math][/format]
+</td></tr>
+
+[/search]
+</table>
+=============cash balance====================[/!]
+
+</td><td valign=top>
+
+
+		<div style="border:1px solid [if "[t]"="d"][then]#ccc[/then][else]#000[/else][/if];padding:7px;border-radius:5px;" class="form_bg">
+		[!]1f427c background-color:#0d0f11;[/!]
+		<script src="https://coinmill.com/frame.js"></script>
+		<script>
+		var currency_round=true;
+		var currency_decimalSeparator='.';
+		var currency_thousandsSeparator=',';
+		var currency_thousandsSeparatorMin=3;
+		</script>
+		<table width=100% cellpadding=0 cellspacing=0 style="">[!]#223A5c;background:#363636;[/!]<tr><td valign=top>
+			<table border=0 cellpadding=10 cellspacing=0>
+			<tr><td>1.00 USD</td><td>=</td><td><script>currency_show_conversion(1,"USD","PHP");</script> PHP</td></tr>
+			<tr><td>1.00 AUD</td><td>=</td><td><script>currency_show_conversion(1,"AUD","PHP");</script> PHP</td></tr>
+			<tr><td>1.00 EUR</td><td>=</td><td><script>currency_show_conversion(1,"EUR","PHP");</script> PHP</td></tr>
+			<tr><td>1.00 HKD</td><td>=</td><td><script>currency_show_conversion(1,"HKD","PHP");</script> PHP</td></tr>
+
+			</table>
+		</td><td valign=top>
+			<table border=0 cellpadding=10 cellspacing=0>
+			<tr><td>1.00 SGD</td><td>=</td><td><script>currency_show_conversion(1,"SGD","PHP");</script> PHP</td></tr>
+			<tr><td>1.00 JPY</td><td>=</td><td><script>currency_show_conversion(1,"JPY","PHP");</script> PHP</td></tr>
+			<tr><td>1.00 GBP</td><td>=</td><td><script>currency_show_conversion(1,"GBP","PHP");</script> PHP</td></tr>
+			</table>
+		</td></tr></table>
+		<small>Currency data courtesy <a href="https://coinmill.com/" style="color:[theme_link];" target=_blank>coinmill.com</a></small>
+		</div>
+		
+		
+		<div style="padding:5px;"></div>
+
+
+[table name=banklogo&fields=filename][listfiles path=[fldr]/img/bank/]
+[filename]
+[/listfiles][/table]
+[!]============
+[table name=last_entry_date&fields=doc_no,entry_date]
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&neentrydata=[blank]][founditems]
+[doc_no]	[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]][founditems][math]{[entry_date]}[/math][/founditems][/search]
+[/founditems][/search]
+[/table]
+[search table=last_entry_date&nedoc_nodata=[blank]][!]
+[/!][if [numfound]=0][then][date][/then][else][!]
+[/!][math date][max field=entry_date][/math][!]
+[/!][/else][/if][/search]
+===========[/!]
+
+		<div style="overflow-y:auto;height:380px;width:380px;" class="left top bottom right">
+		
+		[search db=[fldr]/client/[theclient]/cash.db&nebank_acct_nodata=[blank]] [!]===order this by coa====[/!]
+		[!]=====[numfound] banks====[/!]
+		
+		<table border=0 cellpadding=14 cellspacing=0>
+		
+		[showif [numfound]=0]<tr><td>No Bank Record exist</td></tr>[/showif]
+		
+		[founditems]
+		[showif [search db=[fldr]/client/[theclient]/[theyear]/hide.db&eqhidedata=[acct_id]][numfound][/search]=0]
+		<tr><td>
+		
+
+		
+		
+		
+			<div class="modal_bg" style="border:1px solid #000;width:350px;box-shadow: #[if "[t]"="d"][then]000[/then][else]A59DA5[/else][/if] 0px 2px 14px;text-align:left;">
+			<table width=100% style="padding:20px;"><tr>
+			<td style="width:40px;" align=center valign=center>[!]
+	
+					[/!][search table=banklogo&wofilenamedata=[bank_code]][!]
+					[/!][if [numfound]=0][then]<div style="background:#fff;padding-left:2px;padding-top:4px;padding-right:2px;padding-bottom:4px">[!]
+					[/!]<i class="fa" style="font-size:24px; color:#000;">&#xf19c;</i></div>[/then][else][!]
+					[/!][founditems][!]
+					[/!]<div style="background:#fff;padding-left:2px;padding-top:4px;padding-right:2px;">[!]
+					[/!]<img src="[fldr]/img/bank/[filename]" width="32" height="32"></div>[/founditems][!]
+					[/!][/else][/if][!]
+					[/!][/search][!]
+			[/!]</td>
+			<td><b>[bank_name]</b><br><span style="font-size:10px;">[capitalize][branch][/capitalize] Branch<br>
+			[bank_acct_no]</span>
+			</td>
+			<td style="font-size:24px;text-align:right;width:160px;">
+			<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" style="text-decoration:none;" class="printable">[!]
+			[/!][format thousands .2f][!]
+			[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+			[/!][if [numfound]=0][then]+0[/then][else][!]
+			[/!]([founditems]+[amount][/founditems])[/else][/if][/search]-[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+			[/!][if [numfound]=0][then]0[/then][else][!]
+			[/!]([founditems]+[amount][/founditems])[/else][/if][/search][/math][!]
+			[/!][/format]</a>
+			</td></tr></table>
+			</div>
+		</td></tr>
+		[/showif]
+		
+		[/founditems]
+		
+		[/search]
+		
+
+		
+		</table>
+		</div>
+
+
+[include [fldr]/inc/coa_action.txt]
+</td></tr>
+</table>

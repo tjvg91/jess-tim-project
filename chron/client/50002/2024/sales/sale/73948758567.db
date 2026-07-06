@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948758567	08/24/2024	16:16:07	G4 188			walk-in												
+2	73948758567	08/24/2024	16:16:38							The Basic Porkchop	10049	1	190						
+3									y	Post card		1	39						

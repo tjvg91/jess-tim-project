@@ -1,0 +1,199 @@
+
+<div class="nav_mobile">
+
+<table><tr><td>
+	<div class="optiondown top right bottom left" style="padding:10px 10px;cursor:pointer;">Menu &nbsp; <i class="fa" style="">&#xf078;</i>
+	
+	<div class="optiondown-content" style="text-align:left;left:0px;min-width:200px;margin-top:5px;border:1px solid #ccc;z-index:200;">
+		<a href="" class="printable" onclick="window.print()"><i class="fa"  title="Print">&#xf02f;</i> &nbsp; Print</a> 
+		<a href="https://gis.mcwater.services/arcgis/home/" class="printable" target=_blank title="MCWD ArcGIS">[!]
+		[/!]<i class="fa">&#xf279;</i> &nbsp; Arc GIS</a>
+		<a href="[thispage]?[security]&add_serial_nos=yes" class="printable">[!]
+		[/!]<i class="fa">&#xf0ee;</i> &nbsp; Append Serial Nos.</a>
+	</div>	
+</td><form method="post" action="[thispage]?[security]"><td>
+	<input type="text" name="q" placeholder="Small Meter Concode" value="" autocomplete="off" style="padding: 10px; border:none;background: #ddd;">
+	<button style="display:none;">ok</button>
+</td></form></tr></table>
+<hr>
+</div>
+
+<div class="for_tab">
+<table><tr><td>
+	<div class="optiondown top right bottom left" style="padding:10px 10px;cursor:pointer;">
+	Menu <i class="fa" style="">&#xf078;</i>
+	<div class="optiondown-content" style="text-align:left;left:0px;min-width:200px;margin-top:5px;border:1px solid #ccc;z-index:200;">
+		<a href="" class="printable" onclick="window.print()"><i class="fa"  title="Print">&#xf02f;</i> &nbsp; Print</a> 
+		<a href="https://gis.mcwater.services/arcgis/home/" class="printable" target=_blank title="MCWD ArcGIS">[!]
+		[/!]<i class="fa">&#xf279;</i> &nbsp; Arc GIS</a>
+		<a href="[thispage]?[security]&add_serial_nos=yes&theyear=[theyear]" class="printable">[!]
+		[/!]<i class="fa">&#xf0ee;</i> &nbsp; Append Serial Nos.</a>
+	</div>	
+</td><form method="post" action="[thispage]?[security]"><td>
+	<input type="text" name="q" placeholder="Small Meter Concode" value="" autocomplete="off" style="padding: 10px; border:none;background: #ddd;">
+	<button style="display:none;">ok</button>
+</td></form></tr></table>
+<hr>
+</div>
+
+<div class="nav_laptop">
+
+<table border=0 cellpadding=0 cellspacing=0 width=100% class="bottom"><tr><td>
+
+
+<div id="small_m">
+		<table cellpadding=0 cellspacing=0 border=0><tr>
+		<td style="font-size: 28px; padding:0px 6px;"> 
+		<a href="javascript:ReverseContentDisplay('small_m'); ReverseContentDisplay('large_m');" class="printable" title="Toggle for Large Meter">[!]
+		[/!]<i class="fa">&#xf204;</i></a>
+		</td><td style="padding:0px 6px;white-space: nowrap;">
+		<a href="mssd_tracker.tpl?[security]" style="text-decoration: none;" class="printable" title="Refresh this page">[!]
+		[/!]<span class="top right bottom left" style="padding:2px 6px;font-size: 28px;">Serial No. & Job Order Tracker</span></a>
+		</td><td style="padding:0px 6px;"> 
+		
+		<div class="top right bottom left" style="border-radius:50%;padding:10px 12px;cursor:pointer;">[!]
+		[/!]<a href="[thispage]?[security]&create_custom_joborder=yes" class="printable" title="Create Job Order">[!]
+		[/!]<i class="fa" style="font-size:28px;">&#xf067;</i></a></div>
+		
+		</td><td style="padding:0px 6px;">
+		[search db=[fldr]/client/[theclient]/db/profile_small.db&eqconcodedata=[q]]
+		[if [numfound]=1][then]
+		<div class="top right bottom left" style="border-radius:50%;padding:10px 12px;cursor:pointer;">[!]
+		[/!]<a href="[thispage]?[security]&q=[q]&edit_custom_joborder=yes" class="printable" title="Edit Job Order">[!]
+		[/!]<i class="fa" style="font-size:28px;">&#xf040;</i></a></div>
+
+		[/then][else]
+		<div class="top right bottom left" style="border-radius:50%;padding:10px 12px;cursor:pointer;">[!]
+		[/!]<i class="fa disallow" style="font-size:28px; color: #777;">&#xf040;</i></div>
+		[/else][/if]
+		[/search]
+		</td></tr></table>
+</div>
+<div id="large_m" style="display:none;">
+	<table cellpadding=0 cellspacing=0 border=0><tr>
+	<td style="font-size: 28px; padding:0px 6px;">
+	<a href="javascript:ReverseContentDisplay('small_m'); ReverseContentDisplay('large_m');" class="printable" title="Toggle for Small Meters">[!]
+	[/!]<i class="fa">&#xf205;</i></a>
+	</td>
+	<form method="post" action="mssd.tpl?[security]">
+	<td style="padding:0px 6px;"><input name="q" style="padding:7px;font-size:18px;width: 400px;background:#f1f1f1;" class="top right bottom left" placeholder="Search Large Meter"></td>
+	<td style="padding:0px 6px;"><button class="b3d blue" style="padding:6px;">Find</button></td></form></tr>
+	</table>
+	
+</div>
+
+
+		
+
+</td><td align=right>
+
+
+
+
+	<table border=0 cellpadding=0 cellspacing=7><tr>
+	<td>
+	
+	<div class="top right bottom left" style="border-radius:50%;padding:10px 12px;cursor:pointer;" onclick="window.print()">[!]
+	[/!]<a href="" class="printable"><i class="fa" style="font-size:28px;" title="Print">&#xf02f;</i></a></div>
+	</td><td>
+	[!]
+	<div class="top right bottom left" style="border-radius:50%; padding:10px 10px;cursor:pointer;">
+	<a href="https://gis.mcwater.services/arcgis/home/" target=_blank class="printable" title="MCWD ArcGIS"><i class="fa" style="font-size:26px;">&#xf279;</i></a></div>
+	[/!]
+	
+	<div class="optiondown top right bottom left" style="border-radius:50%;padding:10px 10px;cursor:pointer;">
+	<i class="fa" style="font-size:28px;">&#xf078;</i>
+	<div class="optiondown-content" style="text-align:left;right:0;min-width:200px;margin-top:5px;border:1px solid #ccc;z-index:200;">
+
+		<a href="" class="printable" onclick="window.print()"><i class="fa"  title="Print">&#xf02f;</i> &nbsp; Print</a> 
+		
+		<a href="https://gis.mcwater.services/arcgis/home/" class="printable" target=_blank title="MCWD ArcGIS">[!]
+		[/!]<i class="fa">&#xf279;</i> &nbsp; Arc GIS</a>
+		
+		<a href="[thispage]?[security]&add_serial_nos=yes&theyear=[theyear]" class="printable">[!]
+		[/!]<i class="fa">&#xf0ee;</i> &nbsp; Append Serial Nos.</a>
+		
+
+	</div>	
+	
+	</td><td>
+	<div class="optiondown top right bottom left" style="border-radius:50%;padding:10px 12px;cursor:pointer;">
+	
+	<i class="fa" style="font-size:28px;">&#xf0c9;</i>
+		<div class="optiondown-content" style="text-align:left;right:0;min-width:200px;margin-top:5px;border:1px solid #ccc;z-index:200;">
+
+		<a href="meter_coord.tpl?[security]" class="printable"><i class="fa">&#xf278;</i> &nbsp;MCWD GIS</a> 
+		
+		<a href="meter_map.tpl?[security]" class="printable"><i class="fa">&#xf1e5;</i> &nbsp;Sketch Mapping</a> 
+		
+		
+		
+		<a href="mssd_emp.tpl?[security]" class="printable"><i class="fa">&#xf0c0;</i> &nbsp; Employees</a> 
+		<a href="mssd_emp_list.tpl?[security]" class="printable"><i class="fa">&#xf0c0;</i> &nbsp; Master List</a> 
+		<a href="mssd_leave.tpl?[security]" class="printable"><i class="fa">&#xf03e;</i> &nbsp; Work Leaves</a> 
+		<a href="mssd_over.tpl?[security]" class="printable"><i class="fa">&#xf017;</i> &nbsp; Overtime</a> 
+		
+		<a href="mssd_emp.tpl?[security]" class="printable"><i class="fa">&#xf073;</i> &nbsp; Leave/OT Portal</a> 
+		
+		<a href="mssd_test.tpl?[security]" class="printable"><i class="fa">&#xf0f6;</i> &nbsp; Meter Testing Sheet</a> 
+		
+	
+		</div>
+	
+	</td><td>
+	
+	<div class="optiondown top right bottom left" style="border-radius:50%;padding:10px 12px;cursor:pointer;">
+	<i class="fa" style="font-size:28px;">&#xf013;</i>
+		<div class="optiondown-content" style="text-align:left;right:0;min-width:200px;margin-top:5px;border:1px solid #ccc;z-index:200;">
+		[search db=[fldr]/client/[theclient]/db/profile.db&eqaccount_namedata=[blank]]
+		[hideif [numfound]=0]
+		<a href="meter_new.tpl?[security]" style="text-decoration:none;" class="printable"><i class="fa">&#xf006;</i> &nbsp; Unlisted (new) &nbsp; 
+		<span style="border-radius:50%;padding:2px 5px;border:1px solid #000;font-size:10px;">[numfound]</span></a>
+		[/hideif]
+		[/search] 
+		<a href="meter_recent.tpl?[security]"><i class="fa">&#xf073;</i> &nbsp; Recently Added</a>
+
+		<a href="meter_dashboard.tpl?[security]" class="printable"><i class="fa">&#xf201;</i> &nbsp;Statistics</a> 
+		<a href="meter_test.tpl?[security]" class="printable"><i class="fa">&#xf0e4;</i> &nbsp;Meter Test</a> 
+
+		<a href="meter_dup.tpl?[security]" class="printable"><i class="fa">&#xf0c5;</i> &nbsp;Duplicate SN</a> 
+		<a href="meter_sn.tpl?[security]" class="printable"><i class="fa">&#xf0c5;</i> &nbsp;Inactive SN</a>
+		<a href="meter_add.tpl?[security]" class="printable"><i class="fa">&#xf067;</i> &nbsp;Add Meter</a> 
+		<a href="meter_label.tpl?[security]" class="printable"><i class="fa">&#xf02b;</i> &nbsp;Comment Label</a> 
+		<a href="meter_sched.tpl?[security]&sched=sched_size" class="printable"><i class="fa">&#xf02b;</i> &nbsp;Meter Sizes</a> 
+		</div> 
+	</div>
+	
+	</td><td>
+	
+	<div class="optiondown top right bottom left" style="border-radius:50%;padding:10px 12px;cursor:pointer;">
+	<i class="fa" style="font-size:28px;">&#xf1de;</i>
+		<div class="optiondown-content" style="text-align:left;right:0;min-width:200px;margin-top:5px;border:1px solid #ccc;z-index:200;">
+		<a href="meter.tpl?[security]" class="printable"><i class="fa">	&#xf0e4;</i> &nbsp; All Meter Listing</a> 
+		<a href="meter_gis.tpl?[security]" class="printable">&nbsp;<i class="fa">&#xf041;</i> &nbsp; No GIS Data</a> 
+		<a href="meter_pending.tpl?[security]" class="printable"><i class="fa">&#xf0ad;</i> &nbsp; Rehab Work</a> 
+		<a href="meter_jobs.tpl?[security]" class="printable"><i class="fa">&#xf24d;</i> &nbsp;Pending Job Orders</a> 
+		<a href="meter_accomp.tpl?[security]" class="printable"><i class="fa">&#xf024;</i> &nbsp;Accomplishment</a> 
+		<a href="mssd_tracker.tpl?[security]" class="printable"><i class="fa">&#xf002;</i> &nbsp; Arad SN Tracker</a> 
+		<a href="meter_sn.tpl?[security]&display_samples=yes" class="printable"><i class="fa">&#xf0c3;</i> &nbsp; Experimental Meters</a> 
+		</div> 
+	</div>		
+	</td>
+	<form method="post" action="[thispage]?[security]"><td>
+	<div class="top right bottom left" style="padding: 7px 14px; border-radius: 25px; background: #ddd;">
+	<input type="text" name="q" placeholder="Small Meter Concode" value="" autocomplete="off" style="padding: 7px; border:none;background: #ddd;"> 
+	
+	</div>
+	</td><td>
+	<button style="display: none;"></button>
+	<div class="optiondown top right bottom left" style="border-radius:50%;padding:10px 12px;cursor:pointer;">[!]
+	[/!]<i class="fa" style="font-size:28px;" title="Press enter">&#xf002;</i></div>
+	</td></form>
+	</td></tr></table>
+	
+</td></tr></table>	
+
+
+
+
+</div>

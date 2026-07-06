@@ -1,0 +1,7 @@
+os_name	os_sym
+windows	&#xf17a;
+macos	&#xf179;
+unix	&#xf233;
+linux	&#xf17c;
+android	&#xf17b;
+unknown	&#xf059;

@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956856964	11/13/2024	15:49:24	Shang 			walk-in												
+2	73956856964	11/13/2024	15:49:45							The Negra	10051	2	200						
+3	73956856964	11/13/2024	15:49:54							Mashed Potato	10042	1	25						
+4	73956856964	11/13/2024	15:50:03							Egg	10043	1	25						

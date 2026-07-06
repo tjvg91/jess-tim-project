@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949760302	09/03/2024	16:45:02	T6 131			walk-in												
+2	73949760302	09/03/2024	16:46:05							Hot Chocolate	10026	1	120						
+3	73949760302	09/03/2024	16:46:18							Saba	10039	5	20						
+4									y	Bangus L.		1	230						
+6	73949760302	09/03/2024	17:26:12							Spicy Beef Caldereta	10062	2	230						
+7	73949760302	09/03/2024	17:26:51							Burger Steak	10048	1	180						
+8	73949760302	09/03/2024	17:27:07							Yakult - Lemon Shake	10020	1	120						

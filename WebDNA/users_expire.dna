@@ -1,0 +1,14 @@
+<html><!--HAS_WEBDNA_TAGS-->
+[!]
+  Delete users 10 days past expire date when EXPIRE_DEL=TRUE
+[/!]
+
+[search db=Users.db&leEXPIRE_DATEdatarq=[format days_to_date %m/%d/%y][math]{[DATE]}-{00/10/0000}[/math][/format]&eqEXPIRE_DELdatarq=T&EXPIRE_DATEtype=date]
+  [founditems]
+    [hideif [EXPIRE_DATE]=]
+       [delete db=Users.db&eqUSERdata=[user]]
+    [/hideif]
+  [/founditems]
+[/search]
+
+</html>

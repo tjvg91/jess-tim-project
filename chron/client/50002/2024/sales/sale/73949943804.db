@@ -1,0 +1,13 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949943804	09/05/2024	12:10:04	Grabfood			walk-in												
+2	73949943804	09/05/2024	12:10:19							Pork Sinigang	10054	1	290						
+3	73949943804	09/05/2024	12:10:30							Vietnamese	10005	1	150						
+4	73949943804	09/05/2024	12:10:52							Plain Rice	10041	2	25						
+5	73949943804	09/05/2024	12:11:06							Four Seasons Glass	10013	1	60						
+6	73949943804	09/05/2024	12:11:23							Thick Fries	10069	1	120						
+7	73949943804	09/05/2024	12:11:44							Bintana Roast Beef, with mash 	10059	3	210						
+8	73949943804	09/05/2024	12:12:07							Iced Tea Glass	10012	1	60						
+9	73949943804	09/05/2024	16:44:29							Spicy Beef Caldereta	10062	3	230						
+10	73949943804	09/05/2024	18:04:12							Paksiw na Liempo	10053	1	210						
+11	73949943804	09/05/2024	18:04:26							Thick Fries	10069	1	120						
+12	73949943804														595				

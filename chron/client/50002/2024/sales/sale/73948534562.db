@@ -1,0 +1,12 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948534562	08/22/2024	09:36:02	Foodpanda			walk-in												
+2	73948534562	08/22/2024	09:36:31							Bintana Roast Beef, with rice or mash	10058	1	200						
+3	73948534562	08/22/2024	09:50:35							Saba	10039	1	20						
+4	73948534562	08/22/2024	09:50:47							Banana Shake	10023	1	120						
+5	73948534562	08/22/2024	09:50:57							Mashed Potato	10042	1	25						
+7	73948534562	08/22/2024	11:29:34							Thick Bestek	10050	1	190						
+8	73948534562	08/22/2024	11:29:55							Mango Shake	10022	1	120						
+9	73948534562	08/22/2024	11:30:10							All-day Breakfast Bangus, small cut	10065	1	190						
+10	73948534562	08/22/2024	16:56:08							Bintana Roast Beef, with rice or mash	10058	1	200						
+11	73948534562	08/22/2024	16:56:20							Spaghetti Filipina	10047	1	140						
+12	73948534562														301.25				

@@ -1,0 +1,9 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952443500	09/30/2024	12:05:00	T5 125			walk-in												
+2	73952443500	09/30/2024	12:05:20							Kare-kare Bowl	10063	1	320						
+3	73952443500	09/30/2024	12:05:29							Pork Sinigang	10054	1	290						
+4	73952443500	09/30/2024	12:05:39							Plain Rice	10041	1	25						
+5	73952443500	09/30/2024	12:05:49							Iced Tea Glass	10012	1	60						
+6	73952443500	09/30/2024	12:05:57							Canned Soda	10029	1	80						
+7	73952443500	09/30/2024	12:40:41							Nutella Cheesecake	10034	1	140						
+8	73952443500	09/30/2024	12:42:30							Single Origin via V60	10009	1	160						

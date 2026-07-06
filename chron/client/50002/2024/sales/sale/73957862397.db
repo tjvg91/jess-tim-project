@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957862397	11/23/2024	17:19:57	G1			walk-in												
+2	73957862397	11/23/2024	17:20:24							Burger Steak	10048	1	180						
+3	73957862397	11/23/2024	17:20:36							Spaghetti Filipina	10047	1	140						
+4	73957862397	11/23/2024	17:20:44							Hot Chocolate	10026	1	120						

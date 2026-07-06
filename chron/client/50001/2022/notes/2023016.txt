@@ -1,0 +1,7 @@
+<table cellpadding=4 cellspacing=0 style="padding-left:25px;" width=350 class="content">
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100044" class="printable">Lord's Supper</a></td><td align=right>1,331.10</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100045" class="printable">Potable Water</a></td><td align=right>4,353.61</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100085" class="printable">LPG</a></td><td align=right>4,166.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100116" class="printable">Covid Response</a></td><td align=right>5,400.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top thick">TOTAL</td><td align=right class="top thick">15,250.71</td></tr>
+</table>

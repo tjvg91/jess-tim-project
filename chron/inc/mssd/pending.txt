@@ -1,0 +1,159 @@
+<p>
+<table border=0 cellpadding=7 cellspacing=0 class="top right" width=728>
+<tr><td colspan=10 class="left bottom">
+
+	<table width=100%><tr><td>
+[search db=[fldr]/client/[theclient]/db/pending.db&nerefdata=[blank]]
+<span style="font-size:24px; font-weight:bold;">Pending works for resolution.</span>
+
+	
+	<span class="noprint"><a href="[thispage]">Reload</a> | </span>
+	[hideif "[action]"="delete"]
+	<a href="[thispage]?action=delete" class="noprint">Clear All.</a>
+	[/hideif]
+	[showif "[action]"="delete"]
+	All cleared. <a href="[thispage]"><button>Ok</button></a>
+	[DELETE db=[fldr]/client/[theclient]/db/pending.db&neREFdata=[blank]]
+	[/showif]
+	</td><td align=right>
+	
+	
+	Status as of: [date]
+	</td></tr></table>
+
+</td></tr>
+
+<tr>
+<td class="left bottom" align=center>&nbsp;</td>
+<td class="left bottom" align=center>Concode</td>
+<td class="left bottom" align=center>Zone</td>
+
+<td class="left bottom" align=center>Account Name</td>
+<td class="left bottom" align=center>Address</td>
+
+<td class="left bottom" align=center>Meter Data</td>
+<td class="left bottom" align=center width=270>Remarks</td>
+
+</tr>
+
+[founditems]
+<tr>
+
+
+<td id="delete-div" align=center class="left bottom" valign=top>
+[index]
+[!]
+&#xf014;
+&#xf00d;
+&#xf1f8; &#xf014;
+[/!]
+<span id="delete-element">
+<a href="[thispage]?[security]&thisref_id=[ref_id]&del_pending=yes"><i style='font-size:12px; text-decoration:none;color:red;' class='fa'>&#xf00d;</i></a>
+</span>
+
+
+
+</td>
+<td class="left bottom" align=center valign=top>
+<a href="mssd.tpl?[security]&ref_id=[ref_id]" class="printable">[concode]</a></td>
+<td class="left bottom" align=center valign=top>
+[search db=[fldr]/client/[theclient]/db/profile.db&eqconcodedata=[concode]]
+[founditems]
+[hideif "[group]"="prod"]
+[getchars start=1&end=[math][findstring source=[acct_no]&find=-]-1[/math]][acct_no][/getchars]
+[/hideif]
+</td>
+
+<td class="left bottom" valign=top>
+[account_name]
+
+
+
+[/founditems]
+[/search]
+</td>
+
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&nesndatarq=[blank]&deins_datesort=1&ins_datetype=date]
+	[founditems]
+	[showif [index]=1]
+	[text]tuig=[format days_to_date %y][math]{[ins_date]}[/math][/format][/text]
+	[text]defaultdate=[ins_date][/text]
+	[!][sku][/!]
+	[text]defaultbrand=[brand][/text]
+	[text]defaultSN=[sn][/text]
+	[text]defaultsize=[size][/text][/showif]
+	[/founditems]
+	[/search]
+<td class="left bottom" valign=top>
+
+[search db=[fldr]/client/[theclient]/db/profile.db&eqconcodedata=[concode]]
+[founditems]
+[address][/founditems][/search]
+</td><td class="left bottom" valign=top>
+[defaultbrand] - 
+[search db=[fldr]/client/[theclient]/db/sizes.db&eqSizedata=[defaultsize]][founditems][sign][/founditems][/search]"<br>
+[defaultsn]<br>
+[defaultdate]</td>
+
+<form method="post" action="[thispage]?[security]&ref_id=[ref_id]&save_pending=yes">
+<td class="left bottom" valign=top>
+
+
+[hideif "[action]"="remarks[ref_id]"]
+<span class="noprint"><a href="[thispage]?[security]&action=remarks[ref_id]" class="printable"><i class="fa">&#xf040;</i></a></span>
+
+[remarks]
+[/hideif]
+
+	[hideif [countchars][listfiles path=[fldr]/client/[theclient]/files/rehab/&name=[concode]&exact=f][filename][/listfiles][/countchars]=0][!]
+	[/!]&nbsp; <i class="fa">&#xf030;</i>[/hideif]
+	
+
+[showif "[action]"="remarks[ref_id]"]
+
+
+
+<textarea cols=30 name="remarks">[remarks]</textarea>
+<br>
+<input type="submit" value="save">
+
+<a href="[thispage]" style="text-decoration:none;color:#000;"><button>Cancel</button></a>
+
+[/showif]
+
+</td>
+</form>
+
+</tr>
+[/founditems]
+
+
+<tr><td align=center colspan=10 class="left bottom">
+[hideif [numfound]=0]- End of List ([numfound] items) - [/hideif]
+</td></tr>
+
+</table>
+
+
+
+
+[/search]
+
+
+</td></tr></table>
+
+
+[showif "[del_pending]"="yes"]
+
+[delete db=[fldr]/client/[theclient]/db/pending.db&eqref_iddata=[thisref_id]]
+[redirect url=[url][thispage]?[security][/url]]
+
+
+[/showif]
+
+[showif "[save_pending]"="yes"]
+
+[replace db=[fldr]/client/[theclient]/db/pending.db&eqref_iddata=[ref_id]]remarks=[remarks][/replace]
+[redirect url=[url][thispage]?[security][/url]]
+
+[/showif]

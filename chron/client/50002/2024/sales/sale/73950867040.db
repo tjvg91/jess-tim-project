@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950867040	09/14/2024	18:37:20	T5 214			walk-in												
+2	73950867040	09/14/2024	18:40:34							Grilled Cheese Sandwich, with Tomato	10071	1	90						
+3	73950867040	09/14/2024	18:40:48							Thick Bestek	10050	1	190						
+4	73950867040	09/14/2024	18:41:06							Grilled Cheese Sandwich, Original	10070	1	80						
+5	73950867040	09/14/2024	18:41:22							Vietnamese	10005	1	150						
+6	73950867040	09/14/2024	18:41:35							Bottled Water	10028	1	50						
+7	73950867040	09/14/2024	18:41:53							Avocado Shake	10025	1	120						

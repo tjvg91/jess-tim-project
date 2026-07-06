@@ -1,0 +1,17 @@
+[table name=id_pic&fields=filename][listfiles path=[fldr]/id_photo/]
+[filename]
+[/listfiles][/table]
+
+
+[table name=uid_online&fields=all_uids][listfiles path=[fldr]/tala/]
+[search db=[fldr]/tala/[filename]&neuiddata=[blank]][founditems][uid][/founditems][/search]
+[/listfileS][/table]
+
+[!]
+[search table=id_pic&nefilenamedata=[blank]]
+[numfound]<br>
+[founditems]
+[index]. [filename]<br>
+[/founditems]
+[/search]
+[/!]

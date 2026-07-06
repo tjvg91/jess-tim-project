@@ -1,0 +1,59 @@
+
+
+
+<table border=0 width=100% cellpadding=7 cellspacing=0[!]
+[/!][showif [search db=guest.db&neskudata=[blank]][numfound][/search]=0] class="top right bottom left" style="padding:4px;"[/showif]>
+<form method="post" action="index.htm?post_feedback=yes&display_fs=feedback">
+<input type="hidden" name="date_stamp" value="[date]">
+<input type="hidden" name="time_stamp" value="[time]">
+<tr><td>
+
+	<table cellpadding=0 cellspacing=0><tr><td style="padding-right:7px;">Your Name</td>
+	<td align=left><input type="text" name="guest_name" value="" required> <i class="fa">&#xf069;</i></td></tr></table>
+
+</td></tr>
+<tr><td>
+<textarea name="guest_msg" style="width:99%;height:100px;" required></textarea>
+</td></tr>
+<tr><td align=right><button class="b3d blue">Post</button></td></tr>
+</form></table>
+
+
+[showif "[post_feedback]"="yes"]
+
+[append db=guest.db][!]
+[/!]sku=[search db=guest.db&neskudata=[blank]][if [numfound]=0][then]1[/then][else][math][max field=sku]+1[/math][/else][/if][/search][!]
+[/!]&date_stamp=[date_stamp][!]
+[/!]&time_stamp=[time_stamp][!]
+[/!]&guest_name=[url][guest_name][/url][!]
+[/!]&guest_msg=[url][guest_msg][/url][!]
+[/!][/append]
+[redirect url=[url][thispage]?[security][/url]]
+
+[/showif]
+
+
+<hr>
+
+
+
+
+[search db=guest.db&neskudata=[blank]&dedate_stampsort=1&detime_stampsort=2date_stamptype=date&time_stamptype=time]
+[showif [numfound]=0]<h3>No messages yet</h3>
+<div style="padding:30px;"></div>
+
+[/showif]
+<table border=0 width=100% cellpadding=7 cellspacing=0>
+[founditems]
+<tr><td>
+<div class="top right bottom left" style="padding:12px;border-radius:5px;">
+<div style=padding:4px;"><b>[capitalize][guest_name][/capitalize]</b></div>
+<div style=padding:4px;">[guest_msg]</div>
+<div style=padding:4px;">[date_stamp], 
+[lowercase][format seconds_to_time %I:%M %p][math]{[time_stamp]}[/math][/format][/lowercase]
+</div>
+</div>
+</td></tr>
+[/founditems]
+</table>
+[/search]

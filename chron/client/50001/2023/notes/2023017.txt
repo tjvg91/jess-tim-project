@@ -1,0 +1,43 @@
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" width=600 border=0>
+
+<tr><td class="thick">&nbsp;</td><td align=right class="thick">2023</td><td align=right class="thick">2022</td></tr>
+<tr><td>Land</td><td align=right>4,720,435.89</td><td align=right>4,710,435.89</td></tr>
+<tr><td>Improvement</td><td align=right>239,573.75</td><td align=right>239,573.75</td></tr>
+<tr><td>Equipment</td><td align=right>367,136.75</td><td align=right>369,540.75</td></tr>
+<tr><td>Tools</td><td align=right>15,104.00</td><td align=right>&nbsp;</td></tr>
+<tr><td>E-books</td><td align=right>16,664.60</td><td align=right>16,664.60</td></tr>
+
+<tr><td class="top">Property & Equipment</td><td align=right class=top>5,358,914.99</td><td align=right class="top">5,336,214.99</td></tr>
+<tr><td>Accumulated Depreciation</td><td align=right>473,821.09</td><td align=right>396,847.43</td></tr>
+<tr><td class="top thick">Balance</td><td align=right class="top thick">4,885,093.90</td><td align=right class="top thick">4,939,367.56</td></tr>
+<tr><td colspan=3>&nbsp;</td></tr>
+<tr><td class="thick">&nbsp;</td><td align=right class="thick">2023</td><td align=right class="thick">2022</td></tr>
+<tr><td>Beginning Balance</td><td align=right>4,939,367.57</td><td align=right>5,114,771.00</td></tr>
+<tr><td>Additions</td><td align=right>22,700.00</td><td align=right>&nbsp;</td></tr>
+<tr><td>Depreciation</td><td align=right>-76,973.67</td><td align=right>-175,403.43</td></tr>
+<tr><td>Expiration</td><td align=right>&nbsp;</td><td align=right>&nbsp;</td></tr>
+<tr><td class="top thick">Balance, end</td><td align=right class="top thick">4,885,093.90</td><td align=right class="top thick">4,939,367.57</td></tr>
+
+
+</table>
+
+
+
+
+
+[!]====
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" width=600 border=0>
+<tr><td class="top bottom">&nbsp;</td><td align=right class="top bottom">2023</td><td align=right class="top bottom">2022</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Land (3 parcels)</td><td align=right>4,720,435.89</td><td align=right>4,710,435.89</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Improvement</td><td align=right>239,573.75</td><td align=right>239,573.75</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Equipment</td><td align=right>367,136.75</td><td align=right>369,540.75</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Tools</td><td align=right>15,104.00</td><td align=right>0.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>E-books</td><td align=right>16,664.60</td><td align=right>16,664.60</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top bottom">Total Assets</td><td align=right class="top bottom">5,358,914.99</td><td align=right class="top bottom">5,336,214.99</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td colspan=3>Accumulated Depreciaition:</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Beginning Balance</td><td align=right>396,847.42</td><td align=right>221,443.99</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Annual Depreciaition</td><td align=right>45,532.26</td><td align=right>175,403.43</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top bottom">Ending Balance</td><td align=right class="top bottom">442,379.68</td><td align=right class="top bottom">396,847.42</td></tr>
+<tr><td class="thick">Book Value</td><td align=right class="thick">4,916,535.31</td><td align=right class="thick">4,939,367.57</td></tr>
+</table>
+=[/!]

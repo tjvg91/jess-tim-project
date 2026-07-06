@@ -1,0 +1,3 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73947956347	08/16/2024	15:39:07	G1 d93	cash		walk-in												
+2	73947956347	08/16/2024	15:40:14							Cold Brew - Puti	10003	1	120						

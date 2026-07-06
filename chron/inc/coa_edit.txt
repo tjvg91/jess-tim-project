@@ -1,0 +1,66 @@
+	<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]">
+	<form method="post" action="[thispage]?[security]&coa_action=saveedit">
+	<td align=center class="tdn" id="id_[index]">
+	id="id_[index]"
+	[format .3d][index][/format]</td><td colspan=3 class="tdi">
+	<input type="hidden" name="acct_id_edit" value="[acct_id]">
+	
+	<input type="hidden" name="target_line" value="id_[index]">
+	
+	</td>
+	<td class="tdi">	
+		<input style="width:97%;" size="30" type="text" name="acct_title" list="accounts3" autocomplete=off value="[unurl][acct_title][/unurl]" required>
+		<datalist id="accounts3">
+		[search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]&acct_titlesumm=t]
+		[founditems]
+		<option>[acct_title]</option>
+		[/founditems]
+		[/search]
+		</datalist>
+	</td>
+	<td class="tdi"><input type="text" style="width:97%;" size="25" name="sub_ledger" value="[unurl][sub_ledger][/unurl]"></td>
+	<td class="tdi">
+	[if "[tag]"="bs"][then]x[/then][else]
+	<input type="text" name="exp_monit" value="[exp_monit]" list="exp_monit_items" style="width:50px;text-align:center;">
+	<datalist id="exp_monit_items">
+		[search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]&exp_monitsumm=t&exp_monitsort=1]
+		[founditems]
+		<option>[exp_monit]</option>
+		[/founditems]
+		[/search]
+	</datalist>
+	[/else][/if]
+	</td>
+	<td class="tdi">
+	<input size="2" type="text" name="tag" value="[tag]" list="acct_tag" required style="text-align:center;">
+	<datalist id="acct_tag">
+		[search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]&tagsumm=t&tagsort=1]
+		[founditems]
+		<option>[tag]</option>
+		[/founditems]
+		[/search]
+	</datalist>
+	
+	</td>
+	<td class="tdi"><select name="default_bal" cols=5 required style="width:100%;">
+		<option></option>
+		<option value="dr"[showif "[default_bal]"="dr"] selected[/showif]>Debit</option>
+		<option value="cr"[showif "[default_bal]"="cr"] selected[/showif]>Credit</option>
+		</select>
+	
+	
+	</td>
+	<td class="tdi"><select name="classification" style="width:100%;">
+<option value=""></option>
+<option value="Current Asset"[showif "[classification]"="Current Asset"] selected[/showif]>Current Asset</option>
+<option value="Non-Current Asset"[showif "[classification]"="Non-Current Asset"] selected[/showif]>Non-Current Asset</option>
+<option value="Liability"[showif "[classification]"="Liability"] selected[/showif]>Liability</option>
+<option value="Net Asset"[showif "[classification]"="Net Asset"] selected[/showif]>Net Asset</option>
+<option value="Receipt"[showif "[classification]"="Receipt"] selected[/showif]>Receipt</option>
+<option value="Disbursement"[showif "[classification]"="Disbursement"] selected[/showif]>Disbursement</option>
+
+</select></td>
+	<td colspan=6 class="tdi"><button style="cursor:pointer;">Save</button>
+		<a href="[thispage]?[security]&theyear=[theyear]" style="text-decoration:none;"><button style="cursor:pointer;">Cancel</button></a>
+
+	</td></form></tr>

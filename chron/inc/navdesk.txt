@@ -1,0 +1,539 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[!]<button onclick="document.getElementById('timer1').style.display='block'">Open Modal</button>[/!]
+
+
+
+
+
+
+<table cellspacing="0" cellpadding="0" border="0" width=100% style="font-family:sans-serif; [!]
+[/!]background-color: [if "[t]"="d"][then]#121212[/then][else]#333[/else][/if];">
+<tbody><tr><td>
+
+	<table cellpadding=0 cellspacing=0 border=0><tbody><tr>
+	<td><div style="padding-left:10px;"></div></td>
+	<td>
+	<a href="main.tpl?[security]" style="text-decoration:none;color:#fff;">
+	<span style="font-weight:bold;color:#fff;font-size:24px; border:1px solid #fff; [!]
+	[/!]border-radius: 4px;padding-left:6px;padding-right:6px;padding-top:2px; padding-bottom:2px;">[thislogo]</span></a></td>
+	<td>&nbsp;</td>
+
+[showif "[thispage]"="toc.tpl"]	
+	<td class="dropdown" style="float:left;">
+	<a href=""><button class="dropbtn">Table of Contents &nbsp; &nbsp;</button></a> 
+	</td>
+	<td>&nbsp;</td>
+	<td class="dropdown" style="float:left;">
+	<a href=""><button class="dropbtn">Beta &nbsp; &nbsp;[!]
+	[/!]<img src="[fldr]/img/droparrow.png" height="8" border="0" width="8"></button></a>
+	<div class="dropdown-content" style="left:0;">
+	<a href="check_write.tpl?[security]">Check Writer</a>
+	<a href="">Hymnal</a>
+	<a href="">Bible</a>
+	</div>
+	</td>
+[/showif]
+
+[hideif "[thispage]"="toc.tpl"]	
+
+		<td class="dropdown" style="float:left;white-space: nowrap;">
+		
+		
+		
+		<button class="dropbtn">Dashboard &nbsp; &nbsp;<img src="[fldr]/img/droparrow.png" height="8" border="0" width="8"></button>
+		<div class="dropdown-content" style="left:0;">
+		[if [search table=myyearfolder&neyr_folderdata=[blank]][numfound][/search]=0][then]
+		<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];">Chart of Accounts</a>
+		[/then][else]
+			[showif "[coa]"!"no"]<a href="coa.tpl?[security]&theyear=[theyear]">Chart of Accounts</a>[/showif]
+		[/else][/if]
+		[showif "[acctg_link]"="view"]
+		<a href="acctg_journal.tpl?[security]&theyear=[theyear]">Journal Entry</a>
+		<a href="bank_acct.tpl?[security]&theyear=[theyear]">Bank Accounts</a>
+		[/showif]
+		
+		[if "[role]"="author"][then]
+		<a href="document.tpl?[security]&theyear=[theyear]">Documents</a>
+		<a href="manage.tpl?[security]&theyear=[theyear]">Manage Account</a>
+		[/then][else]
+		<a href="" class="disallow">Documents</a>
+		<a href="" class="disallow">Manage Account</a>
+		[/else][/if]
+		
+
+
+		
+		[showif [theclient]=50001]
+			[if "[thispage]"="rcbcc_consti.tpl"][then]
+			<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];"><i class="fa">&#xf0f6;</i>  Constitution</a>
+			[/then][else]
+				[if "[role]"="author"][then]
+				<a href="rcbcc_consti.tpl?[security]&theyear=[theyear]"><i class="fa">&#xf0f6;</i>  Constitution</a>
+				[/then][else]
+				<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];"><i class="fa">&#xf0f6;</i>  Constitution</a>
+				[/else][/if]
+			[/else][/if]
+		[/showif]
+		
+		
+
+		
+		[showif "[role]"="author"]
+			[hideif [search table=client_datafolder&eqfoldersdata=[theclient]][numfound][/search]=0]
+			
+			<a href="[thispage]?[security]">Reload this page</a>
+			[/hideif]
+			
+			
+			
+			
+			<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];">Confession</a>
+			<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];">By-laws</a>
+			<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];">Organization</a>
+			<a href="collage.tpl?[security]">Collage</a>
+		[/showif]	
+		</div></td>
+	
+	
+	<td>&nbsp;</td>
+	
+	
+		<td class="dropdown" style="float:left;white-space: nowrap;">
+		[if "[acctg_link]"="view"][then]
+		<button class="dropbtn">Voucher[!]
+		[/!] &nbsp; &nbsp;<img src="[fldr]/img/droparrow.png" height="8" border="0" width="8"></button>
+			<div class="dropdown-content" style="left:0;">
+			<a href="voucher.tpl?[security]&theyear=[theyear]&doc=dv">Disbursement Voucher</a>
+			<a href="voucher.tpl?[security]&theyear=[theyear]&doc=rv">Receipts Voucher</a>
+			<a href="voucher.tpl?[security]&theyear=[theyear]&doc=jv">Journal Voucher</a>
+			</div>
+		[/then][else]
+		<a href=""><button class="dropbtn" style="cursor:not-allowed;">Voucher</button></a>
+		[/else][/if]
+		</td>
+		<td>&nbsp;</td>	
+		<td class="dropdown" style="float:left;white-space: nowrap;">
+		[if "[acctg_link]"="view"][then]
+		<button class="dropbtn">Financial Statements[!]
+		[/!] &nbsp; &nbsp;<img src="[fldr]/img/droparrow.png" height="8" border="0" width="8"></button>
+
+			<div class="dropdown-content" style="left:0;">
+			<a href="acctg_report.tpl?[security]&theyear=[theyear]&display=pbs&themonth=[themonth]">Balance Sheet</a>
+			<a href="acctg_report.tpl?[security]&theyear=[theyear]&display=pis&themonth=[themonth]">Statement of Activities</a>
+			<a href="acctg_report.tpl?[security]&theyear=[theyear]&display=pcf&themonth=[themonth]">Cash Flow Statement</a>
+			<a href="acctg_report.tpl?[security]&theyear=[theyear]&display=notes&themonth=[themonth]">Notes</a>
+			</div>
+		[/then][else]
+		<a href=""><button class="dropbtn" style="cursor:not-allowed;">Financial Statements</button></a>
+		[/else][/if]
+		</td>
+	
+
+	<td>&nbsp;</td>
+	<td class="dropdown" style="float:left;white-space: nowrap;">
+	<button class="dropbtn">Modules &nbsp; &nbsp;[!]
+	[/!]<img src="[fldr]/img/droparrow.png" height="8" border="0" width="8"></button>
+	<div class="dropdown-content" style="left:0;">
+	
+	[showif "[industry]"="church"]
+	<a href="hymn.tpl?[security]">Hymnal</a>
+	<a href="bible.tpl?[security]">Bible</a>
+	[/showif]
+	
+	<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];cursor:not-allowed;">Payroll</a>
+	<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];cursor:not-allowed;">Calendar</a>
+	<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];cursor:not-allowed;">Budget Monitoring</a>
+	
+	[showif "[industry]"="restaurant"]
+		<a href="pos.tpl?[security]">Point of Sale</a>
+	[/showif]
+	
+	[showif "[industry]"="church"]
+		<a href="member.tpl?[security]">Church Membership</a>
+		<a href="notes.tpl?[security]">Sermon Notes</a>
+	[/showif]
+		
+
+
+	
+	[if "[industry]"="school"][then]
+	<a href="school_set.tpl?[security]">School Settings</a>
+	<a href="school_list.tpl?[security]">Student List</a>
+	<a href="form137.tpl?[security]&theyear=[theyear]">School Form 137</a>
+	<a href="school_list.tpl?[security]&listing=req_letter">Request Letters</a>
+	<a href="school_movie.tpl?[security]&listing=req_letter">Filipino Movies</a>
+	[/then][else]
+	<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];cursor:not-allowed;">Admin Settings</a>
+	
+	[/else][/if]
+	
+	
+	
+	
+	[if "[industry]"="meter"][then]
+	
+	<a href="mssd_leave.tpl?[security]">Work Leaves</a>
+		[if "[role]"="author"][then]<a href="meter_back.tpl?[security]">Backup</a>[/then][else]
+		<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];cursor:not-allowed;">Backup</a>
+		[/else][/if]
+	
+	
+	[/then][else]
+	
+	<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];cursor:not-allowed;">Work Leaves</a>
+	<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];cursor:not-allowed;">Backup</a>
+
+		
+	[/else][/if]
+
+	</div>
+	</td>
+	
+	<td>&nbsp;</td>
+	<td class="dropdown" style="float:left;white-space: nowrap;">
+	<button class="dropbtn">Tools &nbsp; &nbsp;[!]
+	[/!]<img src="[fldr]/img/droparrow.png" height="8" border="0" width="8"></button>
+	<div class="dropdown-content" style="left:0;">
+	<a href="check_write.tpl?[security]&theyear=[theyear]">Check Writer</a>
+	
+
+	
+	
+	<a href="calc.tpl?[security]&theyear=[theyear]">Calculator</a>
+	<a href="openmap.tpl?[security]&theyear=[theyear]">Map Locator</a>
+	
+	[showif "[role]"="author"]<a href="youtube.tpl?[security]">Youtube</a>[/showif]
+	<a href="hris.tpl?[security]&theyear=[theyear]">Job Application</a>
+	
+	<a href="webcam.tpl?[security]&theyear=[theyear]">WebCam</a>
+	
+	
+
+	
+	<a href="tool.tpl?[security]">More...</a>
+	
+	</div>
+	</td>
+[/hideif]
+
+
+[hideif "[thispage]"="toc.tpl"]
+	<td class="quick_hide">&nbsp;</td>
+	<td class="dropdown quick_hide" style="float:left;">
+	[showif "[acctg_link]"="view"]
+	[if "[acctgyear_limit]"="y"][then]
+		[if "[role]"="ext_aud"][then]
+		
+			[search db=[fldr]/client/[theclient]/tuig.db&netuigdata=[blank]&detuigort=1&tuigtype=number]
+			<a href=""><button class="dropbtn"><span class="top right bottom left" style="padding:4px 14px;border-radius:15px;">[theyear] &nbsp;[!]
+			[/!][hideif [numfound]<2]<img src="[fldr]/img/droparrow.png" height="8" border="0" width="8">[/hideif]</span></button></a>
+			[hideif [numfound]<2]
+			<div class="dropdown-content" style="left:0;">
+			[founditems]
+				[if [tuig]=[theyear]][then]
+				<a href="" style="cursor:default;">[tuig]&nbsp; <i class="fa">&#xf00c;</i></a>
+				[/then][else]
+				<a href="[thispage]?[security]&c=[c]&theyear=[tuig]">[tuig]</a>
+				[/else][/if]
+			[/founditems]
+			</div>
+			[/hideif]		
+			[/search]
+
+		[/then][else]
+			[search db=[fldr]/client/[theclient]/tuig_cust.db&netuigdata=[blank]&detuigort=1&tuigtype=number]
+			<a href=""><button class="dropbtn"><span class="top right bottom left" style="padding:4px 14px;border-radius:15px;">[theyear] &nbsp;[!]
+			[/!][hideif [numfound]<2]<img src="[fldr]/img/droparrow.png" height="8" border="0" width="8">[/hideif]</span></button></a>
+			[hideif [numfound]<2]
+			<div class="dropdown-content" style="left:0;">
+			[founditems]
+				[if [tuig]=[theyear]][then]
+				<a href="" style="cursor:default;">[tuig]&nbsp; <i class="fa">&#xf00c;</i></a>
+				[/then][else]
+				<a href="[thispage]?[security]&c=[c]&theyear=[tuig]">[tuig]</a>
+				[/else][/if]
+			[/founditems]
+			</div>
+			[/hideif]
+			[/search]
+			
+		[/else][/if]
+	[/then][else]
+		[search table=myyearfolder&neyr_folderdata=[blank]&deyr_foldersort=1&yr_foldertype=number]
+		<a href=""><button class="dropbtn" style="white-space: nowrap;"><span class="top right bottom left" style="border-color:#fff;padding:4px 14px;border-radius:15px;">[theyear][!]
+		[/!][hideif [numfound]<2] &nbsp; <img src="[fldr]/img/droparrow.png" height="8" border="0" width="8"></span></button></a>[/hideif]
+		<div class="dropdown-content" style="left:0;">
+			[if [numfound]=1][then]
+			[!]===no drop down===[/!]
+			[/then][else]
+			[founditems]
+				[if [theyear]=[yr_folder]][then]
+				<a href="[thispage]?[security]&c=[c]&theyear=[yr_folder]" style="cursor:default;">[yr_folder] &nbsp; <i class="fa">&#xf00c;</i></a>
+				[/then][else]
+				<a href="[thispage]?[security]&c=[c]&theyear=[yr_folder]">[yr_folder]</a>
+				[/else][/if]
+			[/founditems]
+			[/else][/if]
+		</div>			
+		[/search]
+	[/else][/if]
+	[/showif]
+	</td>
+[/hideif]
+
+	</tr></tbody></table>
+
+
+
+
+
+[!]====
+</td><td>
+	[showif "[role]"="author"]
+	<div class="nav_desktop" style="color:#eee;" onclick="document.getElementById('timer1').style.display='block'">[freememory] -[themonth] [theyear]</div>
+	[/showif]
+====[/!]
+
+</td><td align=right>
+
+[!]=======
+	<span class="hide_time">
+	
+[!]========philippine std time=====[/!]
+<span id="philTime" title="Philippine Standard Time" style="color:#fff;">Time</span>
+<script>
+    function updatePhilTime() {
+        const now = new Date();
+
+        const options = {
+            timeZone: 'Asia/Manila',
+            // Removed: year: 'numeric',
+            // Removed: month: 'long',
+            // Removed: day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true
+        };
+
+        const philStandardTime = now.toLocaleString('en-PH', options);
+
+        document.getElementById('philTime').textContent = philStandardTime;
+    }
+
+    // Call the function once immediately
+    updatePhilTime();
+
+    // Update the time every second
+    setInterval(updatePhilTime, 1000);
+</script>
+[!]========philippine std time=====[/!]
+	</span>
+====[/!]
+
+[!]========philippine std time dependedencies: HEADER CSS, SCRIPT FOOTER
+<span id="philTime" title="Philippine Standard Time" style="color:#fff;">Time</span>
+=====[/!]
+
+
+<span id="philTime" title="Philippine Standard Time">Time</span>
+
+
+
+
+	
+
+	<span class="hide_date">
+
+
+
+[table name=ranknumber&fields=no,suffix]
+01	st
+02	nd
+03	rd
+21	st
+22	nd
+23	rd
+31	st
+[/table]
+
+
+
+<div class="calendar dropdown">
+	<button class="dropbtn quick_hide">[!]
+	[/!]<small>[uppercase][date format=%a][/uppercase]</small> &nbsp; [format .0d][date format=%d][/format][!]
+	[/!][search table=ranknumber&eqnodata=[date format=%d]][!]
+	[/!][if [numfound]=0][then]th[/then][else][founditems][suffix][/founditems][/else][/if][/search][!]
+	[/!] day of [date format=%B], [date format=%Y][!]
+	[/!]</button>
+
+	</span>
+	<div class="dropdown-content" style="background:transparent;">
+        <div id="calendarContainer">
+            </div>
+
+<script type="text/javascript" src="[fldr]/lib/basiccalendar.js">
+/***********************************************
+* Basic Calendar-By Brian Gosselin at http://scriptasylum.com/bgaudiodr/
+* This notice must stay intact for use
+***********************************************/
+</script> 
+<script type="text/javascript">
+var todaydate=new Date();
+var currentMonth = todaydate.getMonth() + 1; // get current month (1-12)
+var currentYear = todaydate.getFullYear(); // get current year
+
+// Function to render the calendar
+function renderCalendar(month, year) {
+    // Clear previous calendar content
+    document.getElementById("calendarContainer").innerHTML = "";
+    document.getElementById("calendarContainer").innerHTML = buildCal(month, year, "calmain", "calmonth", "caldaysofweek", "caldays", 1);
+
+    // Re-attach event listeners AFTER the buttons are rendered
+    document.getElementById('prevMonth').addEventListener('click', function(event) {
+        event.stopPropagation(); // Prevent dropdown from closing if it's based on click outside
+        currentMonth--;
+        if (currentMonth < 1) {
+            currentMonth = 12;
+            currentYear--;
+        }
+        renderCalendar(currentMonth, currentYear);
+    });
+
+    document.getElementById('nextMonth').addEventListener('click', function(event) {
+        event.stopPropagation(); // Prevent dropdown from closing if it's based on click outside
+        currentMonth++;
+        if (currentMonth > 12) {
+            currentMonth = 1;
+            currentYear++;
+        }
+        renderCalendar(currentMonth, currentYear);
+    });
+}
+
+// Initial calendar load
+document.addEventListener('DOMContentLoaded', function() {
+    renderCalendar(currentMonth, currentYear);
+});
+</script>
+	</div>
+</div>
+
+
+
+
+
+
+
+</td><td width=150> 
+	<table cellpadding=0 cellspacing=0 border=0 style="float:right;"><tr><td class="quick_hide">
+	
+<img src="[fldr]/id_photo/[!]
+[/!][if [search table=id_photo&neseqdata=[blank]][numfound][/search]=0][then][!]
+	[/!][search db=[fldr]/data/uid.db&equiddata=[uid]][founditems][!]
+	[/!][if [countchars][sex][/countchars]=0][then]noavatar.jpg[/then][else][!]
+	[/!][if "[sex]"="f"][then]female.png[/then][else]male.png[/else][/if][/else][/if][!]
+	[/!][/founditems][/search][!]
+[/!][/then][else][!]
+[/!][search table=id_photo&neseqdata=[blank]&max=1][founditems][photo][/founditems][/search][!]
+[/!][/else][/if]" width=32 height=32 border=0 style="border:1px solid #999;vertical-align: middle;border-radius:50%;">[!]
+	[/!]</td><td>&nbsp;</td><td>[!]
+	[/!]<div class="dropdown">[!]
+	[/!]<button class="dropbtn" style="white-space: nowrap;">[!]
+	[/!][search db=[fldr]/data/uid.db&equiddata=[uid]][!]
+	[/!][capitalize][!]
+	[/!][getchars start=1&end=8][founditems][!]
+	[/!][if [countchars][nick][/countchars]=0][then][!]
+	[/!][if [countchars][first_name][/countchars]=0][then][last_name][/then][else][first_name][/else][/if][!]
+	[/!][/then][else][nick][/else][/if][!]
+	[/!][/founditems][/getchars][!]
+	[/!][/capitalize][!]
+	[/!][/search]&nbsp; <img src="[fldr]/img/droparrow.png" height="8" border="0" width="8"></button>
+	<div class="dropdown-content">
+	
+	[hideif "[thispage]"="toc.tpl"]
+	[if "[thispage]"="myaccount.tpl"][then]<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];"><span class="fa">&#xf2be;</span>&nbsp; My Account</a>[/then][else]
+	<a href="myaccount.tpl?[security]" style="font-size:14px;"><span class="fa">&#xf2be;</span>&nbsp; My Account</a>[/else][/if]
+	[/hideif]
+	
+	[showif "[role]"="author"]
+	<a href="settings.tpl?[security]" style="font-size:14px;"><span class="fa">&#xf013;</span>&nbsp; Settings</a>
+	[/showif]
+
+
+	<a href="message.tpl?[security]" style="font-size:14px;"><span class="fa">&#xf086;</span>&nbsp; Messaging</a>
+	
+	
+	
+	[!]===theme=toggle @ inc/003_darktheme.txt===========[/!]
+	<a href="[thispage]?[security]&theme=toggle[!]
+	[/!][hideif "[acct_id]"="[raw][acct_id][/raw]"]&acct_id=[acct_id][/hideif][!]
+	[/!][hideif "[theyear]"="[raw][theyear][/raw]"]&theyear=[theyear][/hideif][!]
+	[/!][hideif "[doc]"="[raw][doc][/raw]"]&doc=[doc][/hideif][!]
+	[/!][hideif "[doc_no]"="[raw][doc_no][/raw]"]&doc_no=[doc_no][/hideif][!]
+	[/!][hideif "[display]"="[raw][display][/raw]"]&display=[display][/hideif][!]
+	[/!][hideif "[themonth]"="[raw][themonth][/raw]"]&themonth=[themonth][/hideif][!]
+	[/!][hideif "[idno]"="[raw][idno][/raw]"]&idno=[idno][/hideif][!]
+	[/!][hideif "[school_action]"="[raw][school_action][/raw]"]&school_action=[school_action][/hideif][!]
+	[/!][hideif "[q]"="[raw][q][/raw]"]&q=[q][/hideif]" style="font-size:14px;">
+	<span class="fa">&#xf042;</span>&nbsp; Dark Mode [if "[t]"="d"][then]Off[/then][else]On[/else][/if]</a>
+
+[!]
+portfolio
+&#xf187;
+building
+&#xf19c;
+[/!]
+	[hideif "[thispage]"="toc.tpl"][!]
+		[/!][if [search db=[fldr]/data/client_u.db&equiddata=[uid]][numfound][/search]>1][then][!]
+		[/!]<a href="toc.tpl?keyid=[keyid]&session=[session]" style="font-size:14px;"><span class="fa">&#xf0c9;</span>&nbsp; Clients</a>[!]
+		[/!][/then][else][!]
+		[/!]
+		
+		[hideif [countchars][search db=[fldr]/data/role.db&eqsectiondata=client_mgt][!]
+		[/!][founditems][interpret][[role]][/interpret][/founditems][/search][/countchars]=0][!]
+		[/!]<a href="toc.tpl?keyid=[keyid]&session=[session]" style="font-size:14px;"><span class="fa">&#xf0c9;</span>&nbsp; Clients</a>[!]
+		[/!][/hideif]
+		
+		[!]
+		[/!][/else][/if][!]
+	[/!][/hideif]
+
+
+	<a href="[thispage]?[security]" style="font-size:14px;"><i class="fa">&#xf021;</i>&nbsp; Reload</a>
+	
+
+
+	
+	
+	
+	<a href="index.html" target="_blank" style="font-size:14px;"><span class="fa">&#xf234;</span>&nbsp; Add user</a>
+	<hr>
+	<a href="logout.tpl?[security][hideif [countchars][url_fold][/countchars]=0]&url_fold=[url_fold][/hideif]" style="font-size:14px;"><span class="fa">&#xf08b;</span>&nbsp; Logout</a>
+	</div>
+	</div>	
+	</td></tr></table>
+
+
+</td></tr></tbody></table>
+
+
+

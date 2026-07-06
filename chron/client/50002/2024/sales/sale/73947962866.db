@@ -1,0 +1,10 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73947962866	08/16/2024	17:27:46	T4 135	paymaya		walk-in												
+2	73947962866	08/16/2024	17:28:28							Grilled Cheese Sandwich, Original	10070	1	80						
+3	73947962866	08/16/2024	17:28:43							Cheese Sticks	10068	1	80						
+4	73947962866	08/16/2024	17:28:52							Tuna Omelette	10064	1	150						
+5	73947962866	08/16/2024	17:29:09							Bintana Roast Beef, with rice or mash	10058	1	200						
+6	73947962866	08/16/2024	17:29:30							Iced Coffee	10002	1	100						
+7	73947962866	08/16/2024	17:29:39							Watermelon Shake	10021	1	120						
+8	73947962866	08/16/2024	17:29:53							Banana Cue ala Mode	10032	1	120						
+9									y	Cappucino		1	150						

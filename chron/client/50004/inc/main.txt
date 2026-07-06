@@ -1,0 +1,52 @@
+<div style="padding:20px;"></div>
+
+
+
+<center>
+
+
+
+
+<div style="padding: 25px; max-width: 500px;">
+<div style="border-radius: 5px; padding: 25px; text-align: left; background-color: #eee; color: #000;" class="top right bottom left boxshadow">
+
+<h3>Let's Streamline Your Church's Finances.</h3>
+
+<span style="line-height: 1.6;">
+Hi [search db=[fldr]/data/uid.db&equiddata=[uid]][!]
+	[/!][capitalize][!]
+	[/!][getchars start=1&end=8][founditems][!]
+	[/!][if [countchars][nick][/countchars]=0][then][!]
+	[/!][if [countchars][first_name][/countchars]=0][then][last_name][/then][else][first_name][/else][/if][!]
+	[/!][/then][else][nick][/else][/if][!]
+	[/!][/founditems][/getchars][!]
+	[/!][/capitalize][!]
+	[/!][/search],
+<p>
+To help organize and understand your church's financial records, let's start with some basic information to start with.
+<p>
+Please fill out this <a href="https://docs.google.com/spreadsheets/d/1i07IBM286brzzOEzc3iyKDpcSQYCKpFeo6Jdw4npLxk/edit?usp=sharing" 
+target=_blank style="color:#000;">Google Sheet - spreadsheet</a> to serve as our source document for data compilation later.
+<p>
+Thank you. <i class="fa">&#xf08a;</i>
+<p>
+</span>
+
+
+
+
+</div>
+</div>
+
+<table border=0 cellpadding=5 cellsapcing=0 style="font-size: 32px;"><tr><td align=center>
+<i class="fa"><a href="https://www.facebook.com/1689federalismo" style="color:#555;" target=_blank title="Facebook"><i class="fa">&#xf230;</i></a></i>
+</td><td align=center>
+<i class="fa"><a href="https://www.youtube.com/@1689reformedbaptistgracereigns" style="color:#555;" target=_blank title="YouTube"><i class="fa">&#xf16a;</i></a></i>
+</td><td align=center>
+<i class="fa"><a href="https://maps.app.goo.gl/VobFybRbR5NLJVfL7" style="color:#555;" target=_blank title="Map"><i class="fa">&#xf041;</i></a></i>
+</td></tr>
+</table>
+</div>
+
+
+</center>

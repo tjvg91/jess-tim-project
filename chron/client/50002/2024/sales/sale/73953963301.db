@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73953963301	10/15/2024	17:35:01	T4			walk-in												
+2	73953963301	10/15/2024	17:35:18							Thick Bestek	10050	3	190						
+3	73953963301	10/15/2024	17:35:28							Bintana Roast Beef, with rice, mash 	10061	2	230						
+4	73953963301	10/15/2024	17:35:40							Hot Calamasi	10018	2	120						
+5	73953963301	10/15/2024	17:46:20							Cheese Sticks	10068	1	80						

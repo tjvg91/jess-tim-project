@@ -1,0 +1,93 @@
+<style>
+.money_counter {padding:7px;}
+.product {background:transparent;text-align:right;padding:7px;border:0;width:100px;}
+.bills_qty {width:50px;text-align:center;padding:7px;background:#333;border:none;}
+.bills_sub {width:110px;text-align:center;padding:7px;background:#333;border:none;}
+</style>
+
+<form>
+<table cellpadding="0" cellspacing=0 border=0 class="top">
+<tr><td colspan=3 class="money_counter left bottom right">Money Counter <input type="reset" style="float:right;"></td></tr>
+<tr><td align=center class="money_counter left bottom">Qty</td><td align=center class="money_counter left bottom">
+Denomination</td><td align=center class="money_counter left bottom right">Amount</td></tr>
+<tbody id="productTable">
+<tr>
+<td class="left bottom"><input type="number" name="qty" pattern="[0-9]*" inputmode="numeric" value="" oninput="calculateTotal()" class="bills_qty printable no_spin" onclick="this.select()" tabindex="1"></td>
+<td class="money_counter left bottom" align=right><input type="hidden" style="text-align:right;width:60px;border:0;" name="denom" oninput="calculateTotal()" readonly value="1000">1,000.00</td>
+<td class="left bottom right"><input type="text" name="prod" value="" placeholder="- " readonly class="product printable"></td>
+</tr>
+<tr>
+<td class="left bottom"><input type="number" name="qty" pattern="[0-9]*" inputmode="numeric" value="" oninput="calculateTotal()" class="bills_qty printable no_spin" onclick="this.select()" tabindex="2"></td>
+<td class="money_counter left bottom" align=right><input type="hidden" style="text-align:right;width:60px;border:0;" name="denom" oninput="calculateTotal()" readonly value="500">500.00</td>
+<td class="left bottom right"><input type="text" name="prod" value="" placeholder="- " readonly class="product printable"></td>
+</tr>
+<tr>
+<td class="left bottom"><input type="number" name="qty" pattern="[0-9]*" inputmode="numeric" value="" oninput="calculateTotal()" class="bills_qty printable no_spin" onclick="this.select()" tabindex="3"></td>
+<td class="money_counter left bottom" align=right><input type="hidden" style="text-align:right;width:60px;border:0;" name="denom" oninput="calculateTotal()" readonly value="200">200.00</td>
+<td class="left bottom right"><input type="text" name="prod" value="" placeholder="- " readonly class="product printable"></td>
+</tr>
+<tr>
+<td class="left bottom"><input type="number" name="qty" pattern="[0-9]*" inputmode="numeric" value="" oninput="calculateTotal()" class="bills_qty printable no_spin" onclick="this.select()" tabindex="4"></td>
+<td class="money_counter left bottom" align=right><input type="hidden" style="text-align:right;width:60px;border:0;" name="denom" oninput="calculateTotal()" readonly value="100">100.00</td>
+<td class="left bottom right"><input type="text" name="prod" value="" placeholder="- " readonly class="product printable"></td>
+</tr>
+<tr>
+<td class="left bottom"><input type="number" name="qty" pattern="[0-9]*" inputmode="numeric" value="" oninput="calculateTotal()" class="bills_qty printable no_spin" onclick="this.select()" tabindex="5"></td>
+<td class="money_counter left bottom" align=right><input type="hidden" style="text-align:right;width:60px;border:0;" name="denom" oninput="calculateTotal()" readonly value="50">50.00</td>
+<td class="left bottom right"><input type="text" name="prod" value="" placeholder="- " readonly class="product printable"></td>
+</tr>
+<tr>
+<td class="left bottom"><input type="number" name="qty" pattern="[0-9]*" inputmode="numeric" value="" oninput="calculateTotal()" class="bills_qty printable no_spin" onclick="this.select()" tabindex="6"></td>
+<td class="money_counter left bottom" align=right><input type="hidden" style="text-align:right;width:60px;border:0;" name="denom" oninput="calculateTotal()" readonly value="20">20.00</td>
+<td class="left bottom right"><input type="text" name="prod" value="" placeholder="- " readonly class="product printable"></td>
+</tr>
+<tr>
+<td class="left bottom"><input type="number" name="qty" pattern="[0-9]*" inputmode="numeric" value="" oninput="calculateTotal()" class="bills_qty printable no_spin" onclick="this.select()" tabindex="7"></td>
+<td class="money_counter left bottom" align=right><input type="hidden" style="text-align:right;width:60px;border:0;" name="denom" oninput="calculateTotal()" readonly value="10">10.00</td>
+<td class="left bottom right"><input type="text" name="prod" value="" placeholder="- " readonly class="product printable"></td>
+</tr>
+
+
+
+
+
+
+
+<tr><td colspan=2 style="background:#333;" class="left bottom">
+<input type="number" name="qty" value=""  pattern="[0-9]*" inputmode="numeric" placeholder="Total Coins" oninput="calculateTotal()"  class="bills_sub printable no_spin" onclick="this.select()" tabindex="8"></td>
+<input type="hidden" name="denom" placeholder="Denom" oninput="calculateTotal()" value="1"></td>
+<td class="left bottom right"><input type="text" name="prod" value="" placeholder="0.00" readonly  class="product printable"></td>
+</tr>
+<tr><td colspan=2 style="background:#333;" class="left bottom">
+<input type="number" name="qty" value=""  pattern="[0-9]*" inputmode="numeric" placeholder="Total Checks" oninput="calculateTotal()" class="bills_sub printable no_spin" onclick="this.select()" tabindex="9"></td>
+<input type="hidden" name="denom" placeholder="Denom" oninput="calculateTotal()" value="1"></td>
+<td class="left bottom right"><input type="text" name="prod" value="" placeholder="0.00" readonly class="product printable"></td>
+</tr>
+
+<tr>
+<td colspan="2" class="left bottom money_counter">TOTAL</td>
+<td class="left bottom right"><input type="text" name="total" value="" placeholder="0.00" readonly class="product printable"></td></tr>
+</tbody>
+<tr><td colspan=3 class="money_counter"><button>Save</button</td></tr>
+</table>
+
+</form>
+<script>
+function calculateTotal() {
+    let total = 0;
+    const rows = document.querySelectorAll('#productTable tr');
+    const options = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+
+    rows.forEach((row, index) => {
+        if (index < rows.length - 1) { // Exclude the total row
+            const qty = parseFloat(row.querySelector('input[name="qty"]').value) || 0;
+            const denom = parseFloat(row.querySelector('input[name="denom"]').value) || 0;
+            const prod = qty * denom;
+            total += prod;
+            row.querySelector('input[name="prod"]').value = prod.toLocaleString('en-US', options); // Update product value with formatting
+        }
+    });
+    document.querySelector('input[name="total"]').value = total.toLocaleString('en-US', options); // Display total with formatting
+}
+</script>
+

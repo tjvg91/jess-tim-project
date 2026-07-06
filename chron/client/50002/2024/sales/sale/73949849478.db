@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949849478	09/04/2024	13:44:38	T3 135			walk-in												
+2	73949849478	09/04/2024	13:45:07							Kare-kare Bowl	10063	1	320						
+3	73949849478	09/04/2024	13:45:17							Binagoongang Pork	10052	1	210						
+4	73949849478	09/04/2024	14:22:43							Blueberry Cheesecake	10033	1	140						
+5	73949849478	09/04/2024	14:23:01							Sagada Beans via V60	10007	1	120						
+6	73949849478														52				

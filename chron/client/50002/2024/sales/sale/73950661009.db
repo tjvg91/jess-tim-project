@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950661009	09/12/2024	16:56:49	T5 196			walk-in												
+2	73950661009	09/12/2024	16:57:31							Spaghetti Filipina	10047	1	140						
+3	73950661009	09/12/2024	16:57:38							Thick Fries	10069	1	120						

@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957854031	11/23/2024	15:00:31	G4			walk-in												
+2	73957854031	11/23/2024	15:00:55							Spicy Beef Caldereta	10062	1	230						
+3	73957854031	11/23/2024	15:01:02							Plain Rice	10041	1	25						
+4	73957854031	11/23/2024	15:01:09							Brownie ala Mode	10031	1	120						

@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957850987	11/23/2024	14:09:47	G2			walk-in												
+2	73957850987	11/23/2024	14:10:06							Mango Shake	10022	2	120						
+3	73957850987	11/23/2024	14:10:21							Cheese Sticks	10068	1	80						
+4	73957850987	11/23/2024	14:58:38							Brownie ala Mode	10031	1	120						

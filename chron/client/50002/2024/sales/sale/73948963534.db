@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948963534	08/26/2024	17:38:54	T5 60			walk-in												
+2	73948963534	08/26/2024	17:39:19							Thick Fries	10069	1	120						
+3	73948963534	08/26/2024	17:39:30							Cheese Sticks	10068	1	80						
+4	73948963534	08/26/2024	17:39:40							Avocado Shake	10025	1	120						
+5	73948963534	08/26/2024	17:39:49							Mango-Banana Shake	10024	1	120						

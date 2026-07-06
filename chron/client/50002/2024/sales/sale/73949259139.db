@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949259139	08/29/2024	16:25:39	G1 45			walk-in												
+2	73949259139	08/29/2024	16:26:12							Iced Calamansi	10019	1	120						
+3	73949259139	08/29/2024	16:26:20							Brownie ala Mode	10031	1	120						

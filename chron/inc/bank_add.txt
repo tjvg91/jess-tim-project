@@ -1,0 +1,94 @@
+[!]========modal ===========[/!]
+
+<div id="add_bank" class="w3-modal">
+<div class="w3-modal-content" style="max-width:800px;padding:7px;">
+<div class="w3-container boxshadow" style="color:#000;padding-left:20px;padding-right:20px;background-color:#fff;">
+<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:18px;">
+Link a Bank Account
+</td><td align=right>
+<span onclick="document.getElementById('add_bank').style.display='none'" style="font-size:48px;cursor:pointer;">&times;</span>
+</td></tr></table>
+<hr>
+
+next_ref=
+[search db=[fldr]/client/[theclient]/cash.db]
+[if [numfound]=0][then]1[/then][else]
+[math][max field=ref]+1[/math][/else][/if]
+
+[/search]
+
+
+
+<table>
+	
+<form method="post" action="[thispage]?[security]&theyear=[theyear]&coa_action=add_acctid">
+
+<tr><td>Account Title</td><td>
+
+[search db=[fldr]/client/[theclient]/acct_chart.db&woacct_titledata=cash]
+[founditems]
+[acct_id] - [acct_title] [sub_ledger]<br>
+[/founditems]
+[/search]
+
+</td></tr>
+
+
+
+
+
+<tr><td>Bank</td><td>
+[search db=[fldr]/data/allbanks.db&nerefdata=[blank]&banksort=1]
+
+<select name="bank_code">
+<option></option>
+[founditems]
+<option value="[bank]">[bank_name]</option>
+[/founditems]
+</select>
+
+[/search]
+
+
+
+</td></tr>
+<tr><td>Branch</td><td><input type="text" name="branch" value=""></td></tr>
+
+<tr><td>Deposit Type</td><td><input type="text" name="prod_code" value=""> (Savings, Current, Time Deposit</td></tr>
+<tr><td>Account No</td><td><input type="text" name="bank_acct_no" value=""></td></tr>
+<tr><td>Currency</td><td>
+<select name="bank_currency">
+<option value="php">PHP</option>
+<option value="usd">USD</option>
+</select>
+</td></tr>
+
+
+<tr><td><button>Create</button>
+	</td>
+	</form>
+	<td>
+	<a href="[thispage]?[security]&theyear=[theyear]"><button>Cancel</button></a>
+	</td></tr>
+</table>
+
+
+
+
+<br><br>
+
+      </div>
+    </div>
+  </div>
+[!]========modal add account===========[/!]
+
+
+
+[showif "[coa_action]"="add_acctid"]
+[append db=[fldr]/client/[theclient]/acct_chart.db][!]
+[/!]line=[newline]&acct_id=[newacct_id]&acct_title=[acct_title]&sub_ledger=[sub_ledger]&default_bal=[default_bal]&tag=[tag]&classification=[classification][!]
+[/!][/append]
+
+[redirect url=[url][thispage]?[security]&theyear=[theyear][/url]]
+
+[/showif]

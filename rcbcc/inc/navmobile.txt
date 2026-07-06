@@ -1,0 +1,107 @@
+<div class="topnav">
+
+
+[!]===
+	<a href="" style="text-decoration:none;color:#fff;">
+	<span style="font-weight:bold;color:#fff;font-size:24px; border:1px solid #fff; border-radius: 4px;padding:6px;">simpleBooks</span>
+	</a>
+===[/!]
+
+<table border=0 width=90% cellpadding=0 cellspacing=0><tr><td style="width:250px;">
+	<div style="overflow-x:auto;width:250px;">
+	<a href="" style="text-decoration:none;color:#fff;">
+	<span style="font-weight:bold;color:#fff;font-size:24px; border:1px solid #fff; border-radius: 4px;padding:6px;">RCBCC</span>
+	</a>
+	</div>
+</td><td>
+&nbsp;
+	
+</td><td align=right style="width:173px;">[!]
+[/!]&nbsp;[!]
+[/!]</td></tr></table>
+	  <div id="myLinks">
+
+
+	
+	  <button class="dropdown-btn"><i class="fa">&#xf015;</i> Home <i class="fa fa-caret-down"></i></button>
+		  <div class="dropdown-container">
+		  <a href="" class="topnava" style="cursor:not-allowed;">Dashboard</a>
+		  <a href="" class="topnava" style="cursor:not-allowed;">Chart of Accounts</a>
+		  <a href="" class="topnava" style="cursor:not-allowed;">Journal</a>
+
+		  </div>
+
+	<button class="dropdown-btn" style="cursor:not-allowed;"><i class="fa">&#xf187;</i> Voucher</button>
+
+	<button class="dropdown-btn"><i class="fa">&#xf0f6;</i>  Financial Statements <i class="fa fa-caret-down"></i></button>
+		  <div class="dropdown-container">
+		  		  <a href="[thispage]?[security]&display_fs=pbs" class="topnava">[!]
+		  [/!][showif "[display_fs]"="pbs"]<i class="fa">&#xf00c;</i>&nbsp; [/showif]Balance Sheet</a>
+		  <a href="[thispage]?[security]&display_fs=pis" class="topnava">[!]
+		  [/!][showif "[display_fs]"="pis"]<i class="fa">&#xf00c;</i>&nbsp; [/showif]Statement of Activities</a>
+		  <a href="[thispage]?[security]&display_fs=pcf_ind" class="topnava">[!]
+		  [/!][showif "[display_fs]"="pcf"]<i class="fa">&#xf00c;</i>&nbsp; [/showif]Cashflow Statement</a>
+		  <a href="[thispage]?[security]&display_fs=notes" class="topnava">[!]
+		  [/!][showif "[display_fs]"="notes"]<i class="fa">&#xf00c;</i>&nbsp; [/showif]Notes</a>
+		  
+		
+		  
+		  
+		  
+		  
+		  </div>
+	
+
+	<button class="dropdown-btn"><i class="fa">&#xf0ad;</i>  Tools <i class="fa fa-caret-down"></i></button>
+		  <div class="dropdown-container">
+		  <a href="check_writer.tpl?[security]" class="topnava">Check Writer</a>
+		  <a href="" class="topnava" style="cursor:not-allowed;">Common Folder</a>
+		  <a href="" class="topnava" style="cursor:not-allowed;">Purchase Order</a>
+		  <a href="" class="topnava" style="cursor:not-allowed;">Presentation</a>
+		  </div>
+		  
+	<a href="../hymn"><i class="fa">&#xf001;</i> &nbsp;Hymnal</a>
+
+	<hr>
+
+	<a href="login.htm" class="topnava"><span class="fa">&#xf084;</span>&nbsp; Login</a>
+	
+  </div>
+
+  <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+	<div>
+	<div style="width: 32px; height: 5px; background-color: #fff; margin: 0px 0;"></div>
+	<div style="width: 32px; height: 5px; background-color: #fff; margin: 7px 0;"></div>
+	<div style="width: 32fpx; height: 5px; background-color: #fff; margin: 0px 0;"></div>
+	</div>
+  </a>
+</div>
+
+<script>
+function myFunction() {
+  var x = document.getElementById("myLinks");
+  if (x.style.display === "block") {
+    x.style.display = "none";
+  } else {
+    x.style.display = "block";
+  }
+}
+</script>
+
+<script>
+/* Loop through all dropdown buttons to toggle between hiding and showing its dropdown content - This allows the user to have multiple dropdowns without any conflict */
+var dropdown = document.getElementsByClassName("dropdown-btn");
+var i;
+
+for (i = 0; i < dropdown.length; i++) {
+  dropdown[i].addEventListener("click", function() {
+  this.classList.toggle("active");
+  var dropdownContent = this.nextElementSibling;
+  if (dropdownContent.style.display === "block") {
+  dropdownContent.style.display = "none";
+  } else {
+  dropdownContent.style.display = "block";
+  }
+  });
+}
+</script>

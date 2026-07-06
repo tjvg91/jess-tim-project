@@ -1,0 +1,9 @@
+error	page_error	err_msg
+1	valid.tpl	error code 18 = user is OK, but pass wrong
+2	valid.tpl	140=user does not exist 
+3	valid.tpl	173=no user or password detected
+4	002_profile.txt	e=key_altered
+5	002_profile.txt	e=sessionid_altered
+6	002_profile.txt	my public_ids altered
+7	001_process.txt	Halted status OFF
+8	valid.tpl	No assigned client / client not found

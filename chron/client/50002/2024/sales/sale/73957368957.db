@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957368957	11/18/2024	19:09:17	G2			walk-in												
+2	73957368957	11/18/2024	19:09:31							Tuna Omelette	10064	1	150						
+3	73957368957	11/18/2024	19:10:22							Hot Chocolate	10026	1	120						
+4	73957368957	11/18/2024	19:10:40							Bulletproof - Senorita	10010	1	140						

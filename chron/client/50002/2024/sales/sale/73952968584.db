@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952968584	10/05/2024	19:03:04	Food panda			walk-in												
+2	73952968584	10/05/2024	19:03:20							Cheese Sticks	10068	1	80						
+3	73952968584	10/05/2024	19:03:28							Kare-kare Bowl	10063	1	320						
+4	73952968584	10/05/2024	19:03:38							Plain Rice	10041	1	25						
+5	73952968584	10/05/2024	19:03:46							Bagoong	10037	1	20						
+6	73952968584	10/05/2024	19:03:56							The Negra	10051	1	200						
+7	73952968584														161.25				

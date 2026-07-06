@@ -1,0 +1,237 @@
+
+			
+[table name=fa_acct&fields=acct_id,noted]
+100153	A
+100154	A
+100155	B
+100156	
+100131	
+100018	
+100186	
+100114	
+[/table]		
+
+[search table=fa_acct&neacct_iddata=[blank]]
+[table name=all_fa&fields=acct_id,noted,line,default_bal,b_2024,b_2025][founditems]
+[acct_id]	[noted]	[!]
+[/!][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems][line]	[default_bal][/founditems][/search]	[!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqcoldatarq=utb&eqsidedatarq=dr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search]-[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqcoldatarq=utb&eqsidedatarq=cr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/math]	[!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&necoldatarq=utb&eqsidedatarq=dr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search]-[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&necoldatarq=utb&eqsidedatarq=cr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/math]
+[/founditems][/table]
+[/search]
+
+
+
+
+<table cellpadding=7 cellspacing=0 border=0 width=100%>
+<tr><td class="top bottom">&nbsp;</td><td align=right class="top bottom" style="padding-right: 10px;">2024<br>Balances</td>
+<td align=right class="top bottom" style="padding-right: 10px;">2025<br>Changes</td>
+<td align=right class="top bottom" style="padding-right: 10px;">Total</td><td>&nbsp;</td></tr>
+
+[search table=all_fa&eqdefault_baldata=dr&linesort=1&linetype=number][founditems]
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]>
+	<td>[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems]
+	
+	[if "[confidential]"="yes"][then]<span class="un_link">[acct_title], [sub_ledger]</span>[/then][else]
+	<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[acct_title], [sub_ledger]</a>
+	[/else][/if]
+	
+	[/founditems][/search]</td>
+
+<td align=right style="padding-right: 10px;">[format thousands .2f][b_2024][/format]</td>
+[if [b_2025]<0][then]<td align=right><q class='neg'>[format thousands .2f][math][b_2025]*-1[/math][/format]</q></td>[/then]
+[else]<td align=right style="padding-right: 10px;">[format thousands .2f][b_2025][/format]</td>[/else][/if]
+<td align=right style="padding-right: 10px;">[format thousands .2f][math][b_2024]+[b_2025][/math][/format]</td><td class="form_bg">[noted]</td>
+</tr>
+[/founditems][/search]
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if][!]
+[/!][hideif [search table=proformabs&woacct_titledatarq=[url]Property & Equipment[/url]&gramountdatarq=0&linesort=1&linetype=number][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/search]=[!]
+[/!][search table=all_fa&eqdefault_baldata=dr][!]
+[/!][math][math]([founditems]+([b_2024])[/founditems])[/math]+[!]
+[/!][math]([founditems]+([b_2025])[/founditems])[/math][/math][/search]] style="background:red;"[/hideif]>
+
+
+<td class="top">
+Balance ([search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=2025017][!]
+[/!][founditems]<a href="#note_seq_[note_seq]" class="printable">see Note [note_seq], [custom_title]</a>[/founditems][/search])
+
+
+
+</td>
+[search table=all_fa&eqdefault_baldata=dr]
+<td align=right style="padding-right: 10px;" class="top">[format thousands .2f][math][founditems]+([b_2024])[/founditems][/math][/format]</td>
+<td align=right style="padding-right: 10px;" class="top">[format thousands .2f][math][founditems]+([b_2025])[/founditems][/math][/format]</td>
+<td align=right style="padding-right: 10px;" class="top">
+[format thousands .2f][math][math]([founditems]+([b_2024])[/founditems])[/math]+[!]
+[/!][math]([founditems]+([b_2025])[/founditems])[/math][/math][/format]
+</td>
+[/search]
+<td class="form_bg">
+
+
+
+
+
+[if [search table=proformabs&woacct_titledatarq=[url]Property & Equipment[/url]&gramountdatarq=0&linesort=1&linetype=number][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/search]=[!]
+[/!][search table=all_fa&eqdefault_baldata=dr][!]
+[/!][math][math]([founditems]+([b_2024])[/founditems])[/math]+[!]
+[/!][math]([founditems]+([b_2025])[/founditems])[/math][/math][/search]]
+[then]<i class="fa" style="color:#4caf50;">&#xf00c;</i>[/then][else]
+<span class="blink">
+<i class="fa" style="color:red;">&#xf00d;</i></span>[/else][/if]
+
+
+</td>
+</tr>
+
+[search table=all_fa&eqdefault_baldata=cr&linesort=1&linetype=number][founditems]
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]>
+<td>Less: 
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems]
+[if "[confidential]"="yes"][then]<span class="un_link">[acct_title]</span>[/then][else]
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[acct_title]</a>
+[/else][/if]
+[/founditems][/search]</td>
+
+[if [b_2025]<0][then]<td align=right><q class='neg'>[format thousands .2f][math][b_2024]*-1[/math][/format]</q></td>[/then]
+[else]<td align=right style="padding-right: 10px;">[format thousands .2f][b_2024][/format]</td>[/else][/if]
+
+[if [b_2025]<0][then]<td align=right><q class='neg'>[format thousands .2f][math][b_2025]*-1[/math][/format]</q></td>[/then]
+[else]<td align=right style="padding-right: 10px;">[format thousands .2f][b_2025][/format]</td>[/else][/if]
+
+
+
+[if [math][b_2024]+[b_2025][/math]<0][then]<td align=right><q class='neg'>[format thousands .2f][math]([b_2024]+[b_2025])*-1[/math][/format]</q></td>[/then]
+[else]<td align=right style="padding-right: 10px;">[format thousands .2f][math][b_2024]+[b_2025][/math][/format]</td>[/else][/if]
+
+<td class="form_bg">&nbsp;</td>
+</tr>
+[/founditems][/search]
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top thick">Net Balance</td>
+<td align=right class="top thick" style="padding-right: 10px;">
+[search table=all_fa&neb_2024data=[blank]]
+[format thousands .2f][math][founditems]+([b_2024])[/founditems][/math][/format]
+[/search]
+</td>
+
+
+[search table=all_fa&neb_2025data=[blank]]
+[if [math][founditems]+([b_2025])[/founditems][/math]<0][then]
+<td align=right class="top thick"><q class='neg'>[format thousands .2f][math]([founditems]+([b_2025])[/founditems])*-1[/math][/format]</q></td>
+[/then][else]
+<td align=right class="top thick" style="padding-right: 10px;">[format thousands .2f][math][founditems]+([b_2025])[/founditems][/math][/format]</td>
+[/else][/if]
+[/search]
+
+<td align=right style="padding-right: 10px;" class="top thick">
+[search table=all_fa&nedefault_baldata=[blank]]
+[format thousands .2f][math][!]
+[/!]([math][founditems]+([b_2024])[/founditems][/math])+[!]
+[/!]([math][founditems]+([b_2025])[/founditems][/math])[!]
+[/!][/math][/format]
+[/search]
+</td><td class="form_bg">&nbsp;</td>
+</tr>
+</table>
+<p>
+<p>
+<b>(A) Land Titles:</b>
+<p>
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+
+
+With the exception of one (Annex 3) of the 3 parcels of land, the land titles and tax declarations for the properties referenced as "Land" 
+above are not yet registered under the name of Redeemer's Covenant Baptist Church of Cebu, Inc. (RCBCCI). 
+The process for the transfer of title is currently in progress.
+
+</div>
+<p>
+
+<table cellpadding=7 cellspacing=0 border=0 width=100%>
+
+<tr><th class="top bottom" colspan=2 align=center>Real Properties</th><th class="top bottom" align=center>Lot No.</th><th class="top bottom" align=center>Area<br>Sq.M.</th><th class="top bottom">Transfer Cetificate of Title /<br>Tax Declaration Numbers</th><th class="top bottom" align=center>Reg Owner</th><th class="top bottom" align=right>Acquisition Cost</th></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>1.)</td><td>Land (1st lot)<br>2/27/1991</td><td align=center>6519A</td><td align=center>440<br><small>1,500/m&sup2;</small></td><td>TCT No. 115825<br>TD No. GRC6-10-070-10475</td><td align=center>JFM</td><td align=right>660,000.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>2.)</td><td>Church Building</td><td align=center>&#151;</td><td align=center>&#151;</td><td>TD No. in process</td><td align=center>&#151;</td><td align=center>&#151;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>3.)</td><td>Land (annex 2)<br>12/6/2013</td><td align=center>6529</td><td align=center>226<br><small>6,934/m&sup2;</small></td><td>TCT No. 107-2014000381<br>TD No. GRC6-10-070-03817</td><td align=center>JFM</td><td align=right>1,567,029.98</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>4.)</td><td>Parsonage</td><td align=center>&#151;</td><td align=center>&#151;</td><td>TD No. GRC6-10-070-03819</td><td align=center>JFM</td><td align=right>800,000.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>5.)</td><td>Land (annex 3)<br>8/31/2011</td><td align=center>6530</td><td align=center>226<br><small>7,449/m&sup2;</small></td><td>TCT No. 67944<br>TD No. GRC6-10-070-03815</td><td align=center>RCBCCI</td><td align=right>1,683,405.91</td></tr>
+<tr><td class="top thick">&nbsp;</td><td class="top thick">Total</td><td align=center class="top thick">&nbsp;</td><td align=center class="top thick">&nbsp;</td><td align=center class="top thick">&nbsp;</td><td align=center class="top thick">&nbsp;</td><td align=right class="top thick">4,710,435.89</td></tr>
+
+</table>
+
+<p>
+<p>
+
+<b>Changes in Fixed Assets:</b>
+<p>
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+Improper treatment of land acquisition cost and recognition of a fully depreciated parsonage still in use.
+<p>
+A residential house & lot purchase of 2.3M (annex 2, previously owned by the Cañadas) was initially booked/recorded solely as Land.
+The building (constructed 2004) component, with an estimated valuation of 800k, was not duly recognized as a distinct depreciable asset.
+In rectifying this error, a 
+
+[if "[confidential]"="yes"][then]prior period adjustment is being made <span class="un_link"><i class="fa">&#xf0f6;</i></span>[/then][else]
+<a href="acctg_form.tpl?[security]&doc=jv&doc_no=2025300003" class="printable">prior period adjustment is being made</a> 
+<i class="fa"[showif "[confidential]"="yes"] style="cursor:not-allowed;"[/showif]>&#xf0f6;</i>[/else][/if]. 
+The building, despite fully depreciated, remains in active use as parsonage.
+</div>
+
+[!]===================
+<table cellpadding=0 cellspacing=0 border=0 width=95%>
+
+<tr><td valign=top align=center style="padding:4px 10px;">1.)</td><td style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+Recognition of a fully depreciated church building still in use.<p>
+A church building, originally constructed in 1997 and renovated in 2011 accumulating a total cost of PHP 2,628,874.30, 
+was fully depreciated before the reincorporation of the current Redeemer's Covenant Baptist Church of Cebu, Inc. (RCBCCI) in 2019. 
+Despite being fully depreciated, the church building yet remains in active use, hence cannot be deemed retired. 
+To ensure complete and accurate records, a prior period adjustment is now being made to recognize the building as a fixed asset.
+This adjustment corrects the omission of the building from the previous financial records.
+</td></tr>
+
+<tr style="page-break-before: always;" class="printthis"><td colspan=2 style="padding-top:25px;">
+<b>Proposed Changes in Fixed Assets:</b> (continued)
+</td></tr>
+
+<tr><td colspan=2>&nbsp;</td></tr>
+<tr><td valign=top align=center style="padding:4px 10px;">2.)</td><td style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+Improper treatment of land acquisition cost and recognition of a fully depreciated parsonage still in use.
+<p>
+A residential house & lot purchase of 2.3M (annex 2, previously owned by the Cañadas) was initially booked/recorded solely as Land.
+The building (constructed 2004) component, with an estimated valuation of 800k, was not duly recognized as a distinct depreciable asset.
+In rectifying this error, a 
+
+[if "[confidential]"="yes"][then]prior period adjustment is being made <span class="un_link"><i class="fa">&#xf0f6;</i></span>[/then][else]
+<a href="acctg_form.tpl?[security]&doc=jv&doc_no=2025300003" class="printable">prior period adjustment is being made</a> 
+<i class="fa"[showif "[confidential]"="yes"] style="cursor:not-allowed;"[/showif]>&#xf0f6;</i>[/else][/if]. 
+The building, despite fully depreciated, remains in active use as parsonage.
+
+</td></tr>
+
+<tr><td colspan=2>&nbsp;</td></tr>
+<tr><td valign=top align=center style="padding:4px 10px;">3.)</td><td style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+Retirement of assets.
+<p>
+Certain assets on record will be retired due to being obsolete & for non-use. [!]These items are as follows:[/!]
+
+</td></tr>
+</table>
+
+
+<p>
+<b>(B) Equipments:</b>
+<p>
+
+===============[/!]

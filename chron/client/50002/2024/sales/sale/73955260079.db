@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73955260079	10/28/2024	16:41:19	T5			walk-in												
+2									y	Korikohi		1	190						
+3	73955260079	10/28/2024	16:41:43							Cheese Sticks	10068	1	80						
+4	73955260079	10/28/2024	16:41:57							Thick Fries	10069	1	120						

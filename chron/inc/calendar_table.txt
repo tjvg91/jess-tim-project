@@ -1,0 +1,24 @@
+[table name=calendar&fields=buwan,m_init,m_full,cal_start,cal_end]
+01	Jan	January	01/01/[theyear]	[Math date]{02/01/[theyear]}-{00/01/0000}[/Math]
+02	Feb	February	02/01/[theyear]	[Math date]{03/01/[theyear]}-{00/01/0000}[/Math]
+03	Mar	March	03/01/[theyear]	[Math date]{04/01/[theyear]}-{00/01/0000}[/Math]
+04	Apr	April	04/01/[theyear]	[Math date]{05/01/[theyear]}-{00/01/0000}[/Math]
+05	May	May	05/01/[theyear]	[Math date]{06/01/[theyear]}-{00/01/0000}[/Math]
+06	Jun	June	06/01/[theyear]	[Math date]{07/01/[theyear]}-{00/01/0000}[/Math]
+07	Jul	July	07/01/[theyear]	[Math date]{08/01/[theyear]}-{00/01/0000}[/Math]
+08	Aug	August	08/01/[theyear]	[Math date]{09/01/[theyear]}-{00/01/0000}[/Math]
+09	Sep	September	09/01/[theyear]	[Math date]{10/01/[theyear]}-{00/01/0000}[/Math]
+10	Oct	October	10/01/[theyear]	[Math date]{11/01/[theyear]}-{00/01/0000}[/Math]
+11	Nov	November	11/01/[theyear]	[Math date]{12/01/[theyear]}-{00/01/0000}[/Math]
+12	Dec	December	12/01/[theyear]	[Math date]{01/01/[math][theyear]+1[/math]}-{00/01/0000}[/Math]
+[/table]
+
+[table name=semana&fields=adlaw1,adlaw2,adlaw3]
+0	sun	sunday
+1	mon	monday
+2	tue	tuesday
+3	wed	wednesday
+4	thur	thursday
+5	fri	friday
+6	sat	saturday
+[/table]

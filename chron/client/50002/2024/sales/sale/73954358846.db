@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954358846	10/19/2024	16:20:46	T2			walk-in												
+2	73954358846	10/19/2024	16:21:15							Spicy Beef Caldereta	10062	1	230						
+3	73954358846	10/19/2024	16:21:32							Cheese Sticks	10068	1	80						
+4	73954358846	10/19/2024	16:21:42							Mango-Banana Shake	10024	1	120						
+5	73954358846	10/19/2024	16:21:55							Iced Mocha	10001	1	100						

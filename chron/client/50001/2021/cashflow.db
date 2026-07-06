@@ -1,0 +1,79 @@
+seq	entry_date	cash_flow_acct	doc	doc_no	indirect	until	amount	section	fund_column
+1	01/31/2021	Cash Receipts from Tithes, Offerings & Donations			no		225374	oper_plus	unrestricted
+2	02/28/2021	Cash Receipts from Tithes, Offerings & Donations			no		152849	oper_plus	unrestricted
+3	03/31/2021	Cash Receipts from Tithes, Offerings & Donations			no		134680	oper_plus	unrestricted
+4	03/31/2021	Cash Receipts from Deferred Credits			no	04/11/2021	12000	oper_plus	unrestricted
+5	04/30/2021	Cash Receipts from Tithes, Offerings & Donations			no		178307	oper_plus	unrestricted
+6	05/31/2021	Cash Receipts from Tithes, Offerings & Donations			no		327017	oper_plus	unrestricted
+7	06/30/2021	Cash Receipts from Tithes, Offerings & Donations			no		158270.7	oper_plus	unrestricted
+8	07/31/2021	Cash Receipts from Tithes, Offerings & Donations			no		161385	oper_plus	unrestricted
+9	08/31/2021	Cash Receipts from Tithes, Offerings & Donations			no		193129	oper_plus	unrestricted
+10	09/05/2021	Cash Receipts from Tithes, Offerings & Donations		2021200037	no		36550	oper_plus	unrestricted
+11	09/12/2021	Cash Receipts from Tithes, Offerings & Donations		2021200038	no		41183	oper_plus	unrestricted
+12	09/19/2021	Cash Receipts from Tithes, Offerings & Donations	rv	2021200039	no		59005	oper_plus	unrestricted
+13	09/26/2021	Cash Receipts from Tithes, Offerings & Donations	rv	2021200040	no		25920	oper_plus	unrestricted
+14	01/31/2021	Payment of Cash Operating Expenses					87666.18	oper_minus	unrestricted
+15	01/31/2021	Payment of Accrued Expenses					1329.35	oper_minus	unrestricted
+16	01/31/2021	Purchase of Grass Cutter	dv	2021100005			8105	invest_minus	unrestricted
+17	01/31/2021	Advance payment of Zoom Subcription	dv	2021100005		12/30/2021	5739.15	oper_minus	unrestricted
+18	02/28/2021	Payment of Cash Operating Expenses					115098.24	oper_minus	unrestricted
+19	03/31/2021	Payment of Cash Operating Expenses					120643.8	oper_minus	unrestricted
+20	04/30/2021	Payment of Cash Operating Expenses					120567.85	oper_minus	unrestricted
+21	05/31/2021	Payment of Cash Operating Expenses					182964.42	oper_minus	unrestricted
+22	06/30/2021	Payment of Cash Operating Expenses					86629.62	oper_minus	unrestricted
+23	07/31/2021	Payment of Cash Operating Expenses					122167.92	oper_minus	unrestricted
+24	08/31/2021	Payment of Cash Operating Expenses					198419.42	oper_minus	unrestricted
+25	09/05/2021	Payment of Cash Operating Expenses	dv	2021100042			74000	oper_minus	unrestricted
+26	09/12/2021	Payment of Cash Operating Expenses	dv	2021100043			13211.79	oper_minus	unrestricted
+27	09/20/2021	Payment of Cash Operating Expenses	dv	2021100044			9070.8	oper_minus	unrestricted
+28	09/27/2021	Payment of Cash Operating Expenses	dv	2021100045			20273.97	oper_minus	unrestricted
+29	10/02/2021	Payment of Cash Operating Expenses	dv	2021100046			77600	oper_minus	unrestricted
+30	08/31/2021	Purchase of Reimbursable Covid Test Kits	dv	2021100041		08/31/2021	15000	oper_minus	unrestricted
+31	09/14/2021	Purchase of Reimbursable Covid Test Kits, net				10/15/2021	12600	oper_minus	unrestricted
+32	10/17/2021	Purchase of Reimbursable Covid Test Kits, net				10/17/2021	7200	oper_minus	unrestricted
+33	03/31/2021	Interest from bank deposits, net of tax					342.19	finance_plus	unrestricted
+34	03/31/2021	Interest from bank deposits, net of tax					183.18	finance_plus	unrestricted
+35	06/30/2021	Interest from bank deposits, net of tax					450.66	finance_plus	unrestricted
+36	06/30/2021	Interest from bank deposits, net of tax					58.62	finance_plus	unrestricted
+37	03/10/2021	Advances to David M for Dinagat	dv	2021100015			96700	oper_minus	unrestricted
+38	03/17/2021	Advances to Nicole G. for Realty Tax	dv	2021100016		12/30/2021	4000	oper_minus	unrestricted
+39	04/24/2021	Advances to Nicole G. for Titling etc				12/30/2021	16664	oper_minus	unrestricted
+40	04/30/2021	Advances to Jess V due to expense overage				05/01/2021	240	oper_minus	unrestricted
+41	04/09/2021	Purchase of Miramax set	dv	2021100020			5645	invest_minus	unrestricted
+42	04/09/2021	Purchase of Waterpool, net of shopee credits	dv	2021100020			7997.42	invest_minus	unrestricted
+43	05/31/2021	Purchase of Printer for Sunday School		2021300017			7990	invest_minus	unrestricted
+44	10/04/2021	Cash Receipts from Tithes, Offerings & Donations	rv	2021200041			58876	oper_plus	unrestricted
+45	10/09/2021	Payment of Cash Operating Expenses	dv	2021100047			13332.24	oper_minus	unrestricted
+46	10/29/2021	Payment of Cash Operating Expenses	dv	2021100048			19192.8	oper_minus	unrestricted
+47	11/01/2021	Payment of Cash Operating Expenses	dv	2021100049			74000	oper_minus	unrestricted
+48	10/11/2021	Cash Receipts from Tithes, Offerings & Donations	rv	2021200042			27635	oper_plus	unrestricted
+49	10/17/2021	Cash Receipts from Tithes, Offerings & Donations	rv	2021200043			71300	oper_plus	unrestricted
+50	10/25/2021	Cash Receipts from Tithes, Offerings & Donations	rv	2021200044			29640	oper_plus	unrestricted
+51	11/01/2021	Cash Receipts from Tithes, Offerings & Donations	rv	2021200045			68800	oper_plus	unrestricted
+52	11/07/2021	Cash Receipts from Tithes, Offerings & Donations	rv	2021200046			32550	oper_plus	unrestricted
+53	11/16/2021	Payment of Cash Operating Expenses	dv	2021100050			10581.08	oper_minus	unrestricted
+54	11/30/2021	Payment of Cash Operating Expenses	dv	2021100051			27010.12	oper_minus	unrestricted
+55	12/01/2021	Payment of Cash Operating Expenses	dv	2021100052			120500	oper_minus	unrestricted
+56	12/27/2021	Purchase of Genset	dv	2021100054			65000	invest_minus	unrestricted
+57	12/29/2021	Payment of Cash Operating Expenses	dv	2021100055			20508.11	oper_minus	unrestricted
+58	09/30/2021	Interest from bank deposits, net of tax	jv	2021300024			301.77	finance_plus	unrestricted
+59	11/17/2021	Cash Receipts from Tithes, Offerings & Donations	rv	2021200047			43886	oper_plus	unrestricted
+60	11/22/2021	Cash Receipts from Tithes, Offerings & Donations	rv	2021200048			46099.25	oper_plus	unrestricted
+61	12/06/2021	Cash Receipts from Tithes, Offerings & Donations	rv	2021200050			32154	oper_plus	unrestricted
+62	11/29/2021	Cash Receipts from Tithes, Offerings & Donations	rv	2021200049			70025	oper_plus	unrestricted
+63	12/13/2021	Cash Receipts from Tithes, Offerings & Donations	rv	2021200051			44913	oper_plus	unrestricted
+64	12/31/2021	Interest from bank deposits, net of tax	jv	2021300028			324.54	finance_plus	unrestricted
+65	12/27/2021	Cash Receipts from Tithes, Offerings & Donations	rv	2021200053			35402	oper_plus	unrestricted
+66	12/22/2021	Cash Receipts from Tithes, Offerings & Donations	rv	2021200052			8982	oper_plus	unrestricted
+67	12/26/2021	Advances to David M for Dinagat, net	dv	2021100015				oper_minus	unrestricted
+68	12/31/2021	Advances to Joe for petroleum	dv	2021100056		12/30/2021	76630	oper_minus	unrestricted
+69	12/31/2021	Payment of Cash Operating Expenses	dv	2021100056			2000	oper_minus	unrestricted
+70	12/31/2021	Payment of Cash Operating Expenses	dv	2021100056			5877	oper_minus	unrestricted
+71	12/31/2021	Payment of Cash Operating Expenses	dv	2021100057			428.6	oper_minus	unrestricted
+72	10/31/2021	Purchase of Reimbursable Covid Test Kits, net	jv	2021300026			6000	oper_minus	unrestricted
+73	12/31/2021	Prepaid zoom subscription	jv	2021300029			480.18	oper_minus	unrestricted
+74	12/31/2021	Payment of Cash Operating Expenses	jv	2021300029			5258.97	oper_minus	unrestricted
+75	12/31/2021	Payment of Cash Operating Expenses	jv	2021300029			4000	oper_minus	unrestricted
+76	12/31/2021	Advances to Joe for petroleum					46630	oper_minus	unrestricted
+77	12/31/2021	Payment of Cash Operating Expenses	jv	2021300032			30000	oper_minus	unrestricted
+79	12/31/2021	Payment of Cash Operating Expenses					16664	oper_minus	unrestricted

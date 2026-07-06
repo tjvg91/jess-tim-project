@@ -1,0 +1,332 @@
+[text]thisyear=[format days_to_date %Y][math]{[date]}[/math][/format][/text]
+[text]nextyear=[format days_to_date %Y][math]{[date]}+{00/00/0001}[/math][/format][/text]
+[text]thismonth=[format days_to_date %m][math]{[date]}[/math][/format][/text]
+
+[text]elapsed_1=[elapsedtime][/text]
+
+[include [fldr]/inc/mssd/all_meter_table.txt]
+
+
+[!]===
+
+[format days_to_date %m/%d][math]{[ins_date]}[/math][/format]/[math][format days_to_date %Y][math]{[ins_date]}[/math][/format]+[!]
+[/!][search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[size]][founditems][term][/founditems][/search][/math]
+
+
+[showif [math]{[format days_to_date %m/%d][math]{[ins_date]}[/math][/format]/[math][format days_to_date %Y][math]{[ins_date]}[/math][/format]+[!]
+[/!][search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[size]][founditems][term][/founditems][/search][/math]}[/math]<[!]
+[/!][math]{01/01/[thisyear]}[/math]]y[/showif]
+
+====[/!]
+
+
+[!]===========parameter starts===========[/!]
+[text]bg_select=blue[/text]
+<table border=0 cellpadding=2 cellspacing=0 style="font-size:18px;" class="noprint"><tr>
+<form method="post" action="[thispage]?[security]">
+
+<td[hideif "[thestatus]"="[raw][thestatus][/raw]"] style="background:[bg_select];"[/hideif]>
+
+[!]======what Status========[/!]
+<select name="thestatus">
+<option value="" style="text-align:center;"[showif "[action]"="reset"] selected[/showif]>All Status</option>
+<option value="active" style="text-align:center;"[showif [thestatus]=active] selected[/showif]>Active</option>
+<option value="inactive" style="text-align:center;"[showif [thestatus]=inactive] selected[/showif]>In-active</option>
+</select>
+[text]mystatus=[showif "[thestatus]"="active"]&eqstatusdatarq=[blank][/showif][!]
+[/!][showif "[thestatus]"="inactive"]&nestatusdatarq=[blank][/showif][/text]
+</td>
+
+<td>
+[!]======what Group========[/!]
+<select name="thegroup">
+<option value="" style="text-align:center;"[showif "[action]"="reset"] selected[/showif]>all group</option>
+<option value="levy" style="text-align:center;"[showif "[thegroup]"="levy"] selected[/showif]>water levy</option>
+<option value="hyd" style="text-align:center;"[showif "[thegroup]"="hyd"] selected[/showif]>fire hydrants</option>
+<option value="prod" style="text-align:center;"[showif "[thegroup]"="prod"] selected[/showif]>production wells</option>
+<option value="comm" style="text-align:center;"[showif "[thegroup]"="comm"] selected[/showif]>commercial accounts</option>
+<option value="supp" style="text-align:center;"[showif "[thegroup]"="supp"] selected[/showif]>bulk supplier</option>
+
+
+[!]====
+[search db=db/profile.db&negroupdata=[blank]&groupsumm=t][founditems]
+<option value="[group]" style="text-align:center;"[showif [thegroup]=[group]] selected[/showif]>[group]</option>
+[/founditems][/search]
+====[/!]
+
+</select>
+</td>
+
+<td>
+[!]======what zone========[/!]
+<select align=center name="thezone">
+<option value="" style="text-align:center;"[showif "[action]"="Reset"] selected[/showif]>All Zone</option>
+[loop start=1&end=21&advance=1][!]
+[/!]<option value="[index]" style="text-align:center;"[showif [thezone]=[index]] selected[/showif]>Zone [format .2d][index][/format]</option>[!]
+[/!][/loop]
+<option value="29" style="text-align:center;"[showif [thezone]=29] selected[/showif]>Zone 29</option>
+[loop start=30&end=31&advance=1][!]
+[/!]<option value="[index]" style="text-align:center;"[showif [thezone]=[index]] selected[/showif]>Zone [index]</option>[!]
+[/!][/loop]
+</select>
+</td>
+<td>
+[!]======what area========[/!]
+<select name="thearea">
+<option value="" style="text-align:center;">All Area</option>
+
+[search table=all_meter&neareadata=[blank]&areasumm=t&areasort=1]
+[founditems]
+<option value="[area]" style="text-align:center;"[showif "[thearea]"="[area]"] selected[/showif]>[area]</option>
+[/founditems]
+[/search]
+
+</td>
+
+<td>
+[!]======what size========[/!]
+<select name="thesize">
+<option value="" style="text-align:center;">All Size</option>
+[search db=[fldr]/client/[theclient]/db/sizes.db&nesizedata=0.5&sizesort=1&sizetype=number][founditems]
+<option value="[size]" [showif [thesize]=[size]] selected[/showif]>[sign]" &#216;</option>
+[/founditems][/search]
+</select>
+</td>
+
+
+<td>
+[!]======what brand========[/!]
+<select name="thebrand">
+<option value="" style="text-align:center;">All Brands</option>
+[search table=all_meter&nebranddata=[blank]&brandsumm=t&brandsort=1]
+[founditems]
+<option value="[brand]" style="text-align:center;"[showif [thebrand]=[brand]] selected[/showif]>[brand]</option>
+[/founditems]
+[/search]
+</select>
+</td>
+
+
+<td>
+[!]======what cond========[/!]
+<select name="thecond">
+<option value="" style="text-align:center;">Condition</option>
+<option value="new" style="text-align:center;"[showif "[thecond]"="new"] selected[/showif]>New</option>
+<option value="rec" style="text-align:center;"[showif "[thecond]"="rec"] selected[/showif]>Recon</option>
+</select>
+</td>
+
+
+<td>
+[!]======What month========[/!]
+<select name="mymonth">
+<option value="" style="text-align:center;"[showif "[action]"="reset"] selected[/showif]>Month Installed</option>
+<option value="01" style="text-align:center;"[showif [mymonth]=1] selected[/showif]>Installed JAN</option>
+<option value="02" style="text-align:center;"[showif [mymonth]=2] selected[/showif]>Installed FEB</option>
+<option value="03" style="text-align:center;"[showif [mymonth]=3] selected[/showif]>Installed MAR</option>
+<option value="04" style="text-align:center;"[showif [mymonth]=4] selected[/showif]>Installed APR</option>
+<option value="05" style="text-align:center;"[showif [mymonth]=5] selected[/showif]>Installed MAY</option>
+<option value="06" style="text-align:center;"[showif [mymonth]=6] selected[/showif]>Installed JUN</option>
+<option value="07" style="text-align:center;"[showif [mymonth]=7] selected[/showif]>Installed JUL</option>
+<option value="08" style="text-align:center;"[showif [mymonth]=8] selected[/showif]>Installed AUG</option>
+<option value="09" style="text-align:center;"[showif [mymonth]=9] selected[/showif]>Installed SEP</option>
+<option value="10" style="text-align:center;"[showif [mymonth]=10] selected[/showif]>Installed OCT</option>
+<option value="11" style="text-align:center;"[showif [mymonth]=11] selected[/showif]>Installed NOV</option>
+<option value="12" style="text-align:center;"[showif [mymonth]=12] selected[/showif]>Installed DEC</option>
+</select>
+</td>
+
+
+<td>
+[!]======What year========[/!]
+<select name="myyear">
+<option value="" style="text-align:center;"[showif "[action]"="reset"] selected[/showif]>Year Due</option>
+<option value="[thisyear]" style="text-align:center;"[showif [myyear]=[thisyear]] selected[/showif]>[thisyear]</option>
+<option value="[nextyear]" style="text-align:center;"[showif [myyear]=[nextyear]] selected[/showif]>[nextyear]</option>
+<option value="[lastyear]" style="text-align:center;"[showif [myyear]=[lastyear]] selected[/showif]>[lastyear]</option>
+<option value="overdue" style="text-align:center;"[showif "[myyear]"="overdue"] selected[/showif]>Overdue</option>
+</select>
+</td>
+<td>
+[!]=======How many========[/!]
+<select name="howmany">
+<option value="">Qty</option>
+<option value="Max20"[showif "[howmany]"="max20"] selected[/showif]>20</option>
+<option value="Max30"[showif "[howmany]"="max30"] selected[/showif]>30</option>
+<option value="Max100"[showif "[howmany]"="max100"] selected[/showif]>100</option>
+</select>
+</td><td>
+<input type="text" name="starthere" value="" placeholder="Start At" style="width:55px;">
+</td><td>
+
+[!]=======What Sort========[/!]
+
+<select name="mysort">
+<option value=""[showif "[action]"="reset"] selected[/showif]>Sorted by</option>
+<option value="sortbyins_date"[showif "[mysort]"="sortbyins_date"] selected[/showif]>Installation Date</option>
+<option value="sortbyconcode"[showif "[mysort]"="sortbyconcode"] selected[/showif]>Concode</option>
+<option value="sortbysize"[showif "[mysort]"="sortbysize"] selected[/showif]>Size</option>
+<option value="sortbyzone"[showif "[mysort]"="sortbyzone"] selected[/showif]>Zone</option>
+</select>
+</td>
+
+<td><button style="cursor:pointer;">Go</button></td>
+</form>
+<td><a href="[thispage]?[security]&action=reset"><button style="cursor:pointer;">Reset</button></a>
+
+</td><td>
+
+
+[text]whatstatus=[mystatus][/text]
+[text]whatgroup=&eqgroupdatarq=[thegroup][/text]
+[text]whatsize=&eqsizedatarq=[thesize][/text]
+[text]whatbrand=&eqbranddatarq=[thebrand][/text]
+[text]whatcond=&eqconddatarq=[thecond][/text]
+[text]whatarea=&eqareadatarq=[thearea][/text]
+[text]whatzone=&eqzonedatarq=[thezone][/text]
+[text]whatyear=[if "[myyear]"="[thisyear]"][then]&lsyearduedatarq=[thisyear]&eqyearduedatarq=[myyear][/then][!]
+[/!][else][if "[myyear]"="overdue"][then]&lslast_duedatarq=01/01/[thisyear]&last_duetype=date[/then][else][!]
+[/!]&eqyearduedatarq=[myyear][/else][/if][!]
+[/!][/else][/if][/text]
+[text]whatmonth=&eqbuwandatarq=[mymonth][/text]
+[text]whatsort=[showif "[mysort]"="sortbyins_date"]&ins_datesort=1&ins_datetype=date[/showif][!]
+[/!][showif "[mysort]"="sortbyconcode"]&concodesort=1[/showif][!]
+[/!][showif "[mysort]"="sortbysize"]&sizesort=1&sizetype=number[/showif][!]
+[/!][showif "[mysort]"="sortbyzone"]&zonesort=1&zonetype=number[/showif][/text]
+
+
+[text]max20=&max=20[/text]
+[text]max30=&max=30[/text]
+[text]max100=&max=100[/text]
+
+
+
+[!]
+
+&eqlast_duedatarq=y
+
+&lslast_duedatarq=01/01/[thisyear]&last_duetype=date
+&lslast_duedata=01/01/[thisyear]&last_duetype=date
+&leyearduedatarq=[thisyear]&lebuwandatarq=[thismonth]
+
+WhatYear=[if "[myyear]"="overdue"][then]&lsyearduedatarq=[thisyear][/then][!]
+[/!][else]&eqyearduedatarq=[myyear][/else][/if]
+[/!]
+
+
+
+
+[text]parameter=[!]
+[/!][showif [countchars][thestatus][/countchars]>0][whatstatus][/showif][!]
+[/!][showif [countchars][thegroup][/countchars]>0][whatgroup][/showif][!]
+[/!][showif [countchars][thesize][/countchars]>0][whatsize][/showif][!]
+[/!][showif [countchars][thebrand][/countchars]>0][whatbrand][/showif][!]
+[/!][showif [countchars][thecond][/countchars]>0][whatcond][/showif][!]
+[/!][showif [countchars][thearea][/countchars]>0][whatarea][/showif][!]
+[/!][showif [countchars][thezone][/countchars]>0][whatzone][/showif][!]
+[/!][showif [countchars][myyear][/countchars]>0][whatyear][/showif][!]
+[/!][showif [countchars][mymonth][/countchars]>0][whatmonth][/showif][!]
+[/!][showif [countchars][howmany][/countchars]>0][interpret][[howmany]][/interpret]&startat=[starthere][/showif][!]
+[/!][showif [countchars][mysort][/countchars]>0][whatsort][/showif][/text]
+
+
+[!]
+&rnins_datedatarq=01/01/2022 06/06/2022&ins_datetype=date
+[search table=all_meter&neseqdatarq=[blank][parameter]&ins_datesort=1&ins_datetype=date]
+[/!]
+
+
+</td>
+</tr></table>
+
+[!]===========parameter ends=============[/!]
+
+
+
+
+
+
+[!]===========labeling starts=============[/!]
+
+
+[table name=statuslabel&fields=ref,acct_status,status_label]
+1	reset	/ All Status
+2	active	/ Active Status
+3	inactive	/ Inactive Status
+4	comm	/ Commercial Accounts
+5	levy	/ Water Levy
+6	hyd	/ Fire Hydrants
+7	Supp	/ Bulk Private Suppliers
+8	prod	/ Production Wells
+[/table]
+
+[table name=calend&fields=month_no,buwan,bulan]
+01	JAN	January
+02	FEB	February
+03	MAR	March
+04	APR	April
+05	MAY	May
+06	JUN	June
+07	JUL	July
+08	AUG	August
+09	SEP	September
+10	OCT	October
+11	NOV	November
+12	DEC	December
+[/table]
+
+<div style="font-size:16px; font-weight:bold;padding:12px 0px; border-right:4px;" class="right">
+Large Meter Listing 
+
+[search table=statuslabel&eqacct_statusData=[thestatus]]
+[hideif [numfound]=0]
+[founditems][status_label]
+	
+	[search table=statuslabel&eqacct_statusdata=[thegroup]]
+	[founditems][status_label][/founditems][/search]
+		
+	[hideif [countchars][thezone][/countchars]=0]/ Zone [thezone][/hideif]
+	
+	[hideif [countchars][thearea][/countchars]=0] ([thearea]) [/hideif]
+	
+	[hideif [countchars][thesize][/countchars]=0]/ Meter Size 
+	[search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[thesize]]
+	[founditems][sign]" &#216;[/founditems][/search]
+	[/hideif]
+		
+	[hideif [countchars][mymonth][/countchars]=0]/ Due in the month of 
+	[search table=calend&eqmonth_nodata=[mymonth]]
+	[founditems][bulan][/founditems][/search][/hideif][!]
+	[/!][hideif [countchars][myyear][/countchars]=0]/ Year Due, [myyear][/hideif]
+[/founditems]
+[/hideif]
+[/search]
+
+<span style="font-weight:normal;font-size:10px;white-space:nowrap;">
+
+([search table=all_meter&neseqdatarq=[blank][parameter]]
+	[if [numfound]=0][then]No item[/then][else]
+	[!]===Display_qty=[if [numfound]>100][then]Limit[/then][else]Max[/else][/if]: ===[/!]
+	[format thousands .0f][numfound][/format] item[showif [numfound]>1]s[/showif][/else][/if] found.
+[/search])
+
+Loaded: [math][elapsedtime]-[elapsed_1][/math] seconds 
+</span>
+
+
+</div>
+
+
+
+
+
+[!]===========labeling ends=============[/!]
+
+
+
+
+
+
+
+
+

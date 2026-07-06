@@ -1,0 +1,66 @@
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+
+<b>2025 Bogo (Cebu) Earthquake and Typhoons Tino & Uwan</b>
+<p>
+On September 30, a powerful magnitude 6.9 earthquake struck Bogo, Northern Cebu, causing significant devastation. 
+The persistent aftershocks resulted in the displacement of many residents, 
+resorting them to makeshift tents for weeks, or even months.
+<p>
+The relief effort was initiated by some church members, which led the entire Church to consolidate resources. 
+The focus of the aid was to prioritize known churches and affected believers in the area, 
+so as not to duplicate, the general efforts of government agencies and other NGOs.
+<p>
+Initial contact was established with Emmanuel Bogo Fundamental Church, serving as local partner for coordination & base for distribution.
+<p>
+With the subsequent impact of typhoons Tino (Kalmaegi) and Uwan (Fung-wong) in October and November, relief efforts were broadened.
+to include local clean-up drives in Cebu City and Talisay for homes of regular visitors affected by the typhoon-related flooding. 
+Aid efforts also included a clothing distribution event in Talisay.
+
+<p>
+Financial Summary (Off-Balance Sheet Item)
+<p>
+			<center>
+			<table cellpadding=2 cellspacing=0 border=0 style="width:60%;">
+
+<tr><td colspan=2><b>Receipts:</b></td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Individuals</td><td align=right>27,800.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Pouch</td><td align=right>10,200.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Groups / Churches</td><td align=right>68,050.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Leslie / Bintana</td><td align=right>24,050.00</td></tr>
+<tr><td class="top bottom">Total Receipts</td><td align=right class="top bottom">130,100.00</td></tr>
+<tr><td colspan=2><b>Less: Expenses</b></td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Rice</td><td align=right>22,800.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Solar-powered lamps</td><td align=right>4,616.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Cash assistance</td><td align=right>94,247.50</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Packaging</td><td align=right>936.50</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Meds</td><td align=right>3,000.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Fuel cost</td><td align=right>4,500.00</td></tr>
+<tr><td class="top bottom">Total Expenses</td><td align=right class="top bottom">130,100.00</td></tr>
+<tr><td class="thick">Net Balance</td><td align=right class="thick">0.00</td></tr>
+
+[text]receipt=130100[/text]
+[text]expense=130100[/text]
+[text]balance=0[/text]
+
+			</table>
+			</center>
+<p>
+Operating under the assumption that all externally sourced funds were utilized first to satisfy the church’s financial obligations to outside partners, 
+the remaining balance was attributed to local contributions. 
+Consequently, during the Church's Officers' Retreat Meeting (Dec 12 & 13), it was resolved that a remaining cash (worth 21,247.50) 
+be fully disbursed to the Estolas family (Jelson), who also suffered due to flooding in their home in Talisay.
+<p>
+This formally ends the 2025 Joint Relief Effort, confirming that the church's obligations to donors have been satisfactorily met 
+and that all cash donations received has been zeroed out.
+
+
+
+
+
+<p>
+Public (Expanded) Report: <a href="http://157.230.9.81/rcbcc/relief/" target=_blank class="printable">http://157.230.9.81/rcbcc/relief/</a> 
+<i class="fa">&#xf08e;</i>
+<p>
+[!]Video: https://www.youtube.com/watch?v=TKNzyuDPtJw[/!]
+
+</div>

@@ -1,0 +1,10 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952864455	10/04/2024	17:54:15	T1 158			walk-in												
+2	73952864455	10/04/2024	17:54:42							Cheese Sticks	10068	2	80						
+3	73952864455	10/04/2024	17:54:49							Thick Fries	10069	1	120						
+4	73952864455	10/04/2024	17:55:01							The Basic Porkchop	10049	1	190						
+5	73952864455	10/04/2024	17:55:08							Burger Steak	10048	1	180						
+6	73952864455	10/04/2024	17:55:19							Thick Bestek	10050	1	190						
+7	73952864455	10/04/2024	17:55:27							Pork Sinigang	10054	1	290						
+8	73952864455	10/04/2024	17:55:41							Bintana Roast Beef, with rice or mash	10058	1	200						
+9	73952864455	10/04/2024	17:55:49							Four Seasons Pitcher	10015	1	160						

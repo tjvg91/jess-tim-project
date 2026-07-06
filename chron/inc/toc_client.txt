@@ -1,0 +1,1016 @@
+[text]passwordlength=18[/text]
+[text]passwordlength=18[/text]
+[text]chars=0123456789[/text]
+[text]max=[countchars][chars][/countchars][/text]
+[text]pass=[/text]
+[loop start=1&end=[passwordlength]]
+  [text]x=[math]ceil([random format=float]*[max])[/math][/text]
+  [text]pass=[pass][getchars start=[x]&end=[x]][chars][/getchars][/text]
+[/loop]
+
+
+
+
+
+
+
+[showif "[client_list]"="no"]
+<i class="fa">&#xf060;</i> &nbsp; <a href="[thispage]?[security]&thedoc=[thedoc]" style="text-decoration:none;color:[theme_link];">Back to Client List <br> #[thedoc]</a> 
+[/showif]
+
+
+
+[hideif "[client_list]"="no"]
+[showif "[search db=[fldr]/data/role.db&eqsectiondatarq=client_mgt][founditems][interpret][[role]][/interpret][/founditems][/search]"="edit"][!]
+[/!]<a href="[thispage]?[security]&thedoc=[thedoc]&toc_action=add_client&client_list=no"><button style="background:blue;cursor:pointer;">[!]
+[/!]+ Add client</button></a>[/showif]
+[/hideif]
+
+
+
+
+<style>
+.box {
+  
+  position: relative;
+  border: 1px solid #BBB;
+  background: #EEE;
+}
+.ribbon {
+  position: absolute;
+  right: -5px; top: -5px;
+  z-index: 1;
+  overflow: hidden;
+  width: 75px; height: 75px;
+  text-align: right;
+}
+.ribbon span {
+  font-size: 10px;
+  font-weight: bold;
+  color: #FFF;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 20px;
+  transform: rotate(45deg);
+  -webkit-transform: rotate(45deg);
+  width: 100px;
+  display: block;
+  background: #79A70A;
+  background: linear-gradient(#2989d8 0%, #1e5799 100%);
+  box-shadow: 0 3px 10px -5px rgba(0, 0, 0, 1);
+  position: absolute;
+  top: 19px; right: -21px;
+}
+.ribbon span::before {
+  content: "";
+  position: absolute; left: 0px; top: 100%;
+  z-index: -1;
+  border-left: 3px solid #1e5799;
+  border-right: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-top: 3px solid #1e5799;
+}
+.ribbon span::after {
+  content: "";
+  position: absolute; right: 0px; top: 100%;
+  z-index: -1;
+  border-left: 3px solid transparent;
+  border-right: 3px solid #1e5799;
+  border-bottom: 3px solid transparent;
+  border-top: 3px solid #1e5799;
+}
+
+ </style>
+
+[if [search table=client_role&eqrolesdata=[role]][numfound][/search]=0][then]
+	[!] not prefered [/!]
+
+
+	[hideif "[client_list]"="no"]
+	
+	[!]=========gri display option start===========[/!]
+	[search db=[fldr]/data/client_u.db&equiddata=[uid]]
+		[numfound] clients<br>
+	<div style="display: grid; grid-template-columns: 200px 200px 200px 200px;gap: 10px;">
+	[founditems]
+	[search db=[fldr]/data/client.db&eqclient_iddata=[client_id]]
+	[founditems]
+	<a href="main.tpl?keyid=[keyid]&session=[session]&c=[public_id]" style="text-decoration:none;color:#000;">
+	<div style="padding: 10px;">
+	  <div style="border: 1px solid #000; border-radius:20px;height:200px;background:#ccc;">
+	  
+
+		<div style="font-size:24px;padding:10px;background:#000;color:#fff;border-top-left-radius:15px;border-top-right-radius:15px;height:30px;position: relative;">[logo]
+			 <div class="ribbon"><span>[uppercase][industry][/uppercase]</span></div>
+		</div>
+	    <div style="padding:20px;font-size:16px;"><b>[title]</b></div>
+	   
+
+	   </div>
+	</div>
+	</a>
+   [/founditems]
+   [/search] 
+
+	[/founditems]
+  	</div>
+	[/search]
+	[!]=========gri display option ends===========[/!]
+	
+		[search db=[fldr]/data/client_u.db&equiddata=[uid]]
+		[numfound] clients<br>
+		<table border=1 style="font-size:12px;">
+	
+		<tr><th>#</th>
+		
+		<th>Label</th><th>Title</th><th>status</th>
+		[showif "[role]"="agent"]
+		<th>No of Users</th>
+		<th>Private ID</th>
+		<th>Public ID</th><th>Group</th>
+		<th>Modules</th>
+		<th>Expiry</th>		
+		[/showif]
+
+	[!]=======
+		[showif "[search db=[fldr]/data/role.db&ne[role]data=[blank]][founditems][section][/founditems][/search]"="client_mgt"]
+		<th>No of Users</th>
+		<th>Private ID</th>
+		<th>Public ID</th><th>Site</th>
+		<th>Expiry</th>
+		[/showif]
+	=====[/!]
+		</tr>
+	
+		[founditems]
+		<tr><td>[index]</td>
+		
+		
+		[search db=[fldr]/data/client.db&eqclient_iddata=[client_id]]
+		[founditems]
+		
+		
+		<td>
+		[if [countchars][public_id][/countchars]=0][then][logo][/then][else]
+			[if "[status]"="off"][then]
+				[if "[role]"="agent"][then]
+				<a href="main.tpl?keyid=[keyid]&session=[session]&c=[public_id]" class="printable">[logo]</a>
+				[/then][else][logo][/else][/if]
+			[/then][else]
+			<a href="main.tpl?keyid=[keyid]&session=[session]&c=[public_id]" class="printable">[logo]</a>
+			[/else][/if]
+		[/else][/if]
+		</td><td>[title]</td><td align=center>
+		[status]
+		</td>
+		
+		[showif "[role]"="agent"]
+		<td align=center>
+			[search db=[fldr]/data/client_u.db&eqclient_iddata=[client_id]]
+			[showif [numfound]>0]
+
+			<div style="font-size:12px;border-radius:5px;;background-color:#238636;padding:4px;width:25px;text-align:center;color:#fff;">[numfound]</div>
+			[/showif]
+			[/search]
+		
+		</td>
+		<td>[client_id]</td><td>[public_id]</td><td>[site]</td><td>
+		xxx 
+		</td><td>
+		[search db=[fldr]/data/role.db&eqsectiondata=client_mgt][founditems][!]
+		[/!][interpret][[role]][/interpret][/founditems][/search]
+		[expiry]
+		</td>
+		
+		
+		[/showif]
+		
+		[showif "[search db=[fldr]/data/role.db&ne[role]data=[blank]][founditems][section][/founditems][/search]"="client_mgt"]
+		<td align=center>
+			[search db=[fldr]/data/client_u.db&eqclient_iddata=[client_id]]
+				[showif [numfound]>0]
+				<a href="[thispage]?[security]&thedoc=[thedoc]&toc_action=count_uid&thisclient_id=[client_id]&client_list=no#[thedoc]">
+				<div style="font-size:12px;border-radius:5px;;background-color:#238636;padding:4px;width:25px;text-align:center;color:#fff;">[numfound]</div></a>
+				[/showif]
+			[/search]
+		
+		</td>
+		<td>[client_id]</td><td>[public_id]</td><td>[site]</td>
+		<td>
+			[search db=[fldr]/data/role.db&eqsectiondata=client_mgt][founditems][!]
+			[/!][interpret][[role]][/interpret][/founditems][/search]
+			[expiry]
+			</td>
+			[/showif]
+			[/founditems]
+			[/search]
+		
+		</tr>
+		[/founditems]
+		</table>
+		[/search]
+		[/hideif]
+		
+[/then][else]
+
+
+[table name=client_folder&fields=folders]
+[listfiles path=][showif "[isfolder]"="t"][filename][/showif]
+[/listfiles][/table]
+
+
+[!]=====<br>
+moved to [fldr]/inc/002_profile.txt
+[search table=client_datafolder&nefoldersdata=[blank]]
+<br>Client Folders: [numfound]<br>
+[founditems]
+[index] - [folders]<br>
+[/founditems]
+[/search]=====[/!]
+
+
+
+
+
+
+
+
+	prefered super user
+	[hideif "[client_list]"="no"]
+		[search db=[fldr]/data/client.db&neclient_iddata=[blank]&client_idsort=1]
+		[numfound] clients:
+		<table border=1 cellpadding=4 cellspacing=0 style="border-collapse:collapse;font-size:12px;">
+	
+		<tr><th>#</th><th>Label</th><th width=200>Title</th><th>No. of<br>Users</th><th>Recorder</th>
+		<th title="default, template, custom">Landing</th>
+		<th>URL<br>Route</th>
+		<th>URL<br>Folder</th><th>Data<br>Folder</th><th>Private ID</th><th>Public ID ([passwordlength] digits)</th><th>Site<br>Group</th>
+		<th>Industry</th>
+		<th>Modules</th><th>Timer</th>
+		<th>Expiry</th><th>Status</th>
+		<th>Action</th></tr>
+	
+		[founditems]
+		<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td>[index]</td>
+		
+
+		
+		<td>
+
+		[if [countchars][public_id][/countchars]=0][then][logo][/then][else]
+		<a href="main.tpl?keyid=[keyid]&session=[session]&c=[public_id]" class="printable">[logo]</a>
+		[/else][/if]
+				
+
+		</td>
+		
+		<td>[title]</td>
+
+
+			<td align=center>
+			
+			[search db=[fldr]/data/client_u.db&eqclient_iddata=[client_id]]
+			[if [numfound]=0][then]
+			<a href="[thispage]?[security]&thedoc=[thedoc]&toc_action=count_uid&thisclient_id=[client_id]&client_list=no" style="text-decoration:none;color:[theme_link];">Add</a>[/then][else]
+			<a href="[thispage]?[security]&thedoc=[thedoc]&toc_action=count_uid&thisclient_id=[client_id]&client_list=no" style="text-decoration:none;">
+			<div style="font-size:12px;border-radius:5px;;background-color:#238636;padding:4px;width:25px;text-align:center;color:#fff;">[numfound]</div></a>
+			[/else][/if]
+			[/search]
+			</td><td align=center[showif [search db=[fldr]/data/client.db&eqrecorderdata=[recorder]][numfound][/search]>1] id=error[/showif]>
+			
+			
+
+			
+			[search db=[fldr]/data/uid.db&equiddata=[recorder]]
+			<a href="[thispage]?[security]&thedoc=[thedoc]&modal=edit_recorder&thisclient=[client_id]">
+			[if [numfound]=0][then]<button style="cursor:pointer;">Add</button>[/then][else]
+				[search db=[remote]checkme.db&equiddata=[recorder]][!]
+				[/!][founditems][uppercase][the_user][/uppercase][/founditems][/search]
+			
+			[!][recorder][founditems][first_name] [last_name][/founditems][/!]
+			[/else][/if]
+			</a>
+			[/search]
+
+			</td>
+			<td align=center>
+			
+			[hideif "[interpret][editlanding[client_id]][/interpret]"="yes"]
+			[if [countchars][landing][/countchars]=0][then]
+			<a href="[thispage]?[security]&editlanding[client_id]=yes" class="printable"><i class="fa">&#xf14b;</i></a>
+			[/then][else]
+			<a href="[thispage]?[security]&editlanding[client_id]=yes" class="printable">[landing]</a>
+			[/else][/if]
+			[/hideif]
+			
+			[showif "[interpret][editlanding[client_id]][/interpret]"="yes"]
+			[client_id]
+			<select name=landing" onChange="location=this.options[this.selectedIndex].value">
+			<option></option>
+			<option value="[thispage]?[security]&thedoc=[thedoc]&editlanding[client_id]=yes&savelanding=yes&ofclient_id=[client_id]&thelanding=default"[showif "[landing]"="default"] selected[/showif]>Default</option>
+			<option value="[thispage]?[security]&thedoc=[thedoc]&editlanding[client_id]=yes&savelanding=yes&ofclient_id=[client_id]&thelanding=template"[showif "[landing]"="template"] selected[/showif]>Template</option>
+			<option value="[thispage]?[security]&thedoc=[thedoc]&editlanding[client_id]=yes&savelanding=yes&ofclient_id=[client_id]&thelanding=custom"[showif "[landing]"="custom"] selected[/showif]>Custom</option>
+			</select>
+
+[showif "[savelanding]"="yes"]
+[replace db=[fldr]/data/client.db&eqclient_iddata=[ofclient_id]]&landing=[thelanding][/replace] 
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc][/url]]
+[/showif]
+
+
+      
+			[/showif]
+			
+			
+			</td>
+
+			
+
+			<td>[url_fold]</td>
+			<td>
+			[search table=client_folder&eqfoldersdata=[url_fold]][hideif [numfound]=0]Yes<i class="fa">&#xf046;</i>[/hideif][/search]
+			x
+			</td><td align=center>
+		
+			
+			
+			[if [search table=client_datafolder&eqfoldersdata=[client_id]][numfound][/search]=1][then]<i class="fa">&#xf00c;</i>[/then]
+			[else]
+			<a href="[thispage]?[security]&thedoc=[thedoc]&toc_action=create_data_folder&thisclient_id=[client_id]&client_list=no" [!]
+			[/!]class="printable">Create</a>
+			[/else][/if]
+			
+			
+			</td><td>[client_id]</td>
+			<td[showif [search db=[fldr]/data/client.db&eqpublic_iddata=[public_id]][numfound][/search]!1] bgcolor=red[/showif]>
+				<a href="toc.tpl?[security]&xid[index]=open[index]">
+		<button style="cursor:pointer;[showif [search db=[fldr]/data/client.db&eqpublic_iddata=[public_id]][numfound][/search]!1]background-color:red;color:#fff;[/showif]">[!]
+		[/!]<i class="fa">&#xf021;</i></button></a> 	
+			[if "[interpret][xid[index]][/interpret]"="open[index]"][then]
+			[replace db=[fldr]/data/client.db&eqclient_iddata=[client_id]]public_id=[pass][/replace] 
+			[redirect url=[url]toc.tpl?[security]&thedoc=[thedoc][/url]]
+			[/then][else]
+			<code>[public_id]</code>
+			[/else][/if]
+			</td>
+		<td>[site]</td><td>[industry]</td><td>
+		<a href="[thispage]?[security]&toc_action=module&this_client=[client_id]" class="printable">Get Module</a> 
+		
+		[search db=[fldr]/data/client_mod.db&eqclient_iddata=[client_id]]
+		[hideif [numfound]=0][numfound][/hideif][/search]
+	
+		
+		</td><td align=center style="font-size:18px;">
+		[if "[timer]"="off"][then]
+		<a href="[thispage]?[security]&thisclient_id[client_id]=yes&settimer=" title="Turn on" class="printable">
+		<i class="fa">&#xf204;</i></a>
+		[/then][else]
+		<a href="[thispage]?[security]&thisclient_id[client_id]=yes&settimer=off" title="Turn off" class="printable">
+		<i class="fa" style="color:#0088ff;">&#xf205;</i></a>
+		[/else][/if]
+		
+		[showif "[interpret][thisclient_id[client_id]][/interpret]"="yes"]
+		[replace db=[fldr]/data/client.db&eqclient_iddata=[client_id]]timer=[settimer][/replace]
+		
+		[redirect url=[url][thispage]?[security]&thedoc=[thedoc][/url]]
+
+		[/showif]
+		</td>
+		
+		<td>[expiry]</td><td>
+		[showif "[role]"="author"]
+		[if "[status]"="off"][then]<i class="fa">&#xf204;</i> 
+		<a href="[thispage]?[security]&doc=[doc]&toc_action=activateclient&thisclient_id=[client_id]&client_list=no">[!]
+		[/!]<button style="background:blue;color:#fff;">ON</button></a>
+		[/then][else]
+		<i class="fa">&#xf205;</i>
+		<a href="[thispage]?[security]&doc=[doc]&toc_action=deactclient&thisclient_id=[client_id]&client_list=no">[!]
+		[/!]<button style="background:red;color:#fff;">OFF</button></a>[/else][/if]
+		[/showif]
+		</td><td align=center><i class="fa">
+		<a href="[thispage]?[security]&thedoc=[thedoc]&toc_action=edit_client&thisclient_id=[client_id]&client_list=no" style="text-decoration:none;color:[theme_link];">&#xf040;</a></i>
+		</td>
+
+		
+		</tr>
+		[/founditems]
+		</table>
+		[/search]
+	[/hideif]
+[/else][/if]
+
+
+
+[!]=================ACTIONS================[/!]
+
+[showif "[client_list]"="no"]
+<p>
+[/showif]
+
+
+
+[showif "[toc_action]"="module"]
+
+
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	 <div style="width:800px;;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>Manage Module/s: 
+		[search db=[fldr]/data/client.db&eqclient_iddata=[this_client]][founditems][logo][/founditems][/search]
+		</td><td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" [!]
+        [/!]style="text-decoration:none;" class="printable">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+        <div style="overflow:auto;height:300px;">
+
+[table name=modules&fields=seq,mod,desc]
+1	member	Church Membership
+2	form137	School Form 137
+[/table]
+
+<form method="post" action="[thispage]?[security]&toc_action=module&this_client=[this_client]&sub_toc_action=add_module">
+[search table=modules&neseqdata=[blank]&seqsort=1&seqtype=number]
+
+<select name="the_module">
+<option>Modules</option>
+[founditems]
+[showif [search db=[fldr]/data/client_mod.db&eqclient_iddatarq=[this_client]&eqmoddatarq=[mod]][numfound][/search]=0]
+<option value="[mod]">[desc]</option>
+[/showif]
+[/founditems]
+</select>
+[/search]
+<button>Add</button>
+</form>
+
+
+[search db=[fldr]/data/client_mod.db&neseqdata=[blank]]
+
+[text]next_modseq=[if [numfound]=0][then]1[/then][else][math][max field=seq]+1[/math][/else][/if][/text]
+[/search]
+
+<br>
+[search db=[fldr]/data/client_mod.db&eqclient_iddata=[this_client]]
+[founditems]
+[seq] - [mod] Module - 
+<a href="[thispage]?[security]&toc_action=module&this_client=[this_client]&sub_toc_action=del_module&the_seq=[seq]" claSS="printable">Remove</a>
+<br>
+[/founditems]
+[/search]
+
+<hr>
+
+
+[showif "[sub_toc_action]"="del_module"]
+[delete db=[fldr]/data/client_mod.db&eqseqdata=[the_seq]]
+[redirect url=[url][thispage]?[security]&toc_action=module&this_client=[this_client][/url]]
+deleting...
+[/showif]
+
+[showif "[sub_toc_action]"="add_module"]
+[append db=[fldr]/data/client_mod.db]seq=[next_modseq]&client_id=[this_client]&mod=[the_module][/append]
+[redirect url=[url][thispage]?[security]&toc_action=module&this_client=[this_client][/url]]
+Adding...
+[/showif]
+
+		</div>
+        </td></tr>
+        </table>
+        <br><br>
+	</div>
+	</center>
+	</div>
+
+
+[/showif]
+
+
+[showif "[action]"="replace_recorder"]Loading...
+[replace db=[fldr]/data/client.db&eqclient_iddata=[thisclient]]recorder=[this_recorder][/replace]
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc][/url]]
+[/showif]
+
+[showif "[modal]"="edit_recorder"]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	 <div style="width:800px;;padding-left:20px;padding-right:20px;background-color:#fff;">
+     [search db=[fldr]/data/client.db&eqclient_iddata=[thisclient]]
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		[if [countchars][founditems][recorder][/founditems][/countchars]=0][then]Add[/then][else]Edit[/else][/if] Recorder</td><td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&thedoc=[thedoc]" [!]
+        [/!]style="text-decoration:none;color:#000;">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+
+        <form method="post" action="[thispage]?[security]&thedoc=[thedoc]&action=replace_recorder">
+        <input type="hidden" name="thisclient" value="[thisclient]">
+        [if [countchars][founditems][recorder][/founditems][/countchars]=0][then]
+        [!]choose available recorder / Assign Recorder[/!]
+
+                [search db=[remote]checkme.db&eqmyroledata=recorder]
+				<select name="this_recorder">
+				<option></option>
+				[founditems]
+				[showif [search db=[fldr]/data/client.db&eqrecorderdata=[uid]][numfound][/search]=0]
+				<option value="[uid]">[capitalize][the_user][/capitalize]</option>
+				[/showif]
+				[/founditems]
+				</select>
+				[/search]
+
+        [/then][else]
+        [!]show all recorders / Edit recorder[/!]
+				[founditems]
+        			[search db=[remote]checkme.db&eqmyroledata=recorder]
+					<select name="this_recorder">
+					<option></option>
+					[founditems]
+					<option value="[uid]"[showif [recorder]=[uid]] selected[/showif]>[capitalize][the_user][/capitalize]</option>
+					[/founditems]
+					</select>
+					[/search]
+				[/founditems]
+
+        [/else][/if]
+		<button>Assign</button>
+		</form>
+        
+        <hr>
+        [founditems]
+        
+        <h1>[logo]</h1>
+
+
+        [/founditems]
+
+
+        </td></tr>
+        </table>
+		[/search]
+        <br><br>
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+
+
+[showif "[toc_action]"="create_data_folder"]
+<h1>Data Folder</h1>
+
+[!]
+[thisclient_id]
+[if [search table=client_datafolder&eqfoldersdata=[client_id]][numfound][/search]=1][then]Yes[/then]
+[else]No folder[/else][/if]
+[/!]
+
+Are you sure to create a Data Folder for: 
+[uppercase][search db=[fldr]/data/client.db&eqclient_iddata=[thisclient_id]][founditems][logo][/founditems][/search][/uppercase]
+
+
+? <p>
+
+[hideif "[toc_subaction]"="datafolder_created"]
+<a href="[thispage]?[security]&thedoc=[thedoc]&toc_action=create_data_folder&toc_subaction=datafolder_created[!]
+[/!]&thisclient_id=[thisclient_id]&client_list=no" style="text-decoration:none;color:[theme_link];"><button style="cursor:pointer;">Yes</button></a> &nbsp; 
+<a href="[thispage]?[security]&thedoc=[thedoc]" style="text-decoration:none;color:[theme_link];"><button style="cursor:pointer;">No</button></a> 
+[/hideif]
+
+[showif "[toc_subaction]"="datafolder_created"]
+[text]404=<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+<title>Page Not Found</title>
+</head>
+<body>
+<h1>
+Not Found
+</h1>
+</body>
+</html>[/text]
+
+
+<h1>createfolder [fldr]/client/[thisclient_id]</h1>
+
+[createfolder [fldr]/client/[thisclient_id]]
+
+
+
+[waitforfile file=[fldr]/client/[thisclient_id]]
+[writefile [fldr]/client/[thisclient_id]/index.html][404][/writefile]
+[createfolder [fldr]/client/[thisclient_id]/files]
+[writefile [fldr]/client/[thisclient_id]/acct_chart.db][!]
+[/!]line	acct_id	tag	acct_title	sub_ledger	default_bal	classification
+
+[/writefile]
+
+[writefile [fldr]/client/[thisclient_id]/cash.db][!]
+[/!]ref	acct_id	desciption	bank_acct_no	prod_code	bank_prod	bank_currency	branch	bank_name	bank_code
+
+[/writefile]
+
+[writefile [fldr]/client/[thisclient_id]/tuig.db][!]
+[/!]tuig
+
+[/writefile]
+
+
+[writefile [fldr]/client/[thisclient_id]/voucher_form.db][!]
+[/!]seq	doc	doc_form
+1	dv	form_dv.txt
+2	rv	form_rv.txt
+3	jv	form_jv.txt
+[/writefile]
+
+[writefile [fldr]/client/[thisclient_id]/canned.db][!]
+[/!]ref	label	pre_text
+
+[/writefile]
+
+[writefile [fldr]/client/[thisclient_id]/members_log.db][!]
+[/!]entryid	action_id	act_date
+
+[/writefile]
+
+[writefile [fldr]/client/[thisclient_id]/members.db][!]
+[/!]entryid	seq	surname	firstname	nick	middle	ext	sex	citizen	status	group	econ	male	phy	keep	bmon	bday	byear	address	acceptance	end_date	facebook
+
+[/writefile]
+
+
+[writefile [fldr]/client/[thisclient_id]/messg.db][!]
+[/!]sku	whosaid	os_name	stamp_date	stamp_time	this_ip	mymsg
+
+[/writefile]
+
+[writefile [fldr]/client/[thisclient_id]/client_pref.db][!]
+[/!]seq	pref_set	pref_val
+1	background	
+2	coa_hide	
+3	voucher_sort	
+[/writefile]
+
+[writefile [fldr]/client/[thisclient_id]/pref.db][!]
+[/!]seq	section	section_value
+
+[/writefile]
+
+[writefile [fldr]/client/[thisclient_id]/role_local.db][!]
+[/!seq	uid	client_id	section	right
+
+[/writefile]
+
+
+
+
+
+[waitforfile file=[fldr]/client/[thisclient_id]/files]
+[writefile [fldr]/client/[thisclient_id]//files/index.html][404][/writefile]
+[createfolder [fldr]/client/[thisclient_id]/files/bg]
+[/waitforfile] 
+
+[/waitforfile] 
+
+
+
+Folder succesfully created / COA
+<a href="[thispage]?[security]&thedoc=[thedoc]" style="text-decoration:none;color:[theme_link];"><button style="cursor:pointer;">OK</button></a> 
+[/showif]
+		 	
+
+[/showif]
+
+
+[showif "[toc_action]"="edit_client"]
+edit [thisclient_id]
+
+<form method="post" action="[thispage]?[security]&doc=[doc]&thisclient_id=[thisclient_id]&toc_action=edit_clientpost">
+
+[search db=[fldr]/data/client.db&eqclient_iddata=[thisclient_id]]
+<table>
+[founditems]
+<tr><td>Label/Logo</td><td><input type="text" name="logo" value="[logo]"></td></tr>
+<tr><td>Title</td><td><input type="text" name="title" value="[title]"></td></tr>
+<tr><td>Group Site</td><td><input type="text" name="site" value="[site]"></td></tr>
+<tr><td>subfolder</td><td><input type="text" name="url_fold" value="[url_fold]"></td></tr>
+<tr><td>Status</td><td><input type="text" name="status" value="[status]"></td></tr>
+<tr><td>Expiry</td><td><input type="text" name="expiry" value="[expiry]" id="datepicker"><i class="fa">&#xf073;</1></td></tr>
+
+<tr><td>Industry</td><td><input type="text" name="industry" value="[industry]"></td></tr>
+
+<tr><td>Web Address</td><td><input type="text" name="website" value="[website]"></td></tr>
+<tr><td>Lattitude</td><td><input type="text" name="lat" value="[lat]"></td></tr>
+<tr><td>Longitude</td><td><input type="text" name="long" value="[long]"></td></tr>
+<tr><td>Description</td><td><input type="text" name="description" value="[description]"></td></tr>
+
+
+[/founditems]
+</table>
+[/search]
+<input type="submit" value="save">
+</form>
+[/showif]
+
+
+[showif "[toc_action]"="edit_clientpost"]
+[thisclient_id] edited db=[fldr]/data/client.db&eqclient_iddata=[thisclient_id] 
+[replace db=[fldr]/data/client.db&eqclient_iddata=[thisclient_id]][!]
+[/!]logo=[logo]&title=[title]&site=[site]&url_fold=[url_fold]&status=[status]&industry=[industry]&expiry=[expiry]&lat=[lat]&long=[long]&description=[description][!]
+[/!][/replace]
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc][/url]]
+[/showif]
+
+[showif "[toc_action]"="deactclient"]
+
+Are you sure to deactivate? <br>
+<a href="[thispage]?[security]&doc=[doc]&toc_action=deactclient_yes&thisclient_id=[thisclient_id]&client_list=no">Yes</a>
+
+<a href="[thispage]?[security]&doc=[doc]">No</a>
+<br><br>
+
+
+[if [search table=client_datafolder&eqfoldersdata=[thisclient_id]][numfound][/search]=0][then]
+or as no active data exist: <a href="[thispage]?[security]&doc=[doc]&toc_action=delclient_yes&thisclient_id=[thisclient_id]"><button style="background:red;color:#fff;">Delete Safely</button></a>
+[/then][else]
+<i1 class="fa">&#xf05c;</i> Active data exist, can't delete.
+[/else][/if]
+[/showif]
+
+[showif "[toc_action]"="delclient_yes"]
+Deleting..,
+[delete db=[fldr]/data/client.db&eqclient_iddata=[thisclient_id]]
+[delete db=[fldr]/data/client_u.db&eqclient_iddata=[thisclient_id]]
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc][/url]]
+[/showif]
+
+[showif "[toc_action]"="activateclient"]
+Activating... [thisclient_id]
+[replace db=[fldr]/data/client.db&eqclient_iddata=[thisclient_id]]status=[/replace]
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc][/url]]
+[/showif]
+
+[showif "[toc_action]"="deactclient_yes"]
+Deactivating [thisclient_id]
+[replace db=[fldr]/data/client.db&eqclient_iddata=[thisclient_id]]status=off[/replace] 
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc][/url]]
+[/showif]
+
+
+
+
+
+
+
+
+[!]===============append client start=====[/!]
+[showif "[toc_action]"="add_client"]
+Client Enrollment<p>
+
+	[hideif "[subaction]"="test_client"][!]Test Client Label First[/!]
+	<form method="post" action="[thispage]?[security]&thedoc=[thedoc]&toc_action=add_client&client_list=no&subaction=test_client">
+	Enter Client Label: <input type="text" name="test_thisclient" value="" minlength="4" maxlength="8">
+	<input type="submit" value="Check AVailability">
+	</form> 
+	[/hideif]
+	
+	[showif "[subaction]"="test_client"]
+			[search db=[fldr]/data/client.db&eqlogodata=[test_thisclient]]
+			[if [numfound]=0][then]
+			<table border=0 cellpadding=7 cellspacing=0 style=border-collapse:collpase;">
+				<form method="post" action="[thispage]?[security]&thedoc=[thedoc]&toc_action=add_client&client_list=no&subaction=test_client">
+				<tr><td>Label Icon</td><td>
+				<input type="text" name="test_thisclient" value="[lowercase][test_thisclient][/lowercase]" minlength="4" maxlength="8"> <i class="fa">&#xf00c;</i>
+				<input type="submit" value="Check for more">
+				</td></tr>
+				</form>				
+				[!]=======client enrollment starts=========[/!]
+
+				<form method="post" action="[thispage]?[security]&doc=[doc]&toc_action=add_client2">
+				<tr><td>Client Logo Display</td><td>
+				
+				<input type="hidden" name="thelogo" value="[lowercase][test_thisclient][/lowercase]">
+				<input type="hidden" name="created_by" value="[uid]">
+				<input type="hidden" name="date_created" value="[date]">
+
+				<span style="padding:4px;border:1px solid [if "[t]"="d"][then]#fff[/then][else]#000[/else][/if];border-radius:5px;">[uppercase][test_thisclient][/uppercase]</span>
+				
+				
+				</td></tr>
+				
+				<tr><td>Group Site</td><td>
+				[showif "[role]"="author"]
+					[search db=[fldr]/data/client.db&nesitedata=[blank]&sitesumm=t&sitesort=1]
+					<select name="nextclient_id">
+					[founditems]
+					<option value="[search db=[fldr]/data/client.db&eqsitedata=[site]][math][max field=client_id]+1[/math][/search]"[!]
+					[/!][showif "[site]"="client"] selected[/showif]>[capitalize][site][/capitalize]
+					-[search db=[fldr]/data/client.db&eqsitedata=[site]][math][max field=client_id]+1[/math][/search]
+					</option>
+					[/founditems]
+					</select>
+					[/search]
+				[/showif]
+				[showif "[role]"="agent"]
+					<input type="hidden" name="nextclient_id" value="[search db=[fldr]/data/client.db&eqsitedata=client][math][max field=client_id]+1[/math][/search]">
+					Client
+				[/showif]
+				</td></tr>
+				<tr><td>Title</td><td>
+				<input name="title" value="" required></td></tr>
+				<tr><td>Public ID</td><td>[pass]
+				<input type="hidden" name="random_id" value="[pass]"></td></tr>
+				<tr><td>Expiry</td><td>
+				<input name="expiry" value="" placeholder="expiry date"></td></tr>
+				<tr><td colspan=2><input type="submit" value="Add Client2"></td></tr>
+				</form> 
+				</table>
+				[!]=======client enrollment ends=========[/!]
+			[/then][else]
+				Sorry, "<b>[uppercase][test_thisclient][/uppercase]</b>" is already taken, please try another.<br>
+				<form method="post" action="[thispage]?[security]&thedoc=[thedoc]&toc_action=add_client&client_list=no&subaction=test_client">
+				<input type="text" name="test_thisclient" value="" minlength="4" maxlength="8">
+				<input type="submit" value="Check again">
+				</form> 
+			[/else][/if]
+			[/search]
+	[/showif]
+	
+
+
+
+[/showif]
+
+
+[showif "[toc_action]"="add_client2"]
+Registering New Client...<br>
+
+[append db=[fldr]/data/client.db][!]
+[/!]client_id=[nextclient_id]&logo=[thelogo]&title=[url][title][/url]&public_id=[random_id]&site=client&created_by=[created_by]&date_created=[date_created][!]
+[/!][/append]
+
+[hideif "[role]"="author"]
+[append db=[fldr]/data/client_u.db][!]
+[/!]uid=[uid]&client_id=[nextclient_id][!]
+[/!][/append]
+[/hideif]
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc][/url]]
+
+[/showif]
+[!]===============append client end=====[/!]
+
+
+
+
+
+
+[showif "[toc_action]"="count_uid"]
+
+
+<br>
+[search db=[fldr]/data/client.db&eqclient_iddata=[thisclient_id]]
+
+[founditems]
+<a href="main.tpl?[security]&c=[public_id]" class="printable">[logo]</a> - [title]
+[/founditems]
+[/search]
+
+<hr>
+
+<form method="post" action="[thispage]?[security]&thedoc=[thedoc]&toc_action=[toc_action]&thisclient_id=[thisclient_id]&client_list=no&sub_action=add_a_user">
+[search db=[fldr]/data/uid.db&neuiddata=[blank]]
+requireed
+<select name="add_this" required>
+
+<option value="">Add User</option>
+[founditems]
+[showif [search db=[fldr]/data/client_u.db&eqclient_iddatarq=[thisclient_id]&equiddatarq=[uid]][numfound][/search]=0]
+<option value="[uid]"[showif [uid]=[add_this]] selected[/showif]>[first_name] [last_name] "[nick]"</option>
+[/showif]
+[/founditems]
+</select>
+[/search]
+
+
+<select name="thisrole" required>
+<option value="">Role</option>
+[listfields db=[fldr]/data/role.db]	
+[hideif "[fieldname]"="seq"]
+[hideif "[fieldname]"="section"]
+<option value="[fieldname]">[fieldname]</option>
+[/hideif]
+[/hideif]
+[/listfields]
+</select>
+
+<input type="submit" value="Add">
+</form>
+
+[showif "[sub_action]"="add_a_user"]
+
+[append db=[fldr]/data/client_u.db][!]
+[/!]ref=[search db=[fldr]/data/client_u.db&nerefdata=[blank]][math][max field=ref]+1[/math][/search]&uid=[add_this]&client_id=[thisclient_id][!]
+[/!]&assign_role=[thisrole][/append]
+
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc]&toc_action=[toc_action]&thisclient_id=[thisclient_id]&client_list=no[/url]]
+
+[/showif]
+
+<hr>
+
+[search db=[fldr]/data/client_u.db&eqclient_iddata=[thisclient_id]]
+
+
+
+[numfound] users 
+
+
+
+
+
+
+
+
+<table border=1>
+[founditems]
+<tr><td>
+[index]</td><td>[uid]</td><td>
+	[search db=[fldr]/data/uid.db&equiddata=[uid]]
+	[founditems]
+	
+	[first_name] "[nick]" [last_name] </td>
+
+		[if "[sub_action]"="edit_role[ref]"][then]
+		<form method="post" action="[thispage]?[security]&thedoc=[thedoc]&toc_action=[toc_action]&thisclient_id=[thisclient_id]&client_list=no&sub_action=savenewrole[ref]&theref=[ref]">
+		<td>[!]====contained by form===[/!]
+		<select name="newrole" required>
+		<option>Role</option>
+		[listfields db=[fldr]/data/role.db]	
+		[hideif "[fieldname]"="seq"]
+		[hideif "[fieldname]"="section"]
+		<option value="[fieldname]"[showif "[fieldname]"="[search db=[fldr]/data/client_u.db&equiddatarq=[uid]&eqclient_iddatarq=[thisclient_id]][!]
+			[/!][founditems][assign_role][/founditems][/search]"] selected[/showif]>[fieldname]</option>
+		[/hideif]
+		[/hideif]
+		[/listfields]
+		</select>
+		[/then][else]
+		<td>[!]====contained by form===[/!]
+			[search db=[fldr]/data/client_u.db&equiddatarq=[uid]&eqclient_iddatarq=[thisclient_id]]
+			[if [countchars][assign_role][/countchars]=0][then]no role[/then][else][founditems]
+			<a href="[thispage]?[security]&thedoc=[thedoc]&toc_action=[toc_action]&thisclient_id=[thisclient_id][!]
+			[/!]&client_list=no&sub_action=edit_role[ref]&theref=[ref]" class="printable">[assign_role]</a>[/founditems][/else][/if]
+			[/search]
+		[/else][/if]
+	
+	</td><td>
+[if "[sub_action]"="edit_role[ref]"][then]
+<button>Save</button>
+</form>
+
+<a href="[thispage]?[security]&thedoc=[thedoc]&toc_action=[toc_action]&thisclient_id=[thisclient_id]&client_list=no&theref=[ref]">Cancel</a>
+[/then][else]
+			[search db=[fldr]/data/client_u.db&equiddatarq=[uid]&eqclient_iddatarq=[thisclient_id]]
+			[hideif [countchars][assign_role][/countchars]=0]
+<a href="[thispage]?[security]&thedoc=[thedoc]&toc_action=[toc_action]&thisclient_id=[thisclient_id]&client_list=no&sub_action=edit_role[ref]&theref=[ref]" class="printable">Edit Role</a>
+			[/hideif][/search]
+[/else][/if]
+ | <a href="[thispage]?[security]&thedoc=[thedoc]&toc_action=[toc_action]&thisclient_id=[thisclient_id]&client_list=no&sub_action=remove_user[ref]&theref=[ref]" class="printable">
+	remove</a>
+	
+	
+	[showif "[sub_action]"="savenewrole[ref]"]
+	check if replace or append
+
+*append db=[fldr]/data/client_u.db][!]
+[/!]eqrefdata=[math][search db=[fldr]/data/client_u.db&nerefdata=[blank]][max field=ref][/search]+1[/math][!]
+[/!]&uid=[uid]&client_id=[thisclient_id]&assign_role=[newrole][!]
+[/!][/append*
+	
+
+	
+	[/showif]
+	
+	[showif "[sub_action]"="remove_user[ref]"]
+	[delete db=[fldr]/data/client_u.db&eqrefdata=[theref]]
+	[redirect url=[url][thispage]?[security]&thedoc=[thedoc]&toc_action=[toc_action]&thisclient_id=[thisclient_id]&client_list=no[/url]]
+	[/showif]
+	
+	[/founditems]
+	[/search]
+</td></tr>
+
+[/founditems]
+[/search]
+</table>
+
+
+[/showif]
+
+

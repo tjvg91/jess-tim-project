@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73955354373	10/29/2024	15:06:13	Joe			walk-in												
+2									y	Bangus Large		1	250						
+3	73955354373	10/29/2024	15:07:17							Banana Cue ala Mode	10032	1	120						
+4	73955354373	10/29/2024	17:08:40							Spaghetti Filipina	10047	1	140						

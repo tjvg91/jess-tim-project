@@ -1,0 +1,180 @@
+line	acct_id	tag	exp_monit	acct_title	sub_ledger	default_bal	classification
+1	100002	bs		Cash in Bank	MBTC-2, Disbursements	dr	Current Asset
+2	100001	bs		Cash in Bank	MBTC-1, offerings	dr	Current Asset
+3	100004	bs		Cash in Bank	MBTC-4, USD	dr	Current Asset
+4	100003	bs		Cash in Bank	MBTC-3, donations	dr	Current Asset
+5	100005	bs		Cash in Bank	SB-5, offering	dr	Current Asset
+6	100109	bs		Cash in Bank	SB #5 - C/A	dr	Current Asset
+7	100076	bs		Cash in Bank	MBTC-SGBC, Peso	dr	Current Asset
+8	100095	bs		Cash in Bank	MBTC-SGBC, C/A	dr	Current Asset
+9	100093	bs		Cash in Bank	UBP	dr	Current Asset
+10	100094	bs		Cash in Bank	BDO	dr	Current Asset
+11	100077	bs		Cash in Bank	MBTC, USD	dr	Current Asset
+12	100097	bs		Cash in bank	TD-UBP	dr	Current Asset
+13	100006	bs		Revolving Fund		dr	Current Asset
+14	100144	bs		Petty Cash	Nicole	dr	Current Asset
+15	100007	bs		Revolving Fund	JAM	dr	Current Asset
+16	100008	bs		Revolving Fund	PGC	dr	Current Asset
+17	100009	bs		Revolving Fund	DYM	dr	Current Asset
+18	100010	bs		Revolving Fund	JLV	dr	Current Asset
+19	100090	bs		Account Receivable	TBC	dr	Current Asset
+21	100011	bs		Account Receivable	Member, receivable	dr	Current Asset
+22	100012	bs		Account Receivable	Siargao, receivable	dr	Current Asset
+23	100140	bs		Account Receivable	Racky Ulie	dr	Current Asset
+24	100106	bs		Prepayments	Salaries	dr	Current Asset
+25	100117	bs		Prepayments	Shopee Credits	dr	Current Asset
+26	100137	bs		Prepayments	Internet	dr	Current Asset
+27	100145	bs		Prepayments	Zoom	dr	Current Asset
+28	100078	bs		Advances	Modular Class / Manette	dr	Current Asset
+29	100175	bs		Advances		dr	Current Asset
+30	100013	bs		Advances	Nicole	dr	Current Asset
+31	100120	bs		Advances	Jeffrey	dr	Current Asset
+32	100105	bs		Advances	2020 Camp	dr	Current Asset
+33	100119	bs		Advances	Keyboard	dr	Current Asset
+40	100146	bs		Reimbursable Supplies Inventory	Covid Test Kits	dr	Current Asset
+34	100147	bs		Advances	Realty Tax	dr	Current Asset
+35	100148	bs		Advances	DYM	dr	Current Asset
+36	100149	bs		Advances	Land Title	dr	Current Asset
+37	100150	bs		Advances	Wall / Fence	dr	Current Asset
+38	100151	bs		Advances	Nicole	dr	Current Asset
+39	100152	bs		Advances	Jess Villamor	dr	Current Asset
+41	100110	bs		Property & Equipment	Beginning balance	dr	Non-Current Asset
+42	100153	bs		Property & Equipment	Land	dr	Non-Current Asset
+44	100154	bs		Property & Equipment	Improvement	dr	Non-Current Asset
+45	100155	bs		Property & Equipment	Equipment	dr	Non-Current Asset
+46	100156	bs		Property & Equipment	Digital Books	dr	Non-Current Asset
+47	100133	bs		Property & Equipment	Transfer Title	dr	Non-Current Asset
+48	100135	bs		Property & Equipment	Estate Tax	dr	Non-Current Asset
+49	100014	bs		Property & Equipment	Fence	dr	Non-Current Asset
+50	100092	bs		Property & Equipment	CR renovation	dr	Non-Current Asset
+51	100015	bs		Property & Equipment	Canopy Entrance	dr	Non-Current Asset
+52	100123	bs		Property & Equipment	Signage	dr	Non-Current Asset
+53	100125	bs		Property & Equipment	Covered Pathway	dr	Non-Current Asset
+54	100134	bs		Property & Equipment	Gate repair	dr	Non-Current Asset
+55	100126	bs		Property & Equipment	Building Panels	dr	Non-Current Asset
+56	100128	bs		Property & Equipment	Accordion door	dr	Non-Current Asset
+57	100129	bs		Property & Equipment	Nursery Video	dr	Non-Current Asset
+58	100017	bs		Property & Equipment	Thermal Scan	dr	Non-Current Asset
+59	100079	bs		Property & Equipment	keyboard	dr	Non-Current Asset
+60	100121	bs		Property & Equipment	Oven	dr	Non-Current Asset
+61	100114	bs		Property & Equipment	Furniture, tables	dr	Non-Current Asset
+62	100139	bs		Property & Equipment	Sound Mixer	dr	Non-Current Asset
+63	100127	bs		Property & Equipment	Generator	dr	Non-Current Asset
+64	100130	bs		Property & Equipment	Aircon Unit	dr	Non-Current Asset
+65	100131	bs		Property & Equipment	Tools	dr	non-current asset
+66	100132	bs		Property & Equipment	External Drive	dr	Non-Current Asset
+67	100142	bs		Property & Equipment	HDMI Extender	dr	Non-Current Asset
+68	100141	bs		Property & Equipment	Digital Books	dr	Non-Current Asset
+69	100157	bs		Property & Equipment	Grass Cutter	dr	Non-Current Asset
+70	100158	bs		Property & Equipment	Mira Box	dr	Non-Current Asset
+71	100159	bs		Property & Equipment	Water Pool	dr	Non-Current Asset
+72	100160	bs		Property & Equipment	All-in-One HP Printer	dr	Non-Current Asset
+73	100173	bs		Property & Equipment	Generator	dr	Non-Current Asset
+74	100018	bs		Accumulated Depreciation		cr	Non-Current Asset
+75	100174	bs		Accounts Payable		cr	liability
+76	100098	bs		Due to JFM		cr	Liability
+77	100019	bs		Accrued Expenses		cr	Liability
+78	100161	bs		Suspense Account		dr	Non-Current Asset
+79	100162	bs		Deferred Credits		cr	Liability
+80	100020	bs		Unrestricted Fund Balance		cr	Net Asset
+81	100099	bs		Unrestricted Fund Balance	USD	cr	Net Asset
+82	100102	bs		Unrestricted Fund Balance	Designated for JFM Books	cr	Net Asset
+83	100103	bs		Unrestricted Fund Balance	Designated for JAM Books	cr	Net Asset
+84	100104	bs		Unrestricted Fund Balance	Designated for PGC Books	cr	Net Asset
+85	100021	bs		Restricted Fund Balance	Travel / Australia	cr	Net Asset
+86	100100	bs		Restricted Fund Balance	Conference / Canton	cr	Net Asset
+87	100101	bs		Restricted Fund Balance	Discretionary	cr	Net Asset
+88	100022	gf		Tithes & Offering		cr	receipt
+89	100023	gf		Bank Interest, net		cr	Receipt
+90	100163	cf		Donation		cr	Receipt
+91	100024	tf		Donations	Travel Fund	cr	Receipt
+92	100107	cf		Donations	Conference	cr	Receipt
+94	100118	gf		Unrestricted Fund Balance	Designated for Books	cr	Receipt
+95	100122	gf	facil	Depreciation Expense		dr	Disbursement
+96	100025	gf	renum	Salaries, Benefits, and Allowances	Salaries, JFM	dr	Disbursement
+97	100026	gf	renum	Salaries, Benefits, and Allowances	Salaries, PGC	dr	Disbursement
+98	100027	gf	renum	Salaries, Benefits, and Allowances	Salaries, JAM	dr	Disbursement
+99	100028	gf	renum	Salaries, Benefits, and Allowances	Cellphone Allowance	dr	Disbursement
+100	100029	gf	renum	Salaries, Benefits, and Allowances	Insurance, Philam	dr	Disbursement
+101	100030	gf	renum	Salaries, Benefits, and Allowances	Insurance	dr	disbursement
+102	100031	gf	renum	Salaries, Benefits, and Allowances	13th month	dr	Disbursement
+103	100091	gf	renum	Salaries, Benefits, and Allowances	assistance	dr	disbursement
+104	100164	gf	renum	Salaries, Benefits and Allowances	JLV	dr	Disbursement
+105	100111	gf	renum	Designated for books		dr	Disbursement
+106	100032	gf	renum	Book Expense	JFM	dr	Disbursement
+107	100033	gf	renum	Book Expense	JAM	dr	Disbursement
+108	100034	gf	renum	Book Expense	PGC	dr	Disbursement
+110	100165	gf	renum	Book Expense	Church	dr	Disbursement
+111	100035	gf	facil	Electricity	VECO, JFM	dr	Disbursement
+112	100143	gf	facil	Electricity	VECO, CLF	dr	Disbursement
+113	100036	gf	facil	Electricity	VECO, Annex	dr	Disbursement
+114	100037	gf	facil	Water	MCWD, JFM	dr	Disbursement
+115	100038	gf	facil	Water	MCWD, Annex	dr	Disbursement
+116	100039	gf	facil	Internet	Service Provider	dr	disbursement
+117	100053	gf	facil	Internet	Website	dr	Disbursement
+118	100115	gf	facil	Internet	Zoom Virtual Meeting	dr	Disbursement
+119	100040	gf	facil	Repairs & Maintenance	Cleaning Supplies	dr	Disbursement
+120	100042	gf	facil	Repairs & Maintenance	Janitorial	dr	Disbursement
+121	100041	gf	facil	Repairs & Maintenance	Repairs	dr	Disbursement
+123	100043	gf	facil	Repairs & Maintenance	Aircon Maintenance	dr	Disbursement
+124	100166	gf	facil	Repairs & Maintenance	Audio-Visual Support	dr	Disbursement
+125	100167	gf	facil	Repairs & Maintenance	Janitorial Contract	dr	Disbursement
+126	100168	gf	facil	Repairs & Maintenance	Garbage Truck	dr	Disbursement
+128	100087	gf	facil	Office Expense	Supplies	dr	Disbursement
+129	100136	gf	facil	Office Expense	Wire Charges	dr	Disbursement
+130	100138	gf	facil	Office Expense	Logistics	dr	Disbursement
+131	100176	gf	facil	Office Expense	Liaison	dr	Disbursement
+132	100169	gf	facil	Office Expense	Checkbook	dr	Disbursement
+133	100170	gf	facil	Miscellaneous		dr	Disbursement
+134	100044	gf	facil	Church Supplies	Lord's Supper	dr	Disbursement
+135	100088	gf	facil	Church Supplies	Wares & Implements	dr	Disbursement
+136	100045	gf	facil	Church Supplies	Potable Water	dr	Disbursement
+137	100046	gf	facil	Church Supplies	others	dr	Disbursement
+138	100085	gf	facil	Church Supplies	LPG	dr	Disbursement
+139	100116	gf	facil	Church Supplies	Covid Response	dr	Disbursement
+140	100171	gf	facil	Church Supplies	Sunday School	dr	Disbursement
+142	100047	gf	minis	Officer's Retreat		dr	disbursement
+143	100048	gf	minis	Honorariums and Tokens		dr	Disbursement
+144	100049	gf	minis	Conferences & Meetings	Modular Pastoral Training Class	dr	Disbursement
+145	100050	gf	minis	Conferences & Meetings	Pastors' Conference	dr	Disbursement
+146	100051	gf	minis	Conferences & Meetings	Pastors' Conference Travel	dr	Disbursement
+149	100052	gf	facil	Accoustics		dr	Disbursement
+150	100080	gf	minis	Evangelism	Snacks	dr	Disbursement
+151	100054	gf	minis	Library		dr	Disbursement
+152	100055	gf	minis	Printing & Publication	Book publication	dr	Disbursement
+153	100056	gf	minis	Printing & Publication	Sinulog Tracks	dr	Disbursement
+154	100057	gf	minis	Printing & Publication	Evangelistic	dr	Disbursement
+155	100082	gf	minis	Travels		dr	Disbursement
+156	100172	gf	minis	Travel	Emergency	dr	Disbursement
+157	100058	gf	minis	Other Churches Support	Travel: Ozamiz	dr	Disbursement
+158	100059	gf	minis	Other Churches Support	Travel: Bay-bay, Allos (Eval, Cris)	dr	Disbursement
+159	100060	gf	minis	Other Churches Support	Travel: Kanangga	dr	Disbursement
+160	100061	gf	minis	Other Churches Support	Travel: Merida / Hilltop	dr	Disbursement
+161	100062	gf	minis	Other Churches Support	Travel: CDO - Gethsemane	dr	Disbursement
+162	100063	gf	minis	Other Churches Support	Travel: Inopakan (Ptr. Timmy)	dr	Disbursement
+163	100064	gf	minis	Other Churches Support	Travel: Ormoc	dr	Disbursement
+164	100066	gf	minis	Other Churches Support	Travel: Siargao (Alfred)	dr	Disbursement
+165	100065	gf	minis	Other Churches Support	Travel: Tagum (Clint)	dr	Disbursement
+166	100067	gf	minis	Other Churches Support	Travel: Surigao (Dodo)	dr	Disbursement
+167	100068	gf	minis	Other Churches Support	Travel: Mabua (Ronald)	dr	Disbursement
+169	100069	gf	minis	Other Churches Support	Ormoc Fellowship	dr	Disbursement
+170	100083	gf	minis	Benevolence	External	dr	Disbursement
+171	100084	gf	minis	Benevolence	Internal	dr	Disbursement
+172	100070	gf	minis	Baptism		dr	Disbursement
+173	100089	gf	minis	Weddings		dr	Disbursement
+174	100071	gf	minis	Funerals		dr	Disbursement
+175	100072	gf	minis	Camps		dr	Disbursement
+176	100073	gf	minis	Sportsfest		dr	Disbursement
+177	100074	gf	facil	Taxes & Licenses		dr	disbursement
+178	100075	gf	facil	Taxes & Licenses	Professional Fees	dr	Disbursement
+179	100113	gf	facil	Currency Exchange Loss		dr	Disbursement
+168	100177	gf	minis	Other Churches Support	Travel: General Santos	dr	disbursement
+122	100178	gf	facil	Repairs & Maintenance	Occupancy	dr	Disbursement
+109	100179	gf	renum	Book Expense	DYM	dr	Disbursement
+20	100180	bs		Account Receivable		dr	Current Asset
+127	100181	gf	facil	Office Expense	Bookkeeping	dr	disbursement
+141	100182	gf	minis	Meetings		dr	disbursement
+147	100183	gf	minis	Conferences & Meetings	Fraternal	dr	disbursement
+148	100184	GF		Summer Bible Class		dr	Disbursement
+93	100185	GF		Other Receipts		cr	Receipt
+43	100186	BS		Property & Equipment	Building	dr	Non-Current Asset

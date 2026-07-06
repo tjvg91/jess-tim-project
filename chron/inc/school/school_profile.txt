@@ -1,0 +1,48 @@
+
+
+
+[search db=[fldr]/client/[theclient]/pref.db&neseqdata=[blank]&seqsort=1&seqtype=number]
+
+<table border=1 cellpadding=2 cellspacing=0>
+<tr><td>#</td><td>Parameter</td><td width=400>Value</td><td>Action</td></tr>
+
+[founditems]
+<tr><td>[seq]</td><td>
+[section]</td><td>
+
+
+[if "[edit_seq]"="this_[seq]"][then]
+<form method="post" action="[thispage]?[security]&display_set=[display_set]&update_client_pref=yes">
+
+<input type="hidden" name="this_seq" value="[seq]" style="width: 98%;">
+
+<input type="text" name="this_entry" value="[section_value]" style="width: 98%;">
+<button style="display:none;">Save</button>
+</form>
+[/then][else][section_value][/else][/if]
+</td><td align=center>
+
+
+[if "[edit_seq]"="this_[seq]"][then]
+<a href="[thispage]?[security]&display_set=[display_set]" class="printable"><i class="fa">&#xf00d;</i></a>[/then][else]
+<a href="[thispage]?[security]&display_set=[display_set]&edit_seq=this_[seq]" class="printable"><i class="fa">&#xf040;</i></a>
+[/else][/if]
+
+</td></tr>
+
+[/founditems]
+
+
+</table>
+[/search]
+
+[showif "[update_client_pref]"="yes"]
+
+[replace db=[fldr]/client/[theclient]/pref.db&eqseqdata=[this_seq]]section_value=[this_entry][/replace]
+
+[redirect url=[url][thispage]?[security]&display_set=[display_set][/url]]
+
+
+
+
+[/showif]

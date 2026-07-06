@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"
+        "http://www.w3.org/MarkUp/Wilbur/HTML32.dtd">
+<!--
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+        "http://www.w3.org/TR/html4/loose.dtd">
+-->
+<!--HAS_WEBDNA_TAGS-->
+<!--[protect admin]-->
+<!--
+[showif |[raw][WebDNA_Not_Configured][/raw]||^|[WebDNA_Not_Configured]|]
+	[text]WebDNA_Not_Configured=Welcome[/text]
+[/showif]
+-->
+[include file=incs/admn_head.inc&WebDNA_Not_Configured=Flushing!...]
+
+[ShowIf [lookup db=../Users.db&value=UPDATEDONE&lookInField=user&returnField=user&notFound=]!UPDATEDONE]
+[!]
+
+<h3>If you can see this text, then your web server is not configured properly, or you are not viewing this page through your web server.  You can solve this problem yourself right now.</h3>
+<OL>
+<LI>Make sure your web server has a suffix mapping set up for ".tpl" files to use WebDNA.  Refer to your web server documentation for details on how to set up a suffix mapping
+<LI>On a Windows web server, make sure you shut down and then restart your web server software after installing WebDNA, and make sure either WebDNA Standalone program is running (DBServer.exe) or the WebCat Service is installed and running in the Services Control Panel
+<LI>In your web browser window, look at the "Location" textbox and make sure that the URL begins with "http://".  If it begins with "file://" then you are <b>not</b> using your web server, and you should proceed to step 4.
+<LI>Use your web browser to go to the URL http://www.<b>&lt;your server&gt;</b>.com/WebCatalog
+</OL>
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+[/!]
+
+WebDNA encrypts passwords in the Users.db database.  You are seeing this message because WebDNA has determined that the passwords in Users.db have not been encrypted yet.  In order to ensure that your administration pages and [raw][Protect][/raw] tags work, it is necessary to encrypt the passwords now, by clicking the link below.  Only the passwords will be encrypted -- the other fields will remain unchanged.<br /><br />
+If you want to make a backup copy of your original Users.db file, you should do that now before clicking this link.<br />
+<h3><a href="update_users.dna[showif [passthru]=T]?username=[url][username][/url]&password=[url][password][/url][/showif]">Encrypt Passwords in Users.db Now</a></h3>
+[/ShowIf]
+
+[ShowIf [lookup db=../Users.db&value=UPDATEDONE&lookInField=user&returnField=user&notFound=]=UPDATEDONE]
+	[!] ** Flush Databases ** [/!]
+[!] Decide if we need to pass username/password through every link [/!]
+[text]passthru=[FileInfo file=^../AuthenticateChecker][Exists][/FileInfo][/text]
+
+
+[flushdatabases]
+
+<h2>WebDNA Databases Flushed!</h2>
+
+[/ShowIf] [!] ** UPDATE DONE ** [/!]
+
+[include file=incs/admn_foot.inc]

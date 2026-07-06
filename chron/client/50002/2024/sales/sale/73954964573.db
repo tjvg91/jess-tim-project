@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954964573	10/25/2024	17:56:13	T2			walk-in												
+2	73954964573	10/25/2024	17:56:26							Pork Sinigang	10054	1	290						
+3	73954964573	10/25/2024	17:56:38							Bintana Roast Beef, with rice or mash	10058	1	200						
+4	73954964573	10/25/2024	17:56:46							Saba	10039	3	20						
+5	73954964573	10/25/2024	17:56:54							Grilled Cheese Sandwich, Original	10070	2	80						

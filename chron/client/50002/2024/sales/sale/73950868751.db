@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950868751	09/14/2024	19:05:51	Sam			walk-in												
+2	73950868751	09/14/2024	19:06:19							Bintana Roast Beef, with mash 	10060	1	220						
+3	73950868751	09/14/2024	19:07:44							The Negra	10051	1	200						

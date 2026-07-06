@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950647445	09/12/2024	13:10:45	Grabfood			walk-in												
+2	73950647445	09/12/2024	13:11:00							Pork Sinigang	10054	1	290						
+3	73950647445	09/12/2024	13:11:24							Mashed Potato	10042	1	25						
+4	73950647445	09/12/2024	13:11:36							Binagoongang Pork	10052	1	210						
+5	73950647445	09/12/2024	13:11:45							Thick Fries	10069	1	120						
+6	73950647445														161.25				

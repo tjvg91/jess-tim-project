@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952955232	10/05/2024	15:20:32	T2 163			walk-in												
+2	73952955232	10/05/2024	15:20:52							Pork Sinigang	10054	1	290						
+3	73952955232	10/05/2024	15:21:03							Bintana Roast Beef, with rice or mash	10058	1	200						
+4	73952955232	10/05/2024	15:21:11							Iced Calamansi	10019	1	120						
+5	73952955232	10/05/2024	15:21:18							Bottled Water	10028	1	50						
+6	73952955232	10/05/2024	15:30:05							Kare-kare Bowl	10063	1	320						
+7	73952955232	10/05/2024	15:30:13							The Basic Porkchop	10049	1	190						

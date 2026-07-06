@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958259728	11/27/2024	16:35:28	T1			walk-in												
+2	73958259728	11/27/2024	16:35:44							Four Seasons Glass	10013	1	60						
+3	73958259728	11/27/2024	16:36:01							Iced Tea Glass	10012	1	60						
+4	73958259728	11/27/2024	16:36:08							Cheese Sticks	10068	1	80						

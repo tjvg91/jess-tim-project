@@ -1,0 +1,328 @@
+
+
+
+
+<center>
+<div style="padding:2px;max-width:900px;">
+[!]======products start=======[/!]
+
+<div style="padding:2px;"></div>
+
+[showif "[raw][prod_group][/raw]"="[prod_group]"]
+[text]prod_group=invty_monitor[/text]
+[/showif]
+
+	
+	<div style="overflow: auto;white-space: nowrap;">
+	<table border=0 cellpadding=7 cellspacing=0><tr><td>
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&prod_group=all_prod">[!]
+		[/!]<button[showif "[prod_group]"="all_prod"] style="border-bottom:4px solid #d32f2f;"[/showif]>All</button></a>
+		[search db=[fldr]/client/[theclient]/files/products.db&neskudatarq=[blank]&cat1summ=t&cat1sort=1]
+		[founditems]
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&prod_group=[cat1]&prod_menu=open">[!]
+		[/!]<button[showif "[prod_group]"="[cat1]"] style="border-bottom:4px solid #d32f2f;"[/showif]>[cat1]</button></a>
+		[/founditems][/search]
+	</td><td>&nbsp;</td><td>
+	
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&prod_group=invty_monitor">[!]
+		[/!]<button[showif "[prod_group]"="invty_monitor"] style="border-bottom:4px solid #d32f2f;"[/showif]>Perpetual Inventory</button></a>
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&prod_group=product_sold">[!]
+		[/!]<button[showif "[prod_group]"="product_sold"] style="border-bottom:4px solid #d32f2f;"[/showif]>Product Sold</button></a>
+	</td></tr></table>
+	</div>
+
+
+
+
+
+	<div style="padding: 7px;"></div>
+
+<div style="overflow: auto;">
+[!]==start==[/!]
+[showif "[prod_menu]"="open"]
+	<div style="overflow: auto;">
+	
+		[search db=[fldr]/client/[theclient]/files/products.db&neskudatarq=[blank]&cat1summ=t&cat1sort=1]
+		
+		<table border=1>
+		<tr><td colspan=2>Products</td></tr>
+		[founditems]
+			[showif "[prod_group]"="[cat1]"]
+			<tr><td valign=top>[cat1]</td><td>
+				[search db=[fldr]/client/[theclient]/files/products.db&eqcat1data=[cat1]&cat2sort=1&product_itemsort=2]
+				<table cellpadding=7 cellspacing=0 border=0>
+				[founditems]
+				<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"[!]
+				[/!][showif [this_sku]=[sku]] style="background:red;"[/showif]><td>[cat2]</td>
+				
+				<td>[product_item]</td><td>
+				
+				
+	
+				[search db=[fldr]/client/[theclient]/files/bin_card.db&eqbin_nodata=[cat3]]
+				[founditems]
+				[description][/founditems][/search]
+	
+				</td><td align=right>[format .2f][price][/format]</td>
+				<td>[description]</td><td>
+					<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&prod_group=[prod_group]&this_sku=[sku]&edit_product_name=yes[!]
+					[/!]&prod_menu=[prod_menu]" class="printable">edit</a>
+					
+					</td></tr>
+				[/founditems]
+				</table>
+				[/search]
+				</td></tr>
+			[/showif]
+		[/founditems]
+		</table>
+		[/search]
+	</div>
+[/showif]
+
+[showif "[prod_group]"="product_sold"]
+
+[search db=[fldr]/client/[theclient]/[theyear]/sales.db&nesales_orderdata=[blank]]
+[table name=prod_sold&fields=qty,sku,invty_ref][founditems][search db=[fldr]/client/[theclient]/[theyear]/sales/sale/[sales_order].db&neskudata=[blank]][founditems]
+[qty]	[sku]	[search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]][founditems][cat3][/founditems][/search]
+[/founditems][/search][/founditems]
+[/table]
+[/search]
+[table name=count_prod_sold&fields=sku,qty,price][search table=prod_sold&neqtydata=[blank]&skusumm=t&skusort=1]
+[founditems][sku]	[search table=prod_sold&eqskudata=[sku]][math][founditems]+[qty][/founditems][/math][/search]	[!]
+[/!][search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]][founditems][price][/founditems][/search]
+[/founditems][/search][/table]
+
+
+<div>
+	[search table=count_prod_sold&neskudata=[blank]&deqtysort=1&qtytype=number]
+	[!][max field=qty] = [math]ceil(([format .0f][max field=qty][/format]-1)/10)*10[/math][/!]
+
+
+	<table borcer=1 cellpadding=4 cellspacing=0>
+	[founditems]
+	<tr><td align=right>
+	
+	[search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]][founditems]
+	[product_item][/founditems][/search]
+
+
+	</td><td align=right>
+	
+	[if "[edit]"="y"][then]
+	[showif "[role]"="author"][price][/showif]
+	<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&prod_group=[prod_group]&this_sku=[sku]&edit_product_name=yes" [!]
+	[/!]class="printable" title="[search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]][founditems][product_item][/founditems][/search]"><i class="fa">&#xf040;</i></a>[/then][else]
+	&nbsp;
+	[/else][/if]
+	</td><td>[format .2d][index][/format])</td><td align=center>[qty]</td><td width=400>
+	<div style="width:[math]([qty]/[max field=qty])*100[/math]%;background: #007bff;border-radius: 0px 30px 30px 0px;">&nbsp;</div>
+	</td></tr>
+	[/founditems]
+	</table>
+	[/search]
+</div>
+[/showif]
+
+
+[showif "[prod_group]"="invty_monitor"]
+	[include [fldr]/inc/resta/bin_card.txt]
+[/showif]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[showif "[prod_group]"="all_prod"]
+[search db=[fldr]/client/[theclient]/files/products.db&neskudatarq=[blank]&cat1summ=t&cat1sort=1]
+<table border=1 style="border-collapse: collapse;" cellpadding=7 cellspacing=0>
+[founditems]
+<tr><td valign=top>[cat1]</td><td>
+	[search db=[fldr]/client/[theclient]/files/products.db&eqcat1data=[cat1]&cat2sort=1&product_itemsort=2]
+	<table width=100%>
+	[founditems]
+		<tr><td>[product_item]</td><td align=right>[format .2f][price][/format]</td><td>
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&prod_group=[prod_group]&this_sku=[sku]&edit_product_name=yes" class="printable">edit</a>
+		
+		</td></tr>
+	[/founditems]
+	</table>
+	[/search]
+</td></tr>
+
+[/founditems]
+</table>
+[/search]
+[/showif]
+
+[!]==end==[/!]
+</div>
+
+[showif "[edit_product_name]"="yes"]
+
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				Edit</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security][!]
+				[/!]&tab=[tab]&this_seq=[this_seq]&prod_group=[prod_group]&prod_menu=[prod_menu]" style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+
+[search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[this_sku]]
+[founditems]
+<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;">
+<form method="post" action="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&prod_group=[prod_group]&this_sku=[sku][!]
+[/!]&save_edit_product_name=yes&prod_menu=[prod_menu]">
+<tr><td>SKU</td><td>[this_sku]</td></tr>
+<tr><td>Product Name</td><td><input type="text" name="product_item" value="[product_item]" style="width:300px;"></td></tr>
+
+
+<tr><td>Cat 1</td><td>[cat1]</td></tr>
+<tr><td>Cat 2</td><td>[cat2]</td></tr>
+<tr><td>Cat 3 - Perpetual Inventory Class</td><td>
+
+	[search db=[fldr]/client/[theclient]/files/bin_card.db&nebin_nodata=[blank]&descriptionsort=1]
+	<select name="monitor_id">
+	<option></option>
+	[founditems]
+	<option value="[bin_no]"[showif [bin_no]=[cat3]] selected[/showif]>
+	[description]
+	
+	</option>
+	[/founditems]
+	</select>
+	[/search]
+
+</td></tr>
+
+
+<tr><td>Tag</td><td>[tag]</td></tr>
+
+
+<tr><td>Selling Price</td><td><input type="text" name="price" value="[price]" style="width:50px;text-align:right;"></td></tr>
+<tr><td>Description</td><td><input type="text" name="description" value="[description]" style="width:300px;"></td></tr>
+
+
+<tr><td colspan=2><button>Save</button></td></tr>
+</form>
+</table>
+[/founditems]
+[/search]
+				</td></tr></table>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+
+[/showif]
+
+[showif "[save_edit_product_name]"="yes"]
+[replace db=[fldr]/client/[theclient]/files/products.db&eqskudata=[this_sku]]product_item=[product_item]&price=[price][!]
+[/!]&cat3=[monitor_id]&description=[description][/replace]
+[redirect url=[url][thispage]?[security]&tab=[tab]&this_seq=[this_seq]&prod_group=[prod_group]&prod_menu=[prod_menu][/url]]
+[/showif]
+
+
+
+[showif "[add_perpetual_inventory_item]"="yes"]
+
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:90%;">
+	 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+	 <div style="overflow-x:auto;">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Add Item</td><td align=right>
+		<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security][!]
+				[/!]&tab=[tab]&this_seq=[this_seq]&prod_group=[prod_group]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+		</td></tr>
+		<tr><td colspan=2 style="padding:10px;" class="top">
+
+			<table border=1 cellpadding=7 cellspacing=0>
+			<tr><td>Base Item Description</td><td><inpu type="text" name="the_new_item" value="" style="width:300px;"></td></tr>
+			<tr><td valign=top>Applicable Product Variant</td><td>xxx</td></tr>
+			<tr><td colspan=2>Save</td></tr>
+			</table>
+[!]==append to
+[fldr]/client/[theclient]/files/bin_card.db
+====[/!]
+		</td></tr></table>
+	</div>
+	</div>
+	</div>
+	</center>
+	</div>
+
+[/showif]
+
+
+
+
+
+[showif "[edit_perpetual_inventory_item]"="yes"]
+
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:90%;">
+	 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+	 <div style="overflow-x:auto;">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Edit Base Item [this_bin]</td><td align=right>
+		<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security][!]
+				[/!]&tab=[tab]&this_seq=[this_seq]&prod_group=[prod_group]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+		</td></tr>
+		<tr><td colspan=2 style="padding:10px;" class="top">
+
+
+[search db=[fldr]/client/[theclient]/files/bin_card.db&eqbin_nodata=[this_bin]]
+<table border=1 cellpadding=7 cellspacing=0>
+[founditems]
+
+<tr><td>Item No.</td><td>[this_bin]</td></tr>
+<tr><td>Base Item Description</td><td>[description]</td></tr>
+<tr><td valign=top>Applicable Product Variant</td><td>
+	[search db=[fldr]/client/[theclient]/files/products.db&eqcat3data=[this_bin]&cat1sort=1]
+	[founditems]
+	[index].) [product_item]<br>
+	[/founditems][/search]
+</td></tr>
+[/founditems]
+</table>
+[/search]
+
+		</td></tr></table>
+	</div>
+	</div>
+	</div>
+	</center>
+	</div>
+
+[/showif]
+
+[!]======products end=======[/!]
+</div>
+</center>

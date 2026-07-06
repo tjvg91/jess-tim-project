@@ -1,0 +1,25 @@
+
+
+
+
+[if "[faqs]"="show"][then]
+<div style="padding:18px;"></div>
+<center>
+
+<div style="max-width:800px;text-align:left;background:#fff;padding:0px 14px 25px 14px;color:#000;">
+
+	<table border=0 cellpadding=0 cellspacing=0><tr><td align=right>
+	<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]" [!]
+	[/!]style="text-decoration:none;color:#000;">&times;</a></span>
+	</td></tr><tr><td style="line-height: 1.6;" valign=top>			
+	[include [fldr]/client/[theclient]/inc/faq.txt]
+	</td></tr>
+	</table>
+
+</div>
+</center>
+[/then][else]
+
+[include [fldr]/client/[theclient]/inc/default.txt]
+
+[/else][/if]

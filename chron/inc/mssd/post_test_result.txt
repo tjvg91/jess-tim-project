@@ -1,0 +1,815 @@
+
+
+
+<table width=[inner_width] border=0 cellpadding=0 cellspacing=0 style="border-bottom: 4px double #000;" class="r2">
+<tr><td class="l2 b2" width=136>
+<div style="padding-left:2px;">Meter Size: 
+
+
+[search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[if [countchars][size_1][/countchars]=0][then][size_2][/then][else][size_1][/else][/if]][founditems][sign]" ([mm]mm)[/founditems][/search] &#216;
+
+</div>
+</td><td align=center class="l2 b2" width=132 style="font-family:serif;">Q<sub>max</sub> ±2%</td>
+<td align=center class="l2 b2" width=132 style="font-family:serif;">Q<sub>n</sub> ±2%</td>
+<td align=center class="l2 b2" width=132 style="font-family:serif;">Q<sub>t</sub> ±2%</td>
+<td align=center class="l2 b2" width=132 style="font-family:serif;">Q<sub>min</sub> ±5%</td></tr>
+
+
+[if [if [countchars][size_1][/countchars]=0][then][size_2][/then][else][size_1][/else][/if]>2][then]
+	[search db=[fldr]/client/[theclient]/db/flow.db&eqSizedatarq=[size_1]&eqgroupdatarq=[group]]
+	<tr><td class="l2 b2 space">Flow Rate (<small>[numfound]</small>)</td>
+	[showif [numfound]=0]
+	<td align=center class="l2 b2">&nbsp;</td><td align=center class="l2 b2">&nbsp;</td>
+	<td align=center class="l2 b2">&nbsp;</td><td align=center class="l2 b2">&nbsp;</td>
+	[/showif]
+[showif [numfound]=1]
+	<td align=center class="l2 b2">[founditems]
+	[qmax][showif [numfound]>0] m³/hr.[/showif][showif [numfound]>1]<br>[/showif]
+	[/founditems]</td>
+	<td align=center class="l2 b2">[founditems]
+	[qn][showif [numfound]>0] m³/hr.[/showif][showif [numfound]>1]<br>[/showif]
+	[/founditems]</td>
+	<td align=center class="l2 b2">[founditems]
+	[qt][showif [numfound]>0] m³/hr.[/showif][showif [numfound]>1]<br>[/showif]
+	[/founditems]</td>
+	<td align=center class="l2 b2">[founditems]
+	[qmin][showif [numfound]>0] m³/hr.[/showif][showif [numfound]>1]<br>[/showif]
+	[/founditems]</td>
+[/showif]
+
+[showif [numfound]>1]
+	<td align=center class="l2 b2" style="padding:1px; font-size:11px;">[founditems]
+	[qmax] [showif [index]=1]or[/showif]
+	[/founditems][showif [numfound]>0] m³/hr.[/showif]</td>
+	<td align=center class="l2 b2" style="padding:1px; font-size:11px;">[founditems]
+	[qn] [showif [index]=1]or[/showif]
+	[/founditems][showif [numfound]>0] m³/hr.[/showif]</td>
+	<td align=center class="l2 b2" style="padding:1px; font-size:11px;">[founditems]
+	[qt] [showif [index]=1]or[/showif]
+	[/founditems][showif [numfound]>0] m³/hr.[/showif]</td>
+	<td align=center class="l2 b2" style="padding:1px; font-size:11px;">[founditems]
+	[qmin] [showif [index]=1]or[/showif]
+	[/founditems][showif [numfound]>0] m³/hr.[/showif]</td>	
+[/showif]
+	
+	</tr>
+	[/search]
+[/then][else]
+
+
+
+	[search db=[fldr]/client/[theclient]/db/flow.db&eqsizedatarq=[if [countchars][size_1][/countchars]=0][then][size_2][/then][else][size_1][/else][/if]&eqgroupdatarq=[group]]
+
+	[text]fr_options=[numfound][/text]
+	[text]fmax=[qmax][/text]
+	[founditems]
+	
+	[text]fn=[qn][/text]
+	[text]ft=[qt][/text]
+	[text]fmin=[qmin][/text]
+	[/founditems]
+	[/search]
+	<tr><td class="l2 b2 space">Flow Rate [hideif [fr_options]=0](<small>[fr_options]</small>)[/hideif]</td>
+	<td align=center class="l2 b2">
+	[hideif [fr_options]=0]
+	[if [size_1]<3][then][format thousands .0f][fmax][/format] LPH[/then]
+	[else][format thousands .0f][Fmax][/format][/else][/if]
+	[/hideif]
+	</td>
+	<td align=center class="l2 b2">[hideif [fr_options]=0][if [size_1]<3][then]n/a[/then][else][format thousands .0f][fn][/format][/else][/if][/hideif]</td>
+	<td align=center class="l2 b2">[hideif [fr_options]=0][if [size_1]<3][then][format thousands .0f][ft][/format] LPH[/then]
+	[else][format thousands .1f][ft][/format][/else][/if][/hideif]</td>
+	<td align=center class="l2 b2">[hideif [fr_options]=0][if [size_1]<3][then][fmin] LPH[/then]
+	[else][format thousands .1f][Fmin][/format][/else][/if][/hideif]
+	</td></tr>
+[/else][/if]
+
+
+	
+[search db=[fldr]/client/[theclient]/db/vol.db&eqsizedata=[if [countchars][size_1][/countchars]=0][then][size_2][/then][else][size_1][/else][/if]]
+[founditems]
+[text]vmax=[qmax][/text]
+[text]vt=[qt][/text]
+[text]vmin=[qmin][/text]
+[/founditems]
+[/search]
+
+
+
+
+[!]======================
+<tr><td style="border-bottom:2px solid #000;">Tank Volume</td>
+<td align=center class="l2">[if [size_1]<3][then][Vmax] Liters[/then][else]&nbsp;[/else][/if]</td>
+<td align=center class="l2">[if [size_1]<3][then]n/a[/then][else]&nbsp;[/else][/if]</td>
+<td align=center class="l2">[if [size_1]<3][then][Vt] Liters[/then][else]&nbsp;[/else][/if]</td>
+<td align=center class="l2">[if [size_1]<3][then][Vmin] Liters[/then][else]&nbsp;[/else][/if]</td>
+</tr>
+==================[/!]
+
+[!]===========range guide starts================[/!]
+
+
+[search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]]
+[if [numfound]=0][then]
+	<tr><td class="b2 l2 space">
+	
+	<a href="tank_vol.tpl?sku=[this_sku]" class="printnolink">Tank Volume</a><br><small>(Range / Limits)</small></td>
+	<td align=center class="l2 b2">
+	
+		[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]]
+		[founditems]
+			[if [size_1]<3][then]
+			<small>[vmax] Liters<br>([math][vmax]*.98[/math]-[math][vmax]*1.02[/math] liters)</small>
+			[/then][else]
+			[hideif [countchars][test_date][/countchars]=0][format .2f][math][!]
+			[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqcatdatarq=[group]&eqsizedatarq=[size_1]][!]
+			[/!][founditems][qmax][/founditems][/search]/[!]
+			[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems]([qmax])[/founditems][/search][!]
+			[/!][/math][/format] <small>CBM</small>[/hideif]
+			<br>&nbsp;[/else]
+			[/if]
+		[/founditems]
+		[/search]
+	
+	</td><td align=center class="l2 b2">
+
+	[if [size_1]<3][then]n/a[/then][else]
+		[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]]
+		[founditems]
+				[hideif [countchars][test_date][/countchars]=0][format .2f][math][!]
+				[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqcatdatarq=[group]&eqsizedatarq=[size_1]][!]
+				[/!][founditems][qn][/founditems][/search]/[!]
+				[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems]([qn])[/founditems][/search][!]
+				[/!][/math][/format] <small>CBM</small>[/hideif]
+		[/founditems]
+		[/search]
+		<br>&nbsp;
+		[!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqcatdatarq=[group]&eqsizedatarq=[size_1]][founditems]
+		<small>([math][qn]*0.98[/math]-[math][qn]*1.02[/math] CBM)</small>[/founditems][/search][/!]
+
+	[/else][/if]
+	
+	</td><td align=center class="l2 b2">
+	
+		[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]]
+		[founditems]
+			[if [size_1]<3][then]
+			<small>[Vt] Liters<br>([math][vt]*.98[/math]-[math][vt]*1.02[/math] liters)</small>
+			[/then][else]
+			[hideif [countchars][test_date][/countchars]=0][format .3f][math][!]
+			[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+			[/!][founditems][qt][/founditems][/search]/[!]
+			[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems]([qt])[/founditems][/search][!]
+			[/!][/math][/format] <small>CBM</small>[/hideif]
+			<br>&nbsp;[/else]
+			[/if]
+		[/founditems]
+		[/search]
+
+
+	</td><td align=center class="l2 b2">
+	
+		[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]]
+		[founditems]
+			[if [size_1]<3][then]
+			<small>[Vmin] Liters<br>([format .1f][math][vmin]*.95[/math][/format]-[format .1f][math][vmin]*1.05[/math][/format] liters)</small>
+			[/then][else]
+			[hideif [countchars][test_date][/countchars]=0][format .3f][math][!]
+			[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+			[/!][founditems][qmin][/founditems][/search]/[!]
+			[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems]([qmin])[/founditems][/search][!]
+			[/!][/math][/format] <small>CBM</small>[/hideif]
+			<br>&nbsp;[/else]
+			[/if]
+		[/founditems]
+		[/search]
+	
+	
+	</td>
+	</tr>
+[/then][else]
+	<tr><td style="border-bottom:2px solid #000;border-left:2px solid #000;padding:2px;">
+	
+	Tank Volume<br><small>(Range / Limits)</small></td>
+	[founditems]
+	<td align=center class="l2 b2">
+	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]]
+	[founditems][format .2f][math][v_max]/[math]([qmax])[/math][/math][/format] CBM
+	<br>
+	<small>([format .2f][math]([v_max]/[math]([qmax])[/math])*.98[/math][/format]- 
+	[format .2f][math]([v_max]/[math]([qmax])[/math])*1.02[/math][/format] 
+	CBM)</small>[/founditems]
+	[/search]
+	</td><td align=center class="l2 b2">
+	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]]
+	[founditems][format .2f][math][v_n]/[math]([qn])[/math][/math][/format] CBM
+	<br>
+	<small>([format .2f][math]([v_n]/[math]([qn])[/math])*.98[/math][/format]- 
+	[format .2f][math]([v_n]/[math]([qn])[/math])*1.02[/math][/format] 
+	CBM)</small>[/founditems]
+	[/search]
+	</td><td align=center class="l2 b2">
+	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]]
+	[founditems][format .3f][math][v_t]/[math]([qt])[/math][/math][/format] CBM
+	<br>
+	<small>([format .3f][math]([v_t]/[math]([qt])[/math])*.98[/math][/format]- 
+	[format .3f][math]([v_t]/[math]([qt])[/math])*1.02[/math][/format] 
+	CBM)</small>
+	[/founditems]
+	[/search]
+	</td><td align=center class="l2 b2">
+	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]]
+	[founditems][format .3f][math][v_min]/[math]([qmin])[/math][/math][/format] CBM
+	<br>
+	<small>([format .3f][math]([v_min]/[math]([qmin])[/math])*.95[/math][/format]- 
+	[format .3f][math]([v_min]/[math]([qmin])[/math])*1.05[/math][/format] 
+	CBM)</small>
+	[/founditems]
+	[/search]
+	</td>
+	[/founditems]
+	</tr>
+[/else][/if]
+[/search]
+
+
+[!]===================================
+[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]]
+[founditems]
+<tr class="noprint" bgcolor=pink><td style="border-bottom:2px solid #000;border-left:2px solid #000;padding:2px;">Tank Volume (old)<br>
+<small>(Range / Limits)</small></td><td align=center class="l2 b2">
+	[if [size_1]<3][then]<small>
+	[Vmax] Liters<br>
+	([math][vmax]*.98[/math]-[math][vmax]*1.02[/math] liters)
+	</small>
+	[/then][else]
+	[hideif [countchars][test_date][/countchars]=0][format .2f][math][!]
+	[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+	[/!][founditems][qmax][/founditems][/search]/[!]
+	[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems]([qmax])[/founditems][/search][!]
+	[/!][/math][/format] <small>CBM</small>[/hideif]
+	<br>[search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][founditems]
+	<small>([math][qmax]*0.98[/math]-[math][qmax]*1.02[/math] CBM)</small>[/founditems][/search]
+	[/else][/if]
+</td><td align=center class="l2 b2">
+	[if [size_1]<3][then]n/a[/then][else]
+	[hideif [countchars][test_date][/countchars]=0][format .2f][math][!]
+	[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+	[/!][founditems][qn][/founditems][/search]/[!]
+	[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems]([qn])[/founditems][/search][!]
+	[/!][/math][/format] <small>CBM</small>[/hideif]
+	<br>[search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][founditems]
+	<small>([math][qn]*0.98[/math]-[math][qn]*1.02[/math] CBM)</small>[/founditems][/search]
+	[/else][/if]
+</td><td align=center class="l2 b2">
+	[if [size_1]<3][then]
+	<small>[Vt] Liters<br>
+	([math][vt]*.98[/math]-[math][vt]*1.02[/math] liters)
+	</small>
+	[/then][else]
+	[hideif [countchars][test_date][/countchars]=0][format .3f][math][!]
+	[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+	[/!][founditems][qt][/founditems][/search]/[!]
+	[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems]([qt])[/founditems][/search][!]
+	[/!][/math][/format] <small>CBM</small>[/hideif]
+	<br>[search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][founditems]
+	<small>([math][qt]*0.98[/math]-[math][qt]*1.02[/math] CBM)</small>[/founditems][/search]
+	[/else][/if]
+</td><td align=center class="l2 b2">
+	[if [size_1]<3][then]
+	<small>
+	[Vmin] Liters<br>
+	([format .1f][math][vmin]*.95[/math][/format]-[format .1f][math][vmin]*1.05[/math][/format] liters)
+	</small>
+	[/then][else]
+	[hideif [countchars][test_date][/countchars]=0][format .3f][math][!]
+	[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+	[/!][founditems][qmin][/founditems][/search]/[!]
+	[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems]([qmin])[/founditems][/search][!]
+	[/!][/math][/format] <small>CBM</small>[/hideif]
+	<br>[search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][founditems]
+	<small>([math][qmin]*0.95[/math]-[math][qmin]*1.05[/math] CBM)</small>[/founditems][/search]
+	[/else][/if]
+</td></tr>
+[/founditems]
+[/search]
+======================================[/!]
+
+
+[!]===========range guide ends==================[/!]
+
+
+
+[!]==================
+[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]]
+[founditems]
+<tr><td class="l2 space">Tank Volume</td>
+<td align=center class="l2">[if [size_1]<3][then][Vmax] Liters[/then][else]
+[hideif [countchars][test_date][/countchars]=0][format .2f][math][!]
+[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+[/!][founditems][qmax][/founditems][/search]/[!]
+[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems]([qmax])[/founditems][/search][!]
+[/!][/math][/format] <small>CBM</small>[/hideif][/else][/if]</td>
+<td align=center class="l2">[if [size_1]<3][then]n/a[/then][else]
+[hideif [countchars][test_date][/countchars]=0][format .2f][math][!]
+[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+[/!][founditems][qn][/founditems][/search]/[!]
+[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems]([qn])[/founditems][/search][!]
+[/!][/math][/format] <small>CBM</small>[/hideif][/else][/if]</td>
+<td align=center class="l2">[if [size_1]<3][then][Vt] Liters[/then][else]
+[hideif [countchars][test_date][/countchars]=0][format .3f][math][!]
+[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+[/!][founditems][qt][/founditems][/search]/[!]
+[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems]([qt])[/founditems][/search][!]
+[/!][/math][/format] <small>CBM</small>[/hideif][/else][/if]</td>
+<td align=center class="l2">[if [size_1]<3][then][Vmin] Liters[/then][else]
+[hideif [countchars][test_date][/countchars]=0][format .3f][math][!]
+[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+[/!][founditems][qmin][/founditems][/search]/[!]
+[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems]([qmin])[/founditems][/search][!]
+[/!][/math][/format] <small>CBM</small>[/hideif][/else][/if]</td>
+</tr>
+[/founditems]
+[/search]
+=================[/!]
+
+<tr><td class="l2 b2 space">Final Reading</td>
+<td class="l2 b2" align=center>
+
+
+[if [size_1]<3][then]
+
+	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems][!]
+	[/!][if [countchars][test_rdg][/countchars]>0][then][!]
+	[/!][format 0.3f][!]
+	[/!][math]((floor([math][test_rdg]+([vmax]*[qmax])/1000)[/math]*1000))/1000)[/math][!]
+	[/!][/format][!]
+	[/!][/then][else]&nbsp;[/else][/if][!]
+	[/!][/founditems][/search]
+
+
+	
+	[!]=======
+	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems][!]
+	[/!][if [countchars][test_rdg][/countchars]>0][then][!]
+	[/!][math][test_rdg]+([vmax]*[qmax])/1000)[/math][!]
+	[/!][/then][else]&nbsp;[/else][/if][!]
+	[/!][/founditems][/search]
+	==========[/!]
+
+
+[/then][else]
+
+
+	[!]===3up===[/!]
+	
+	
+	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems][!]
+	[/!][if [countchars][test_rdg][/countchars]>0][then][!]
+	[/!][format 0.3f][math][search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]][!]
+	[/!][founditems][v_max][/founditems][/search][!]
+	[/!]+[!]
+	[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems][!]
+	[/!][test_rdg][/founditems][/search][!]
+	[/!][/math][/format][!]
+	[/!][/then][else]&nbsp;[/else][/if][!]
+	[/!][/founditems][/search]
+
+
+[/else][/if]
+
+
+
+</td><td align=center class="l2 b2" align=center>
+
+	[if [size_1]<3][then]
+	n/a
+	[/then][else]
+	
+	[!]===3up===[/!]
+	[math][search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]][!]
+	[/!][founditems][v_n]+[v_max][/founditems][/search][!]
+	[/!]+[!]
+	[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems][!]
+	[/!][test_rdg][/founditems][/search][!]
+	[/!][/math]
+	
+	[/else]
+	[/if]
+
+
+
+
+
+
+</td><td class="l2 b2" align=center>
+
+
+
+	[if [size_1]<3][then]
+	
+	
+	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems][!]
+	[/!][if [countchars][test_rdg][/countchars]>0][then][!]
+	[/!][format .4f][math][test_rdg]+(([vmax]*[qmax])/1000)+(([vt]*[qt])/1000)[/math][/format][!]
+	[/!][/then][else]&nbsp;[/else][/if][!]
+	[/!][/founditems][/search]
+	
+	
+	[/then][else]
+	
+	
+	
+	[!]===3up===[/!]
+	[math][search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]][!]
+	[/!][founditems][v_t]+[v_n]+[v_max][/founditems][/search][!]
+	[/!]+[!]
+	[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems][!]
+	[/!][test_rdg][/founditems][/search][!]
+	[/!][/math]
+	
+	
+	[/else]
+	[/if]
+
+
+
+</td><td class="l2 b2" align=center>
+
+
+
+
+
+	[if [size_1]<3][then]
+	
+	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems][!]
+	[/!][if [countchars][test_rdg][/countchars]>0][then][!]
+	[/!][format .4f][math][test_rdg]+(([vmax]*[qmax])/1000)+(([vt]*[qt])/1000)+(([vmin]*[qmin])/1000)[/math][/format][!]
+	[/!][/then][else]&nbsp;[/else][/if][!]
+	[/!][/founditems][/search]
+	
+	[/then][else]
+	
+	
+	
+	[!]===3up===[/!]
+	[math][search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]][!]
+	[/!][founditems][v_min]+[v_t]+[v_n]+[v_max][/founditems][/search][!]
+	[/!]+[!]
+	[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems][!]
+	[/!][test_rdg][/founditems][/search][!]
+	[/!][/math]
+	
+	
+	[/else]
+	[/if]
+
+
+</td></tr>
+
+<tr><td class="l2 b2 space">Initial Reading</td>
+<td class="l2 b2" align=center>
+
+
+	
+	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems]
+	[if [countchars][test_rdg][/countchars]>0][then]
+	[format 0.3f][math]((floor([test_rdg]*1000))/1000)[/math][/format]
+	[/then][else]&nbsp;[/else][/if]
+	[/founditems][/search]
+
+
+
+
+
+	
+	
+	[!]===============
+	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems][!]
+	[/!][test_rdg][!]
+	[/!][/founditems][/search]
+	=================[/!]
+
+
+</td><td align=center class="l2 b2">
+
+
+	[if [size_1]<3][then]
+	n/a[/then][else]
+	[!]===3up===[/!]
+	[math][search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]][!]
+	[/!][founditems][v_max][/founditems][/search][!]
+	[/!]+[!]
+	[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems][!]
+	[/!][test_rdg][/founditems][/search][!]
+	[/!][/math]
+	[/else][/if]
+
+
+</td><td class="l2 b2" align=center>
+
+
+
+
+	[if [size_1]<3][then]
+	
+	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems][!]
+	[/!][if [countchars][test_rdg][/countchars]>0][then][!]
+		[/!][format .4f][math][test_rdg]+[!]
+		[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems][!]
+		[/!][hideif [countchars][test_date][/countchars]=0][!]
+		[/!][format .3f][math]([vmax]*[qmax])/1000[/math][/format][!]
+		[/!][/hideif][!]
+		[/!][/founditems][/search][/math][/format][!]
+	[/!][/then][else]&nbsp;[/else][/if][!]
+	[/!][/founditems][/search]
+	
+	[/then][else]
+	
+	[!]===3up===[/!]
+	[math][search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]][!]
+	[/!][founditems][v_n]+[v_max][/founditems][/search][!]
+	[/!]+[!]
+	[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems][!]
+	[/!][test_rdg][/founditems][/search][!]
+	[/!][/math]
+	
+	
+	[/else][/if]
+
+
+</td><td class="l2 b2" align=center>
+
+
+
+	[if [size_1]<3][then]
+	
+	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems][!]
+	[/!][if [countchars][test_rdg][/countchars]>0][then][!]
+	[/!][format .4f][math][test_rdg]+(([vmax]*[qmax])/1000)+(([vt]*[qt])/1000)[/math][/format][!]
+	[/!][/then][else]&nbsp;[/else][/if][!]
+	[/!][/founditems][/search]
+	
+	[/then][else]
+	
+	[!]===3up===[/!]
+	
+	[math][search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]][!]
+	[/!][founditems][v_t]+[v_n]+[v_max][/founditems][/search][!]
+	[/!]+[!]
+	[/!][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems][!]
+	[/!][test_rdg][/founditems][/search][!]
+	[/!][/math]
+	
+	[/else][/if]
+
+
+
+
+</td></tr>
+
+
+
+
+
+
+
+
+[if [if [countchars][size_1][/countchars]=0][then][size_2][/then][else][size_1][/else][/if]<3][then]
+	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]]
+	[if [numfound]=0][then]
+	<tr><td class="l2 b2 space">Meter Volume Registered</td><td align=center class="l2 b2">&nbsp;</td>
+	<td align=center class="l2 b2">—</td>
+	<td align=center class="l2 b2">&nbsp;</td>
+	<td align=center class="l2 b2">&nbsp;</td>
+	</tr>
+	
+	[/then][else]
+		[founditems]
+		<tr><td class="l2 b2 space">Meter Volume Registered</td><td align=center class="l2 b2">
+		[hideif [countchars][test_date][/countchars]=0]
+		[format .0f][math][vmax]*[qmax][/math][/format] Liters
+		[/hideif]
+		</td>
+		<td align=center class="l2 b2">—</td><td align=center class="l2 b2">
+		[hideif [countchars][test_date][/countchars]=0]
+		
+		[format [if [vt]=400][then].0f[/then][else].1f[/else][/if]][math][vt]*[qt][/math][/format]
+		
+		 Liters
+		[/hideif]
+		</td><td align=center class="l2 b2">
+		[hideif [countchars][test_date][/countchars]=0]
+		[format .1f][math][vmin]*[qmin][/math][/format] Liters
+		[/hideif]
+		</td></tr>
+		[/founditems]
+	[/else][/if]
+	[/search]
+[/then][else]
+
+[!]===========HIDE THIS, REDUNDANT========
+
+	[search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]]
+	[founditems]
+	<tr bgcolor=red ><td class="l2 space">Meter Volume</td>
+	<td align=center class="l2">[format .2f][v_max][/format] CBM</td>
+	<td align=center class="l2">[format .2f][v_n][/format] CBM</td>
+	<td align=center class="l2">[format .3f][v_t][/format] CBM</td>
+	<td align=center class="l2">[format .3f][v_min][/format] CBM</td>
+	</tr>
+	[/founditems]
+	[/search]
+=======================================[/!]
+
+	[showif [if [countchars][size_1][/countchars]=0][then][size_2][/then][else][size_1][/else][/if]>2.9]
+	[search db=[fldr]/client/[theclient]/db/volumemeter.db&eqcatdatarq=[group]&eqsizedatarq=[!]
+	[/!][if [countchars][size_1][/countchars]=0][then][size_2][/then][else][size_1][/else][/if]]
+	[founditems]
+	<tr><td class="l2 b2 space">Meter Volume
+	
+	[search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]]
+	[hideif [numfound]=0]<i class="fa">&#xf0c3;</i>[/hideif]
+	[/search]
+	</td>
+	
+	[search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]]
+	[if [numfound]=0][then]
+	<td align=center class="l2 b2">[qmax] CBM</td>
+	<td align=center class="l2 b2">[qn] CBM</td>
+	<td align=center class="l2 b2">[Qt] CBM </td>
+	<td align=center class="l2 b2">[Qmin] CBM</td>
+	[/then][else]
+	[founditems]
+	<td align=center class="l2 b2">[format .3f][v_max][/format] CBM</td>
+	<td align=center class="l2 b2">[format .3f][v_n][/format] CBM</td>
+	<td align=center class="l2 b2">[format .3f][v_t][/format] CBM </td>
+	<td align=center class="l2 b2">[format .3f][v_min][/format] CBM</td>
+	[/founditems]
+	[/else][/if]
+	[/search]
+	
+	</tr>
+	[/founditems]
+	[/search]
+	[/showif]
+[/else][/if]
+
+
+
+
+
+
+
+[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]]
+[if [numfound]=0][then]
+<tr><td class="l2 space">Accuracy</td>
+<td align=center class="l2"></td>
+<td align=center class="l2"></td>
+<td align=center class="l2"></td>
+<td align=center class="l2"></td></tr>
+[/then][else]
+
+	[founditems]
+	
+	<tr><td class="l2 space">Accuracy</td><td align=center class="l2">
+	
+	
+		[if "[test_date]"="n/a"][then]&#151;[/then][else]
+		[hideif [countchars][test_date][/countchars]=0]
+			<table border=0 cellpadding=0 cellspacing=0 width=100%>
+			<tr><td width=30% align=right>&nbsp;</td><td align=center width=40%>
+		[format .2f][math]([qmax])*100[/math][/format]%
+			</td><td width=30% align=left style="color:red;">
+			[if [math][qmax][/math]=0][then]<i class="fa">&#xf00d;</i>[/then][else]
+			[showif [math][qmax]*100[/math]>102]&#9650;[/showif]
+			[showif [math][qmax]*100[/math]<98]&#9660;[/showif]
+			[/else][/if]
+			</td></tr></table>
+		[/hideif]
+		[/else][/if]
+	
+	
+	
+	</td><td align=center style="border-left:2px solid #000;">
+	
+		[if "[test_date]"="n/a"][then]&#151;[/then][else]
+		[hideif [countchars][test_date][/countchars]=0]
+			[SHOWif [size_1]<3]n/a[/showif]
+			[hideif [size_1]<3]
+			
+			<table border=0 cellpadding=0 cellspacing=0 width=100%>
+			<tr><td width=30% align=right>&nbsp;</td><td align=center width=40%>
+			[format .2f][math]([qn])*100[/math][/format]%
+			</td><td width=30% align=left style="color:red;">
+			[if [math][qn][/math]=0][then]<i class="fa">&#xf00d;</i>[/then][else]
+			[showif [math][qn]*100[/math]>102]&#9650;[/showif]
+			[showif [math][qn]*100[/math]<98]&#9660;[/showif]
+			[/else][/if]
+			</td></tr></table>
+			
+			[/hideif]
+		[/hideif]
+		[/else][/if]
+		
+	
+	</td><td align=center style="border-left:2px solid #000;">
+		[if "[test_date]"="n/a"][then]&#151;[/then][else]
+		[hideif [countchars][test_date][/countchars]=0]
+		<table border=0 cellpadding=0 cellspacing=0 width=100%>
+		<tr><td width=30% align=right>&nbsp;</td><td align=center width=40%>
+		[format .2f][math][qt]*100[/math][/format]%
+		</td><td width=30% align=left style="color:red;">
+		[if [math][qt][/math]=0][then]<i class="fa">&#xf00d;</i>[/then][else]
+		[showif [math][qt]*100[/math]>102]&#9650;[/showif]
+		[showif [math][qt]*100[/math]<98]&#9660;[/showif]
+		[/else][/if]
+		</td></tr></table>
+		[/hideif]
+		[/else][/if]
+	</td><td align=center style="border-left:2px solid #000;">
+		[if "[test_date]"="n/a"][then]&#151;[/then][else]
+		[hideif [countchars][test_date][/countchars]=0]
+		<table border=0 cellpadding=0 cellspacing=0 width=100%>
+		<tr><td width=30% align=right>&nbsp;</td><td align=center width=40%>
+		[format .2f][math][qmin]*100[/math][/format]%
+		</td><td width=30% align=left style="color:red;">
+		[if [math][qmin][/math]=0][then]<i class="fa">&#xf00d;</i>[/then][else]
+		[showif [math][qmin]*100[/math]>105]&#9650;[/showif]
+		[showif [math][qmin]*100[/math]<95]&#9660;[/showif]
+		[/else][/if]
+		</td></tr></table>
+		[/hideif]
+		[/else][/if]
+		
+	</td></tr>
+	
+		<!----
+		<tr class="noprint"><td>No PRINT</td><td>
+		qmax=
+		
+		[text]TheQmax=[!]
+		[/!][if ([math]([Qmax])[/math]>0.9799) & ([math]([Qmax])[/math]<1.0201)][then][/then][else][!]
+			[/!][if [math]([Qmax])[/math]=0][then]Stuck-up[/then][!]
+			[/!][else][hideif [countchars][Qmax][/countchars]=0][!]
+			[/!][showif [math]([Qmax])[/math]>1]over[/showif][!]
+			[/!][showif [math]([Qmax])[/math]<1]under[/showif]-register[!]
+			[/!][/hideif][/else][/if][!]
+		[/!][/else][/if][!]
+		[/!][/text]
+		[theqmax]
+		</td><td>
+		[text]theqn=[!]
+		[/!][if ([math]([qn])[/math]>0.9799) & ([math]([qn])[/math]<1.0201)][then][/then][else][!]
+			[/!][if [math]([qn])[/math]=0][then]Stuck-up[/then][!]
+			[/!][else][hideif [countchars][qn][/countchars]=0][!]
+			[/!][showif [math]([qn])[/math]>1]over[/showif][!]
+			[/!][showif [math]([qn])[/math]<1]under[/showif]-register[!]
+			[/!][/hideif][/else][/if][!]
+		[/!][/else][/if][!]
+		[/!][/text]
+		</td><td>
+		[text]TheQt=[!]
+		[/!][if ([math]([Qt])[/math]>0.9799) & ([math]([Qt])[/math]<1.0201)][then][/then][else][!]
+			[/!][if [math]([Qt])[/math]=0][then]Stuck-up[/then][!]
+			[/!][else][hideif [countchars][Qt][/countchars]=0][!]
+			[/!][showif [math]([Qt])[/math]>1]over[/showif][!]
+			[/!][showif [math]([Qt])[/math]<1]under[/showif]-register[!]
+			[/!][/hideif][/else][/if][!]
+		[/!][/else][/if][!]
+		[/!][/text]
+		
+		</td><td>
+		
+		[qmin]=[math](0/0)+1[/math]
+		[text]TheQmin=[!]
+		[/!][if ([math]([Qmin])[/math]>0.9499) & ([math]([Qmin])[/math]<1.0501)][then][/then][else][!]
+			[/!][if [math]([Qmin])[/math]=0][then]Stuck-up[/then][!]
+			[/!][else][hideif [countchars][Qmin][/countchars]=0][!]
+			[/!][showif [math]([Qmin])[/math]>1]over[/showif][!]
+			[/!][showif [math]([Qmin])[/math]<1]under[/showif]-register[!]
+			[/!][/hideif][/else][/if][!]
+		[/!][/else][/if][!]
+		[/!][/text]
+		
+		</td></tr>
+		
+		--->
+	
+	
+	[text]tester=[tester][/text]
+	[text]testresult=[result_][/text]
+	[text]test_date=[test_date][/text]
+	[text]remarks=[remarks][/text]
+	
+	[text]qmax=[qmax][/text]
+	[text]qn=[qn][/text]
+	[text]qt=[qt][/text]
+	[text]qmin=[qmin][/text]
+	
+	[/founditems]
+
+[/else][/if]
+[/search]
+
+</table>

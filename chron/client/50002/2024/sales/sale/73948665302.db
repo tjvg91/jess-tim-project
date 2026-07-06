@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948665302	08/23/2024	18:08:22	G3 263			walk-in												
+2	73948665302	08/23/2024	18:08:58							Bintana Roast Beef, with rice or mash	10058	1	200						
+3	73948665302	08/23/2024	18:09:10							Grilled Cheese Sandwich, with Tomato	10071	1	90						
+4	73948665302	08/23/2024	18:09:22							Mashed Potato	10042	1	25						
+5	73948665302	08/23/2024	18:09:32							Yakult - Lemon Shake	10020	1	120						

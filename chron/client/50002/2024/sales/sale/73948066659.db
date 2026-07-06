@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948066659	08/17/2024	18:30:59	T10 141	paymaya		walk-in												
+2	73948066659	08/17/2024	18:31:37							The Basic Porkchop	10049	1	190						
+3	73948066659	08/17/2024	18:31:54							All-day Breakfast Bangus, medium cut	10066	1	210						
+4	73948066659	08/17/2024	18:32:10							Bintana Roast Beef, with rice or mash	10058	1	200						
+5	73948066659	08/17/2024	18:32:20							Watermelon Shake	10021	1	120						
+6	73948066659	08/17/2024	18:32:30							Banana Shake	10023	1	120						

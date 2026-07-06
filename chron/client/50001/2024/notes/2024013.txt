@@ -1,0 +1,70 @@
+
+
+[table name=rep_maint&fields=acct_id]
+100040
+100041
+100042
+100043
+100168
+[/table]
+
+[table name=rep_maint_2&fields=acct_id,amount,coa_seq,acct_title,sub_ledger]
+[search table=rep_maint&neacct_iddata=[blank]][founditems]
+[acct_id]	[!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=[acct_id]][!]
+[/!]([math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][/math])[!]
+[/!]-([math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math])[!]
+[/!][/search][/math]	[!]
+[/!][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems][!]
+[/!][line]	[acct_title]	[sub_ledger][/founditems][/search][/founditems][/search]
+[/table]
+
+
+[search table=rep_maint_2&neacct_iddata=[blank]&coa_seqsort=1&coa_seqtype=number]
+<table cellpadding=7 cellspacing=0 border=0 class="content">
+[founditems]
+<tr><td>
+[if "[notes_to_fs]"="edit"][then]
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[sub_ledger]</a>
+[/then][else][sub_ledger][/else][/if]
+
+</td><td align=right>[format thousands .2f][amount][/format]</td><td style="padding-left:5px;">
+
+[showif [acct_id]=100040]
+(see Note #[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=2024010][founditems][note_seq][/founditems][/search])
+[/showif]
+[showif [acct_id]=100041]
+(see Note #[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=2024014][founditems][note_seq][/founditems][/search])
+[/showif]
+
+
+</td></tr>
+
+[/founditems]
+<tr><td class="top thick" width=320>TOTAL</td><td align=right class="top thick" width=80>
+[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+</td><td style="padding-left:5px;" width=100>
+
+
+
+
+[if [math][founditems]+[amount][/founditems][/math]=[!]
+[/!][math][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_titledata=[url]Repairs & Maintenance[/url]][!]
+[/!][founditems]+[math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=[acct_id]][!]
+[/!]([math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][/math])[!]
+[/!]-([math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math])[!]
+[/!][/search][/math][/founditems][!]
+[/!][/search][/math]]
+[then]
+<span style="border-radius: 15px; padding: 1px 4px; white-space: nowrap;" class="top right bottom left"><i class="fa">&#xf00c;</i> autoconfirmed</span>
+[/then][else]
+
+<span style="border-radius: 15px; padding: 1px 4px; white-space: nowrap;background-color:red;" class="top right bottom left"><i class="fa">&#xf00d;</i> error</span>
+
+[/else][/if]
+
+</td></tr>
+
+</table>
+[/search]
+

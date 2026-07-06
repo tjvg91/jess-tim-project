@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954250793	10/18/2024	14:06:33	G4			walk-in												
+2	73954250793	10/18/2024	14:06:55							Pork Sinigang	10054	1	290						
+3	73954250793	10/18/2024	14:07:03							Chicken Curry	10055	1	190						
+4	73954250793	10/18/2024	14:07:19							Cheese Sticks	10068	1	80						
+5	73954250793	10/18/2024	14:07:35							Mango Shake	10022	1	120						
+6	73954250793	10/18/2024	14:07:45							Mango-Banana Shake	10024	1	120						
+7									y	Spanish S.		1	160						

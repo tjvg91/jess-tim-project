@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957073162	11/15/2024	20:19:22	T5			walk-in												
+2	73957073162	11/15/2024	20:19:46							The Negra	10051	1	200						
+3	73957073162	11/15/2024	20:19:57							Bintana Roast Beef, with rice, mash 	10061	1	230						
+4	73957073162	11/15/2024	20:20:07							Thick Fries	10069	1	120						
+5	73957073162	11/15/2024	20:20:18							Iced Tea Glass	10012	1	60						
+6	73957073162	11/15/2024	20:21:05							Brownie ala Mode	10031	1	120						

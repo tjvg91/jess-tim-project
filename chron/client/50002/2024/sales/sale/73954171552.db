@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954171552	10/17/2024	19:52:32	Trisha			walk-in												
+2	73954171552	10/17/2024	19:52:53							Grilled Cheese Sandwich, with Tomato	10071	1	90						
+3	73954171552	10/17/2024	19:53:01							Hot Calamasi	10018	1	120						
+4									y	Fruit cake		1	80						

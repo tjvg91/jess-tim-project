@@ -1,0 +1,1661 @@
+<style>
+input[type="number"]::-webkit-inner-spin-button {
+   display: none;
+}
+
+/* Fallback for other browsers */
+input[type="number"] {
+   appearance: textfield;
+   -moz-appearance: textfield;
+   -webkit-appearance: textfield;
+   -webkit-appearance: textfield;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Create two equal restau_orders that floats next to each other */
+.restau_order {
+  float: left;
+  width: 50%;
+  padding: 4px;
+
+}
+
+/* Clear floats after the restau_orders */
+.restau_row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Responsive layout - makes the two restau_orders stack on top of each other instead of next to each other */
+@media screen and (max-width: 900px) {
+  .restau_order {
+    width: 100%;
+  }
+}
+
+
+
+
+</style>
+
+
+
+
+[!]==
+
+[search db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_datedata=[date]&desales_timesort=1&sales_timetype=time]
+[table name=prod_sold&fields=qty,sku,invty_ref][founditems][search db=[fldr]/client/[theclient]/[theyear]/sales/sale/[sales_order].db&neskudata=[blank]][founditems]
+[qty]	[sku]	[search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]][founditems][cat3][/founditems][/search]
+[/founditems][/search][/founditems]
+[/table]
+[/search]
+
+
+[table name=invty_sold&fields=qty,sku,invty_ref][search table=prod_sold&neqtydata=[blank]&skusumm=t&skusort=1][founditems]
+[search table=prod_sold&eqskudata=[sku]][math][founditems]+[qty][/founditems][/math][/search]	[sku]	[invty_ref]
+[/founditems][/search]
+[/table]
+
+[table name=invty_ordered&fields=qty,sku,invty_ref][search table=orders&eqorder_datedata=[date]][founditems]
+[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[order_no].db&neskudata=[blank]][founditems][!]
+[/!][qty]	[sku]	[search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]][founditems][cat3][/founditems][/search]
+[/founditems][/search][!]
+[/!][/founditems][/search]
+[/table]
+===[/!]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[table name=order_type&fields=seq,order_via]
+1	walk-in
+2	dine-in
+3	foodpanda
+4	grab
+5	online
+6	cater
+7	others
+[/table]
+
+<div class="restau_row">
+  <div class="restau_order" style="padding: 10px; overflow: auto;">
+
+		<table border=1 width=100% style="border-collapse: collapse;" cellpadding=7 cellspacing=0>
+		<tr><td colspan=4>
+		<a href="[thispage]?[security]&food_order=yes"><button class="b3d blue"><i class="fa">&#xf067;</i> New Customer</button></a></td>
+		<td colspan=2 align=center><a href="[thispage]?[security]&display_order=yes[!]
+		[/!][hideif "[raw][this_customer_order][/raw]"="[this_customer_order]"]&this_customer_order=[this_customer_order][/hideif]" class="printable">Refresh</a>
+		</td></tr>
+		<tr><td align=center>Order #</td><td align=center>Reference</td><td align=center>Date</td>
+		<td align=center>Remarks</td><td align=center colspan=2>Action</td></tr>
+
+		[search table=pre_orders&necustomer_ordersdata=[blank]&deorder_datesort=1&order_datetype=date&deorder_timesort=2&order_timetype=time]
+		[hideif [numfound]=0]
+		<tr><td colspan=6>Pre-orders</td></tr>
+		[founditems]
+		<tr[showif [this_customer_order]=[order_no]] style="background-color: #d32f2f;"[/showif]><td align=center>
+		[grep search=.db&replace=][customer_orders][/grep]
+		[!][math]{[order_time]}[/math][/!]</td><td>[ref_name]</td><td align=center>[order_date]</td>
+		<td>[hideif [countchars][qr_locate][/countchars]=0]<span style="padding-left: 4px; padding-right: 4px;" class="top right bottom left">[qr_locate]</span>[/hideif]
+		[remarks]</td><td colspan=2 align=center><i class="fa" style="color: #e41e3f;">&#xf071;</i>
+		[showif "[edit]"="y"]
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&del_order=yes&del_thisfile=[customer_orders]&this_folder=pre_order" class="printable fa" [!]
+			[/!]style="text-decoration: none;" title="Delete">&#xf00d;</a>
+		[/showif]
+		</td></tr>
+		[/founditems]
+		<tr><td colspan=6>&nbsp;</td></tr>
+		[/hideif]
+		[/search]
+
+		[search table=orders&necustomer_ordersdata=[blank]&deorder_datesort=1&order_datetype=date&deorder_timesort=2&order_timetype=time]
+		[founditems]
+		<tr[if [this_customer_order]=[order_no]][then] style="background-color: #1673b0;"[/then][else][!]
+		[/!][hideif "[order_date]"="[date]"] style="background-color: #444;"[/hideif][/else][/if]><td align=center>
+		<a href="[thispage]?[security]&display_order=yes&this_customer_order=[order_no]" class="printable">[grep search=.db&replace=][customer_orders][/grep]</a>
+		[!][math]{[order_time]}[/math][/!]
+		</td><td>[ref_name]</td><td align=center>[order_date]</td>
+			<td>
+			[hideif [countchars][qr_locate][/countchars]=0]<span style="padding-left: 4px; padding-right: 4px;" class="top right bottom left">[qr_locate]</span>[/hideif]
+			[remarks]</td>
+			<td align=center><a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&edit_this_order=yes&this_customer_order=[order_no]" class="printable fa" [!]
+			[/!]style="text-decoration: none;" title="Edit">&#xf040;</a></td>
+			<td align=center><a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&del_order=yes&del_thisfile=[customer_orders]&this_folder=order" class="printable fa" [!]
+			[/!]style="text-decoration: none;" title="Delete">&#xf00d;</a></td>
+		</tr>
+		[/founditems]
+		[/search]
+
+		[text]linya=10[/text]
+		[hideif [search table=pre_orders&necustomer_ordersdata=[blank]][numfound][/search]+[search table=orders&necustomer_ordersdata=[blank]][numfound][/search]>[linya]]
+		[loop start=1&end=[!]
+		[/!][math][linya]-([search table=pre_orders&necustomer_ordersdata=[blank]][numfound][/search]+[search table=orders&necustomer_ordersdata=[blank]][numfound][/search])[/math]]
+		<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+		[/loop]
+		[/hideif]
+		</table>
+
+  </div>
+  <div class="restau_order" style="padding: 10px; overflow: auto;">
+	[!]======right column====[/!]
+
+[showif [search table=orders&eqcustomer_ordersdata=[this_customer_order].db][numfound][/search]=0]
+[text]this_customer_order=[raw][this_customer_order][/raw][/text]
+[/showif]
+
+
+
+		<table border=1 width=100% style="border-collapse: collapse;" cellpadding=7 cellspacing=0>
+		<tr><td colspan=6>
+			<table width=100% border=0 cellpadding=0 cellspacing=0><tr><td>
+			[if "[raw][this_customer_order][/raw]"="[this_customer_order]"][then]
+			Select an Order #[/then][else]
+				
+					<span style="font-size: 16px; padding: 12px 12px 12px 25px;background-color: #1673b0;">
+					<span class="for_desktop">Bill for Order </span># 
+					[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&eqseqdata=1][founditems]
+					[math]{[order_time]}[/math][/founditems][/search] 
+					<span class="for_desktop">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </span>
+			
+					<span style="cursor:pointer; font-size: 18px;"><a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]" [!]
+					[/!]style="text-decoration:none;" class="printable" title="Close"><i class="fa">&#xf00d;</i></a></span>
+					</span>
+					
+			[/else][/if]
+
+			[!]====[hideif "[raw][this_customer_order][/raw]"="[this_customer_order]"]
+			[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&eqseqdata=1][founditems][capitalize][ref_name][/capitalize][/founditems][/search]
+			[/hideif]=====[/!]
+
+
+			</td><td align=right>
+
+			<div  style="overflow: auto;">
+			[if "[raw][this_customer_order][/raw]"="[this_customer_order]"][then]
+			<button onclick="document.getElementById('load_new_products').style.display='block'" style="cursor:pointer;" class="b3d blue"><i class="fa">&#xf067;</i> New Order</button>
+			[/then][else]
+			<button onclick="document.getElementById('load_more_products').style.display='block'" class="b3d green" style="cursor:pointer;">Add Product</button>
+			[/else][/if]
+			</div>
+			
+			</td></tr></table>
+		</td></tr>
+		<tr><td align=center>Qty</td><td align=center colspan=3>Product Items</td><td align=center>Unit Price</td><td align=center>Amount</td></tr>
+
+
+		[hideif "[raw][this_customer_order][/raw]"="[this_customer_order]"]
+
+		[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&necustomdata=[blank]&customsumm=1]
+		[founditems]
+		<tr><td valign=top align=center>[qty]</td><td>[capitalize][prod_name][/capitalize]</td><td>
+		<a href="[thispage]?[security]&this_customer_order=[this_customer_order]&delete_sales_item=yes&thissequence=[seq]" class="printable" title="Delete">[!]
+		[/!]<i class="fa">&#xf2d3;</i></a>
+		</td><td>
+		<a href="[thispage]?[security]&this_customer_order=[this_customer_order]&edit_sales_item=yes&thissequence=[seq]" class="printable" title="Edit Qty"><i class="fa">&#xf14b;</i></a>
+
+		</td><td align=right valign=top>
+		[if [countchars][cust_amt][/countchars]=0][then][format thousands .2f][price][/format][/then][else]&nbsp;[/else][/if]
+
+		</td>
+		<td align=right valign=top>
+		[if [countchars][cust_amt][/countchars]=0][then]
+		[format thousands .2f][math][qty]*[price][/math][/format][/then][else]
+		[format thousands .2f][cust_amt][/format][/else][/if]
+
+		</td>
+		</tr>
+		[/founditems]
+		[/search]
+
+
+		[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&neskudata=[blank]&seqsort=1&seqtype=number]
+		[founditems]
+		<tr><td valign=top align=center>[qty]</td><td>
+			[prod_name]
+
+		</td><td>
+		<a href="[thispage]?[security]&this_customer_order=[this_customer_order]&delete_sales_item=yes&thissequence=[seq]" class="printable" title="Delete">[!]
+		[/!]<i class="fa">&#xf2d3;</i></a>
+		</td><td>
+		<a href="[thispage]?[security]&this_customer_order=[this_customer_order]&edit_sales_item=yes&thissequence=[seq]" class="printable" title="Edit Qty"><i class="fa">&#xf14b;</i></a>
+
+		</td><td align=right valign=top>[format .2f][price][/format]</td><td align=right valign=top>
+			[format thousands .2f][math][qty]*[price][/math][/format]
+
+		</td></tr>
+		[/founditems]
+		[/search]
+
+		<tr><td colspan=5>Sub-Total</td><td align=right>
+
+		[format thousands .2f][math][!]
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&neskudata=[blank]&seqsort=1&seqtype=number][!]
+		[/!][math][founditems]+[math][qty]*[price][/math][/founditems][/math][/search][!]
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&necustomdata=[blank]][!]
+			[/!][founditems][if [countchars][cust_amt][/countchars]=0][then]+[math][qty]*[price][/math][/then][else][!]
+			[/!]+[cust_amt][/else][/if][/founditems][/search][!]
+		[/!][/math][/format]
+
+
+		</td></tr>
+
+		<tr>
+		<form method="post" action="[thispage]?[security]&this_customer_order=[this_customer_order]&add_tip=yes">
+		[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&netipdata=[blank]]
+		<td colspan=5>
+			<table cellpadding=0 cellsapcing=0 border=0 width=100%><tr><td>Add:
+
+			[hideif [numfound]=0]
+			&nbsp; <a href="[thispage]?[security]&display_order=yes&this_customer_order=[this_customer_order]&delete_tip=yes&kani=[founditems][seq][/founditems]" class="printable">[!]
+			[/!]<i class="fa">&#xf00d;</i></a>
+			[/hideif]
+
+			</td><td align=right>
+			Tip</td></tr></table>
+			</td><td align=right[showif [numfound]=0] style="padding: 0px; background-color: #fff; border-bottom: 2px #000 solid;"[/showif]>
+			[if [numfound]=0][then]
+			<input type="text" name="tip" value="" placeholder="0.00" style="width: 60px; text-align: right; padding: 6px; border: none;">
+			[/then][else]
+			[format .2f][math][founditems]+[tip][/founditems][/math][/format]
+			[/else][/if]
+		[/search]
+		<button style="display: none;">ok</button>
+		</td>
+		</form>
+		</tr>
+
+
+		<tr>
+		<form method="post" action="[thispage]?[security]&this_customer_order=[this_customer_order]&add_tax=yes">
+		[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&netaxdata=[blank]]
+		<td colspan=5>
+			<table cellpadding=0 cellsapcing=0 border=0 width=100%><tr><td>Add:
+
+			[hideif [numfound]=0]
+			&nbsp; <a href="[thispage]?[security]&display_order=yes&this_customer_order=[this_customer_order]&delete_tax=yes&kani=[founditems][seq][/founditems]" class="printable">[!]
+			[/!]<i class="fa">&#xf00d;</i></a>
+			[/hideif]
+
+			</td><td align=right>
+			Tax</td></tr></table>
+			</td><td align=right[showif [numfound]=0] style="padding: 0px; background-color: #fff; border-bottom: 2px #000 solid;"[/showif]>
+			[if [numfound]=0][then]
+			<input type="text" name="tax" value="" placeholder="0.00" style="width: 60px; text-align: right; padding: 6px; border: none;">
+			[/then][else]
+			[format .2f][math][founditems]+[tax][/founditems][/math][/format]
+			[/else][/if]
+		[/search]
+		<button style="display: none;">ok</button>
+		</td>
+		</form>
+		</tr>
+
+		<tr>
+		<form method="post" action="[thispage]?[security]&this_customer_order=[this_customer_order]&add_disc=yes">
+		[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&nediscountdata=[blank]]
+		<td colspan=5>
+			<table cellpadding=0 cellsapcing=0 border=0 width=100%><tr><td>Less:
+			[hideif [numfound]=0]
+			&nbsp; <a href="[thispage]?[security]&display_order=yes&this_customer_order=[this_customer_order]&delete_discount=yes&kani=[founditems][seq][/founditems]" class="printable">[!]
+			[/!]<i class="fa">&#xf00d;</i></a>
+			[/hideif]
+			</td><td align=right>
+			Discount</td></tr></table>
+		</td><td align=right[showif [numfound]=0] style="padding: 0px; background-color: #fff;"[/showif]>
+			[if [numfound]=0][then]
+			<input type="text" name="discount" value="" placeholder="0.00" style="width: 60px; text-align: right; padding: 6px; border: none;">
+			[/then][else]
+			[format .2f][math][founditems]+[discount][/founditems][/math][/format]
+			[/else][/if]
+		[/search]
+		<button style="display: none;">ok</button>
+		</td>
+		</form>
+		</tr>
+
+	[/hideif]
+
+		<tr><td colspan=5 align=right>Shipping</td><td>&nbsp;</td></tr>
+
+
+		<tr><td colspan=5 align=right>
+			<table width=100% border=0 cellpadding=0 cellspacing=0><tr>
+			<td>
+			[hideif "[raw][this_customer_order][/raw]"="[this_customer_order]"]
+			<a href="[thispage]?[security]&this_customer_order=[this_customer_order]&sales_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq]&show_bill=yes">[!]
+		[/!]<button >Print Bill</button></a>
+			[/hideif]
+			</td><td> &nbsp; TOTAL &nbsp; </td></tr></table>
+		</td><td align=right>
+		[hideif "[raw][this_customer_order][/raw]"="[this_customer_order]"]
+
+
+		[format thousands .2f][math][!]
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&neskudata=[blank]&seqsort=1&seqtype=number][!]
+		[/!][math][founditems]+[math][qty]*[price][/math][/founditems][/math][/search]+[!]
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&necustomdata=[blank]][!]
+			[/!][founditems][if [countchars][cust_amt][/countchars]=0][then]+[math][qty]*[price][/math][/then][else][!]
+			[/!]+[cust_amt][/else][/if][/founditems][/search]+[!]
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&netipdata=[blank]][!]
+		[/!][math][founditems]+[tip][/founditems][/math][/search]+[!]
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&netaxdata=[blank]][!]
+		[/!][math][founditems]+[tax][/founditems][/math][/search]-[!]
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&nediscountdata=[blank]][!]
+		[/!][math][founditems]+[discount][/founditems][/math][/search][!]
+		[/!][/math][/format]
+
+
+		[/hideif]
+
+		</td></tr>
+		<tr><td colspan=6>
+[table name=payment_mode&fields=seq,pmode]
+1	cash
+2	gcash
+3	paymaya
+4	foodpanda
+5	grab
+6	lalamove
+7	credit
+8	others
+[/table]
+
+		Payment Options:
+		
+[hideif "[raw][this_customer_order][/raw]"="[this_customer_order]"]
+<table>
+<form method="post" action="[thispage]?[security]&this_customer_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq]&check_out=yes">
+    <tr>
+      <td>
+        <select name="pay_mode" id="pay_mode" style="padding: 5px 2px;border:1px;"[!]
+        [/!][showif "[raw][this_customer_order][/raw]"="[this_customer_order]"] disabled[/showif]>
+          <option></option>
+
+	[search table=payment_mode&neseqdata=[blank]&seqsort=1&seqtype=number]
+	[founditems]
+	<option value="[pmode]">[capitalize][pmode][/capitalize]
+	</option>
+	[/founditems]
+	[/search]
+
+        </select>
+      </td>
+      <td>
+        <input type="text" name="pay_ref" id="pay_ref" disabled style="padding: 7px 5px;border:1px; width: 100%;" placeholder="Reference"> </td>
+      <td>
+        <button id="saveButton" style="background-color: #1673b0; color:#fff;border:0px;font-size: 16px; padding: 6px 10px;">Checkout</button>
+      </td>
+    </tr>
+  </form>
+</table>
+
+<script>
+  const payModeSelect = document.getElementById('pay_mode');
+  const payRefInput = document.getElementById('pay_ref');
+  const saveButton = document.getElementById('saveButton');
+
+  // Initial state based on selected value
+  const initialValue = payModeSelect.value;
+  saveButton.disabled = initialValue === ''; // Disable button initially
+  payRefInput.disabled = initialValue === '' || initialValue === 'cash'; // Disable pay_ref for empty or cash
+
+  payModeSelect.addEventListener('change', () => {
+    const selectedValue = payModeSelect.value;
+    saveButton.disabled = selectedValue === ''; // Disable button if empty
+    payRefInput.disabled = selectedValue === '' || selectedValue === 'cash'; // Disable pay_ref for empty or cash
+  });
+</script>
+[/hideif]
+
+
+		</td></tr>
+		</table>
+
+	
+
+
+
+[!]
+[showif "[raw][pmode][/raw]"="[pmode]"][text]pmode=[/text][/showif]
+[/!]
+
+
+
+
+
+
+
+[showif "[debit_this]"="yes"]
+[replace db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&eqseqdata=1]pay_mode=[debit_to][/replace]
+[redirect url=[url][thispage]?[security]&this_customer_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][/url]]
+[/showif]
+
+
+
+
+
+
+  </div>
+</div>
+
+
+
+
+[showif "[role]"="author"]
+<div class="restau_row">
+  <div class="restau_order" style="background-color:#aaa;">
+    <h2>restau_order 1</h2>
+    <h1>Hi Pax</h1>
+    <p>Some text..</p>
+  </div>
+  <div class="restau_order" style="background-color:#bbb;">
+    <h2>restau_order 2</h2>
+    <p>Some text..</p>
+  </div>
+</div>
+[/showif]
+
+
+
+[!]=========
+<table border=0 style="border-radius: 5px; padding: 7px;" class="top right bottom left">
+<tr><td valign=top>
+left
+</td><td valign=top>
+right
+[table name=qty_order&fields=sku,qty][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&neskudata=[blank]&skusumm=t][founditems]
+[sku]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&eqskudata=[sku]][math][founditems]+[qty][/founditems][/math][/search][!]
+[/!][/founditems][/search]
+[/table]
+	<p>
+	[search table=qty_order&neskudata=[blank]]
+	[founditems]
+	[sku] [qty]
+	[search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]][founditems]
+	[product_item]
+	[price] =
+	[math][qty]*[price][/math]
+	[/founditems][/search]
+	<br>
+	[/founditems]
+	Total =
+	[math][founditems][!]
+	[/!][search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]][founditems][!]
+	[/!]+[math][qty]*[price][/math][/founditems][/search][!]
+	[/!][/founditems][/math]
+
+	[/search]
+=========[/!]
+</td></tr>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[!]===========modal====[/!]
+
+
+
+
+<div id="load_more_products" style="z-index:3;display:none;padding-top:100px;position:fixed;left:0;top:0;width:100%;height:100%;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);">
+<div style="padding:25px;">
+<div style="margin:auto;position:relative;padding:0;outline:0;max-width:710px;" class="modal_bg">
+<div style="padding:0.01em 16px;">
+<table width=100% border=0><tr><td>
+
+	[if "[raw][this_customer_order][/raw]"="[this_customer_order]"][then]
+	<i class="fa">&#xf234;</i> Quick Order
+	[/then][else]
+	<i class="fa">&#xf291;</i> Add Item for #
+		[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&eqseqdata=1][founditems]
+		[math]{[order_time]}[/math][/founditems][/search]
+
+
+	<button onclick="document.getElementById('load_new_products').style.display='block'" style="cursor:pointer;">Quick New Customer Order</button>
+	[/else][/if]
+</td><td>
+<span onclick="document.getElementById('load_more_products').style.display='none'" style="float:right;font-size:32PX;cursor:pointer;">&times;</span>
+
+</td></tr></table>
+
+
+
+
+
+<div style="overflow:auto; height:400px;">
+[!]==========2 column start=============[/!]
+<div class="restau_row">
+  <div class="restau_order" style="padding: 10px;">
+    [!]=====left side begins==========[/!]
+
+			<div style="height: 360px; overflow: auto;">
+			[search db=[fldr]/client/[theclient]/files/products.db&neskudatarq=[blank]&cat1sort=1&cat2sort=2&product_itemsort=3]
+
+
+
+<input type="text" id="bintana_prod_add" onkeyup="myFunction()" placeholder="Search for products..." title="Type in a name" style="width: 98%; padding: 7px 1px;">
+
+
+
+
+			<table border=0 cellpadding=2 cellspacing=0 class="top left right bottom" width=98% id="bintana_prod">
+			
+			[founditems]
+			<tr><td class="[hideif [index]=1]top [/hideif]right">
+
+			[if "[raw][this_customer_order][/raw]"="[this_customer_order]"][then]
+			<a href="[thispage]?[security]&new_customer=yes&this_sku=[sku]" class="printable">[product_item]</a>
+
+			[/then][else]
+			<a href="[thispage]?[security]&this_customer_order=[this_customer_order]&add_myorder=yes&this_sku=[sku]" class="printable">[product_item]</a>
+			[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&eqskudata=[sku]][hideif [numfound]=0]
+			<i class="fa">&#xf00c;</i> ([math][founditems]+[qty][/founditems][/math])[/hideif]
+			[/search]
+			[/else][/if]
+
+
+			</td><td align=right[hideif [index]=1] class="top"[/hideif]>[format .2f][price][/format]</td></tr>
+			[/founditems]
+			</table>
+			[/search]
+			</div>
+
+<script>
+function myFunction() {
+  var input, filter, table, tr, td, i, txtValue;
+  input = document.getElementById("bintana_prod_add");
+  filter = input.value.toUpperCase();
+  table = document.getElementById("bintana_prod");
+  tr = table.getElementsByTagName("tr");
+  for (i = 0; i < tr.length; i++) {
+    td = tr[i].getElementsByTagName("td")[0];
+    if (td) {
+      txtValue = td.textContent || td.innerText;
+      if (txtValue.toUpperCase().indexOf(filter) > -1) {
+        tr[i].style.display = "";
+      } else {
+        tr[i].style.display = "none";
+      }
+    }       
+  }
+}
+</script>
+
+    [!]=====left side ends==========[/!]
+  </div>
+  <div class="restau_order" style="padding: 10px;">
+	[!]=====right side begins==========[/!]
+		<form method="post" action="[thispage]?[security]&this_customer_order=[this_customer_order]&create_custom_charge=yes">
+		<table border=1 width=100%>
+		<tr><td colspan=2>Unlisted / Custom charges:</td></tr>
+		<tr><td style="width: 90px;">Description</td><td><input type="text" name="custom_item" value="" maxlength="12"></td></tr>
+
+		<tr id="by_piece"><td>
+			<table cellpadding=0 cellspacing=0 border=0 width=100%>
+			<tr><td>Per Item<td><td align=right>
+			<a href="javascript:ReverseContentDisplay('by_piece'); ReverseContentDisplay('by_bulk');" class="printable"><i class="fa">&#xf205;</i></a>
+			</td></tr></table>
+		</td><td>
+			<table cellpadding=0 cellspacing=0 border=0>
+			<tr><td><input type="text" name="custom_qty" style="width: 35px;text-align: center;" placeholder="Qty"></td><td>
+			<input type="text" name="custom_price" style="width:100px; text-align: right;" placeholder="Unit Price">
+			</td></tr></table>
+
+		</td>
+		</tr>
+		<tr id="by_bulk" style="display:none;"><td>
+			<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td>Package</td><td align=right>
+			<a href="javascript:ReverseContentDisplay('by_piece'); ReverseContentDisplay('by_bulk');" class="printable"><i class="fa">&#xf204;</i></a>
+			</td></tr></table>
+		</td><td>
+		<input type="text" name="custom_amount" value="" placeholder="0.00" style="text-align: right;">
+		</td></tr>
+
+		<tr><td colspan=2 align=right><button>Save</button></td></tr>
+		</table>
+		</form>
+    [!]=====right side ends==========[/!]
+  </div>
+</div>
+[!]==========2 column ends=============[/!]
+</div>
+
+
+</div></div></div></div>
+
+
+
+<div id="load_new_products" style="z-index:3;display:none;padding-top:100px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);">
+<div style="margin:auto;position:relative;padding:0;outline:0;width:600px;" class="modal_bg">
+<div style="padding:0.01em 16px;">
+<table width=100% border=0><tr><td>
+
+	<i class="fa">&#xf291;</i> New Customer / Order
+
+
+</td><td>
+<span onclick="document.getElementById('load_new_products').style.display='none'" style="float:right;font-size:32PX;cursor:pointer;">&times;</span>
+</td></tr>
+<tr><td colspan=2>
+
+	<table border=1 style="border-collapse: collapse;" cellpadding=0 cellspacing=0>
+	<tr><td>
+		<div style="height: 400px; overflow: auto;">
+		[search db=[fldr]/client/[theclient]/files/products.db&neskudatarq=[blank]&cat1sort=1&cat2sort=2&product_itemsort=3]
+		<table border=0 cellpadding=7 cellspacing=0>
+		[founditems]
+		<tr><td class="[hideif [index]=1]top [/hideif]right">
+
+		<a href="[thispage]?[security]&new_customer=yes&this_sku=[sku]" class="printable">[product_item]</a>
+
+		</td><td align=right[hideif [index]=1] class="top"[/hideif]>[format .2f][price][/format]</td></tr>
+		[/founditems]
+		</table>
+		[/search]
+		</div>
+	</td></tr>
+	</table>
+
+</td></tr></table>
+</div></div></div>
+
+
+
+
+[showif "[check_out]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				Check out</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+
+<table border=0 width=100%><tr><td valign=top>
+[table name=qty_order&fields=sku,qty][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&neskudata=[blank]&skusumm=t][founditems]
+[sku]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&eqskudata=[sku]][math][founditems]+[qty][/founditems][/math][/search][!]
+[/!][/founditems][/search]
+[/table]
+			<table border=1 cellpadding=7 cellspacing=0 width=100%>
+			<tr><td align=center>Qty</td><td align=center>Item</td><td align=center>Price</td><td align=center>Amount</td></tr>
+			[search table=qty_order&neskudata=[blank]]
+			[founditems]
+			<tr><td align=center>[qty]#</td>
+			[search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]][founditems]
+			<td>
+			
+			[if [countchars][product_item][/countchars]>23][then]
+			[getchars start=1&end=18][product_item][/getchars]...[/then]
+			[else][product_item][/else][/if]
+			
+			
+			
+			</td><td align=right>[format .2f][price][/format]</td>
+			<td align=right>[format thousands .2f][math][qty]*[price][/math][/format]</td>
+			[/founditems][/search]
+			</tr>
+			[/founditems]
+			[/search]
+
+
+			[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&necustomdata=[blank]&customsumm=1]
+			[founditems]
+			<tr><td>
+			[qty][hideif [countchars][qty][/countchars]=0]#[/hideif]
+
+			</td><td>[capitalize][prod_name][/capitalize]</td><td align=right>
+			[if [countchars][cust_amt][/countchars]=0][then][format thousands .2f][price][/format][/then][else]&nbsp;[/else][/if]
+			</td><td align=right valign=top>
+
+			[if [countchars][cust_amt][/countchars]=0][then][math][qty]*[price][/math][/then][else][!]
+			[/!][cust_amt][/else][/if]
+
+
+			</td></tr>
+			[/founditems]
+			[/search]
+
+			<tr><td colspan=3>Sub-Total</td><td align=right>
+
+			[format thousands .2f][math][!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&neskudata=[blank]&seqsort=1&seqtype=number][!]
+			[/!][math][founditems]+[math][qty]*[price][/math][/founditems][/math][/search][!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&necustomdata=[blank]][!]
+				[/!][founditems][if [countchars][cust_amt][/countchars]=0][then]+[math][qty]*[price][/math][/then][else][!]
+				[/!]+[cust_amt][/else][/if][/founditems][/search][!]
+			[/!][/math][/format]
+
+
+			</td></tr>
+
+
+			[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&netipdata=[blank]]
+			<tr><td colspan=3>
+				<table cellpadding=0 cellsapcing=0 border=0 width=100%><tr><td>Add:
+				[hideif [numfound]=0]
+				&nbsp; <a href="[thispage]?[security]&display_order=yes&this_customer_order=[this_customer_order]&delete_tip=yes&kani=[founditems][seq][/founditems]" class="printable">[!]
+				[/!]<i class="fa">&#xf00d;</i></a>
+				[/hideif]
+				</td><td align=right>
+				Tip</td></tr></table>
+			</td><td align=right>
+
+			[if [countchars][founditems][tip][/founditems][/countchars]=0][then]&nbsp;[/then][else]
+				[format .2f][math][founditems]+[tip][/founditems][/math][/format]
+			[/else][/if]
+			</td></tr>
+			[/search]
+
+
+			[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&netaxdata=[blank]]
+			<tr><td colspan=3>
+				<table cellpadding=0 cellsapcing=0 border=0 width=100%><tr><td>Add:
+				[hideif [numfound]=0]
+				&nbsp; <a href="[thispage]?[security]&display_order=yes&this_customer_order=[this_customer_order]&delete_tax=yes&kani=[founditems][seq][/founditems]" class="printable">[!]
+				[/!]<i class="fa">&#xf00d;</i></a>
+				[/hideif]
+				</td><td align=right>
+				Tax</td></tr></table>
+			</td><td align=right>
+			[format .2f][math][founditems]+[tax][/founditems][/math][/format]
+			</td></tr>
+			[/search]
+
+
+			[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&nediscountdata=[blank]]
+			<tr><td colspan=3>
+				<table cellpadding=0 cellsapcing=0 border=0 width=100%><tr><td>Less:
+				[hideif [numfound]=0]
+				&nbsp; <a href="[thispage]?[security]&display_order=yes&this_customer_order=[this_customer_order]&delete_discount=yes&kani=[founditems][seq][/founditems]" class="printable">[!]
+				[/!]<i class="fa">&#xf00d;</i></a>
+				[/hideif]
+				</td><td align=right>
+				Discount</td></tr></table>
+			</td><td align=right>
+			[format .2f][math][founditems]+[discount][/founditems][/math][/format]
+			</td></tr>
+			[/search]
+
+			<tr><td colspan=3 align=right>Total</td><td align=right>
+
+
+			[format thousands .2f][math][!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&neskudata=[blank]&seqsort=1&seqtype=number][!]
+			[/!][math][founditems]+[math][qty]*[price][/math][/founditems][/math][/search]+[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&necustomdata=[blank]][!]
+				[/!][founditems][if [countchars][cust_amt][/countchars]=0][then]+[math][qty]*[price][/math][/then][else][!]
+				[/!]+[cust_amt][/else][/if][/founditems][/search]+[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&netipdata=[blank]][!]
+			[/!][math][founditems]+[tip][/founditems][/math][/search]+[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&netaxdata=[blank]][!]
+			[/!][math][founditems]+[tax][/founditems][/math][/search]-[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&nediscountdata=[blank]][!]
+			[/!][math][founditems]+[discount][/founditems][/math][/search][!]
+			[/!][/math][/format]
+
+			</td></tr>
+			</table>
+
+</td><td valign=top>[!]===counter====[/!]
+<script>
+function sum() {
+  var og_total = document.getElementById('txt1').value;
+  var og_tendered = document.getElementById('txt2').value;
+
+  // Calculate change with two decimals
+  var og_change = (og_tendered - og_total).toFixed(2);
+
+  // Check if it's a number
+  if (!isNaN(og_change)) {
+    // Format the number with commas
+    var formattedChange = og_change.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    document.getElementById('og_change_text').value = formattedChange;
+  }
+}
+</script>
+
+			<table border=1 width=100% cellpadding=14 cellspacing=0>
+			
+		[showif "[pay_mode]"="cash"]
+			<tr><td>Amount Tendered</td><td style="background: #fff; padding: 0px 10px;" align=right>
+			<input style="text-align: right; width: 100px; border: none; font-size: 24px;" type="text" id="txt2"  onkeyup="sum();" />
+			</td></tr>
+		[/showif]
+			<tr><td>[if "[pay_mode]"="cash][then]LESS: Bill[/then][else]Total Amount Due[/else][/if]
+			
+			</td><td align=right style="padding-right: 10px;">
+			<input type="hidden" id="txt1"  value="[math][!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&neskudata=[blank]&seqsort=1&seqtype=number][!]
+			[/!][math][founditems]+[math][qty]*[price][/math][/founditems][/math][/search]+[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&necustomdata=[blank]][!]
+				[/!][founditems][if [countchars][cust_amt][/countchars]=0][then]+[math][qty]*[price][/math][/then][else][!]
+				[/!]+[cust_amt][/else][/if][/founditems][/search]+[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&netipdata=[blank]][!]
+			[/!][math][founditems]+[tip][/founditems][/math][/search]+[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&netaxdata=[blank]][!]
+			[/!][math][founditems]+[tax][/founditems][/math][/search]-[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&nediscountdata=[blank]][!]
+			[/!][math][founditems]+[discount][/founditems][/math][/search][!]
+			[/!][/math]" readonly="readonly" onkeyup="sum();" />
+
+			<div style="text-align: right; border: none; font-size: 24px;">
+			[format thousands .2f][math][!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&neskudata=[blank]&seqsort=1&seqtype=number][!]
+			[/!][math][founditems]+[math][qty]*[price][/math][/founditems][/math][/search]+[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&necustomdata=[blank]][!]
+				[/!][founditems][if [countchars][cust_amt][/countchars]=0][then]+[math][qty]*[price][/math][/then][else][!]
+				[/!]+[cust_amt][/else][/if][/founditems][/search]+[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&netipdata=[blank]][!]
+			[/!][math][founditems]+[tip][/founditems][/math][/search]+[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&netaxdata=[blank]][!]
+			[/!][math][founditems]+[tax][/founditems][/math][/search]-[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&nediscountdata=[blank]][!]
+			[/!][math][founditems]+[discount][/founditems][/math][/search][!]
+			[/!][/math][/format]</div>
+			</td></tr>
+	[showif "[pay_mode]"="cash"]
+			<tr><td>Change</td><td style="background: #fff; padding: 0px 10px;" align=right>
+			<input style="text-align: right; width: 100px; border: none; font-size: 24px; background: #fff; color: #000;" type="text" disabled id="og_change_text" />
+			</td></tr>
+	[/showif]
+	[hideif "[pay_mode]"="cash"]
+			<tr><td>Pay Mode</td><td style="padding: 0px 10px;text-align:center;">[capitalize][pay_mode][/capitalize]</td></tr>
+	[/hideif]
+			</table>
+
+</td></tr></table>
+
+[!]===what to record to sales===[/!]
+<center>
+	<div style="padding:4px;">
+	<div class="top right bottom left" style="border-radius: 15px;">
+	<table border=0w width=100%>
+	
+	<tr><td>
+		<form method="post" action="[thispage]?[security]&create_sale=yes">
+	
+		<input type="hidden" name="sales_order" value="[this_customer_order]">
+		[search table=orders&eqorder_nodata=[this_customer_order]][founditems]
+		<input type="hidden" name="sales_date" value="[order_date]">
+		<input type="hidden" name="sales_time" value="[order_time]">
+		[/founditems][/search]
+		<input type="hidden" name="sales_amount" value="[math][!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&neskudata=[blank]&seqsort=1&seqtype=number][!]
+			[/!][math][founditems]+[math][qty]*[price][/math][/founditems][/math][/search]+[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&necustomdata=[blank]][!]
+				[/!][founditems][if [countchars][cust_amt][/countchars]=0][then]+[math][qty]*[price][/math][/then][else][!]
+				[/!]+[cust_amt][/else][/if][/founditems][/search]+[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&netipdata=[blank]][!]
+			[/!][math][founditems]+[tip][/founditems][/math][/search]+[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&netaxdata=[blank]][!]
+			[/!][math][founditems]+[tax][/founditems][/math][/search]-[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&nediscountdata=[blank]][!]
+			[/!][math][founditems]+[discount][/founditems][/math][/search][!]
+			[/!][/math]">
+		<input type="hidden" name="pay_mode" value="[pay_mode]">
+		<input type="hidden" name="pay_ref" value="[hideif "[pay_mode]"="cash"][pay_ref][/hideif]">
+		<input type="hidden" name="invoice" value="yes">
+		<center style="padding: 15px;">
+		<button class="b3d blue" style="border-radius: 15px;">Print</button>
+		</center>
+			</form>
+	</td><td>
+
+	<form method="post" action="[thispage]?[security]&create_sale=yes">
+		<input type="hidden" name="sales_order" value="[this_customer_order]">
+		[search table=orders&eqorder_nodata=[this_customer_order]][founditems]
+		<input type="hidden" name="sales_date" value="[order_date]">
+		<input type="hidden" name="sales_time" value="[order_time]">
+		[/founditems][/search]
+		<input type="hidden" name="sales_amount" value="[math][!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&neskudata=[blank]&seqsort=1&seqtype=number][!]
+			[/!][math][founditems]+[math][qty]*[price][/math][/founditems][/math][/search]+[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&necustomdata=[blank]][!]
+				[/!][founditems][if [countchars][cust_amt][/countchars]=0][then]+[math][qty]*[price][/math][/then][else][!]
+				[/!]+[cust_amt][/else][/if][/founditems][/search]+[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&netipdata=[blank]][!]
+			[/!][math][founditems]+[tip][/founditems][/math][/search]+[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&netaxdata=[blank]][!]
+			[/!][math][founditems]+[tax][/founditems][/math][/search]-[!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&nediscountdata=[blank]][!]
+			[/!][math][founditems]+[discount][/founditems][/math][/search][!]
+			[/!][/math]">
+		<input type="hidden" name="pay_mode" value="[pay_mode]">
+		<input type="hidden" name="pay_ref" value="[hideif "[pay_mode]"="cash"][pay_ref][/hideif]">
+		<input type="hidden" name="invoice" value="no">
+		<center style="padding: 15px;">
+		<button class="b3d green" style="border-radius: 15px;">Save</button>
+		</center>
+	</form>	
+	
+	</td>
+	</tr>
+	</table>
+	</div></div>
+</center>	
+				</td></tr></table>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]
+
+
+<div id="check_out" style="z-index:3;display:none;padding-top:100px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);">
+<div style="margin:auto;position:relative;padding:0;outline:0;width:650px;" class="modal_bg">
+<div style="padding:0.01em 16px;">
+<table width=100% border=0><tr><td>
+Check out 
+[this_customer_order]
+[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&eqseqdata=1][founditems][math]{[order_time]}[/math][/founditems][/search]
+</td><td>
+<span onclick="document.getElementById('check_out').style.display='none'" style="float:right;font-size:32PX;cursor:pointer;">&times;</span>
+</td></tr>
+<tr><td colspan=2>
+
+	<table border=0>
+	<tr><td valign=top>
+	[!]==============START LEFT========[/!]
+
+table name=qty_order&fields=sku,qty
+
+	<div style="height: 300px; padding: 4px; overflow-x:auto;" class="top right bottom left">
+xx
+	</div>
+	[!]==============END LEFT========[/!]
+	</td><td valign=top>
+
+
+
+
+
+counter
+	</td></tr>
+
+	</table>
+
+
+
+
+</td></tr></table>
+</div></div></div>
+
+
+
+
+
+[!]====order actions=====[/!]
+
+
+
+[showif "[delete_sales_item]"="yes"]
+[delete db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&eqseqdata=[thissequence]]
+[redirect url=[url][thispage]?[security]&this_customer_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][/url]]
+[/showif]
+
+
+[showif "[create_custom_charge]"="yes"]
+
+
+	[append db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db][!]
+	[/!]seq=[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&neseqdata=[blank]][!]
+	[/!][math][max field=seq]+1[/math][/search][!]
+	[/!]&custom=y&prod_name=[custom_item]&qty=[custom_qty]&price=[custom_price]&cust_amt=[custom_amount][!]
+	[/!][/append]
+
+
+
+	[redirect url=[url][thispage]?[security]&this_customer_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][/url]]
+[/showif]
+
+[showif "[add_disc]"="yes"]
+	[append db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db][!]
+	[/!]seq=[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&neseqdata=[blank]][!]
+	[/!][math][max field=seq]+1[/math][/search][!]
+	[/!]&order_no=[this_customer_order]&discount=[if [discount]<0][then][math][discount]*-1[/math][/then][else][discount][/else][/if][!]
+	[/!][/append]
+	[redirect url=[url][thispage]?[security]&this_customer_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][/url]]
+[/showif]
+[showif "[delete_discount]"="yes"]
+[delete db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&eqseqdata=[kani]]
+[redirect url=[url][thispage]?[security]&this_customer_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][/url]]
+[/showif]
+
+
+[showif "[add_tax]"="yes"]
+	[append db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db][!]
+	[/!]seq=[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&neseqdata=[blank]][!]
+	[/!][math][max field=seq]+1[/math][/search][!]
+	[/!]&order_no=[this_customer_order]&tax=[tax][!]
+	[/!][/append]
+	[redirect url=[url][thispage]?[security]&this_customer_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][/url]]
+[/showif]
+[showif "[delete_tax]"="yes"]
+[delete db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&eqseqdata=[kani]]
+[redirect url=[url][thispage]?[security]&this_customer_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][/url]]
+[/showif]
+
+
+[showif "[add_tip]"="yes"]
+	[append db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db][!]
+	[/!]seq=[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&neseqdata=[blank]][!]
+	[/!][math][max field=seq]+1[/math][/search][!]
+	[/!]&order_no=[this_customer_order]&tip=[tip][!]
+	[/!][/append]
+
+	[redirect url=[url][thispage]?[security]&this_customer_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][/url]]
+
+[/showif]
+[showif "[delete_tip]"="yes"]
+[delete db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&eqseqdata=[kani]]
+[redirect url=[url][thispage]?[security]&this_customer_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][/url]]
+[/showif]
+
+
+[showif "[create_sale]"="yes"]
+[!]==chenge to replace to avoid duplicates===
+[append db=[fldr]/client/[theclient]/[theyear]/sales.db][!]
+[/!]seq=[search db=[fldr]/client/[theclient]/[theyear]/sales.db&neseqdata=[blank]][!]
+[/!][if [numfound]=0][then]1[/then][else][math][max field=seq]+1[/math][/else][/if][/search][!]
+[/!]&sales_order=[sales_order]&pay_mode=[pay_mode]&pay_ref=[pay_ref]&sales_date=[sales_date]&sales_time=[sales_time]&sales_amount=[sales_amount][!]
+[/!][/append]
+===[/!]
+
+[replace db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_orderdatarq=[sales_order]&append=t[!]
+[/!]&seq=[search db=[fldr]/client/[theclient]/[theyear]/sales.db&neseqdata=[blank]][!]
+[/!][if [numfound]=0][then]1[/then][else][math][max field=seq]+1[/math][/else][/if][/search]][!]
+[/!]seq=[search db=[fldr]/client/[theclient]/[theyear]/sales.db&neseqdata=[blank]][!]
+[/!][if [numfound]=0][then]1[/then][else][math][max field=seq]+1[/math][/else][/if][/search]&sales_order=[sales_order][!]
+[/!]&pay_mode=[pay_mode]&pay_ref=[pay_ref]&sales_date=[sales_date]&sales_time=[sales_time]&sales_amount=[sales_amount][!]
+[/!][/replace]
+
+[movefile from=[fldr]/client/[theclient]/[theyear]/sales/order/[sales_order].db&to=[fldr]/client/[theclient]/[theyear]/sales/sale/[sales_order].db]
+[flushcache][flushdatabases]
+[redirect url=[url][thispage]?[security]&tab=[tab]&this_seq=[this_seq]&sales_order=[sales_order]&this_customer_order=[sales_order]&invoice=[invoice][/url]]
+
+[/showif]
+
+[showif "[del_order]"="yes"]
+
+[deletefile file=[fldr]/client/[theclient]/[theyear]/sales/[this_folder]/[del_thisfile]]
+[redirect url=[url][thispage]?[security]&tab=[tab]&this_seq=[this_seq][/url]]
+[/showif]
+
+
+[showif "[food_order]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:450px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				
+				<span class="for_desktop">Transaction # [math]{[date]}[/math]</span>[math]{[time]}[/math]</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				</table>
+			</div>
+			<div style="overflow-x:auto;padding: 10px 2px;">
+			
+			<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+
+
+<form method="post" action="[thispage]?[security]">
+
+<input type="hidden" name="create_order" value="yes">
+<input type="hidden" name="order_no" value="[math]{[date]}[/math][math]{[time]}[/math]">
+<input type="hidden" name="order_date" value="[date]">
+<input type="hidden" name="order_time" value="[time]">
+
+
+
+<table cellpadding=4 cellspacing=0 border=0>
+<tr><td>Date</td><td>:</td><td>[date], [time]</td></tr>
+<tr><td>Customer</td><td>:</td><td><input type="text" name="ref_name" value="" placeholder="Name" required></td></tr>
+<tr><td>Locator Reference</td><td>:</td><td><input type="text" name="qr_locate" value=""></td></tr>
+<tr><td>Order Mode</td><td>:</td><td>
+	<select name="order_mode">
+
+	[search table=order_type&neseqdata=[blank]&seqsort=1&seqtype=number]
+	[founditems]
+	<option value="[order_via]">[capitalize][order_via][/capitalize]</option>
+	[/founditems]
+	[/search]
+	</select>
+</td></tr>
+<tr><td valign=top>Message</td><td valign=top>:</td><td valign=top>
+<textarea name="remarks" placeholder="Optional"></textarea>
+</td></tr>
+
+<tr><td colspan=3 align=center><button class="b3d blue">Register to Order</button></td></tr>
+
+
+</form>
+</table>
+
+
+				</td></tr></table>
+			</div>
+			<div style="padding:5px;"></div>
+			</div>
+			</div>
+			</center>
+			</div>
+
+
+
+
+[/showif]
+
+
+
+
+
+[showif "[create_order]"="yes"]
+[writefile [fldr]/client/[theclient]/[theyear]/sales/order/[order_no].db][!]
+[/!]seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	[order_no]	[order_date]	[order_time]	[ref_name]			[order_mode]	[qr_locate]											[remarks]
+[/writefile]
+[redirect url=[url][thispage]?[security]&this_customer_order=[order_no]&tab=[tab]&this_seq=[this_seq][/url]]
+[/showif]
+
+
+
+[showif "[edit_sales_item]"="yes"]
+
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				Order No. [search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&eqseqdata=1][founditems]
+			[math]{[order_time]}[/math][/founditems][/search]</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&this_customer_order=[this_customer_order]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+
+					<form method="post" action="[thispage]?[security]&update_qty=yes&this_customer_order=[this_customer_order]">
+
+					[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&eqseqdata=[thissequence]]
+
+					<input type="hidden" name="thissequence" value="[thissequence]">
+					<table cellpadding=12 cellspacing=0 border=1>
+					[founditems]
+					<tr><td colspan=3>
+
+						[search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]]
+						[founditems]
+						<h1>[product_item] = PHP [format thousands .2f][price][/format]<br></h1>
+
+						[/founditems]
+						[/search]
+					</td></tr>
+					<tr><td>Quantity</td>
+					<td>
+						<table><tr><td><span id="decrement" class="fa" style="font-size: 24px; cursor: pointer;">&#xf146;</span></td><td>
+						<input type="number" id="input" name="this_qty" value="[qty]" min="1" style="width: 50px; text-align: center;"></td>
+						<td><span id="increment" class="fa" style="font-size: 24px; cursor: pointer;">&#xf0fe;</span></td></tr>
+						</table>
+					<td><button>Update Quantity</button></td></tr>
+					[/founditems]
+
+					</table>
+					[/search]
+
+					</form>
+
+
+
+
+				</td></tr></table>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+
+
+[/showif]
+
+[showif "[update_qty]"="yes"]
+[replace db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&eqseqdata=[thissequence]]qty=[this_qty][/replace]
+[redirect url=[url][thispage]?[security]&this_customer_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][/url]]
+[/showif]
+
+
+[showif "[add_myorder]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				Add to cart </td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&this_customer_order=[this_customer_order]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				</td></tr></table>
+
+				<div style="max-width: 800px;">
+				<form method="post" action="[thispage]?[security]&add_to_cart=yes&this_customer_order=[this_customer_order]">
+				<table cellpadding=14 cellspacing=0 border=1 width=100%>
+
+					[search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[this_sku]]
+					[founditems]
+					<tr><td colspan=3>
+					<div style="overflow-x:auto;"><h3>[product_item] = PHP [format thousands .2f][price][/format]</h3></div>
+					<input type="hidden" name="this_sku" value="[this_sku]">
+					<input type="hidden" name="this_price" value="[price]">
+					<input type="hidden" name="this_prod_name" value="[product_item]">
+					</td></tr>
+					[/founditems]
+					[/search]
+
+				<tr><td>Quantity</td>
+				<td>
+					<table><tr><td><span id="decrement" class="fa" style="font-size: 24px; cursor: pointer;">&#xf146;</span></td><td>
+					<input type="number" id="input" name="this_qty" value="1" min="1" style="width: 50px; text-align: center;"></td>
+					<td><span id="increment" class="fa" style="font-size: 24px; cursor: pointer;">&#xf0fe;</span></td></tr>
+					</table>
+				</td>
+				<td><button class="b3d green">Add to Cart</button></td></tr>
+				</table>
+				</form>
+
+				</div>
+				<div style="height:50px;"></div>
+
+
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]
+
+[showif "[add_to_cart]"="yes"]
+	[append db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db][!]
+	[/!]seq=[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&neseqdata=[blank]][!]
+	[/!][math][max field=seq]+1[/math][/search][!]
+	[/!]&order_no=[this_customer_order]&prod_name=[this_prod_name]&sku=[this_sku]&qty=[this_qty]&price=[this_price][!]
+	[/!]&order_date=[date]&order_time=[time][!]
+	[/!][/append]
+	[redirect url=[url][thispage]?[security]&this_customer_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][/url]]
+[/showif]
+
+
+[showif "[new_customer]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:800px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				Quick Order # [math]{[date]}[/math][math]{[time]}[/math]</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+					[!]=====contetxt start====[/!]
+					<table border=0><tr><td>
+						<form method="post" action="[thispage]?[security]&quick_order=yes&tab=[tab]&this_seq=[this_seq]">
+						<input type="hidden" name="order_no" value="[math]{[date]}[/math][math]{[time]}[/math]">
+						<input type="hidden" name="order_date" value="[date]">
+						<input type="hidden" name="order_time" value="[time]">
+							<table cellpadding=2 cellspacing=0 border=0>
+							<tr><td>Date</td><td>:</td><td>[date], [time]</td></tr>
+							<tr><td>Customer</td><td>:</td><td><input type="text" name="ref_name" value="Quick order" placeholder="Name"></td></tr>
+							<tr><td>Locator Reference</td><td>:</td><td><input type="text" name="qr_locate" value=""></td></tr>
+							<tr><td>Order Mode</td><td>:</td><td>
+								<select name="order_mode" required>
+								[search table=order_type&neseqdata=[blank]&seqsort=1&seqtype=number]
+								[founditems]
+								<option value="[order_via]">[capitalize][order_via][/capitalize]</option>
+								[/founditems]
+								[/search]
+								</select>
+							</td></tr>
+							<tr><td valign=top>Message</td><td valign=top>:</td><td valign=top>
+							<textarea name="remarks" placeholder="Optional"></textarea>
+							</td></tr>
+							</table>
+					</td><td>
+
+
+						<table cellpadding=12 cellspacing=0 border=1>
+						[search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[this_sku]]
+						[founditems]
+						<tr><td colspan=3>
+						<h1>[product_item] = PHP [format thousands .2f][price][/format]<br></h1>
+						<input type="hidden" name="this_sku" value="[this_sku]">
+						<input type="hidden" name="this_price" value="[price]">
+						<input type="hidden" name="this_product_item" value="[product_item]">
+
+						</td></tr>
+						<tr><td>Quantity</td>
+						<td>
+							<table><tr>
+							<td><span id="decrement" class="fa" style="font-size: 24px; cursor: pointer;">&#xf146;</span></td><td>
+							<input  id="input" type="number" min="1" name="this_qty" value="1" style="width: 50px; text-align: center;"></td>
+							<td><span id="increment" class="fa"  style="font-size: 24px; cursor: pointer;">&#xf0fe;</span></td></tr></table>
+						</td>
+						[/founditems]
+						[/search]</td>
+						</tr>
+						</table>
+
+
+
+						<button>Add to Cart & Save</button>
+						</form>
+					</td></tr></table>
+
+
+
+					[!]=====contetxt ends====[/!]
+				</td></tr></table>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]
+
+
+
+[showif "[quick_order]"="yes"]
+[writefile [fldr]/client/[theclient]/[theyear]/sales/order/[order_no].db][!]
+[/!]seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	[order_no]	[order_date]	[order_time]	[ref_name]	cash		[order_mode]	[qr_locate]											[remarks]
+2										[this_product_item]	[this_sku]	[this_qty]	[this_price]
+[/writefile]
+[redirect url=[url][thispage]?[security]&this_customer_order=[order_no]&tab=[tab]&this_seq=[this_seq][/url]]
+
+[/showif]
+
+
+[showif "[edit_this_order]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				Edit Order # [this_customer_order]</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&this_customer_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+
+				<form method="post" action="[thispage]?[security]&this_customer_order=[this_customer_order]&update_customer=yes&tab=[tab]&this_seq=[this_seq]">
+
+				[search db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&eqseqdata=1]
+				<table cellpadding=7 cellspacing=0 border=0>
+				[founditems]
+				<tr><td>Customer</td><td>:</td><td><input type="text" name="ref_name" value="[ref_name]" placeholder="Name"></td></tr>
+				<tr><td>Locator Reference</td><td>:</td><td><input type="text" name="qr_locate" value="[qr_locate]"></td></tr>
+				<tr><td>Order Mode</td><td>:</td><td>
+						<select name="order_mode" required>
+						[search table=order_type&neseqdata=[blank]&seqsort=1&seqtype=number]
+						[founditems]
+						<option value="[order_via]"[showif '[order_mode]'='[order_via]'] selected[/showif]>[capitalize][order_via][/capitalize] </option>[/founditems]
+						[/search]
+						</select>
+				</td></tr>
+				<tr><td valign=top>Message</td><td valign=top>:</td><td valign=top>
+				<textarea name="remarks">[remarks]</textarea>
+				</td></tr>
+				[/founditems]
+				</table>
+				[/search]
+				<button>Save</button>
+				</form>
+				</td></tr></table>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]
+
+[showif "[update_customer]"="yes"]
+
+[replace db=[fldr]/client/[theclient]/[theyear]/sales/order/[this_customer_order].db&eqseqdata=1][!]
+[/!]ref_name=[url][ref_name][/url]&qr_locate=[qr_locate]&order_mode=[order_mode]&remarks=[url][remarks][/url][/replace]
+[redirect url=[url][thispage]?[security]&this_customer_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][/url]]
+[/showif]
+
+
+
+[showif "[invoice]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				
+				<span onclick="window.print()" style="cursor: pointer; padding: 2px 7px; border-radius: 15px;" class="top right bottom left">[!]
+				[/!]<i class='fa'>&#xf02f;</i> Print Invoice</a></span>
+				
+			
+				
+				<span style="font-size:12px;">
+				[if "[inv_type]"="[raw][inv_type][/raw]"][then]
+				<span style="padding: 2px 6px; border-radius: 15px;" class="top right bottom left">Simple Text</span> &nbsp; 
+				<a href="[thispage]?[security]&this_customer_order=[this_customer_order]&sales_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][!]
+				[/!]&invoice=yes&inv_type=inv_orig" class="printable">With Logo</a>
+				[/then][else]
+					[if "[inv_type]"="inv_simple"][then]
+					<span style="padding: 2px 6px; border-radius: 15px;" class="top right bottom left">Simple Text</span> &nbsp; [/then][else]
+					<a href="[thispage]?[security]&this_customer_order=[this_customer_order]&sales_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][!]
+					[/!]&invoice=yes&inv_type=inv_simple" class="printable">Simple Text</a>
+					[/else][/if]
+					[if "[inv_type]"="inv_orig"][then]
+					&nbsp; <span style="padding: 2px 6px; border-radius: 15px;" class="top right bottom left">With Logo</span>[/then][else]
+					<a href="[thispage]?[security]&this_customer_order=[this_customer_order]&sales_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][!]
+					[/!]&invoice=yes&inv_type=inv_orig" class="printable">With Logo</a>
+					[/else][/if]
+				[/else][/if]
+				
+				</span>
+				
+				</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+
+				<center>
+				<div style="height: 370px; width: 100%; overflow-y:auto;" class="top right bottom left">
+				<div style="padding: 7px;"></div>
+				<table border=0 cellpadding=0 cellspacing=0 class="top right bottom left"><tr><td>
+				<center>[include [fldr]/inc/resta/invoice.txt]</center></td></tr></table>
+				<div style="padding: 7px;"></div>
+				</div>
+				</center>
+
+				</td></tr></table>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]
+
+
+[showif "[show_bill]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				<span onclick="window.print()" style="cursor: pointer; padding: 2px 7px; border-radius: 15px;" class="top right bottom left"><i class='fa'>&#xf02f;</i> Print Bill</a></span>
+				[invoice_folder]
+				
+				<span style="font-size:12px;">
+				[if "[inv_type]"="[raw][inv_type][/raw]"][then]
+				<span style="padding: 2px 6px; border-radius: 15px;" class="top right bottom left">Simple Text</span> &nbsp; 
+				<a href="[thispage]?[security]&this_customer_order=[this_customer_order]&sales_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][!]
+				[/!]&show_bill=yes&inv_type=inv_orig" class="printable">With Logo</a>
+				[/then][else]
+					[if "[inv_type]"="inv_simple"][then]
+					<span style="padding: 2px 6px; border-radius: 15px;" class="top right bottom left">Simple Text</span> &nbsp; [/then][else]
+					<a href="[thispage]?[security]&this_customer_order=[this_customer_order]&sales_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][!]
+					[/!]&show_bill=yes&inv_type=inv_simple" class="printable">Simple Text</a>
+					[/else][/if]
+					[if "[inv_type]"="inv_orig"][then]
+					&nbsp; <span style="padding: 2px 6px; border-radius: 15px;" class="top right bottom left">With Logo</span>[/then][else]
+					<a href="[thispage]?[security]&this_customer_order=[this_customer_order]&sales_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][!]
+					[/!]&show_bill=yes&inv_type=inv_orig" class="printable">With Logo</a>
+					[/else][/if]
+				[/else][/if]
+				
+				</span>
+				
+				</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq][!]
+				[/!]&this_customer_order=[this_customer_order]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+
+				<center>
+				<div style="height: 370px; width: 100%; overflow-y:auto;" class="top right bottom left">
+				<div style="padding: 7px;"></div>
+				<table border=0 cellpadding=0 cellspacing=0 class="top right bottom left"><tr><td>
+				
+
+				<center>[include [fldr]/inc/resta/invoice.txt]</center>
+
+				
+				</td></tr></table>
+				<div style="padding: 7px;"></div>
+				</div>
+				</center>
+
+				</td></tr></table>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+let counter_qty = 1;
+
+function increment() {
+  counter_qty++;
+}
+
+function decrement() {
+  counter_qty--;
+}
+
+function get() {
+  return counter_qty;
+}
+
+const inc = document.getElementById("increment");
+const input = document.getElementById("input");
+const dec = document.getElementById("decrement");
+
+inc.addEventListener("click", () => {
+  increment();
+  input.value = get();
+});
+
+dec.addEventListener("click", () => {
+  if (input.value > 0) {
+    decrement();
+  }
+  input.value = get();
+});
+</script>

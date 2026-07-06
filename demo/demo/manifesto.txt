@@ -1,0 +1,37 @@
+[showif [ipaddress]=127.000.000.001]<div style="text-align:left; max-width:600px; padding:0 14px;">
+<a href="#" onclick="selectText('copy_manifest'); return false;"><button class="b3d blue">Select all text</button></a>
+<p>
+</div>
+[/showif]
+
+<div style="text-align:left; max-width:600px; padding:0 14px;line-height: 1.5;" id="copy_manifest">
+<h2>Operating Manifesto</h1>
+
+[include demo/manifest/01_header.txt]
+<p>
+<hr>
+Initialized: 05/15/2026
+</div>
+
+
+
+<script>
+function selectText(copumanifestscript) {
+    const element = document.getElementById(copumanifestscript);
+    
+    if (document.body.createTextRange) {
+        // Support for older Internet Explorer versions
+        const range = document.body.createTextRange();
+        range.moveToElementText(element);
+        range.select();
+    } else if (window.getSelection) {
+        // Support for modern browsers (Chrome, Firefox, Safari, Edge)
+        const selection = window.getSelection();
+        const range = document.createRange();
+        
+        range.selectNodeContents(element); // Targets text inside the DIV
+        selection.removeAllRanges();       // Clears existing selections
+        selection.addRange(range);         // Selects the new text
+    }
+}
+</script>

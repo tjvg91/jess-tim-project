@@ -1,0 +1,428 @@
+
+
+
+<table cellpadding=5 cellspacing=0 border=0>
+<tr><td colspan=2 class="bottom"><b>Form 137 Print Options:</b>
+
+
+
+[showif "[from]"="[raw][from][/raw]"][text]from=[!]
+[/!][if [initialsy]=0][then][!]
+[/!][search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodata=[idno]&levelsort=1&leveltype=number&max=1][!]
+[/!][founditems][level][/founditems][/search][!]
+[/!][/then][else][!]
+[/!][search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodatarq=[idno]&eqsyeardatarq=[initialsy]][!]
+[/!][founditems][level][/founditems][/search][!]
+[/!][/else][/if][!]
+[/!][/text][/showif]
+
+
+
+
+
+[!]====initialsy=[initialsy]
+[search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodatarq=[idno]&eqsyeardatarq=[initialsy]][!]
+[/!][founditems][level][/founditems][/search]
+======[/!]
+
+
+
+[showif "[temp]"="[raw][temp][/raw]"]
+[search table=history&nesyeardata=none]
+[!]===[numfound] items===[/!]
+[text]temp=[showif [numfound]<5]4[/showif][!]
+[/!][showif [numfound]<7][showif [numfound]>4]6[/showif][/showif][!]
+[/!][showif [numfound]>6]9[/showif][/text]
+[/search] 
+[/showif]
+
+
+[!]======table=photos @ student.tpl======[/!]
+	
+
+[showif "[myphoto]"="[raw][myphoto][/raw]"]
+[search table=photos&eqphotoiddata=[idno].jpg]
+[text]myphoto=[max field=folderyear][/text]
+[/search]
+[/showif]
+
+[showif "[promotion]"="[raw][promotion][/raw]"]
+[text]promotion=[search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodatarq=[idno]&eqsyeardatarq=[latestsy]][founditems][!]
+[/!][math][level]+1[/math][/founditems][/search][/text]
+[/showif]
+
+[showif "[wall]"="[raw][wall][/raw]"]
+[text]wall=wall1.jpg[/text]
+[/showif]
+
+[showif "[seal]"="[raw][seal][/raw]"]
+[text]seal=yes[/text]
+[/showif]
+
+
+[showif "[sig_reg]"="[raw][sig_reg][/raw]"]
+[text]sig_reg=[/text]
+[/showif]
+
+[showif "[sig_adm]"="[raw][sig_adm][/raw]"]
+[text]sig_adm=[/text]
+[/showif]
+
+
+[showif "[cert_to]"="[raw][cert_to][/raw]"]
+[text]cert_to=[/text]
+[/showif]
+
+
+
+
+
+
+</td></tr>
+
+
+<tr><td class="bottom" style="font-size:18px;">1</td><td class="bottom">
+
+
+[!]===
+	[if "[framework]"="bec"][then]
+		BEC
+		<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&temp=6&myphoto=[myphoto][!]
+		[/!]&promotion=[promotion]&wall=[wall]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=[sig_adm]&cert_to=[cert_to]">K12</a>
+	[/then][else]
+		<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=bec&temp=6&myphoto=[myphoto][!]
+		[/!]&promotion=[promotion]&wall=[wall]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=[sig_adm]&cert_to=[cert_to]">BEC</a>
+		 K12
+	[/else][/if]
+===[/!]
+
+	
+[text]curric=[framework][/text]
+	
+	<div style="width:250px;;">Framework 
+	<select size="1" onChange="location=this.options[this.selectedIndex].value">
+	<option value="#">Select</option>
+	
+	<option value="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[seq]&temp=[temp][!]
+	[/!]&myphoto=[myphoto]&promotion=[promotion]&wall=[wall]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=[sig_adm]&cert_to=[cert_to]"[!]
+	[/!][showif "[curric]"="k12"] selected[/showif]>K to 12 Program</option>
+	
+	<option value="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[seq]&framework=bec&temp=[temp][!]
+	[/!]&myphoto=[myphoto]&promotion=[promotion]&wall=[wall]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=[sig_adm]&cert_to=[cert_to]"[!]
+	[/!][showif "[curric]"="bec"] selected[/showif]>Basic Education Curriculum</option>
+	</select>
+	</div>
+</td></tr>
+
+<tr><td class="bottom" style="font-size:18px;">2</td><td class="bottom">Layout Starting Grade
+	<select size="1" onChange="location=this.options[this.selectedIndex].value">
+	<option value="#" selected="selected">Select</option>
+	[search db=[fldr]/client/[theclient]/school_levels.db&geseqdata=0&seqsort=1&seqtype=number]
+	[founditems]
+	<option value="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[seq]&framework=[framework]&temp=[temp][!]
+	[/!]&myphoto=[myphoto]&promotion=[promotion]&wall=[wall]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=[sig_adm]&cert_to=[cert_to]"[!]
+	[/!][showif "[seq]"="[from]"] selected[/showif]>[interpret][[framework]][/interpret]
+	[showif [seq]=[search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodatarq=[idno]&eqsyeardatarq=[initialsy]][!]
+	[/!][founditems][level][/founditems][/search]] »[/showif]
+	</option>
+	[/founditems]
+	[/search]
+	</select>
+
+</td></tr>
+<tr><td valign=top class="bottom" style="font-size:18px;">3</td><td class="bottom">
+
+	<table cellpadding=6 cellspacing=0><tr>
+	<td valign=bottom[showif [temp]=4] bgcolor="#2da01c"[/showif]>
+		<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=4&myphoto=[myphoto][!]
+		[/!]&promotion=[promotion]&wall=[wall]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=[sig_adm]&cert_to=[cert_to]" class="printable" style="text-decoration:none;">
+		<table cellpadding=0 cellspacing=0 border=1 style="border-collapse:collapse;width:50px;height:60px;font-size:10px;font-family:sans-serif;text-align:center;">
+		<tr><td>1</td><td>2</td></tr>
+		<tr><td>3</td><td>4</td></tr>
+		</table></a>
+	</td><td valign=bottom[showif [temp]=6] bgcolor="#2da01c"[/showif]>
+	<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=6&myphoto=[myphoto][!]
+	[/!]&promotion=[promotion]&wall=[wall]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=[sig_adm]&cert_to=[cert_to]" class="printable" style="text-decoration:none;">
+		<table cellpadding=0 cellspacing=0 border=1 style="border-collapse:collapse;width:50px;height:60px;font-size:10px;font-family:sans-serif;text-align:center;">
+		<tr><td>1</td><td>2</td><td>3</td></tr>
+		<tr><td>4</td><td>5</td><td>6</td></tr>
+		</table></a>
+	</td><td valign=bottom[showif [temp]=9] bgcolor="#2da01c"[/showif]>
+	<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=9&myphoto=[myphoto][!]
+	[/!]&promotion=[promotion]&wall=[wall]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=[sig_adm]&cert_to=[cert_to]" class="printable" style="text-decoration:none;">
+		<table cellpadding=0 cellspacing=0 border=1 style="border-collapse:collapse;[!]
+		[/!]width:50px;height:60px;font-size:10px;font-family:sans-serif;text-align:center;">
+		<tr><td>1</td><td>2</td><td>3</td></tr>
+		<tr><td>4</td><td>5</td><td>6</td></tr>
+		<tr><td>7</td><td>8</td><td>9</td></tr>
+		</table></a>
+	</td></tr>
+
+
+
+
+
+	<tr style="color:#2da01c;"><td align=center>[showif [temp]=4]<i class="fa">&#xf058;</i>[/showif]</td>
+		<td align=center>[showif [temp]=6]<i class="fa">&#xf058;</i>[/showif]</td>
+		<td align=center>[showif [temp]=9]<i class="fa">&#xf058;</i>[/showif]</td></tr>
+
+
+	</table>
+
+
+</tr></tr>
+<tr><td valign=top class="bottom" style="font-size:18px;">4</td><td class="bottom">
+
+	
+[!]======
+table=photos @ student.tpl
+======[/!]
+
+	[search table=photos&eqphotoiddata=[idno].jpg]
+	[text]lastpic=[max field=folderyear][/text]
+	[text]photostat=[numfound][/text]
+
+	[!]=====	
+	myphoto=[myphoto]
+	<img src=[fldr]/client/[theclient]/files/photo_stud/[myphoto]/[idno].jpg width=75 height=75>
+	====[/!]
+	
+	[showif "[clf_upload]"="y"]
+	<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=[temp]&myphoto=[myphoto]&promotion=[promotion][!]
+	[/!]&wall=[wall]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=[sig_adm]&uploadstudpic=yes&cert_to=[cert_to]" class="printable">[!]
+	[/!]<button style="cursor:pointer;">Upload Photo</button></a> <br>
+	[/showif]
+<style>
+.pic_id {style="position: relative;display: inline-block;"}
+.pic_id2 {position: absolute;
+  bottom: 10px;
+  right: -10px;
+  padding: 5px 10px;
+  border-radius: 50%;
+  background-color: red;
+  color: white;}
+
+</style>
+	
+	
+	
+	[if [numfound]=0][then]
+		[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]]
+		[founditems]
+		[showif "[sex]"="m"]<img src=[fldr]/img/male.png width=75 height=75>[/showif]
+		[showif "[sex]"="f"]<img src=[fldr]/img/female.png width=75 height=75>[/showif]
+		[/founditems]
+		[/search]
+	[/then][else]
+		[if [numfound]=1][then]
+		<img src=[fldr]/client/[theclient]/files/photo_stud/[lastpic]/[idno].jpg width=75 height=75>
+		
+		[/then][else]
+		
+		<div style="padding-top:10px;">
+		[founditems]
+		
+		<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=[temp][!]
+		[/!]&myphoto=[folderyear]&promotion=[promotion]&wall=[wall]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=[sig_adm]&cert_to=[cert_to]" style="position: relative;display: inline-block;">
+		<img class="pic_id" src=[fldr]/client/[theclient]/files/photo_stud/[folderyear]/[idno].jpg width=75 height=75 title="[folderyear]"[!]
+			[/!][hideif "[folderyear]"="[myphoto]"] style="filter: grayscale(100%);padding:4px;"[/hideif][!]
+			[/!][showif "[folderyear]"="[myphoto]"] style="border:4px solid #2da01c;"[/showif]>[!]
+		[/!][showif "[folderyear]"="[myphoto]"][!]
+		[/!]<i class="fa" style="position: absolute;bottom: 8px;right: -10px;  padding: 6px 6px;border-radius: 50%;background:#2da01c;[!]
+		[/!]z-index:1; color:#fff;font-size:16px;">&#xf00c;</i>[/showif][!]
+		[/!]</a>
+		[/founditems]
+		</div>
+		
+		[!]=============================
+			<table><tr>
+			[founditems]
+			<td align=center>
+			[!][folderyear] [showif "[folderyear]"="[myphoto]"]x[/showif]<br>[/!]
+			<a class="pic_id" href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=[temp][!]
+			[/!]&myphoto=[folderyear]&promotion=[promotion]&wall=[wall]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=[sig_adm]">
+			<img src=[fldr]/client/[theclient]/files/photo_stud/[folderyear]/[idno].jpg width=75 height=75[!]
+			[/!][hideif "[folderyear]"="[myphoto]"] style="filter: grayscale(100%);"[/hideif][!]
+			[/!][showif "[folderyear]"="[myphoto]"] style="border:4px solid #2da01c;"[/showif]><span class="pic_id2">PAXe</span></a><br>
+			</td>[/founditems]
+			</tr></table>
+		===============================[/!]
+		
+		[/else][/if]
+	[/else][/if]
+
+	[/search]
+
+</td></tr>
+
+<tr><td valign=top class="bottom" style="font-size:18px;">5</td><td class="bottom">
+Next Grade Level:
+[search db=[fldr]/client/[theclient]/school_levels.db&geseqdata=0&seqsort=1]
+<select size="1" onChange="location=this.options[this.selectedIndex].value">
+<option value=""></option>
+[founditems]
+<option value="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=[temp]&myphoto=[myphoto][!]
+[/!]&promotion=[seq]&wall=[wall]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=[sig_adm]&cert_to=[cert_to]"[!]
+[/!][showif [seq]=[promotion]] selected[/showif]>[k12] 
+[showif [seq]=[search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodatarq=[idno]&eqsyeardatarq=[latestsy]][founditems][!]
+[/!][math][level]+1[/math][/founditems][/search]] »[/showif]
+</option>
+[/founditems]
+
+<option value="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=[temp]&myphoto=[myphoto][!]
+[/!]&promotion=college&wall=[wall]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=[sig_adm]&cert_to=[cert_to]"[showif "[promotion]"="college"] selected[/showif]>College</option>
+
+</select>
+[/search]
+</td></tr>
+
+
+<tr><td valign=top style="font-size:18px;">6</td><td class="bottom">Document Background:<p>
+
+<style>
+.secu_box {box-sizing: border-box;}
+.secu_row {display: -ms-flexbox; /* IE10 */display: flex;-ms-flex-wrap: wrap; /* IE10 */flex-wrap: wrap;padding: 0 4px;}
+/* Create four equal columns that sits next to each other */
+.secu_column {-ms-flex: 25%; /* IE10 */flex: 25%;max-width: 25%;padding: 0 4px;}
+.secu_column img {margin-top: 8px;vertical-align: middle;width: 100%;}
+/* Responsive layout - makes a two column-layout instead of four columns */
+@media screen and (max-width: 800px;) {
+.secu_column {-ms-flex: 50%;flex: 50%;max-width: 50%;}
+}
+/* Responsive layout - makes the two columns stack on top of each other instead of next to each other */
+@media screen and (max-width: 600px;) {
+.secu_column {-ms-flex: 100%;flex: 100%;max-width: 100%;}
+}
+</style>
+
+
+[table name=secubg&fields=ref,bground][listfiles path=[fldr]/client/[theclient]/files/secubg/]
+[hideif "[filename]"="thumbs.db"][hideif "[isfolder]"="t"][math]10+[index][/math]	[filename][/hideif][/hideif]
+[/listfiles][/table]
+
+
+
+
+[!]=====================
+<!-- Photo Grid -->
+<div class="secu_row secu_box"> 
+  <div class="secu_column secu_box">
+	<span style="height:40px; width:40px;">blank</span>
+	
+	<div style="background:red; width:100%;"><div style="height:40px; width:40px;">blank</div></div>
+	[search table=secubg&nebgrounddata=[blank]&refsort=1]
+	[founditems]
+		[hideif "[bground]"="thumbs.db"]
+		<img src=[fldr]/client/[theclient]/files/secubg/[bground] style=" width:100%;[showif "[wall]"="[bground]"]border:2px solid red;[/showif]">
+		[/hideif]
+		<br>
+	[/founditems]
+	[/search]
+  </div>
+</div>
+=====================[/!]
+
+
+<div style="max-width:150px;">
+[search table=secubg&nebgrounddata=[blank]&refsort=1]
+<span><a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=[temp][!]
+[/!]&myphoto=[myphoto]&promotion=[promotion]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=[sig_adm]&cert_to=[cert_to]&wall=x" title="Blank">
+<img src=[fldr]/img/indent.gif style="width:40px;height:40px;[showif [wall]=x]border:2px solid #2da01c;[/showif]" class="left top right bottom"></a></span>
+[founditems]
+[hideif "[bground]"="thumbs.db"]
+
+
+<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=[temp]&myphoto=[myphoto]&promotion=[promotion][!]
+[/!]&wall=[bground]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=[sig_adm]&cert_to=[cert_to]">
+<img src=[fldr]/client/[theclient]/files/secubg/[bground] height=40 style="[if "[wall]"="[bground]"][!]
+[/!][then]border:4px solid #2da01c;[/then][else]padding: 2px;[/else][/if]"></a>
+
+
+[/hideif]
+[/founditems]
+[/search]
+</div>
+</td></tr>
+
+<tr><td class="bottom">&nbsp;</td><td class="bottom">
+
+<table><tr><td valign="middle">Background logo seal:</td>
+<td valign="middle">
+<i class="fa" style="font-size:24px;">[if "[seal]"="yes"][then]
+<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=[temp]&myphoto=[myphoto][!]
+[/!]&promotion=[promotion]&wall=[wall]&sig_reg=[sig_reg]&sig_adm=[sig_adm]&cert_to=[cert_to]&seal=" class="printable" style="text-decoration:none;color:#2da01c;">&#xf205;</a>
+[/then][else]
+<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=[temp]&myphoto=[myphoto][!]
+[/!]&promotion=[promotion]&wall=[wall]&sig_reg=[sig_reg]&sig_adm=[sig_adm]&seal=yes&cert_to=[cert_to]" class="printable" style="text-decoration:none;">&#xf204;</a>
+[/else][/if]</i>	
+</td><td valign="middle">
+[if "[seal]"="yes"][then]ON[/then][else]OFF[/else][/if]
+</td></tr></table>
+
+</td></tr>
+
+<tr><td class="bottom" valign=top style="font-size:18px;">7</td><td class="bottom">
+Affix eSignature (optional):
+	<table cellpadding=0 cellspacing=0 border=0 width=100%><tr>
+	<td align=center onmouseout="this.style.backgroundColor='';" onmouseover="this.style.backgroundColor='[!]
+	[/!][if "[t]"="d"][then]#333[/then][else]#ddd[/else][/if]';" style="cursor:hand;padding:7px;">
+
+	
+	[if "[sig_reg]"="yes"][then]
+	<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=[temp][!]
+	[/!]&myphoto=[myphoto]&promotion=[promotion]&wall=[wall]&seal=[seal]&sig_adm=[sig_adm]&sig_reg=" class="printable" title="Turn off">
+	[/then][else]<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=[temp][!]
+	[/!]&myphoto=[myphoto]&promotion=[promotion]&wall=[wall]&seal=[seal]&sig_reg=yes&sig_adm=[sig_adm]&cert_to=[cert_to]" class="printable">
+	[/else][/if]
+	
+	
+	
+	<img src="[fldr]/client/[theclient]/files/teena.png" width="100"[showif "[t]"="d"] style="filter: invert(100%);"[/showif]><br>Registar
+	</a>
+	</td><td align=center onmouseout="this.style.backgroundColor='';" onmouseover="this.style.backgroundColor='[if "[t]"="d"][then]#333[/then][else]#ddd[/else][/if]';" style="cursor:hand;padding:2px;">
+	[if "[sig_adm]"="yes"][then]
+	<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=[temp][!]
+	[/!]&myphoto=[myphoto]&promotion=[promotion]&wall=[wall]&seal=[seal]&sig_reg=[sig_reg]&cert_to=[cert_to]&sig_adm=" class="printable" title="Turn off">
+	[/then][else]
+	<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=[temp][!]
+	[/!]&myphoto=[myphoto]&promotion=[promotion]&wall=[wall]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=yes" class="printable">
+	[/else][/if]
+	<img src="[fldr]/client/[theclient]/files/totit_sign.png" width="100"[showif "[t]"="d"] style="filter: invert(100%);"[/showif]><br>Admin
+	</td></tr>
+	<tr><td align=center>
+	[if "[sig_reg]"="yes"][then]<i class="fa" style="color:#2da01c;">&#xf00c;</i>[/then][else]&nbsp;[/else][/if]
+	</td><td align=center>
+	[if "[sig_adm]"="yes"][then]<i class="fa" style="color:#2da01c;">&#xf00c;</i>[/then][else]&nbsp;[/else][/if]
+	</td></tr>
+	</table>
+
+</td></tr>
+
+<tr><td valign=top class="bottom" style="font-size:18px;">8</td><td class="bottom">Specify Requester (optional)<p>
+<i class="fa">&#xf10d;</i> This certification has been issued to . . .<br>
+
+<table border=0 cellpadding=0 cellspacing=0 width=100%>
+<form method=post action="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=[temp][!]
+	[/!]&myphoto=[myphoto]&promotion=[promotion]&wall=[wall]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=[sig_adm]">
+<tr><td colspan=2>
+<input type="text" style="width:90%;" name="cert_to" value="[hideif "[cert_to]"="[raw][cert_to][/raw]"][cert_to][/hideif]" placeholder="custom text">
+<br><i>(eg. Name of school)</i></td></tr>
+<tr><td><button>Enter</button></td></form>
+<td>
+<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&framework=[framework]&temp=[temp][!]
+	[/!]&myphoto=[myphoto]&promotion=[promotion]&wall=[wall]&seal=[seal]&sig_reg=[sig_reg]&sig_adm=[sig_adm]&cert_to=">[!]
+	[/!]<button style="cursor:pointer;">Clear / Blank</button>
+</td></tr>
+</table>
+<br>
+
+</td></tr>
+
+<tr><td colspan=2>
+<i class="fa">&#xf016;</i> &nbsp; Paper Size: Long Bond  / 8.5 x 13 
+<button onclick="window.print()">Print</button>
+</td></tr>
+
+
+</table>
+

@@ -1,0 +1,249 @@
+[if [math][showif [countchars][lat][/countchars]>0]1[/showif][!]
+[/!][showif [countchars][long][/countchars]>0]+1[/showif][/math]<2][then][text]showmap=no[/text][/then][else][text]showmap=yes[/text][/else][/if]
+[text]qrcode=http://www.google.com/maps/search/?api=1&query=[lat],[long][/text]
+
+<table border=0 cellspacing=0 cellpadding=0 width=[inner_width] style="color:#000;">
+<tr>
+<td colspan=2 valign=top class="l2 t2" width=100>
+<div style="padding-left:5px;">Account Code</div>
+</td><td valign=center class="l2 r2 t2" width=485>
+<div style="padding-left:5px;">Account Name</div>
+<td width=2 class="r2" valign=top bgcolor=#fff><img src=[fldr]/img/indent.gif border=0 width=2 height=10></td>
+<td width=120 rowspan=6 valign=center align=center class="t2 r2">
+
+[!]<script type="text/javascript" src="[fldr]\qrcode\jquery.min.js"></script>----------confilct with datepicker?[/!]
+
+<script type="text/javascript" src="[fldr]\qrcode\qrcode.js"></script>
+[showif "[showmap]"="no"]
+<div style="height:120; width:120;">
+<div style="height:30;"></div>
+<i style='font-size:48px;color:gray;' class='fa'>&#xf041;</i>
+</div>
+[/showif]
+
+[showif "[showmap]"="yes"]
+<div style=" width: 120px; padding: 5px; background-color: #fff;">
+<a href="[qrcode]" target=_blank alt="View map"><div id="address"></div></a>
+</div>
+<script type="text/javascript">
+var qrcode = new QRCode("address", {
+	text: "[qrcode]",
+	width: 120,
+	height: 120,
+	colorDark : "#000000",
+	colorLight : "#ffffff",
+	correctLevel : QRCode.CorrectLevel.H
+});
+</script>
+[/showif]
+</td></tr>
+
+<tr>
+<td colspan=2 valign=top class="l2 b2" width=120 align=center>
+	<table cellpadding=0 cellspacing=0 border=0 width=100%>
+	<tr><td style="font-family:courier;font-size:[if [countchars][concode][/countchars]>5][then]24[/then][else]26[/else][/if]px; [!]
+	[/!]font-weight:bold; text-align:center;"><div style="white-space: nowrap;">[concode]</div></td></tr>
+	</table>
+</td><td valign=center class="l2 r2 b2" width=485>
+
+
+	<table style="padding-left:5px;" cellpadding=0 cellspacing=0 width=100% border=0>
+
+	<tr><td><b>
+	[search db=[fldr]/client/[theclient]/db/acct_name.db&eqskudata=[sku]]
+	[if [numfound]=1][then][founditems][unurl][account_name][/unurl][/founditems]
+	[/then][else][account_name][/else][/if]
+	[/search]
+	</b>
+	</td><td class="noprint" align=center>
+	
+	[if "[action]"="update_account"][then]
+	[replace db=[fldr]/client/[theclient]/db/acct_name.db&eqskudata=[sku]][!]
+	[/!]account_name=[search db=[fldr]/client/[theclient]/db/profile.db&ref_iddata=[ref_id]][founditems][url][account_name][/url][/founditems][/search][/replace] 
+	<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]">Loading...</a>
+	[redirect url=[url][thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku][/url]]
+	[/then][else]
+
+		<span style="padding-right:10px;">
+		[hideif "[search db=[fldr]/client/[theclient]/db/acct_name.db&eqskudata=[sku]][founditems][url][account_name][/url][/founditems][/search]"=[!]
+		[/!]"[search db=[fldr]/client/[theclient]/db/profile.db&ref_iddata=[ref_id]][founditems][url][account_name][/url][/founditems][/search]"]
+		[hideif [search db=[fldr]/client/[theclient]/db/acct_name.db&eqskudata=[sku]][numfound][/search]=0]
+		<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&action=update_account"><button title="Rename to current name">rename</button></a>
+		[/hideif]
+		[/hideif]
+
+		[showif [search db=[fldr]/client/[theclient]/db/acct_name.db&eqskudata=[this_sku]][numfound][/search]=0]
+		<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&task=save_acct_name"><button title="Save this name to this JO">save</button></a>
+		[/showif]
+		</span>
+
+		[showif "[task]"="save_acct_name"]
+		[flushcache][flushdatabases]
+		[append db=[fldr]/client/[theclient]/db/acct_name.db]sku=[this_sku]&account_name=[url][account_name][/url][/append]
+		<a href="[thispage]?[security]&this_sku=[this_sku]&ref_id=[ref_id]">Loading...</a>
+		[redirect url=[url][thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku][/url]]
+		[/showif]
+
+	[/else][/if]
+	</td></tr>
+	</table>
+
+
+</td>
+<td width=2 class="r2" valign=top bgcolor=#fff><img src=[fldr]/img/indent.gif border=0 width=2 height=30></td>
+</tr>
+
+
+<tr>
+<td><div style="height:2px;width:1px;"></div></td>
+<td><div style="height:2px;width:1px;"></div></td>
+<td><div style="height:2px;width:1px;"></div></td>
+<td class="r2"><div style="height:2px;width:2px;"></div></td>
+</tr>
+
+<tr>
+<td width=80 valign=top class="l2 t2 b2"><div style="padding-left:5px;padding-top:5px;">Address</div>
+<div style=padding:2px;"></div>
+<div style="font-size:10px;padding-left:5px;">
+[showif "[group]"="HYD"]ZONE [/showif]
+[showif "[group]"="PROD"]ZONE [/showif]
+
+<a href="unaccomp_zone.tpl?thezone=[getchars start=1&end=[math][findstring source=[acct_no]&find=-]-1[/math]][acct_no][/getchars]" [!]
+[/!] class="noprint">[acct_no]</a>
+<span class="printthis">[acct_no]</span>
+</div>
+</td>
+<td width=500 colspan=2 valign=center class="l2 t2 r2 b2"><div style="padding-left:5px;">[address]</div></td>
+<td width=2 class="r2" valign=top><img src=[fldr]/img/indent.gif border=0 width=2 height=50></td>
+</tr>
+
+<tr>
+<td width=85 class="l2 b2"><div style="padding-left:5px;">Contact</div></td>
+<td width=212 colspan=2 class="l2 r2 b2 space">
+	<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td>
+	<div style="padding-left:5px;"><small>[tel_no] [contact]</small></div>
+	</td><td align=right>
+
+	[hideif [countchars][listfiles path=[fldr]/client/[theclient]/files/rehab/&name=[concode]&exact=f][filename][/listfiles][/countchars]=0]
+	<a href=[thispage]?[security]&ref_id=[ref_id]&pic_box=map style="color:#000;"><i class="fa">&#xf279;</i></a> &nbsp; 
+	<a href=[thispage]?[security]&ref_id=[ref_id]&pic_box=rehab style="color:#000;"><i class="fa">&#xf030;</i></a> &nbsp; 
+	[/hideif]
+	</td></tr></table>
+</td>
+<td width=2 class="r2"><img src=[fldr]/img/indent.gif border=0 width=2 height=1></td>
+</tr>
+
+
+<tr>
+<td colspan=3 class="b2"><div style="height:2px;width:1px;"></div></td>
+<td class="r2 b2"><div style="height:2px;width:1px;"></div>
+</td>
+</tr>
+
+
+<tr>
+<td colspan=5 class="l2 b2 r2 space" valign=center align=center>
+
+
+
+[!]=========
+<div style="position:absolute;top:15px;right:15px;">
+
+[showif  "[map_loc]"="int"]
+<a href="[thispage]?[security]&&ref_id=[ref_id]&sku=[sku]&map_loc=ext"><i class="fa">&#xf204;</i> online</a>
+[/showif]
+[showif  "[map_loc]"="ext"]
+<a href="[thispage]?[security]&&ref_id=[ref_id]&sku=[sku]&map_loc=int"><i class="fa">&#xf205;</i> offline</a>
+[/showif]
+</div>
+======[/!]
+
+[showif "[pic_box]"="[raw][pic_box][/raw]"][text]pic_box=map[/text][/showif]
+
+
+
+[showif "[pic_box]"="rehab"]
+<div style="height:384px;width: 727px;background-size:cover;background-position: center;[!]
+[/!]background-image: url('[fldr]/client/[theclient]/files/rehab/[concode].jpg');position:relative;">
+	
+	<a href="[thispage]?[security]&ref_id=[ref_id]&pic_box=[pic_box]&delete_photo=yes" style="text-decoration:none;color:#000;">[!]
+	[/!]<span style="position:absolute;left:10px;top:10px;font-size:24px;" class="fa noprint"title="Delete">&#xf00d;</span></a>
+	
+	<div style="position:absolute;top:10px;right:10px;padding:5px 15px;border:1px solid #000;[!]
+	[/!]z-index:401;opacity:0.9;background:#fff;border-radius:5px;" class="effect2">
+			<i class="fa" style="font-size:28px;">&#xf062;</i><br>SCAN HERE<br>
+			(to view map)</div>
+</div>
+
+[/showif]
+
+[showif "[delete_photo]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				Confirm</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&ref_id=[ref_id]&pic_box=[pic_box]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:15px 10px 30px 10px;" class="top">
+				
+				
+				
+				
+				[if "[confirm_delete_photo]"="yes"][then]
+				<h1>Deleted</h1>
+				[deletefile file=[fldr]/client/[theclient]/files/rehab/[concode].jpg]
+				<a href="[thispage]?[security]&ref_id=[ref_id]&pic_box=map"><button>OK</button>
+				 [flushcache] 
+				[/then][else]
+				<h1>Are you sure to delete the photo?</h1>
+				<span style="padding:2px 8px;border-radius:15px;" class="top right bottom left">[!]
+				[/!]<a href="[thispage]?[security]&ref_id=[ref_id]&pic_box=[pic_box]&delete_photo=yes&confirm_delete_photo=yes&concode=[concode]" [!]
+				[/!]class="printable">Yes</a></span> &nbsp; <span style="padding:2px 8px;border-radius:15px;" class="top right bottom left">[!]
+				[/!]<a href="[thispage]?[security]&ref_id=[ref_id]&pic_box=[pic_box]" [!]
+				[/!]class="printable">No</a></span>
+				[/else][/if]
+				
+				
+				</td></tr></table>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]
+
+[showif "[pic_box]"="arc_gis"]
+<div style="height:384px;width: 727px;position:relative;">
+
+
+			<div style="position:absolute;top:10px;right:10px;padding:5px 15px;border:1px solid #000;[!]
+			[/!]z-index:401;opacity:0.6;background:#fff;border-radius:5px;" class="effect2">
+			<i class="fa" style="font-size:28px;">&#xf062;</i><br>SCAN HERE<br>
+			(to view map)</div>
+
+
+
+<iframe src="https://bit.ly/mcwdassets" style="width:100%;border:none;height:100%;" [!]
+[/!]frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+
+</div>
+[/showif]
+
+
+
+[showif "[pic_box]"="map"]
+[include [fldr]/inc/mssd/jo2_map.txt]
+[/showif]
+
+</td>
+</tr>
+</table>
+
+
+
+

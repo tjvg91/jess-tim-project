@@ -1,0 +1,10 @@
+<div id="id_[index]">the refered line
+
+[showif "id_[index]"="[target_line]"] selected[/showif]
+
+</div>
+
+<input type="hidden" name="target_line" value="id_[index]">
+
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&thisacct_id=[thisacct_id]#[target_line][/url]]
+

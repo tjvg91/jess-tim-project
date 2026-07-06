@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957562956	11/20/2024	17:29:16	T5			walk-in												
+2	73957562956	11/20/2024	17:29:30							Spaghetti Filipina	10047	1	140						
+3	73957562956	11/20/2024	17:31:20							Yakult - Lemon Shake	10020	1	120						

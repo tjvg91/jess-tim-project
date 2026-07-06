@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73955053332	10/26/2024	14:48:52	Grabfood			walk-in												
+2	73955053332	10/26/2024	14:49:14							Kare-kare Bowl	10063	1	320						
+3	73955053332	10/26/2024	17:35:04							Grilled Cheese Sandwich, Original	10070	2	80						
+4	73955053332	10/26/2024	17:35:21							Cheese Sticks	10068	1	80						
+5	73955053332	10/26/2024	17:35:32							Bintana Roast Beef, with mash 	10059	1	210						
+6	73955053332														192.5				

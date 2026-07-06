@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952144738	09/27/2024	12:25:38	T6 100			walk-in												
+2	73952144738	09/27/2024	12:25:57							Vietnamese	10005	1	150						
+3	73952144738	09/27/2024	12:26:06							Cold Brew - Puti	10003	1	120						
+4	73952144738	09/27/2024	12:26:19							Canned Soda	10029	1	80						

@@ -1,0 +1,101 @@
+[text]minuto=15[/text]
+[text]refreshvalue=[math]([minuto]*60)[/math][/text]
+[text]displayvalue=[math](([minuto]*60)-15)*1000[/math][/text]
+
+
+[!]
+1 second = 1000 milliseconds.
+900 secs (15 mins) = 900000 milliseconds
+<meta http-equiv="refresh"  content="1055; url=logout.tpl?[security]">
+<button onclick="document.getElementById('timer1').style.display='block'">Open Modal</button>
+[refreshvalue] seconds refresh<br>
+[math](([minuto]*60)-10)[/math] seconds display ([displayvalue])<br><p>
+<meta http-equiv="refresh" content="[refreshvalue]; url=logout.tpl?[security]">
+[/!]
+
+
+
+[hideif "[search DB=[fldr]/data/client.db&eqclient_iddata=[theclient]][founditems][timer][/founditems][/search]"="off"]
+
+
+<meta http-equiv="refresh" content="[refreshvalue]; url=logout.tpl?[security][hideif [countchars][url_fold][/countchars]=0]&url_fold=[url_fold][/hideif]">
+
+<script>
+window.onload = function(){
+   setInterval(function(){
+       document.getElementById('timer1').style.display='block';
+   }, [displayvalue]);
+};
+</script>
+
+
+ 
+  <div id="timer1" class="w3-modal">
+    <div class="w3-modal-content" style="max-width:600px;padding:7px;">
+      <div class="w3-container boxshadow" style="color:#000;padding-left:20px;padding-right:20px;background-color:#fff;">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:18px;">Inacivity Detected</td><td align=right>
+        <span onclick="document.getElementById('timer1').style.display='none'" style="font-size:48px;cursor:pointer;">&times;</span>
+        </td></tr></table>
+        <hr>
+        
+        
+        <p></p>
+<p>For security reasons, this session will be terminated.<br><br>
+        You will be log-out due to inactivity. Please choose to stay connected or to log-off.<p>
+        Otherwise, you will be logged out automatically.<p>
+
+<script>
+var timeleft = [refreshvalue];
+var downloadTimer = setInterval(function(){
+  if(timeleft <= 0){
+    clearInterval(downloadTimer);
+    document.getElementById("countdown").innerHTML = "&nbsp;";
+  } else {
+    document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
+  }
+  timeleft -= 1;
+}, 1000);
+</script>
+<span id="countdown"></span>
+
+
+</p>
+        
+        
+<br>
+<p>
+
+<a href="[thispage]?[security][!]
+[/!][hideif "[acct_id]"="[raw][acct_id][/raw]"]&acct_id=[acct_id][/hideif][!]
+[/!][hideif "[theyear]"="[raw][theyear][/raw]"]&theyear=[theyear][/hideif][!]
+[/!][hideif "[doc]"="[raw][doc][/raw]"]&doc=[doc][/hideif][!]
+[/!][hideif "[doc_no]"="[raw][doc_no][/raw]"]&doc_no=[doc_no][/hideif][!]
+[/!][hideif "[display]"="[raw][display][/raw]"]&display=[display][/hideif][!]
+[/!][hideif "[themonth]"="[raw][themonth][/raw]"]&themonth=[themonth][/hideif]" 
+  style="background: #3498db;
+  background-image: -webkit-linear-gradient(top, #3498db, #2980b9);
+  background-image: -moz-linear-gradient(top, #3498db, #2980b9);
+  background-image: -ms-linear-gradient(top, #3498db, #2980b9);
+  background-image: -o-linear-gradient(top, #3498db, #2980b9);
+  background-image: linear-gradient(to bottom, #3498db, #2980b9);
+  -webkit-border-radius: 5;
+  -moz-border-radius: 5;
+  border-radius: 5px;
+  font-family: Arial;
+  color: #ffffff;
+  font-size: 20px;
+  padding: 10px 20px 10px 20px;
+  text-decoration: none;width:150px;">Stay connected</a>
+
+
+        </p>
+<br><br>
+
+
+
+
+      </div>
+    </div>
+  </div>
+
+[/hideif]

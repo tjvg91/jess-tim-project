@@ -1,0 +1,372 @@
+[!]
+<style>
+
+  .test_hdr {
+
+    position: relative; /* Necessary for positioning the X */
+  }
+
+  .test_data_cell {
+    padding: 10px;
+    border: 1px solid #ccc;
+    text-align: center;
+  }
+
+  /* Style for the hoverable delete mark */
+  .test_del_btn {
+    display: none;
+    position: absolute;
+    top: 2px;
+    right: 6px;
+    cursor: pointer;
+    color: #ff5f5f;
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  /* Show the X only when the specific header is hovered */
+  .test_hdr:hover .test_del_btn {
+    display: block;
+  }
+</style>
+====[/!]
+
+
+
+
+
+
+<table border=0 cellpadding=2 cellspacing=0 width=728 style="background:#fff;color:#000;">
+[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]]
+
+
+
+[founditems]
+[text]size=[size][/text]
+	<tr><td align=center style="font-family:courier; font-size:24px;">
+
+	<img src=[fldr]/client/[theclient]/files/mcwd_header.png width=550 height=135 style="padding-bottom:0px; padding-top:5px;">
+	<br><b>CALIBRATION CERTIFICATE</b><p>
+	
+	</td></tr>
+	<tr><td align=center>
+
+	[!]========inner text====[/!]
+
+	<table cellpadding=4 cellspacing=0 border=0 style="font-family:courier; font-size:14px;" width=650>
+	[!]
+	<tr><td style="font-size:14px;" width=190>Date of Issuance</td><td width=7>:</td>
+	<td><span style="font-size:14px;s">[format days_to_date %d %B, %Y][math]{[date]}[/math][/format] </span></td></tr>
+	[/!]
+
+	[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]][founditems]
+	<tr><td style="font-size:14px;" width=180>Account Code</td><td valign=top>:</td>
+	<td style="font-size:14px;">
+	<a href="mssd.tpl?[security]&ref_id=[ref_id]&select_sku=[sku]&pre_testing=yes" class="noprint">[concode]</a>
+	<span class="printthis">[concode]</span>
+	</td></tr>
+	<tr><td style="font-size:14px;" valign=top>Registered Consumer</td><td valign=top>:</td>
+	<td valign=top><span style="font-size:14px;">[account_name]</span></td></tr>
+	<tr><td style="font-size:14px;" valign=top>Address</td><td valign=top>:</td>
+	<td valign=top><span style="font-size:14px;">[address]</span></td></tr>
+	[/founditems][/search]
+
+<tr><td colspan=3>
+<hr>
+<div style="line-height:1.4;font-size:14px;text-indent:50px;">
+	<p align=justify>This is to Certify that the 
+	[search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[size]]
+	[founditems][sign][/founditems][/search][!]
+	[/!]-inch Water Meter, installed for service on 
+		[if [countchars][ins_date][/countchars]=0][then]__________________, [/then][else]
+		[format days_to_date %B %d, %Y][math]{[ins_date]}[/math][/format], [/else][/if]
+		
+		at the location of the above-mentioned consumer, 
+		with Serial No. 
+		<a href="[thispage]?[security]&sn=[sn]" style="text-decoration:none;color:#000;">[sn]</a>, was calibrated and tested for accuracy on 
+		
+		[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[sku]][founditems]
+		
+		[if [countchars][test_calib][/countchars]=0][then]_______________________________[/then][else]
+		[format days_to_date %B %d, %Y][math]{[test_calib]}[/math][/format] 
+[!]===for Preventive Meter Replacement Job Order # 
+		<a href="mssd.tpl?[security]&ref_id=[ref_id]&select_sku=[sku]" style="text-decoration:none;color:#000;">[jo_no]</a>
+===[/!]
+		[/else][/if]
+		[/founditems][/search]
+	at the MCWD Water Meter Testing Facility, according to laboratory standards and procedures.
+	[!]based on ISO 4064[/!]
+	</p>
+
+	<p>Details of the accuracy testing result are as follows:</p>
+	<p>
+[/founditems]
+[/search]
+
+<center>
+
+
+
+[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[sku]][founditems]
+
+	<table border=1 style="border-collapse:collapse;" cellpadding=7 cellspacing=0 id="accuracy_test_table">
+	<thead>
+	
+	
+	
+	
+	<tr class="noprint" style="font-family:sans-serif;">
+	<th align=center></th>
+	<th align=center></th>
+	[hideif [size]<3]
+	<th align=center></th>
+	[/hideif]
+	<th align=center>
+	<span class="noprint" onclick="removeTestColumn(3)" style="cursor:pointer;font-weight:normal;font-weight:12px;color:red;">Delete Col</span>
+	</th>
+	<th align=center><span class="noprint" onclick="removeTestColumn(4)" style="cursor:pointer;font-weight:normal;font-weight:12px;color:red;">Delete Col</span>
+	</th>
+	</tr>
+
+
+
+	<tr>
+	<td align=center style="color:#fff; font-size:14px;" bgcolor=#000><b>Parameters</b></td>
+	<td align=center style="color:#fff; font-size:14px;" bgcolor=#000><b>Qmax±2%</b></td>
+	[hideif [size]<3]
+	<td align=center style="color:#fff; font-size:14px;" bgcolor=#000><b>Qn±2%</b></td>
+	[/hideif]
+	<td align=center style="color:#fff; font-size:14px;" bgcolor=#000><b>Qt±2%</b></td>
+	<td align=center style="color:#fff; font-size:14px;" bgcolor=#000><b>Qmin±5%</b></td>
+	</tr>
+
+	<tbody>
+	
+	[showif [size]<3]	
+	<tr><td>Tank Volume (liters)</td><td align=center>[qmax_vol] ltrs.</td>
+	<td align=center>[qt_vol] ltrs.</td><td align=center>[qmin_vol] ltrs.</td></tr>
+	[/showif]	
+	</thead>
+	
+	
+	
+	[showif [size]>2.9]	
+	<tr><td>Tank Volume (CBM)</td>
+		<td align=right>[hideif [countchars][qmax_vol][/countchars]=0][format .3f][qmax_vol][/format][/hideif]</td>
+		<td align=right>[hideif [countchars][qn_vol][/countchars]=0][format [if [size]>2][then].3f[/then][else].2f[/else][/if]][qn_vol][/format][/hideif]</td>
+		<td align=right>[hideif [countchars][qt_vol][/countchars]=0][format [if [size]>2][then].4f[/then][else].2f[/else][/if]][qt_vol][/format][/hideif]</td>
+		<td align=right>[hideif [countchars][qmin_vol][/countchars]=0][format [if [size]>2][then].4f[/then][else].2f[/else][/if]][qmin_vol][/format][/hideif]</td></tr>
+	[/showif]
+	
+	[if [countchars][test_calib][/countchars]=0][then]
+	[text]wide=60[/text]
+		<tr><td>Meter Final Reading</td>
+		<td width=[wide]>&nbsp;</td>
+		[hideif [size]<3]<td width=[wide]>&nbsp;</td>[/hideif]
+		<td width=[wide]>&nbsp;</td>
+		<td width=[wide]>&nbsp;</td></tr>
+		<tr><td>Meter Initial Reading</td>
+		<td>&nbsp;</td>
+		[hideif [size]<3]<td>&nbsp;</td>[/hideif]
+		<td>&nbsp;</td>
+		<td>&nbsp;</td></tr>
+		<tr><td>Volume Registered (m<sup>3</sup>)</td>
+		<td>&nbsp;</td>
+		[hideif [size]<3]<td>&nbsp;</td>[/hideif]
+		<td>&nbsp;</td>
+		<td>&nbsp;</td></tr>
+	[/then][else]
+		<tr><td>Meter Final Reading</td>
+		<td align=right>[format .3f][qmax_last][/format]</td>
+		[hideif [size]<3]<td align=right>[format .3f][qn_last][/format]</td>[/hideif]
+		<td align=right>[format .4f][qt_last][/format]</td>
+		<td align=right>[format .4f][qmin_last][/format]</td></tr>
+		<tr><td>Meter Initial Reading</td>
+		<td align=right>[format .3f][qmax_init][/format]</td>
+		[hideif [size]<3]<td align=right>[format .3f][qn_init][/format]</td>[/hideif]
+		<td align=right>[format .4f][qt_init][/format]</td>
+		<td align=right>[format .4f][qmin_init][/format]</td></tr>
+		<tr><td>Vol. Registered (m³)</td>
+		<td align=right>[format .3f][math][qmax_last]-[qmax_init][/math][/format]</td>
+		[hideif [size]<3]<td align=right>[format .3f][math][qn_last]-[qn_init][/math][/format]</td>[/hideif]
+		<td align=right>[format .4f][math][qt_last]-[qt_init][/math][/format]</td>
+		<td align=right>[format .4f][math][qmin_last]-[qmin_init][/math][/format]</td></tr>
+	
+	[/else][/if]
+
+
+	[showif [size]<3]	
+		<tr><td>Accuracy</td>
+			[if [countchars][qmax_init][/countchars]=0][then]
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			[/then][else]
+			<td align=center>[format .2f][math]((([qmax_last]-[qmax_init])*1000)/[qmax_vol])*100[/math][/format]%</td>
+			<td align=center>[format .2f][math]((([qt_last]-[qt_init])*1000)/[qt_vol])*100[/math][/format]%</td>
+			<td align=center>[format .2f][math]((([qmin_last]-[qmin_init])*1000)/[qmin_vol])*100[/math][/format]%</td>
+			[/else][/if]
+		</tr>
+	[/showif]
+	[showif [size]>2.9]	
+		<tr><td>Accuracy (Passed)</td>
+		[if [countchars][qmax_init][/countchars]=0][then]
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			[/then][else]
+		<td align=center>[format .2f][math]((([qmax_last]-[qmax_init]))/[qmax_vol])*100[/math][/format]%</td>
+		<td align=center>[format .2f][math]((([qn_last]-[qn_init]))/[qn_vol])*100[/math][/format]%</td>
+		<td align=center>[format .2f][math]((([qt_last]-[qt_init]))/[qt_vol])*100[/math][/format]%</td>
+		<td align=center>[format .2f][math]((([qmin_last]-[qmin_init]))/[qmin_vol])*100[/math][/format]%</td>
+		[/else][/if]
+		</tr>
+	[/showif]
+		
+[/founditems]
+
+	
+		<tr><td>Target Range (%)</td>
+		<td align=center><div style="white-space: nowrap;">98% - 102%</div></td>
+		[showif [size]>2.9]<td align=center><div style="white-space: nowrap;">98% - 102%</div></td>[/showif]
+		<td align=center><div style="white-space: nowrap;">98% - 102%</div></td>
+		<td align=center><div style="white-space: nowrap;">95% - 105%</div></td>
+		</tr>
+		
+		</tbody>
+	
+[/search]	
+	</table>
+
+
+<script>
+  function removeTestColumn(index) {
+    const table = document.getElementById('accuracy_test_table');
+    const rows = table.rows;
+
+    for (let i = 0; i < rows.length; i++) {
+      if (rows[i].cells[index]) {
+        rows[i].deleteCell(index);
+      }
+    }
+  }
+</script>
+
+</center>
+<p align=justify>
+For more information and/or clarification of the above result, you may contact the Meter Service Division at telephone number (032) 254-8434 (local 816) during office hours.
+</p>
+[table name=ranknumber&fields=no,suffix]
+01	st
+02	nd
+03	rd
+21	st
+22	nd
+23	rd
+31	st
+[/table]
+[text]daterank=[date format=%d][/text]
+<p>
+Issued this [format .0d][daterank][/format][!]
+[/!][search table=ranknumber&eqnodata=[daterank]][!]
+[/!][if [numfound]=0][then]th[/then][else][founditems][suffix][/founditems][/else][/if][/search]
+day of  [date format=%B],  [date format=%Y]
+in Cebu City, Philippines.
+</p>
+<div style="padding:10px;"></div>
+<table cellpadding=0 cellspacing=0 border=0 width=100%>
+<tr><td width=300 style="font-family:courier; font-size:14px;"  valign=top>
+&nbsp;
+[!]===
+	By:
+	<br><br><br>
+	ENGR. JOSEPH Z. CABALLES<br>
+	Meter Maintenance Div. Manager<br>
+	Production Department
+
+
+	ROMEO P. COMENDADOR<br>
+	Precision Inst. Repair Services Chief[!]Chief Instrument Technician[/!]<br>
+	Water Meter Maintenance Division<br>
+	Production Department
+	
+	ENGR. EDGAR D. ORTEGA<br>
+OIC, AGM for Operations
+
+
+<b>EDGAR H. DONOSO</b><br>
+General Manager
+
+===[/!]
+
+
+</td><td style="font-family:courier; font-size:14px;" valign=top>
+
+
+
+
+By:
+<br><br>
+
+
+<div id="close" style="height:30px;">
+
+<span class="noprint">(<a href="javascript:ReverseContentDisplay('close'); ReverseContentDisplay('open');">Affix Signature</a>)</span>
+</div>
+<br>
+<div style="position: relative; width: fit-content;">
+
+
+
+<div id="open" style="display:none;">
+
+<br><a href="javascript:ReverseContentDisplay('close'); ReverseContentDisplay('open');" Title="Remove Signature">
+<img src="[fldr]/client/[theclient]/files/rcom_sig.png" style="position: absolute; bottom: 60px; left:-10px; width: 150px; height: auto; z-index: 1;"></a>
+</div>
+
+
+
+<div style="position: relative; z-index: 2;" contenteditable="true">
+	ROMEO P. COMENDADOR<br>
+	Precision Inst. Repair Services Chief[!]Chief Instrument Technician[/!]<br>
+	Water Meter Maintenance Division<br>
+	Production Department</div>
+</div>
+[!]=========
+ENGR. TOMMY L. GONZALEZ<br>
+Acting Department Manager<br>
+Production Department
+=========[/!]
+
+
+
+</td></tr>
+</table>
+
+
+
+
+<div style="padding:15px;"></div>
+<i style="font-size:12px;">(This certificate is void if with erasures and/or other unnecessary markings.)</i>
+
+<div style="padding:20px;" class="noprint"></div>
+
+
+
+
+</div>
+
+</td></tr>
+
+</table>
+
+
+
+[!]===========inner text===========[/!]
+
+</td></tr>
+
+
+
+</table>

@@ -1,0 +1,346 @@
+
+[table name=proformareceipt&fields=line,tag,acct_id,default_bal,classification,acct_title,sub_ledger,amount]
+[search table=trial_balance&neamountdatarq=0&eqclassificationdatarq=receipt&linesort=1&linetype=number][founditems]
+[line]	[tag]	[acct_id]	[default_bal]	[classification]	[!]
+[/!][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems][!]
+[/!][url][acct_title][/url]	[url][sub_ledger][/url][!]
+[/!][/founditems][/search][!]
+[/!]	[amount][/founditems][/search]
+[/table]
+
+[table name=proformadisbursement&fields=line,tag,acct_id,default_bal,classification,acct_title,sub_ledger,amount]
+[search table=trial_balance&neamountdatarq=0&eqclassificationdatarq=disbursement&linesort=1&linetype=number][founditems]
+[line]	[tag]	[acct_id]	[default_bal]	[classification]	[!]
+[/!][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems][!]
+[/!][url][acct_title][/url]	[url][sub_ledger][/url][!]
+[/!][/founditems][/search][!]
+[/!]	[amount][/founditems][/search]
+[/table]
+
+
+
+
+[!]=============capex schedule
+[table name=capex&fields=seq,project,date_accomp,cost]
+[search db=acctg/data/[theyear]/capex.db&neseqdata=[blank]&seqsort=1&seqtype=number][founditems]
+[seq]	[url][project][/url]	[date_accomp]	[math][direct]+[indirect][/math]
+[/founditems][/search]
+[/table]
+========[/!]
+
+
+
+
+<div style="padding:2px;"></div>
+
+
+[showif "[assign_note]"="yes"]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:90%;">
+	 <div style="max-width:800px;padding-left:20px;padding-right:20px;" class="modal_bg">
+		 <div style="overflow-x:auto;">
+			<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+			Notes Cross Reference</td><td align=right>
+			<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]&display=[display]" [!]
+			[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+			</td></tr>
+			<tr><td colspan=2 style="padding:10px;" class="top">
+
+			<div style="height:350px;overflow-y:auto;">
+[!]=========Notes management start======[/!]
+[search table=footnote&eqfs_tagdata=is&fs_linesort=1&fs_linetype=number]
+<table border=1>
+[founditems]
+<tr><td>[fs_line]</td><td>[unurl][acct_title][/unurl]</td><td>
+	[search table=footnoted&eqfs_linedata=[fs_line]&note_seqsort=1&note_seqtype=number][founditems]
+		[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[file_id]][founditems]
+		<span title="[custom_title]"]>[note_seq]-[file_id]</span>
+		[/founditems][/search]
+		
+	(<a href="[thispage]?[security]&theyear=[theyear]&delete_tag[fs_line]=yes&display=[display]&del_ref=[ref]" claSS="printable" title="Quick Delete">[!]
+	[/!]<i class="fa">&#xf00d;</i></a>)
+	[hideif [index]=[numfound]]<br>[/hideif]
+	[/founditems][/search]
+	[showif "[interpret][delete_tag[fs_line]][/interpret]"="yes"]
+	[delete db=[fldr]/client/[theclient]/[theyear]/footnote.db&eqrefdata=[del_ref]]
+	[redirect url=[url][thispage]?[security]&theyear=[theyear]&display=[display][/url]]
+	[/showif]
+</td><td>[fs_tag]</td><td>
+	<form method="post" action="[thispage]?[security]&theyear=[theyear]&tag_this[index]=yes&display=[display]&assign_note=yes">
+	<select name="file_id" required>
+		<option>Tag</option>
+		[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&nenote_seqdata=[blank]&note_seqsort=1&note_seqtype=number]
+		[founditems]
+		<option value="[file_id]"[!]
+		[/!][hideif [search db=[fldr]/client/[theclient]/[theyear]/footnote.db&eqfs_linedatarq=[fs_line]&eqfile_iddatarq=[file_id]][numfound][/search]=0][!]
+		[/!] disabled style="color:red;"[/hideif][!]
+		[/!]>[note_seq] 
+		[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[file_id]][founditems]
+		[getchars start=1&end=20][custom_title][/getchars] 
+		[/founditems][/search]
+		</option>
+		[/founditems]
+		[/search]
+	</select>
+	<button>Save</button>
+	</form>
+	[showif "[interpret][tag_this[index]][/interpret]"="yes"]
+		[append db=[fldr]/client/[theclient]/[theyear]/footnote.db][!]
+		[/!]ref=[search db=[fldr]/client/[theclient]/[theyear]/footnote.db&nerefdata=[blank]][!]
+		[/!][if [numfound]=0][then]1[/then][else][math][max field=ref]+1[/math][/else][/if][!]
+		[/!][/search]&fs_line=[fs_line]&file_id=[file_id][!]
+		[/!][/append]
+		[redirect url=[url][thispage]?[security]&theyear=[theyear]&display=[display]&assign_note=yes[/url]]
+	[/showif]
+</td></tr>
+[/founditems]
+</table>
+[/search]
+[!]=========Notes management ends======[/!]
+			</div>
+			</td></tr></table>
+		 </div>
+	 </div>
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+
+<table border=0 cellpadding=7 cellspacing=0 width=90% class="top">
+<tr><td colspan=4 class="bottom" style="font-size:16px;">
+<p>
+[uppercase][search db=[fldr]/data/client.db&eqpublic_iddata=[c]][!]
+[/!][founditems][title][/founditems][/search][/uppercase]<br>
+(A Non-stock, Non-profit Organization)<br>
+<b>STATEMENT OF ACTIVITIES (In-house)</b><br>
+[if [theyear]<[format days_to_date %Y][math]{[date]}[/math][/format]][then]
+	[if [themonth]=12]
+	[then]
+	For the Year Ended [format days_to_date %B %d, %Y][math]{[last_entry_date]}[/math][/format]
+	[/then][else]
+	For the month ended [format days_to_date %B %d, %Y][math]{[lastdate]}[/math][/format]
+	[/else][/if]
+[/then][else]
+	[if [themonth]=[format days_to_date %m][math]{[date]}[/math][/format]][then]
+	For the Period Ending [format days_to_date %B %d, %Y][math]{[last_entry_date]}[/math][/format]
+	[/then][else]For the month ended [format days_to_date %B %d, %Y][math]{[lastdate]}[/math][/format]
+	[/else][/if]
+[/else][/if]
+
+
+
+<br>
+(Amounts expressed in Philippine Pesos)
+<p>
+</td></tr>
+<tr><td class="bottom"> </td><td class="bottom" align=right valign=bottom>
+<a href="[thispage]?[security]&theyear=[theyear]&display=[display]&assign_note=yes" class="printable"><b>Notes</b></a>
+</td><td align=right class="bottom"><b>Unrestricted<br>Fund Balance</b></td>
+<td align=right class="bottom"><b>Restricted<br>Fund Balance</b></td></tr>
+
+<tr><td>Receipts:</td><td colspan=3> </td></tr>
+[search table=proformareceipt&nelinedata=[blank]&linesort=1&linetype=number&acct_titlesumm=t]
+
+[founditems]
+<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td style="padding-left:20px;">
+
+[search table=proformareceipt&eqacct_titledatarq=[url][acct_title][/url]&eqtagdatarq=gf]
+[if [numfound]<2][then]
+	[if "[acctg_ledger.tpl]"=""][then]
+	[unurl][acct_title][/unurl]
+	[/then][else]<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[unurl][acct_title][/unurl]</a>
+	[/else][/if]
+[/then][else][unurl][acct_title][/unurl][/else][/if]
+
+[/search]
+
+</td><td align=right>
+
+	[search table=footnote&eqacct_titledata=[url][acct_title][/url]]
+	[founditems]
+		[search table=footnoted&eqfs_linedata=[fs_line]&note_seqsort=1&note_seqtype=number][founditems]
+			[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[file_id]][founditems]
+			<span title="[custom_title]"]>[note_seq]</span>
+			[/founditems][/search]
+		[!]<a href="[thispage]?[security]&theyear=[theyear]&delete_tag[fs_line]=yes&display=[display]&del_ref=[ref]">x</a>[/!]
+		[hideif [index]=[numfound]], [/hideif]
+		[/founditems][/search]
+	[/founditems]
+	[/search]
+	
+</td><td align=right>
+
+[search table=proformareceipt&eqacct_titledatarq=[url][acct_title][/url]&eqtagdatarq=gf]
+
+[hideif [math][founditems]+[amount][/founditems][/math]=0]
+[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+[/hideif]
+[/search]
+
+
+</td><td align=right>
+
+[search table=proformareceipt&eqacct_titledatarq=[url][acct_title][/url]&eqtagdatarq=cf]
+[hideif [math][founditems]+[amount][/founditems][/math]=0]
+[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+[/hideif]
+[/search]
+</td></tr>
+[/founditems]
+[/search]
+
+<tr><td class="top bottom">Total Receipts</td><td align=center class="top bottom">
+ 
+
+</td><td align=right class="top bottom">
+[search table=proformareceipt&eqclassificationdatarq=receipt&eqtagdatarq=gf]
+[format thousands .2f]
+[math][founditems]+[amount][/founditems][/math]
+[/format]
+[/search]
+</td><td align=right class="top bottom">
+[search table=proformareceipt&eqclassificationdatarq=receipt&eqtagdatarq=cf]
+[format thousands .2f]
+[math][founditems]+[amount][/founditems][/math]
+[/format]
+[/search]
+</td></tr>
+
+<tr><td>Less Disbursements:</td><td colspan=3> </td></tr>
+
+[search table=proformadisbursement&nelinedata=[blank]&linesort=1&linetype=number&acct_titlesumm=t]
+
+[founditems]
+<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]">
+<td style="padding-left:20px;">
+
+[search table=proformadisbursement&eqacct_titledatarq=[url][acct_title][/url]&eqtagdatarq=gf]
+[if [numfound]<2][then]
+	[if "[acctg_ledger.tpl]"=""][then]
+	[unurl][acct_title][/unurl]
+	[/then][else]
+	<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[unurl][acct_title][/unurl]</a>
+	[/else][/if]
+[/then][else][unurl][acct_title][/unurl][/else]
+[/if]
+
+
+
+[/search]
+
+</td><td align=right>
+
+	[search table=footnote&eqacct_titledata=[url][acct_title][/url]]
+	[founditems]
+		[search table=footnoted&eqfs_linedata=[fs_line]&note_seqsort=1&note_seqtype=number][founditems]
+			[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[file_id]][founditems]
+			<span title="[custom_title]"]>[note_seq]</span>
+			[/founditems][/search]
+		[!]<a href="[thispage]?[security]&theyear=[theyear]&delete_tag[fs_line]=yes&display=[display]&del_ref=[ref]">x</a>[/!]
+		[hideif [index]=[numfound]], [/hideif]
+		[/founditems][/search]
+	[/founditems]
+	[/search]
+
+</td><td align=right>
+
+<div [search table=proformadisbursement&eqacct_titledatarq=[url][acct_title][/url]&eqtagdatarq=gf]
+[hideif [numfound]<2]class="tooltip"[/hideif][/search]>
+[search table=proformadisbursement&eqacct_titledatarq=[url][acct_title][/url]&eqtagdatarq=gf]
+[hideif [math][founditems]+[amount][/founditems][/math]=0]
+[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+[/hideif]
+[/search]
+
+
+[search table=proformadisbursement&eqacct_titledatarq=[url][acct_title][/url]&eqtagdatarq=gf&linesort=1&linetype=number]
+[hideif [numfound]<2]
+
+<div class="tooltiptext">
+<table border=0 cellpadding=2 cellspacing=0 style="text-align:left;border-top:1px solid #ccc;" width=250>
+[founditems]
+<tr><td style="border-bottom:1px solid #ccc;">
+	[if "[acctg_ledger.tpl]"=""][then]
+	[unurl][sub_ledger][/unurl]
+	[/then][else]  
+		[if [countchars][sub_ledger][/countchars]=0][then][unurl][acct_title][/unurl][/then][else]
+		<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" style="text-decoration:none;color:white;">[unurl][sub_ledger][/unurl]</a>
+		[/else][/if]
+	[/else][/if]
+</td><td align=right style="border-bottom:1px solid #ccc;">[format thousands .2f][amount][/format]</td></tr>[/founditems]
+</table>
+</div>
+[/hideif]
+[/search]
+</div>
+
+
+</td><td align=right>
+[search table=proformadisbursement&eqacct_titleDatarq=[url][acct_title][/url]&eqtagdatarq=cf]
+[hideif [math][founditems]+[amount][/founditems][/math]=0]
+[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+[/hideif]
+[/search]
+</td></tr>
+[/founditems]
+[/search]
+
+<tr><td class="top bottom">Total Disbursements:</td><td align=center class="top bottom">
+ </td><td align=right class="top bottom">
+[search table=proformadisbursement&eqclassificationdatarq=disbursement&eqtagdatarq=gf]
+[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+[/search]
+</td><td class="top bottom" align=right>
+[search table=proformadisbursement&eqclassificationdatarq=disbursement&eqtagdatarq=cf]
+[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+[/search]
+</td></tr>
+
+<tr><td>Excess of Receipts over Disbursements</td><td align=center>
+ 
+</td><td align=right>
+[!]===========[math][!]
+[/!][search table=proformareceipt&eqclassificationdatarq=receipt&eqtagdatarq=gf][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/search]-[!]
+[/!][search table=proformadisbursement&eqclassificationdatarq=disbursement&eqtagdatarq=gf][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/search][!]
+[/!][/math]==================[/!]
+[format thousands .2f][pl_gf][/format]
+</td><td align=right>
+[!]===========
+[math][!]
+[/!][search table=proformareceipt&eqclassificationdatarq=receipt&eqtagdatarq=cf][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/search]-[!]
+[/!][search table=proformadisbursement&eqclassificationdatarq=disbursement&eqtagdatarq=cf][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/search][!]
+[/!][/math]================[/!]
+[format thousands .2f][pl_cf][/format]
+</td></tr>
+
+
+
+<tr><td class="bottom">Add: Fund Balances, Beginning</td><td align=center class="bottom">
+ </td><td align=right class="bottom">[format thousands .2f][unrest_beg][/format]</td><td align=right class="bottom">[format thousands .2f][rest_beg][/format]</td></tr>
+
+<tr><td class="bottom">Fund Balances, end</td><td align=center class="bottom">
+ 
+</td><td align=right class="bottom">
+[format thousands .2f][math][pl_gf]+[unrest_beg][/math][/format]
+</td><td align=right class="bottom">
+
+[format thousands .2f][math][pl_cf]+[pl_tf]+[rest_beg][/math][/format]
+</td></tr>
+<tr><td colspan=4 style="border-top:2px solid #000;"> </td></tr>
+</table>
+
+
+
+

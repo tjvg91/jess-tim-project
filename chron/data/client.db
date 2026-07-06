@@ -1,0 +1,16 @@
+client_id	public_id	site	industry	profit_stat	logo	landing	recorder	date_created	timer	expiry	url_fold	created_by	status	e_mail	facebook	website	lat	long	title	tel_no	address	country	zip	description
+10001	533215018813439000	dev			REVO														WebDNA					
+20001		agent			REVO														REVO					Marketing Arm
+30001		acctg			ECCRI														Accounting Firm					Accounting Services
+30002	906862082689497000	acctg			EPN						epn								Eflida Nillo Perez Accounting Firm					Accounting Services
+40001	297348143567167000	demo			Demo														Demo Account					
+40002	543306766004664000	demo			Demo1														Demo Account 1					Demo 1
+50001	649511308905565000	client	church	n	RCBCC				off							https://rcbcc.net	10.305556	123.877428	Redeemer's Covenant Baptist Church of Cebu, Inc.	032+261-8831	#53 P. Abella St., Labangon, Cebu City, Cebu	Philippines	6000	
+50002	726329811784382000	client	restaurant	y	Bintana	custom			off		bintana						10.31505714	123.8960282	Bintana Coffee House					https://www.facebook.com/bintanacebu/
+50003	415053592448301000	client	church	n	SGBC								off						Sovereign Grace Bible Church of Cebu					
+50004	766382039410398000	client	church	n	GRRBC	custom	10030	11/09/2024	off		grrbc						10.27776037	123.9341239	Grace Reigns Reformed Baptist Church					
+50005	788505241643666000	client	personal	y	JLV	custom		04/27/2022	off			10000							JLV Personal	0922-455-6265	Gate 2, Jun Masong Apts., Sitio Ma. Paloma, P. Abella St., Labangon, Cebu City	Philippines	6000	
+50006	126472884892766000	client			Bench	custom	10012	06/27/2022				10000							Bench Accounting					
+50007	326737166553669000	client			WebDNA		10013	07/02/2022				10000							WebDNA Software Corporation					
+50008	171389704632845000	client	school	n	CLF	template		07/20/2022	off		clf	10000							Child Learning Foundation, Inc.					
+50009	996903878499742000	client	meter		MSSD	custom		08/05/2022	off		mssd	10000							Large Water Meter Maintenance					

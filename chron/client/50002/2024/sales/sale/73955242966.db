@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73955242966	10/28/2024	11:56:06	T1			walk-in												
+2	73955242966	10/28/2024	11:56:19							The Negra	10051	1	200						
+3	73955242966	10/28/2024	11:56:27							Bintana Roast Beef, with mash 	10059	1	210						
+4	73955242966	10/28/2024	11:56:34							Chicken Curry	10055	1	190						
+5	73955242966	10/28/2024	11:56:44							Yakult - Lemon Shake	10020	3	120						
+6	73955242966	10/28/2024	12:49:24							Sagada Beans via Press	10006	3	120						

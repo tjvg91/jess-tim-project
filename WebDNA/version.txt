@@ -1,0 +1,5 @@
+Preference	Value
+platform	linux unix 64bits
+prefs	webdna.ini
+demo	WCAT
+decode	»µ—oPWû”<ñ¸≤LŒ∞

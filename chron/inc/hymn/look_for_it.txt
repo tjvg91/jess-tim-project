@@ -1,0 +1,133 @@
+
+
+[hideif "[q]"="[raw][q][/raw]"][!]======[raw][q][/raw]====[/!]
+[!]===================LYRICS FIND STARTS==============================[/!]
+
+[table name=remove_char&fields=from,to]
+!	
+;	
+'	
+--	
+Refrain:	
+Refrain	
+,	
+[/table]
+
+
+
+[text]lyrics=[convertwords table=remove_char][q][/convertwords][/text]
+[table name=thissearch&fields=hymn_ref,hymn_phrase][!]
+[/!][listfiles path=hymn/data/lyrics/][!]
+[/!][table name=[filename]&fields=hymn,kanta]
+hymnal1	[grep search=  &replace=][grep search=
+&replace= ][listwords words=[convertwords table=remove_char][include hymn/data/lyrics/[filename]][/convertwords]&delimiters=;":.?!-,][word][/listwords][/grep][/grep]
+[/table][!]
+[/!][search table=[filename]&[s]kantadata=[lyrics]][!]
+[/!][hideif [numfound]=0]
+[filename]	[!]
+[/!][founditems][!]
+[/!][showif [findstring source=[kanta]&find=[lyrics]]>100]...[/showif][!]
+[/!][boldwords words=[lyrics]][!]
+[/!][getchars start=[!]
+[/!][if [findstring source=[kanta]&find=[lyrics]]>100][then][!]
+[/!][math][findstring source=[kanta]&find=[lyrics]]-100[/math][/then][else]1[/else][/if][!]
+[/!]&end=[if [findstring source=[kanta]&find=[lyrics]]+[countchars][lyrics][/countchars]<50][then][!]
+[/!][math][findstring source=[kanta]&find=[lyrics]]+200[/math][/then][!]
+[/!][else][findstring source=[kanta]&find=[lyrics]]+[countchars][lyrics][/countchars][/else][/if][!]
+[/!]][kanta][/getchars][!]
+[/!][/boldwords]...[!]
+[/!][/founditems][!]
+[/!][/hideif][!]
+[/!][/search][!]
+[/!][/listfiles] 
+[/table]
+
+[search table=thissearch&nehymn_refdata=[blank]&max=[how_many]&startat=[starthere]]
+<h3>
+Your search for "[!]
+[/!][if "[role]"="author"][then][!]
+[/!]<a href="https://gccsatx.com/hymns/search-hymn-lyrics?q=[convertwords table=respect][q][/convertwords]" target=_blank class="printable">[!]
+[/!]<b><u>[convertwords table=respect][q][/convertwords]</u></b></a>[!]
+[/!][/then][else][!]
+[/!]<b><u>[convertwords table=respect][q][/convertwords]</u></b>[!]
+[/!][/else][/if]"
+
+	[if [numfound]=0][then]
+	found no results. Please try another. 
+		
+		[!]===<a href="[thispage]?[security]&q=[q]&s=wa">WA</a> (minimal), <a href="[thispage]?[security]&q=[q]&s=wo">WO</a> (loose)===[/!]
+	[/then][else]
+	
+	found [numfound] result[hideif [numfound]=1]s[/hideif] ([format thousands .2f][math][elapsedtime]/60[/math][/format] seconds) 
+		[!]===<br>
+		   Try <a href="[thispage]?[security]&q=[q]&s=wa">minimal</a> (<small>WA</small>) or 
+		   <a href="[thispage]?[security]&q=[q]&s=ws">strict</a> (<small>WS</small>)  or 
+		   <a href="[thispage]?[security]&q=[q]&s=wo">WO</a> (loose) search.
+		 =====[/!]
+	[showif [numfound]>[how_many]] If too many result, try a 2 or more word phrase search.[/showif]
+	[/else][/if]
+</h3>
+	
+	
+	[showif [numfound]>[how_many]]
+	
+		[shownext position=begin]
+		<a href="[thispage]?q=[q]&starthere=[start]" class="printable">
+		[math]ceil([end]/[how_many])[/math]</a> |
+		[/shownext]
+		
+		[shownext position=middle]
+		<b>[math]ceil([end]/[how_many])[/math]</b> |
+		[/shownext]
+		
+		[shownext position=end]
+		<a href="[thispage]?[security]&q=[q]&starthere=[start]" class="printable">[math]ceil([end]/[how_many])[/math]</a> |
+		[/shownext]
+		<hr><p>
+	[/showif]
+	
+	[founditems]
+	[index].) <a href="[thispage]?[security]&q=[getchars start=1&end=[math][findstring source=[hymn_ref]&find=.]-1[/math]][hymn_ref][/getchars]" class="printable">[!]
+	[/!]Hymn No. [getchars start=1&end=[math][findstring source=[hymn_ref]&find=.]-1[/math]][hymn_ref][/getchars]</a> [!]
+	
+	[/!][hideif [search table=audio_gccsatx&eqmp3filedata=[!]
+	[/!][getchars start=1&end=[math][findstring source=[hymn_ref]&find=.]-1[/math]][hymn_ref][/getchars].mp3][!]
+	[/!][numfound][/search]=0]&nbsp;<i class="fa">&#xf001;</i>[/hideif]
+	
+
+	
+	[hideif [search table=track&eqhymn_trackdata=[getchars start=1&end=[math][findstring source=[hymn_ref]&find=.]-1[/math]][hymn_ref][/getchars].db][!]
+	[/!][numfound][/search]=0][!]
+	[/!]&nbsp;<i class="fa" title="Synchronized Lyrics">&#xf022;</i>[/hideif]
+				
+	<br>
+	<div style="padding:7px 0px 10px 25px;">
+	[listwords words=[grep search=refrain&replace= ]
+	[include hymn/data/lyrics/[getchars start=1&end=[math][findstring source=[hymn_ref]&find=.]-1[/math]][hymn_ref][/getchars].txt][/grep]]
+	[showif [index]<20][word][/showif][/listwords]...
+	
+	<p>
+	</div>
+	[/founditems]
+
+
+	[showif [numfound]>[how_many]]
+	<hr>
+		[shownext position=begin]
+		<a href="[thispage]?q=[q]&starthere=[start]">
+		[math]ceil([end]/[how_many])[/math]</a> |
+		[/shownext]
+		
+		[shownext position=middle]
+		<b>[math]ceil([end]/[how_many])[/math]</b> |
+		[/shownext]
+		
+		[shownext position=end]
+		<a href="[thispage]?[security]&q=[q]&starthere=[start]">[math]ceil([end]/[how_many])[/math]</a> |
+		[/shownext]
+	[/showif]
+
+[/search]
+[!]===================LYRICS FIND ENDS==============================[/!]
+[/hideif][!]======[raw][q][/raw]====[/!]
+

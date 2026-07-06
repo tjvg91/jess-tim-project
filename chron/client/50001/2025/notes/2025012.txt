@@ -1,0 +1,539 @@
+
+
+
+
+[!]===========modal====[/!]
+
+
+
+<div id="mbtc_ofr" style="z-index:3;display:none;padding-top:50px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.6);">
+<div style="padding:25px;">
+<div style="margin:auto;position:relative;padding:0;outline:0;">
+
+
+<div style="padding:16px;" onclick="document.getElementById('mbtc_ofr').style.display='none'">
+<span style="float:right;font-size:32PX;cursor:pointer;">&times;</span>
+<div style="padding:10px;"></div>
+
+
+<center>
+<img src="[fldr]/client/[theclient]/files/mbtc_offering.png" height=400 style="box-shadow: 0px 0px 19px 15px rgba(0,0,0,0.35);[!]
+[/!]" class="top right bottom left">
+</center>
+
+
+</div></div></div></div>
+
+
+
+[!]===========modal====[/!]
+
+
+
+<table border=0 cellpadding=0 cellspacing=0>
+
+
+
+<tr><td colspan=3 style="line-height: 1.6;text-align: justify;text-justify: inter-word;">
+
+<a href="acctg_ledger.tpl?[security]&theyear=2025&acct_id=100022" class="printable">Tithes & Offerings</a>, 
+given as part of worship, from church membership & worshippers represent the foundational financial resource for the organization, 
+specifically supporting expenses related to the operation of church tasks.
+
+
+<p>
+</td></tr>
+
+
+
+
+
+<tr><td style="line-height: 1.6;padding-right:2px;" valign=top>
+	<b>Tithes & Offerings:</b>
+	
+	<ul>
+	<li> As a compensating control in lieu of a full-scale separation of duties, 
+	weekly Sunday cash collections received via offering pouches 
+	are counted and verified by two individuals, 
+	where the second individual (e.g., usher) will be on a rotational basis;
+	<p>
+	<li> Direct online <span onclick="document.getElementById('mbtc_ofr').style.display='block'" [!]
+	[/!]style="cursor:pointer;padding: 1px 6px;border-radius:15px; " class="top right bottom left">[!]
+	[/!]<i class="fa">&#xf09d;</i> bank deposits</span> , 
+	are duly confirmed & acknowledged upon verification of passbook, whenever the sender opted to be identified.
+	</ul>
+</td><td valign=top style="padding-left:2px;">
+
+[text]the_tithe=[math]([math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100022&eqsidedatarq=cr][!]
+[/!][founditems][hideif [amount]=0]+[amount][/hideif][/founditems][!]
+[/!][/search][/math]-[!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100022&eqsidedatarq=dr][!]
+[/!][founditems][hideif [amount]=0]+[amount][/hideif][/founditems][!]
+[/!][/search][/math])[/math][/text]
+
+
+
+[text]tithe_cent=[format 0.f][math]([the_tithe]/2000000)*100[/math][/format][/text]
+<table border=0 cellpadding=0 cellspacing=0><tr><td style="position: relative; width: 100%; height: 100%;">
+    <canvas id="myChart" style="width:100%;height:120px;width:120px;"></canvas>
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
+[if [math][the_tithe]/1000[/math]<1000][then]
+<div style="font-size: 36px;">[format .0f][math][the_tithe]/1000[/math][/format]</div>
+<div style="font-size: 18px;">Thousand</div>
+[/then][else]
+<div style="font-size: 36px;">[format .1f][math][the_tithe]/1000000[/math][/format]</div>
+<div style="font-size: 18px;">Million</div>
+[/else][/if]
+    </div>
+
+  
+
+
+<script>
+var xValues = ["Actual", ""];
+var yValues = [[tithe_cent], [math]100-[tithe_cent][/math]];
+var barColors = [
+  "[if "[t]"="d"][then]#4ed040[/then][else]#4ed040[/else][/if]",
+  "[if "[t]"="d"][then]#333[/then][else]#ddd[/else][/if]"
+];
+
+new Chart("myChart", {
+  type: "doughnut",
+  data: {
+    labels: xValues,
+    datasets: [{
+      backgroundColor: barColors,
+      data: yValues,
+      borderWidth: 0
+    }]
+  },
+  options: {
+    title: {
+      display: false,
+      text: "Donut Chart"
+    },
+    legend: {
+      display: false
+    },
+    cutoutPercentage: 90, // Adjusted to make the doughnut more visible with the text
+    elements: {
+      arc: {
+        borderWidth: 0
+      }
+    },
+     tooltips: { // Modify this section
+    enabled: false // Disable tooltips entirely
+  }
+  }
+});
+</script>
+
+</td></tr></table>
+
+
+
+</td></tr>
+<tr><td colspan=3 style="line-height: 1.6;text-align: justify;text-justify: inter-word;">	
+
+The average weekly receipts from tithes & offerings 
+[hideif [theyear]<[format days_to_date %Y][math]{[date]}[/math][/format]]for the current period [/hideif]
+is [!]
+[/!][format thousands .0f][math]([the_tithe]/[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022][numfound][/search])/1000[/math][/format]k.
+
+
+
+<p>
+</td></tr>
+
+<tr><td colspan=3 style="line-height: 1.6;text-align: justify;text-justify: inter-word;">	
+
+	<b>Donations:</b><p>
+	<ul>
+	[!]==Donations received from foreign sources or other significant / specific contributions are classified separately under "Donations". 
+	These amounts will be further designated as Unrestricted or Restricted Funds, or treated as a Liability.<p>===[/!]
+	
+	
+	<li> Donations received from foreign sources or other significant / specific contributions are classified separately under "Donations". 
+	These amounts will be further designated as Unrestricted or Restricted Funds. 
+	Contributions for pass-through relief efforts, 
+	are handled as Off-Balance Sheet items to reflect their custodial nature and final liquidation.<p>
+	
+	
+	<li> 
+	
+	On July 9, 2025, Joshua Villahermosa provided a second contribution of PHP 7,100. 
+	This amount is designated for future conference-related events and is therefore classified as a Restricted Fund. 
+	(Note: A similar, prior contribution was separately liquidated under the June 2025 Pastors' Conference.)
+	 
+	
+	<p>
+	<table style="padding: 2px 8px;border-radius:30px;" class="top right bottom left" cellpadding=0 cellspacing-0 border=0>[!]
+	[/!]<tr><td><img src="[fldr]/client/[theclient]/2025/notes/joshua.jpg" width=28 height=28 style="border-radius:50%;"></td>[!]
+	[/!]<td valign=center style="padding-left:8px;">[!]
+	[/!]<a href="https://www.facebook.com/joshua.villahermosa.370#" target=_blank class="printable">Joshua Villahermosa</a>[!]
+	[/!]</td></tr></table>
+	
+	
+	
+	</ul>
+	<p>
+	
+	<b>Other receipts:</b><p>
+	<ul>
+	<li> This year's other receipts include an PHP 8,000 cash from car owners working at the Court of Appeals;
+	<li> The Court of Appeals office located in the vicinity across from the church building, 	
+	usually gives by year-end (or start of the year) an unsolicited amount and/or in kind, 
+	in appreciation for their free use of 5 slots provided in the church's parking space during weekdays. 
+	Their requested use is given free of charge & will be at their own risk. 
+	This practice of yearly giving has just resumed this year, after it had stopped since the 2019 pandemic.
+	</ul>
+	
+
+
+
+</td></tr>
+</table>
+
+<p>
+
+<table cellpadding=7 cellspacing=0 border=0>
+<tr><td>
+
+
+[showif "[confidential]"="yes"]
+<a href="[thispage]?[security]&display=[display]&themonth=[themonth]&theyear=[theyear]&tithe_year=projected#graph_area">[/showif]
+<button style="[showif "[tithe_year]"="projected"]background:#c0504e;color:#fff;[/showif][!]
+[/!]padding:6px 12px;border:none;border-radius:15px;cursor:pointer;">[theyear] Projection <i class="fa">&#xf062;</i></button>
+[showif "[confidential]"="yes"]</a>[/showif]
+
+</td>
+
+
+[search db=[fldr]/client/[theclient]/custom/tithes.db&neyeardata=[blank]&deyearsort=1&yeartype=number&max=4]
+[founditems]
+<td>
+[showif "[confidential]"="yes"]<a href="[thispage]?[security]&display=[display]&themonth=[themonth]&theyear=[theyear]&tithe_year=[year]#graph_area">[/showif]
+<button style="[showif "[tithe_year]"="[year]"]background:#c0504e;color:#fff;[/showif]padding:6px 12px;;border:none;border-radius:15px;cursor:pointer;">[year]
+
+<i class="fa">
+[showif [year]=2023]&#xf062;[/showif]
+[showif [year]=2022]&#xf062;[/showif]
+[showif [year]=2021]&#xf063;[/showif]
+[showif [year]=2020]&#xf063;[/showif]
+[showif [year]=2019]&#xf063;[/showif]
+</i>
+
+</button>[showif "[confidential]"="yes"]</a>[/showif]
+</td>
+[/founditems][/search]
+
+</tr>
+</table>
+
+
+[!]===
+<div style="page-break-before: always;padding-top:25px;" class="printthis">
+<b>Receipts</b> (continued)<p>
+</div>
+====[/!]
+
+
+
+<div class="noprint_OFF">
+	<div id="Monthly_tithes" style="height: 280px; width: 645px;" class="top right bottom left"></div>
+	
+</div>
+
+
+
+
+
+
+
+<p>
+
+<div id="close_m_tithes">
+<a href="javascript:ReverseContentDisplay('close_m_tithes'); ReverseContentDisplay('open_m_tithes');" style="text-decoration:none;" class="printable">
+<button>Historical Monthly Tithes & Offerings for comparison <i class="fa">&#xf078;</i></button></a>
+</div>
+<div id="open_m_tithes" style="display:none;">
+<a href="javascript:ReverseContentDisplay('close_m_tithes'); ReverseContentDisplay('open_m_tithes');" style="text-decoration:none;" class="printable">
+<button>Historical Monthly Tithes & Offerings for comparison <i class="fa">&#xf077;</i></button></a>
+<p>
+
+
+[!]======5-year table starts=====[/!]
+<div style="padding:2px;width:630px;overflow:auto;font-size:12px;">
+<table style="border-collapse:collapse;" border=1 cellpadding=6 cellspacing=0>
+[search table=commulative_tithe&neyeardata=[blank]&yearsort=1&yeartype=number&startat=5]
+<tr><td>Month</td>[founditems]<td align=center>[year]</td>[/founditems]</tr>
+
+<tr><td>Jan</td>
+[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][1][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Feb</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][2][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Mar</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][3][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+
+<tr><td>Apr</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][4][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>May</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][5][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Jun</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][6][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Jul</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][7][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Aug</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][8][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Sep</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][9][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Oct</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][10][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Nov</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][11][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Dec</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][12][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+
+[/search]
+</table>
+</div>
+[!]======5-year table ends=====[/!]
+</div>
+
+[!]===================
+<div class="printthis">
+<p>
+<table style="border-collapse:collapse;" border=1 cellpadding=6 cellspacing=0>
+<tr><th>#</th><th align=center>Month</th><th align=center>2018</th><th align=center>2019</th><th align=center>2020</th><th align=center>2021
+</th><th align=center>2022</th><th align=center>2023</th><th align=center>2024</th><th align=center>2025</th>
+</tr>
+[loop start=1&end=12]
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]>
+<td>[format .2d][index][/format]</td>
+<td>
+[search table=calendar&eqbuwandata=[format .2d][index][/format]]
+[founditems][m_init][/founditems][/search]
+[text]kini_buwan=[index][/text]
+</td><td align=right>
+
+[format thousands .0f]
+[search table=alltithe&eqyeardata=2018][founditems][interpret][[kini_buwan]][/interpret][/founditems][/search]
+[/format]
+
+</td><td align=right>
+
+[format thousands .0f]
+[search table=alltithe&eqyeardata=2019][founditems][interpret][[kini_buwan]][/interpret][/founditems][/search]
+[/format]
+
+</td><td align=right>
+[format thousands .0f]
+[search table=alltithe&eqyeardata=2020][founditems][interpret][[kini_buwan]][/interpret][/founditems][/search]
+[/format]
+</td><td align=right>
+
+[format thousands .0f]
+[search table=alltithe&eqyeardata=2021][founditems][interpret][[kini_buwan]][/interpret][/founditems][/search]
+[/format]
+
+</td><td align=right>
+
+[format thousands .0f]
+[search table=alltithe&eqyeardata=2022][founditems][interpret][[kini_buwan]][/interpret][/founditems][/search]
+[/format]
+
+</td><td align=right>
+
+[format thousands .0f]
+[search table=alltithe&eqyeardata=2023][founditems][interpret][[kini_buwan]][/interpret][/founditems][/search]
+[/format]
+</td><td align=right>
+
+[format thousands .0f]
+[search table=alltithe&eqyeardata=2024][founditems][interpret][[kini_buwan]][/interpret][/founditems][/search]
+[/format]
+</td><td align=right>
+
+[format thousands .0f]
+[search table=monthlytithe&eqbuwandata=[index]]
+[founditems][amount][/founditems][/search]
+[/format]
+</td>
+</tr>
+[/loop]
+
+<tr><td colspan=2>Total
+
+</td><td align=right>
+[format thousands .0f]
+[math][search table=alltithe&eqyeardata=2018][founditems][!]
+[/!][loop start=1&end=12&advance=1]+[interpret][[index]][/interpret][/loop][!]
+[/!][/founditems][/search][/math]
+[/format]
+</td><td align=right>
+[format thousands .0f]
+[math][search table=alltithe&eqyeardata=2019][founditems][!]
+[/!][loop start=1&end=12&advance=1]+[interpret][[index]][/interpret][/loop][!]
+[/!][/founditems][/search][/math]
+[/format]
+</td><td align=right>
+[format thousands .0f]
+[math][search table=alltithe&eqyeardata=2020][founditems][!]
+[/!][loop start=1&end=12&advance=1]+[interpret][[index]][/interpret][/loop][!]
+[/!][/founditems][/search][/math]
+[/format]
+</td><td align=right>
+
+[format thousands .0f]
+[math][search table=alltithe&eqyeardata=2021][founditems][!]
+[/!][loop start=1&end=12&advance=1]+[interpret][[index]][/interpret][/loop][!]
+[/!][/founditems][/search][/math]
+[/format]
+</td><td align=right>
+
+[format thousands .0f]
+[math][search table=alltithe&eqyeardata=2022][founditems][!]
+[/!][loop start=1&end=12&advance=1]+[interpret][[index]][/interpret][/loop][!]
+[/!][/founditems][/search][/math]
+[/format]
+</td><td align=right>
+
+[format thousands .0f]
+[math][search table=alltithe&eqyeardata=2023][founditems][!]
+[/!][loop start=1&end=12&advance=1]+[interpret][[index]][/interpret][/loop][!]
+[/!][/founditems][/search][/math]
+[/format]
+</td><td align=right>
+
+[format thousands .0f]
+[math][search table=alltithe&eqyeardata=2024][founditems][!]
+[/!][loop start=1&end=12&advance=1]+[interpret][[index]][/interpret][/loop][!]
+[/!][/founditems][/search][/math]
+[/format]
+
+
+</td><td align=right>
+
+[format thousands .0f]
+[search table=monthlytithe&nebuwandata=[blank]]
+[math][founditems]+[amount][/founditems][/math]
+[/search][/format]
+</td></tr>
+</table>
+
+</div>
+
+==============[/!]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div style="page-break-before: always;padding-top:25px;" class="printthis">
+<b>Receipts</b> (continued)<p><p>
+</div>
+
+
+<h3>Annual Tithes & Offerings since 2014</h3>
+
+
+
+
+
+<div style="background-color: #fff; background-image: url('[fldr]/client/[theclient]/files/bg/hall_graph.jpg'); [!]
+[/!]background-repeat: no-repeat; background-size: auto;  background-position: center">
+    <script src="[fldr]/graph/rgraph/rgraph.common.core.js" ></script>
+    <script src="[fldr]/graph/rgraph/rgraph.bar.js" ></script>
+	<div style="padding: 15px; display: inline-block" class="top right bottom left">
+	<canvas id="cvs" width="615" height="250" >[No canvas support]</canvas>
+	</div>
+</div>
+
+<script>
+var bar = new RGraph.Bar({
+            id: 'cvs',
+data: [[search table=alltithe&neyeardata=[blank]&yearsort=1&yeartype=number][founditems]
+[math]([1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11]+[12])/1000[/math][hideif [index]=[numfound]],[/hideif]
+[/founditems][/search]],
+            options: {
+labels: [[search table=alltithe&neyeardata=[blank]&yearsort=1&yeartype=number][founditems]
+'[year]'[hideif [index]=[numfound]],[/hideif]
+[/founditems][/search]],
+                unitsPost: 'k',
+                shadow: false,
+                colors: ['#98A0C5'],
+                strokestyle: '#555',
+                textSize: 8,
+                title: 'Yearly Tithes & Offerings',
+                numyticks: 10,
+                noxaxis: true,
+                gutterLeft: 30
+            }
+        }).draw();
+</script>
+
+
+[!]===
+<img src=[fldr]/client/[theclient]/[theyear]/notes/print_graph.jpg width=600 class="printthis">
+====[/!]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

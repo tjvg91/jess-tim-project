@@ -1,0 +1,368 @@
+sched_id	staffid	subject	poscode
+1	352	Homeroom	t1g103d_mon
+2	352	Homeroom	t1g103d_tue
+3	348	Homeroom	t1g106d_tue
+4	328	Homeroom	t1g102d_tue
+5	328	Homeroom	t2g104d_tue
+6	344	Homeroom	t1g105d_tue
+7	357	Homeroom	t1g107d_tue
+8	327	Homeroom	t1g108d_tue
+9	351	Homeroom	t2g111d_tue
+10	354	Homeroom	t1g109d_tue
+11	339	Homeroom	t1g110d_tue
+12	353	Homeroom	t2g112d_tue
+13	320	Homeroom	t2g113d_wed
+14	332	Homeroom	t2g114d_tue
+15	320	Homeroom	t2g113d_thu
+16	320	Homeroom	t2g113d_tue
+17	328	Homeroom	t1g102d_mon
+18	328	Homeroom	t2g104d_mon
+19	324	Science 1	t2g105d_tue
+20	324	Science 1	[pos_20]
+21	324	Science 1	t5g105d_tue
+23	333	FIL 6	t18g110d_tue
+24	333	FIL 6	t13g110d_wed
+25	333	FIL 6	t13g110d_thu
+26	333	FIL 9	t6g113d_tue
+27	333	FIL 8	t8g112d_tue
+28	333	FIL 7	t12g111d_tue
+29	333	FIL 10	t14g114d_tue
+30	333	FIL 9	t6g113d_wed
+31	333	FIL 7	t17g111d_wed
+32	333	FIL 8	t3g112d_thu
+33	333	FIL 7	t6g111d_thu
+34	333	FIL 10	t17g114d_thu
+35	333	FIL 10	t19g114d_thu
+36	333	FIL 9	t6g113d_fri
+37	333	FIL 8	t8g112d_fri
+38	344	Homeroom	t1g105d_wed
+39	344	Homeroom	t1g105d_thu
+40	344	Homeroom	t1g105d_fri
+41	320	Homeroom	t2g113d_fri
+42	320	Literature 6	t5g110d_tue
+43	320	Literature 4	t16g108d_tue
+44	320	Literature 6	t5g110d_wed
+45	320	Literature 4	t7g108d_wed
+46	320	Literature 5	t16g109d_wed
+47	320	Literature 5	t18g109d_thu
+48	320	Literature 9	t3g113d_tue
+49	320	Literature 9	t3g113d_wed
+50	320	Literature 8	t3g112d_fri
+51	320	Literature 7	t8g111d_tue
+52	320	Literature 8	t8g112d_thu
+53	320	Literature 10	t12g114d_tue
+54	320	Literature 7	t12g111d_wed
+55	320	Literature 10	t12g114d_fri
+56	352	Bible Class 2	t5g106d_tue
+57	352	Civics 2	t7g106d_tue
+58	352	Bible Class 1	t7g105d_wed
+59	352	Civics 2	t7g106d_thu
+60	357	Science 3	t2g107d_tue
+61	357	Science 2	t2g106d_wed
+62	357	Science 3	t2g107d_thu
+63	357	Science 2	t2g106d_fri
+64	352	Homeroom	t1g103d_wed
+65	352	Homeroom	t1g103d_thu
+66	352	Homeroom	t1g103d_fri
+67	357	Homeroom	t1g107d_wed
+68	357	Homeroom	t1g107d_thu
+69	357	Homeroom	t1g107d_fri
+70	357	Math 3	t5g107d_tue
+71	357	Science 2	t5g106d_thu
+72	357	Tasks (Girls)	t5g107d_fri
+73	357	Tasks 2	t11g106d_tue
+74	357	Math 3	t11g107d_wed
+75	357	Math 2	t11g106d_thu
+76	357	Tasks (Boys)	t13g107d_thu
+77	357	Science 3	t13g107d_fri
+78	357	Math 2	t16g106d_tue
+79	357	Math 2	t16g106d_wed
+80	357	PEN (Boys)	t16g107d_thu
+81	357	Math 3	t16g107d_fri
+82	357	PE (Girls)	t18g113d_tue
+83	348	Homeroom	t1g106d_wed
+84	348	Homeroom	t1g106d_thu
+85	348	Homeroom	t1g106d_fri
+86	332	Homeroom	t2g114d_wed
+87	332	Homeroom	t2g114d_thu
+88	332	Homeroom	t2g114d_fri
+89	332	History 6	t16g110d_tue
+90	357	PE (Girls)	t18g112d_tue
+91	357	PE (Girls)	t18g111d_tue
+92	357	PE (Girls)	t18g114d_tue
+93	357	HELE (Girls)	t18g111d_fri
+94	357	HELE (Girls)	t18g112d_fri
+95	357	HELE (Girls)	t18g113d_fri
+96	357	HELE (Girls)	t18g114d_fri
+97	358	Arts 1	t7g105d_tue
+98	358	Arts 3	t13g107d_tue
+99	358	Arts 5	t16g109d_tue
+100	358	Arts 2	t5g106d_wed
+101	358	Arts 4	t16g108d_wed
+102	358	Arts 6	t18g110d_thu
+103	358	Arts 9	t6g113d_thu
+104	358	Arts 7	t12g111d_thu
+105	358	Arts 10	t14g114d_thu
+106	355	PEN 2	t11g106d_wed
+107	355	SRA 3	t13g107d_wed
+108	355	PEN 1	t2g105d_thu
+109	355	SRA (Boys)	t13g106d_thu
+110	355	SRA (Boys)	t16g105d_thu
+111	355	SRA (Girls)	t5g106d_fri
+112	355	SRA (Girls)	t7g105d_fri
+113	348	FIL 2	t2g106d_tue
+114	348	FIL 3	t2g107d_wed
+115	348	FIL 2	t2g106d_thu
+116	348	FIL 3	t2g107d_fri
+117	348	FIL 4	t5g108d_tue
+118	348	FIL 5	t5g109d_wed
+119	348	FIL 3	t5g107d_thu
+120	348	FIL 5	t7g109d_tue
+121	348	FIL 2	t7g106d_wed
+122	348	FIL 1	t7g105d_thu
+123	348	FIL 4	t7g108d_fri
+124	348	FIL 3	t11g107d_tue
+125	348	FIL 4	t11g108d_wed
+126	348	FIL 5	t11g109d_thu
+127	348	FIL 1	t13g105d_tue
+128	348	FIL 1	t13g105d_wed
+129	348	FIL 2	t13g106d_fri
+130	348	FIL 1	t16g105d_fri
+131	328	PE (Girls)	t11g108d_tue
+132	328	PE (Girls)	t13g108d_tue
+133	328	PE (Girls)	t11g109d_tue
+134	328	PE (Girls)	t13g109d_tue
+135	328	PE (Girls)	t11g110d_tue
+136	328	PE (Girls)	t13g110d_tue
+137	328	Civics 3	t16g107d_tue
+138	328	Civics 4	t18g108d_tue
+139	328	Civics 1	t11g105d_wed
+140	328	Civics 3	t16g107d_wed
+141	328	Civics 1	t11g105d_thu
+142	328	PE (Girls)	t13g105d_thu
+143	328	PE (Girls)	t13g106d_thu
+144	328	PE (Girls)	t13g107d_thu
+145	328	Civics 4	t16g108d_thu
+146	328	Civics 4	t18g108d_thu
+147	328	HELE (Girls)	t11g108d_fri
+148	328	HELE (Girls)	t11g109d_fri
+149	328	HELE (Girls)	t11g110d_fri
+150	328	HELE (Girls)	t13g108d_fri
+151	328	HELE (Girls)	t13g109d_fri
+152	328	HELE (Girls)	t13g110d_fri
+153	328	HELE (Girls)	t17g111d_fri
+154	328	HELE (Girls)	t19g111d_fri
+155	328	HELE (Girls)	t17g112d_fri
+156	328	HELE (Girls)	t17g113d_fri
+157	328	HELE (Girls)	t17g114d_fri
+158	328	HELE (Girls)	t19g112d_fri
+159	328	HELE (Girls)	t19g113d_fri
+160	328	HELE (Girls)	t19g114d_fri
+161	328	Homeroom	t1g102d_wed
+162	328	Homeroom	t1g102d_thu
+163	328	Homeroom	t1g102d_fri
+164	328	Homeroom	t2g104d_wed
+165	328	Homeroom	t2g104d_thu
+166	328	Homeroom	t2g104d_fri
+167	339	Homeroom	t1g110d_wed
+168	339	Homeroom	t1g110d_thu
+169	339	Homeroom	t1g110d_fri
+170	339	Science 5	t2g109d_tue
+171	339	Science 5	t2g109d_wed
+172	339	Science 5	t2g109d_thu
+173	339	Science 4	t5g108d_fri
+174	339	Science 6	t7g110d_fri
+175	339	Science 6	t11g110d_wed
+176	339	Science 6	t11g110d_thu
+177	339	Science 4	t13g108d_wed
+178	339	Science 4	t13g108d_thu
+179	339	Science 7	t6g111d_tue
+180	339	Science 7	t6g111d_wed
+181	339	Biology	t12g112d_tue
+182	339	Biology	t14g112d_tue
+183	339	Biology	t17g112d_wed
+184	339	Science 7	t17g111d_thu
+185	339	Science 7	t19g111d_thu
+186	339	Science 7	t12g111d_fri
+187	358	Arts 8	t8g112d_wed
+188	327	Homeroom	t1g108d_wed
+189	327	Homeroom	t1g108d_thu
+190	327	Homeroom	t1g108d_fri
+191	327	Math 6	t2g110d_tue
+192	327	Math 6	t2g110d_wed
+193	327	Math 4	t2g108d_fri
+194	327	Trigonometry	t3g113d_thu
+195	327	Math 5	t5g109d_tue
+196	327	Math 4	t5g108d_wed
+197	327	Math 4	t5g108d_thu
+198	327	Math 6	t5g110d_fri
+199	327	Math 4	t7g108d_tue
+200	327	Math 5	t7g109d_wed
+201	327	Math 6	t7g110d_thu
+202	327	Math 5	t7g109d_fri
+203	327	Geometry	t12g112d_wed
+204	327	Geometry	t12g112d_thu
+205	327	Geometry	t12g112d_fri
+206	327	Trigonometry	t14g113d_tue
+207	327	Trigonometry	t14g113d_wed
+208	327	PE (Girls)	t17g111d_tue
+209	327	PE (Girls)	t17g112d_tue
+210	327	PE (Girls)	t17g113d_tue
+211	327	PE (Girls)	t17g114d_tue
+212	327	Math 5	t16g109d_thu
+213	327	PE (Girls)	t19g111d_tue
+214	327	PE (Girls)	t19g112d_tue
+215	327	PE (Girls)	t19g113d_tue
+216	327	PE (Girls)	t19g114d_tue
+217	351	Homeroom	t2g111d_wed
+218	351	Homeroom	t2g111d_thu
+219	351	Homeroom	t2g111d_fri
+220	351	Math 1	t5g105d_wed
+221	351	English 1	t5g105d_thu
+222	351	Grammar 10	t3g114d_tue
+223	351	Grammar 10	t3g114d_wed
+224	351	Grammar 7	t3g111d_fri
+225	351	Grammar 8	t6g112d_fri
+226	351	English 3	t7g107d_tue
+227	351	English 3	t7g107d_wed
+228	351	English 3	t7g107d_thu
+229	351	Grammar 9	t8g113d_fri
+230	351	Math 1	t11g105d_tue
+231	351	English 2	t13g106d_tue
+232	351	English 2	t13g106d_wed
+233	351	Math 1	t13g105d_fri
+234	351	Grammar 7	t14g111d_thu
+235	351	English 1	t16g105d_tue
+236	351	English 1	t16g105d_wed
+237	351	English 2	t16g106d_fri
+238	351	Grammar 8	t17g112d_thu
+239	351	Grammar 9	t19g113d_thu
+240	332	History 7	t3g111d_tue
+241	332	History 7	t3g111d_wed
+242	332	History 7	t3g111d_thu
+243	332	History 9	t3g113d_fri
+244	332	History 8	t6g112d_tue
+245	332	History 8	t6g112d_wed
+246	332	History 8	t6g112d_thu
+247	332	Economics	t6g114d_fri
+248	332	History 9	t8g113d_tue
+249	332	History 9	t8g113d_wed
+250	332	History 9	t8g113d_thu
+251	332	Economics	t8g114d_fri
+252	332	HELE (Girls)	[252]
+253	332	HELE (Girls)	[253]
+254	332	HELE (Girls)	[254]
+255	332	History 5	t13g109d_wed
+256	332	History 5	t13g109d_thu
+257	332	History 6	t16g110d_wed
+258	332	History 6	t16g110d_thu
+259	332	History 5	t18g109d_tue
+260	354	Homeroom	t1g109d_wed
+261	354	Homeroom	t1g109d_thu
+262	354	Homeroom	t1g109d_fri
+263	354	English 4	t2g108d_tue
+264	354	English 4	t2g108d_wed
+265	354	English 4	t2g108d_thu
+266	354	Business Math	t3g114d_fri
+267	354	English 6	t7g110d_tue
+268	354	English 6	t7g110d_wed
+269	354	English 5	t7g109d_thu
+270	354	English 6	t5g110d_thu
+271	354	English 5	t5g109d_fri
+272	354	English 5	t11g109d_wed
+273	354	Business Math	t14g114d_wed
+274	354	Business Math	t17g114d_wed
+275	353	Homeroom	t2g112d_wed
+276	353	Homeroom	t2g112d_thu
+277	353	Homeroom	t2g112d_fri
+278	353	Algebra 8	t3g112d_tue
+279	353	Algebra 8	t3g112d_wed
+280	353	Chemistry 10	t3g114d_thu
+281	353	Chemistry 10	t6g114d_tue
+282	353	Chemistry 10	t6g114d_wed
+283	353	Physics	t6g114d_thu
+284	353	Algebra 7	t6g111d_fri
+285	353	Physics	t8g114d_tue
+286	353	Physics	t8g114d_wed
+287	353	Physics	t8g114d_thu
+288	353	Algebra 7	t8g111d_fri
+289	353	Chemistry 9	t12g113d_tue
+290	353	Chemistry 9	t12g113d_wed
+291	353	Chemistry 9	t12g113d_thu
+292	353	Chemistry 9	t12g113d_fri
+293	353	Algebra 7	t14g111d_tue
+294	353	Algebra 7	t14g111d_wed
+295	353	Chemistry 9	t14g113d_thu
+296	353	Algebra 8	t19g112d_thu
+297	319	Computer 6	t2g110d_thu
+298	319	Bible Class 5	t2g109d_fri
+299	319	Bible Class 6	t2g110d_fri
+300	319	Computer 3	t5g107d_wed
+301	319	Computer 5	t5g109d_thu
+302	319	Comp 1 (Girls)	t5g105d_fri
+303	319	Computer 4	t7g108d_thu
+304	319	Comp 2 (Girls)	t7g106d_fri
+305	319	Bible Class 3	t11g107d_thu
+306	319	Bible Class 4	t11g108d_thu
+307	319	Comp 1 (Boys)	t13g105d_thu
+308	319	Comp 2 (Boys)	t16g106d_thu
+309	344	Tasks 1	t2g105d_wed
+310	344	PEN 3 (Girls)	t7g107d_fri
+311	344	HELE (Girls)	t11g108d_fri
+312	344	HELE (Girls)	t11g109d_fri
+313	344	HELE (Girls)	t11g110d_fri
+314	344	HELE (Girls)	t13g108d_fri
+315	344	HELE (Girls)	t13g109d_fri
+316	344	HELE (Girls)	t13g110d_fri
+317	344	PE (Girls)	t16g105d_thu
+318	344	PE (Girls)	t16g106d_thu
+319	344	PE (Girls)	t16g107d_thu
+320	315	Theology 7	t8g111d_wed
+321	315	Theology 7	t8g111d_thu
+322	315	Theology 10	t12g114d_wed
+323	315	Theology 10	t12g114d_thu
+324	315	Theology 8	t14g112d_wed
+325	315	Theology 8	t14g112d_thu
+326	315	Theology 9	t17g113d_wed
+327	315	Theology 9	t17g113d_thu
+328	324	PE (Boys)	t5g105d_fri
+329	324	PE (Boys)	t5g106d_fri
+330	324	PE (Boys)	t5g107d_fri
+331	324	PE (Boys)	t7g105d_fri
+332	324	PE (Boys)	t7g106d_fri
+333	324	PE (Boys)	t7g107d_fri
+334	324	PE (Boys)	t11g108d_fri
+335	324	PE (Boys)	t11g109d_fri
+336	324	PE (Boys)	t11g110d_fri
+337	324	PE (Boys)	t13g108d_fri
+338	324	PE (Boys)	t13g109d_fri
+339	324	PE (Boys)	t13g110d_fri
+340	324	HELE (Boys)	t11g108d_tue
+341	324	HELE (Boys)	t11g109d_tue
+342	324	HELE (Boys)	t11g110d_tue
+343	324	HELE (Boys)	t13g108d_tue
+344	324	HELE (Boys)	t13g109d_tue
+345	324	HELE (Boys)	t13g110d_tue
+346	324	HELE (Boys)	t17g111d_tue
+347	324	HELE (Boys)	t17g112d_tue
+348	324	HELE (Boys)	t17g113d_tue
+349	324	HELE (Boys)	t17g114d_tue
+350	324	HELE (Boys)	t19g111d_tue
+351	324	HELE (Boys)	t19g112d_tue
+352	324	HELE (Boys)	t19g113d_tue
+353	324	HELE (Boys)	t19g114d_tue
+354	324	PE (Boys)	t17g111d_fri
+355	324	PE (Boys)	t17g112d_fri
+356	324	PE (Boys)	t17g113d_fri
+357	324	PE (Boys)	t17g114d_fri
+358	324	PE (Boys)	t19g111d_fri
+359	324	PE (Boys)	t19g112d_fri
+360	324	PE (Boys)	t19g113d_fri
+361	324	PE (Boys)	t19g114d_fri
+362	100	Music	t14g113d_fri
+363	100	Music	t14g114d_fri
+364	100	Music	t14g111d_fri
+365	100	Music	t14g112d_fri
+366	100	Music	t16g108d_fri
+367	100	Music	t16g109d_fri
+368	100	Music	t16g109d_fri

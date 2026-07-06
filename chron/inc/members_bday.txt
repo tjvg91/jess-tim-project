@@ -1,0 +1,78 @@
+
+
+[!]=====MEMBERS BIRTHDAY============[/!]
+[include [fldr]/inc/members_table.txt]
+[include [fldr]/inc/calendar_table.txt]
+
+
+[showif [birthmonth]=[raw][birthmonth][/raw]]
+[text]birthmonth=[format days_to_date %m][math]{[date]}[/math][/format][/text]
+[/showif]
+
+
+[table name=birthdays&fields=entryid,surname,firstname,middle,nick,dob,sex,bmon,bday]
+[search table=allmembers&eqbmondatarq=[birthmonth]&eqstatusdatarq=regular][founditems]
+[entryid]	[surname]	[firstname]	[middle]	[nick]	[dob]	[sex]	[bmon]	[bday][/founditems][/search][!]
+[/!][search table=allmembers&eqbmondatarq=[themonth]&eqstatusdatarq=suspended][founditems]
+[entryid]	[surname]	[firstname]	[middle]	[nick]	[dob]	[sex]	[bmon]	[bday][/founditems][!]
+[/!][/search][search table=allmembers&eqbmondatarq=[themonth]&eqstatusdatarq=associate][founditems]
+[entryid]	[surname]	[firstname]	[middle]	[nick]	[dob]	[sex]	[bmon]	[bday][/founditems][/search]
+[/table]
+
+
+[search table=birthdays&neentryiddata=[blank]&bmonsort=1&bdaysort=2&bmontype=number&bdaytype=number]
+
+<table border=0 cellpadding=6 width=100% cellspacing=0 class="top right" style="box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
+<tr><td colspan=2 class="left bottom" style="">
+
+	<span class="fa">&#xf06b;</span> <b>Birthday Watch</b>
+</td><td class="bottom" align=center style="font-size:12px;font-family:arial;">
+
+
+	[if [birthmonth]=01][then]
+	<a href="[thispage]?[security]&birthmonth=12" style="text-decoration:none;" class="printable">&#9668;</a>
+	[/then][else]
+	<a href="[thispage]?[security]&birthmonth=[format .2d][math][birthmonth]-1[/math][/format]" style="text-decoration:none;" class="printable">&#9668;</a>
+	[/else][/if]
+
+	<a href="[thispage]?[security]&birthmonth=[format days_to_date %m][math]{[date]}[/math][/format]" style="text-decoration:none;" [!]
+	[/!]class="printable" title="Reset">[search table=calendar&eqbuwandata=[birthmonth]][founditems][uppercase][m_init][/uppercase][/founditems][/search]</a>
+
+	[if [birthmonth]=12][then]
+	<a href="[thispage]?[security]&birthmonth=01" style="text-decoration:none;" class="printable">&#9658;</a>[/then][else]
+	<a href="[thispage]?[security]&birthmonth=[format .2d][math][birthmonth]+1[/math][/format]" style="text-decoration:none;" class="printable">&#9658;</a>
+	[/else][/if]
+
+</td></tr>
+
+
+[hideif "[member]"="no"]
+[founditems]
+<tr[showif [date %m][date %d]=[bmon][bday]] class="birthday"[/showif]>
+
+[table name=mypic&fields=myphoto]
+[listfiles path=[fldr]/client/[theclient]/files/id_photo/&name=[entryid]&exact=f]
+[filename]
+[/listfiles][/table]
+<td class="left bottom" align=center id="birthday">
+<img[showif [date %m][date %d]=[bmon][bday]] class="icon" style="animation-delay: -.75s; animation-duration: .30s"[/showif] [!]
+[/!]src="[fldr]/client/[theclient]/files/id_photo/[!]
+[/!][search table=mypic&neMyphotoData=[blank]][!]
+[/!][if [numfound]=0][then][!]
+[/!][if "[sex]"="M"][then]male.png[/then][else]female.png[/else][/if][!]
+[/!][/then][else][!]
+[/!][founditems][myphoto][/founditems][/else][/if][!]
+[/!][/search]" width=42 height=42 style="border-radius:50%;vertical-align:middle;border:2px solid #ddd;">
+</td><td class="left bottom" width=140>
+[if [countchars][nick][/countchars]=0][then][firstname][/then][else][nick][/else][/if] 
+[hideif [churchmember]=0][surname][/hideif]</td><td class="left bottom" align=center>[bday][!]
+[/!][search table=ranknumber&eqnodata=[getchars start=1&end=1&from=end][bday][/getchars]][!]
+[/!][if [numfound]=0][then]th[/then][else][founditems][suffix][/founditems][/else][/if][/search]
+	
+</td></tr>
+[/founditems]
+[/hideif]
+
+</table>
+
+[/search]

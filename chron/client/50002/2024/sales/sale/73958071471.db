@@ -1,0 +1,17 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958071471	11/25/2024	19:51:11	G1			walk-in												
+2	73958071471	11/25/2024	19:51:40							The Negra	10051	1	200						
+3	73958071471	11/25/2024	19:51:50							The Basic Porkchop	10049	1	190						
+4	73958071471	11/25/2024	19:51:58							Burger Steak	10048	1	180						
+5	73958071471	11/25/2024	19:52:06							Thick Bestek	10050	1	190						
+6	73958071471	11/25/2024	19:52:14							Binagoongang Pork	10052	1	210						
+7	73958071471	11/25/2024	19:52:22							Kare-kare Bowl	10063	1	320						
+8	73958071471	11/25/2024	19:52:31							Cheese Sticks	10068	1	80						
+9	73958071471	11/25/2024	19:52:39							Thick Fries	10069	1	120						
+10	73958071471	11/25/2024	19:52:52							Bintana Roast Beef, with rice or mash	10058	1	200						
+11	73958071471	11/25/2024	19:53:08							Mango-Banana Shake	10024	1	120						
+12	73958071471	11/25/2024	19:53:17							Hot Calamasi	10018	1	120						
+13	73958071471	11/25/2024	19:53:27							Canned Soda	10029	4	80						
+14	73958071471	11/25/2024	19:53:37							Banana Cue ala Mode	10032	2	120						
+15	73958071471	11/25/2024	19:53:46							Ice Cream	10030	1	80						
+16	73958071471	11/25/2024	19:54:12							Plain Rice	10041	2	25						

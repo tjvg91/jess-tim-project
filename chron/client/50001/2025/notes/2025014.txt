@@ -1,0 +1,248 @@
+[!]===========modal====[/!]
+<div id="neri_gcash" style="z-index:3;display:none;padding-top:20px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.6);">
+<div style="padding:25px;">
+<div style="margin:auto;position:relative;padding:0;outline:0;">
+
+
+<div style="padding:16px;" onclick="document.getElementById('neri_gcash').style.display='none'">
+<span style="float:right;font-size:32PX;cursor:pointer;">&times;</span>
+<div style="padding:10px;"></div>
+
+
+<center>
+<img src="[fldr]/client/[theclient]/[theyear]/notes/gcash_l.png" height=480 style="box-shadow: 0px 0px 19px 15px rgba(0,0,0,0.35);[!]
+[/!]" class="top right bottom left">
+</center>
+
+
+</div></div></div></div>
+[!]===========modal====[/!]
+
+
+
+
+
+
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_titledata=Church Supplies]
+[table name=church_supplies&fields=line,acct_id,ledger_name,pila]
+[founditems][line]	[acct_id]	[sub_ledger]	[!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr]
+[math][founditems]+[amount][/founditems][/math][/search]-[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr]
+[math][founditems]+[amount][/founditems][/math][/search][/math]
+[/founditems][/table]
+[/search]
+
+
+
+
+This account consists of the following:<p>
+
+
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" class="content" width=100% border=0>
+
+[!]=====start paste Church Supplies====[/!]
+
+<tr[hideif [math]([search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100045&eqsidedatarq=dr]
+[math][founditems]+[amount][/founditems][/math][/search]-[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100045&eqsidedatarq=cr]
+[math][founditems]+[amount][/founditems][/math][/search])-5785[/math]=0] class="blink"[/hideif]><td style="padding-left:20px;">
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100045" class="printable">287 gallons, Potable Water</a> ,<br>approximately 7 gallons per Sunday</td><td align=right style="padding-right:20px;" valign=top>5,785.00</td><td valign=top>
+<div class="bookf_bg" style="width:100%; border-radius:15px;">
+<div style="background-color: #69669f;border-radius:15px;text-align:right;padding:2px 5px;font-size:10px;[!]
+[/!]width:[math](5785/7000)*100[/math]%;" class="books_bought">&nbsp;</div>
+</div></td></tr>
+<tr><td style="padding-left:20px;"><a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100044" class="printable">7 bottles, Sangria / Wine</a></td><td align=right style="padding-right:20px;" valign=top>1,509.00</td><td valign=top>
+[hideif [math][search table=church_supplies&eqacct_iddata=[!]
+[/!]100044][founditems][pila][/founditems][/search]-1509[/math]=0][!]
+[/!]<span class="blink"><span style="padding:0px 4px;background:red;">[!]
+[/!]error</span></span>[/hideif]</td></tr>
+<tr><td style="padding-left:20px;">Unleveaned Bread</td><td align=right style="padding-right:30px;">&#151;</td><td>&nbsp;</td></tr>
+<tr><td style="padding-left:20px;"><a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100171" class="printable">Kids Sunday School Materials</a></td><td align=right style="padding-right:20px;" valign=top>1,187.00</td><td valign=top>
+[hideif [math][search table=church_supplies&eqacct_iddata=[!]
+[/!]100171][founditems][pila][/founditems][/search]-1187[/math]=0][!]
+[/!]<span class="blink"><span style="padding:0px 4px;background:red;">[!]
+[/!]error</span></span>[/hideif]</td></tr>
+<tr><td style="padding-left:20px;"><a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100085" class="printable">LPG (refill)</a></td><td align=right style="padding-right:20px;" valign=top>12,858.00</td><td valign=top>
+[hideif [math][search table=church_supplies&eqacct_iddata=[!]
+[/!]100085][founditems][pila][/founditems][/search]-12858[/math]=0][!]
+[/!]<span class="blink"><span style="padding:0px 4px;background:red;">[!]
+[/!]error</span></span>[/hideif]</td></tr>
+<tr><td style="padding-left:20px;"><a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100088" class="printable">Kitchen Supplies</a><br>(apron, stove lighter, basin)</td><td valign=top align=right style="padding-right:20px;">765.00</td><td valign=top>
+[hideif [math][search table=church_supplies&eqacct_iddata=[!]
+[/!]100088][founditems][pila][/founditems][/search]-765[/math]=0][!]
+[/!]<span class="blink"><span style="padding:0px 4px;background:red;">[!]
+[/!]error</span></span>[/hideif]</td></tr>
+<tr><td class="top thick" style="padding-left:20px;">Total</td><td align=right class="top thick" style="padding-right:20px;">22,104.00</td><td valign=top>
+[if [math][search table=church_supplies&nepiladata=0][math][founditems]+[pila][/founditems][/math][/search]-22104[/math]=0]
+[then]<span style="border-radius: 15px; padding: 1px 4px; white-space: nowrap;" class="top right bottom left">[!]
+[/!]<i class="fa">&#xf00c;</i> autoconfirmed</span>[/then][else]<span class="blink">
+<span style="padding:0px 4px;background:red;">Error</span></span>[/else][/if]
+</td></tr>
+
+
+[!]=====end paste====[/!]
+</table>
+
+
+<p>
+
+[!]==lunch fellowship schedule===[/!]
+[table name=lunch_group&fields=seq,group_id,leader]
+1	g_1	10004
+2	g_2	10046
+3	g_3	10035
+4	g_4	10127
+[/table]
+[table name=lunch_sched&fields=g_1,g_2,g_3,g_4]
+05/11/2025	05/18/2025	05/25/2025	06/01/2025
+06/08/2025	06/15/2025	06/22/2025	06/29/2025
+07/06/2025	07/13/2025	07/20/2025	07/27/2025
+08/03/2025	08/10/2025	08/17/2025	08/24/2025
+08/31/2025	09/07/2025	09/14/2025	09/21/2025
+09/28/2025	10/05/2025	10/12/2025	10/19/2025
+10/26/2025	11/02/2025	11/09/2025	11/16/2025
+11/23/2025	11/30/2025	12/07/2025	12/14/2025
+12/21/2025	12/28/2025		
+[/table]
+[table name=lunch_memb&fields=g_1,g_2,g_3,g_4]
+10004	10009	10005	10053
+10095	10046	10035	10063
+10109	10047	10051	10075
+10117	10074	10069	10078
+10118	10084	10088	10086
+10123	10093	10098	10096
+10131	10103	10110	10107
+10136	10104	10115	10127
+10137	10114	10116	10129
+10139	10126	10121	10130
+10140	10134	10125	10142
+10155	10141	10146	10151
+10156	10149	10147	10154
+10159	10153	10158	10162
+10161	10157	10160	10163
+10164	10165	10166	10168
+10169		10167	
+[/table]
+
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+<ul>
+<li> The Unleavened Bread has been provided free of charge, resulting in no expenses incurred.
+<p>
+<li> To facilitate meal fellowship among members and visitors, the church reintroduced 
+the practice of the lunch fellowship meal (starting 05/11/2025) by utilizing a new approach: 
+
+[search table=lunch_group&neseqdata=[blank]]
+a monthly financial contribution of at least 400 pesos per applicable member or approximately 
+[format thousands .2f][math]([founditems]+[search table=lunch_memb&ne[group_id]data=[blank]][numfound][/search][/founditems])*400[/math][/format] / month 
+(based on [math][founditems]+[search table=lunch_memb&ne[group_id]data=[blank]][numfound][/search][/founditems][/math] member participants). 
+[/search]
+This covers Sunday lunch, including pantry restocking and potluck events. 
+This new approach minimizes the need for reactive collections, avoiding disruptions or related inconveniences. 
+The actual allocation for Sunday lunch meals is Php 4,500 per group, with five groups on a weekly rotation. 
+The remaining funds are allocated for pantry restocking and potluck events.
+<p>
+Furthermore, food preparation is to be minimalist & a discreet activity as much as possible.
+This is to adhere to the intended kind of edification it promotes. 
+Thus, menu design is practically simple, easy to prepare & nourshishing.
+<p>
+<i>
+Any excess funds shall not be diverted to any other purpose, 
+but shall be utilized for reserve, enhancement, or the reduction of member contributions. 
+Likewise, any unspent balance by a group may be retained and used to enhance that group's meal service </i>
+(Cf. [format .2d][search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=2025006]
+[founditems][note_seq][/founditems][/search][/format] - Operating Budget Performance, Expense Budget Structure & Priorities).
+
+
+
+
+<p>
+<span onclick="document.getElementById('neri_gcash').style.display='block'" [!]
+[/!]style="cursor:pointer;padding: 2px 8px;border-radius:15px; " class="top right bottom left">[!]
+[/!]<i class="fa">&#xf029;</i> &nbsp;Gcash</span>
+<p>
+<li> Eversince, the church does not allocate a budget for coffee and snacks. 
+However, for a time, members have voluntarily initiated 
+the provision of coffee, bread, cookies, or biscuits, with contributions from various members. 
+A donation box was provided to support this self-sustaining practice.
+These provisions, however, are now covered by the new monthly financial contribution scheme.
+<p>
+</ul>
+</div>
+
+
+
+
+
+
+<div>
+<center>
+[search table=lunch_group&neseqdata=[blank]&seqsort=1&seqtype=number]
+<table cellpadding=5 cellspacing=0 border=0 class="top right">
+<tr><td colspan=3 class="left bottom">
+	<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td align=left>
+	[theyear] Sunday Lunch Fellowship Preparation Calendar &nbsp; ([if [theyear]<[format days_to_date %Y][math]{[date]}[/math][/format]][then][!]
+	[/!]12/31/[theyear][/then][else][date][/else][/if])
+	</td><td align=right>
+	[math][founditems]+[search table=lunch_memb&ne[group_id]data=[blank]][numfound][/search][/founditems][/math] 
+	participants</td></tr></table>
+
+</td></tr>
+[founditems]
+<tr><td align=center class="left bottom"><div style="font-size:24px;">[seq]</div>
+
+<small>[search table=lunch_memb&ne[group_id]data=[blank]][numfound][/search] pax</small>
+
+</td><td width=150 align=center class="left bottom" style="font-size:10px;">
+
+<b>[search table=allmembers&eqentryiddata=[leader]][!]
+[/!][founditems][if [countchars][nick][/countchars]=0][then][firstname][/then][else][nick][/else][/if][!]
+[/!][/founditems][/search]</b>,
+	
+[search table=lunch_memb&ne[group_id]data=[blank]&[group_id]sort=1&[group_id]type=number]
+[founditems]
+[hideif [interpret][[group_id]][/interpret]=[leader]][!]
+[/!]<span style="white-space: nowrap;">[search table=allmembers&eqentryiddata=[interpret][[group_id]][/interpret]][!]
+	[/!][founditems][!]
+	[/!][if [countchars][nick][/countchars]=0][then][firstname][/then][else][nick][/else][/if][!]
+	[/!][/founditems][/search][!]
+	[/!][hideif [index]=[numfound]], [/hideif]</span>[!]
+[/!][/hideif]
+[/founditems]
+[/search]
+
+</td><td class="left bottom">
+<div style="display: flex;">
+	[search table=lunch_sched&ne[group_id]data=[blank]&[group_id]sort=1&[group_id]type=date]
+	[founditems]
+	<div class="top right bottom left" style="margin:5px;padding:5px;text-align:center;[!]
+	[/!][if [math]{[interpret][[group_id]][/interpret]}[/math]<[math]{[date]}[/math]][then]color:#888;[/then][else]
+		
+		[if [math]{[interpret][[group_id]][/interpret]}[/math]=[math]{[date]}[/math]][then]background-color: #017cff;[/then]
+		[else]background-color:#7e0100;[/else][/if]color:#fff;
+		
+		
+		[/else][/if]">
+	
+	<div style="border-bottom:solid 1px [!]
+	[/!][if [math]{[interpret][[group_id]][/interpret]}[/math]<[math]{[date]}[/math]][then]#888[/then][else]#fff[/else][/if];">
+	[uppercase][format days_to_date %b][math]{[interpret][[group_id]][/interpret]}[/math][/format][/uppercase]</div>
+	
+	<span style="font-size:18px;">[format days_to_date %d][math]{[interpret][[group_id]][/interpret]}[/math][/format]</span>
+	</div>
+	[/founditems]
+	[/search]
+</div>
+</td></tr>
+[/founditems]
+
+</table>
+[/search]
+</center>
+</div>
+
+
+
+
+

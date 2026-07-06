@@ -1,0 +1,599 @@
+[showif "[user_list]"="no"]<i class="fa">&#xf060;</i> &nbsp; 
+<a href="[thispage]?[security]&thedoc=[thedoc]#[thedoc]" style="text-decoration:none;color:[theme_link];">Back to Userlist</a>[/showif]
+
+
+
+<hr>
+
+
+[showif "[user_action]"="enroll_user"]
+
+	[hideif "[user_subaction]"="test_user"]
+	<form method="post" action="[thispage]?[security]&thedoc=[thedoc]&user_list=no&user_action=enroll_user&user_subaction=test_user#[thedoc]">
+	Enter username<input type="text" name="test_thisuser" value="">
+	<input type="submit" value="Check AVailability">
+	</form> 
+	[/hideif]
+
+
+	[showif "[user_subaction]"="test_user"]
+		[search db=[remote]checkme.db&eqthe_userdata=[test_thisuser]]
+		[if [numfound]=0][then]
+			Enter username  
+			<form method="post" action="[thispage]?[security]&thedoc=[thedoc]&user_list=no&user_action=enroll_user&user_subaction=test_user#[thedoc]">
+			<input type="text" name="test_thisuser" value="[test_thisuser]"> <i class="fa">&#xf00c;</i>
+			<input type="submit" value="Check for more">
+			</form> 
+			is available.
+		[/then][else]
+			sorry, user: "<b>[test_thisuser]</b>" is already taken, please try another.<br>
+			<form method="post" action="[thispage]?[security]&thedoc=[thedoc]&user_list=no&user_action=enroll_user&user_subaction=test_user#[thedoc]">
+			<input type="text" name="test_thisuser" value="">
+			<input type="submit" value="Check again">
+			</form> 
+		[/else][/if]
+		[/search]
+	[/showif]
+[/showif]
+
+
+[hideif "[raw][test_thisuser][/raw]"="[test_thisuser]"]
+	[showif [search db=[remote]checkme.db&eqthe_userdata=[test_thisuser]][numfound][/search]=0]
+[text]passwordlength=5[/text]
+[text]chars=0123456789ABCDEFGHJKLMNOPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz[/text]
+[text]max=[countchars][chars][/countchars][/text]
+[text]pass2=[/text]
+[loop start=1&end=[passwordlength]]
+[text]x=[math]ceil([random format=float]*[max])[/math][/text]
+[text]pass2=[pass2][getchars start=[x]&end=[x]][chars][/getchars][/text]
+[/loop]
+	Enroll<br>
+<form method="post" action="[thispage]?[security]&thedoc=[thedoc]&user_list=no&user_action=add_user#[thedoc]">
+	[search db=[remote]checkme.db&neuiddata=0]
+
+	<table>
+	<input type="hidden" name="thisuid" value="[math][max field=uid]+1[/math]">
+	[/search]
+	<tr><td>Username</td><td><input type="hidden" name="the_user" value="[test_thisuser]">[test_thisuser]</td></tr>
+	<tr><td>Password</td><td><input type="text" name="the_pass" value="[pass2]" required></td></tr>
+	<tr><td>Role</td><td>
+	<select name="myrole">
+	<option></option>
+	
+				[listfields db=[fldr]/data/role.db]	
+					[hideif "[fieldname]"="seq"]
+					[hideif "[fieldname]"="section"]
+					
+					[if "[fieldname]"="recorder"][then]
+						[hideif [search db=[fldr]/data/client_u.db&equiddata=[uid]][numfound][/search]>1]
+						<option value="[fieldname]"[showif "[fieldname]"="[myrole]"] selected[/showif]>[fieldname]</option>
+						[/hideif]
+						
+					[/then][else]
+					<option value="[fieldname]"[showif "[fieldname]"="[myrole]"] selected[/showif]>[fieldname]</option>
+					[/else][/if]
+					
+					[/hideif]
+					[/hideif]
+					[/listfields]
+					
+	
+	</select>
+	</td></tr>
+	<tr><td>Status</td><td>allow</td></tr>
+		[search db=[fldr]/data/client.db&neclient_iddata=0&client_idsort=1]
+		<tr><td>Client</td><td><select name="client_id">
+		<option></option>
+		[founditems]
+		<option value="[client_id]">[logo]</option>
+		[/founditems]
+		</select>
+		</td></tr>
+		[/search]
+	<tr><td>Last Name</td><td><input type="text" name="last_name" value="" required></td></tr>
+	<tr><td>First Name</td><td><input type="text" name="first_name" value="" required></td></tr>
+	<tr><td>Middle Name</td><td><input type="text" name="middle_name" value=""></td></tr>
+	<tr><td>Nick Name (user ID)</td><td><input type="text" name="nick" value="" required></td></tr>
+	<tr><td>Birthdate</td><td><input type="text" name="birth_date" value=""></td></tr>
+	<tr><td>Sex</td><td><select name="sex" required><option><option><option value="m">Male</option><option value="f">Female</option></select></td></tr>
+	<tr><td>Address</td><td><input type="text" name="address" value=""></td></tr>
+	<tr><td>FB Account</td><td><input type="text" name="fb_acct" value=""></td></tr>
+	<tr><td>Email Add</td><td><input type="text" name="email_add" value=""></td></tr>
+	<tr><td>&nbsp;</td><td><button>Save</button></td></tr>
+</form>
+	</table>
+	[/showif]
+
+[/hideif]
+
+
+
+[!]======hide this from agents====[/!]
+
+
+
+
+
+[hideif "[user_list]"="no"]
+
+
+[table name=hide_from_agent&fields=seq,hide_role]
+1	author
+2	demo
+3	agent
+4	dev
+5	seq
+6	section
+[/table]
+
+
+[search db=[remote]checkme.db&neroledata=[hide_role]&uidsort=1]
+[numfound] items<br>
+[founditems]
+[index]. [uid] - [nick] - [role]<br>
+[/founditems]
+[/search]
+
+
+
+
+	[search db=[remote]checkme.db&neuiddata=[blank]&uidsort=1]
+	
+	[showif "[role]"="author"][numfound] Users  in checkme[/showif]
+	
+	<a href="[thispage]?[security]&thedoc=[thedoc]&user_list=no&user_action=enroll_user#[thedoc]" class="printable">ADD USER</a>
+	<table border=1 cellpadding=5 cellspacing=0 style=border-collapse:collapse;">
+	[founditems]
+
+	[showif "[if "[role]"="agent"][then][!]
+	[/!][if [search table=hide_from_agent&eqhide_roledata=[myrole]][numfound][/search]=0][then]show[/then][else][!]
+	[/!][if [myuid]=[uid]][then]show[/then][else]hide[/else][/if][!]
+	[/!][/else][/if][!]
+	[/!][/then][else]show[/else][/if]"="show"]
+		
+		<tr>
+		[showif "[role]"="author"]<td>[uid]</td>[/showif]
+		
+		<td>[the_user]</td>
+
+
+		[if "[user_action]"="edit_userpass[uid]"][then]
+		<form method="post" action="[thispage]?[security]&thedoc=[thedoc]&user_action=change_passrole[index]">
+		<td>
+
+		<input type="text" name="newpass" value="[the_pass]"></td>
+		[/then][else]
+		<td>[loop start=1&end=[countchars][the_pass][/countchars]&advance=1]*[/loop]</td>
+		[/else][/if]
+		
+		[if "[user_action]"="edit_userpass[uid]"][then]
+			<td>
+			<select name="newrole">
+			<option></option>
+				[if "[role]"="author"][then]
+					[!]===revert demo===[/!]
+					<option value="demo"[showif "demo"="[myrole]"] selected[/showif]>Demo</option>
+					[listfields db=[fldr]/data/role.db]	
+					[hideif "[fieldname]"="seq"]
+					[hideif "[fieldname]"="section"]
+					
+					[if "[fieldname]"="recorder"][then]
+						[hideif [search db=[fldr]/data/client_u.db&equiddata=[uid]][numfound][/search]>1]
+						<option value="[fieldname]"[showif "[fieldname]"="[myrole]"] selected[/showif]>[fieldname]</option>
+						[/hideif]
+						
+					[/then][else]
+					<option value="[fieldname]"[showif "[fieldname]"="[myrole]"] selected[/showif]>[fieldname]</option>
+					[/else][/if]
+					
+					[/hideif]
+					[/hideif]
+					[/listfields]
+				[/then][else]
+					[showif "[role]"="agent"]
+					<option value="agent"[showif "agent"="[myrole]"] selected[/showif]>Agent</option>
+					[/showif]	
+					[listfields db=[fldr]/data/role.db]	
+					[showif [search table=hide_from_agent&eqhide_roledata=[fieldname]][numfound][/search]=0]
+					<option value="[fieldname]"[showif "[fieldname]"="[myrole]"] selected[/showif]>[fieldname]
+					
+					</option>
+					[/showif]
+					[/listfields]
+				[/else][/if]
+			</select>
+			</td>
+		[/then][else]<td>[myrole]</td>[/else][/if]
+		<td>[hint]</td><td>[allow]</td>
+			[if "[user_action]"="edit_userpass[uid]"][then]
+			<td><button style="cursor:pointer;">Save</button> &nbsp; 
+		</form>
+			<a href="[thispage]?[security]&thedoc=[thedoc]"><button style="cursor:pointer;">cancel</button></a>
+			</td>
+			[/then][else]
+			<td>
+				[if "[user_action]"="change_passrole[index]"][then]
+				[flushcache] 
+				[flushdatabases]
+				[replace db=[remote]checkme.db&equiddata=[uid]]the_pass=[newpass]&myrole=[newrole][/replace]
+				[redirect url=[url][thispage]?[security]&thedoc=[thedoc][/url]]
+				[/then][else]
+				<a href="[thispage]?[security]&thedoc=[thedoc]&user_action=edit_userpass[uid]" class="printable">Edit user pass/role</a>
+				[/else]
+				[/if]
+			</td>
+			[/else][/if]
+		<td>
+			[if [search table=client_role&eqrolesdata=[myrole]][numfound][/search]=1][then]
+			All Clients
+			[/then][else]
+			[search db=[fldr]/data/client_u.db&equiddata=[uid]]
+				[if [numfound]=0][then]&nbsp;
+					<a href="[thispage]?[security]&thedoc=[thedoc]&action=mg_my_client&thisuid=[uid]&user_list=no" [!]
+					[/!]style="float:right;text-decoration:none;color:[theme_link];">[!]
+					[/!]<i class="fa">&#xf055;</i></a>			
+				[/then][else]
+					[if [numfound]>1][then]
+						[if [numfound]=0][then]no[/then][else][numfound][/else][/if] client[showif [numfound]>1]s[/showif]
+					&nbsp;<a href="[thispage]?[security]&thedoc=[thedoc]&action=mg_my_client&thisuid=[uid]&user_list=no" [!]
+					[/!]style="float:right;text-decoration:none;color:[theme_link];">[!]
+					[/!]<i class="fa">&#xf141;</i></a>
+					[/then][else]
+					[founditems]
+					[search db=[fldr]/data/client.db&eqclient_iddata=[client_id]][founditems][logo][/founditems][/search] 
+					<a href="[thispage]?[security]&thedoc=[thedoc]&action=mg_my_client&thisuid=[uid]&user_list=no" [!]
+					[/!]style="float:right;text-decoration:none;color:[theme_link];">[!]
+					[/!]<i class="fa">&#10132;</i></a>
+					[/founditems]
+					[/else][/if]
+				[/else][/if]
+			[/search]
+			[/else][/if]
+		</td>
+		[search db=[fldr]/data/uid.db&equiddata=[uid]]
+		[if [numfound]=0][then]
+		<td colspan=4>not enrolled no profile</td>
+		[/then][else]
+		[founditems]
+		<td>[last_name], [first_name]</td><td>[sex]</td><td>[address]</td><td>
+		[showif [countchars][fb_acct][/countchars]!0]<i class="fa">&#xf230;</i>[/showif]
+		[showif [countchars][email_add][/countchars]!0]<i class="fa">&#xf003;</i>[/showif]</td>
+		[/founditems]
+		[/else][/if]
+		[/search]
+		<td><a href="[thispage]?[security]&thedoc=[thedoc]&user_action=edit_user&thisuid=[uid]&user_list=no" class="printable">edit profile</a>
+		</td>
+		</tr>
+	[/showif]
+	[/founditems]
+	</table>
+	[/search]
+[/hideif]
+
+
+
+
+
+
+
+[showif "[user_action]"="edit_user"]
+edit [thisuid]
+
+[search db=[fldr]/data/uid.db&equiddata=[thisuid]]
+
+<form method="post" action="[thispage]?[security]&thedoc=[thedoc]&user_action=edit_user_post&thisuid=[thisuid]#[thedoc]">
+<table>
+[founditems]
+<tr><td>Last Name</td><td><input type="text" name="last_name" value="[last_name]"></td></tr>
+<tr><td>First Name</td><td><input type="text" name="first_name" value="[first_name]"></td></tr>
+<tr><td>Middle Name</td><td><input type="text" name="middle_name" value="[middle_name]"></td></tr>
+<tr><td>Nick Name</td><td><input type="text" name="nick" value="[nick]"> (user id)</td></tr>
+<tr><td>Birthdate</td><td><input type="text" name="birth_date" value="[birth_date]" id="datepicker"> <i class="fa">&#xf073;</1></td></tr>
+<tr><td>Sex</td><td>
+
+
+<select name="sex" required><option></option>
+<option value="m"[showif "[sex]"="m"] selected[/showif]>Male</option><option value="f"[showif "[sex]"="f"] selected[/showif]>Female</option></select></td></tr>
+<tr><td>Address</td><td><input type="text" name="address" value="[address]"></td></tr>
+<tr><td>Facebook</td><td><input type="text" name="fb_acct" value="[fb_acct]"></td></tr>
+<tr><td>Email</td><td><input type="text" name="email_add" value="[email_add]"></td></tr>
+
+<tr><td>Dark Mode</td><td>
+
+<select name="dark_mode">
+
+<option value="y"[showif "[dark_mode]"="y"] selected[/showif]>On</option>
+<option value=""[showif "[dark_mode]"=""] selected[/showif]>Off</option>
+</select>
+</td></tr>
+<tr><td>&nbsp;</td><td><button>Save</button></td></tr>
+[/founditems]
+</form>
+<tr><td>Client/s</td><td>
+[search db=[fldr]/data/client_u.db&equiddata=[thisuid]]
+([numfound])
+[founditems]
+[search db=[fldr]/data/client.db&eqclient_iddata=[client_id]][founditems][logo][/founditems][/search]
+[hideif [index]=[numfound]], [/hideif]
+[/founditems]
+[/search]
+
+</td></tr>
+
+</table>
+[/search]
+[/showif]
+
+
+
+[!]==========ACTION==========[/!]
+
+
+
+[showif "[user_action]"="edit_user_post"]
+[flushcache] 
+[flushdatabases]
+[replace db=[fldr]/data/uid.db&equiddata=[thisuid]][!]
+[/!]last_name=[last_name]&first_name=[first_name]&middle_name=[middle_name]&nick=[nick]&birth_date=[birth_date]&sex=[sex][!]
+[/!]&address=[address]&fb_acct=[fb_acct]&email_add=[email_add]&dark_mode=[dark_mode][!]
+[/!][/replace] 
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc]#[thedoc][/url]]
+[/showif]
+
+
+
+[showif "[user_action]"="add_user"]
+Adding user...
+[append db=[remote]checkme.db]uid=[thisuid]&the_user=[the_user]&the_pass=[the_pass]&myrole=[myrole][/append] 
+[append db=[fldr]/data/uid.db][!]
+[/!]uid=[thisuid]&last_name=[last_name]&first_name=[first_name]&middle_name=[middle_name]&nick_name=[nick][!]
+[/!]&birth_date=[birth_date]&sex=[sex]&address=[address]&fb_acct=[fb_acct]&email_add=[email_add][!]
+[/!][/append]
+
+
+
+[countchars][client_id][/counchars]
+[hideif [countchars][client_id][/counchars]=0]
+[append db=[fldr]/data/client_u.db]ref=[search db=[fldr]/data/client_u.db&nerefdata=[blank]][math][max field=ref]+1[/math][/search]&uid=[thisuid]&client_id=[client_id][/append]
+[/hideif]
+
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc]#[thedoc][/url]]
+[/showif]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[showif "[role]"="author"]<H1>resolve agent's access for users</H1>
+
+exclude Role: author, demo, agent
+[/showif]
+
+
+
+
+<br>
+
+
+
+
+
+[showif "[action]"="mg_my_client"]
+	Accounts for  
+	[search db=[fldr]/data/uid.db&equiddata=[thisuid]]
+	<b>[capitalize][founditems][first_name] [last_name][/founditems][/capitalize]</b>
+	[/search]
+	<br>
+	<table cellpadding=7 cellspacing=0 border=1 style="border-collapse;collapse;">
+	[search db=[fldr]/data/client_u.db&equiddata=[thisuid]]
+	[founditems]
+	<tr><td>[index]</td><td>[client_id] -  [search db=[fldr]/data/client.db&eqclient_iddata=[client_id]][founditems]
+	<a href="main.tpl?[security]&c=[public_id]" class="printable">[logo], [title]</a>
+	[status]
+	[/founditems][/search]</td><td>
+
+[search db=[fldr]/data/client_u.db&equiddatarq=[thisuid]&eqclient_iddatarq=[client_id]][founditems]
+[if [countchars][assign_role][/countchars]=0][then]x[/then][else]
+
+	[if "[assign_role]"="custom"][then]
+	<a href="[thispage]?[security]&thedoc=[thedoc]&action=[action]&thisuid=[thisuid]&user_list=no&manage_client_custom_user=yes">Manage Custom</a>
+	[/then][else][assign_role][/else][/if]
+[/else][/if]
+[/founditems][/search]
+
+
+
+
+
+[showif "[manage_client_custom_user]"="yes"]
+[!]===modal==[/!]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	 <div style="width:800px;;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>Manage 
+		[uid] @ [client_id]</td><td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&thedoc=[thedoc]&action=[action]&thisuid=[thisuid]&user_list=no" [!]
+        [/!]style="text-decoration:none;color:#000;">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+        <div style="overflow:auto;height:300px;">
+
+
+[search db=[fldr]/client/[client_id]/role_local.db&equiddatarq=[uid]&eqclient_iddadtarq=[client_id]]	
+		
+		<table><tr>
+		<form method="post" action="[thispage]?[security]&thedoc=[thedoc]&action=[action]&thisuid=[thisuid][!]
+		[/!]&user_list=no&manage_client_custom_user=yes&post_custom_right=yes">
+		<td>
+		<input type="hidden" name="seq" value="[if [numfound]=0][then]1[/then][else][math][max field=seq]+1[/math][/else][/if]">
+		<input type="hidden" name="uid" value="[uid]">
+		<input type="hidden" name="client_id" value="[client_id]">
+		<select name="section" required>
+		<option></option>
+		[search db=[fldr]/data/role.db&neseqdata=[blank]]
+		[founditems]
+		<option  value="[section]">[section]</option>
+		[/founditems]
+		[/search]
+		</select>
+		</td><td>
+		<select name="right" required>
+		<option></option>
+		<option value="edit">Edit</option>
+		<option value="view">View</option>
+		</select>
+		</td><td><button>Save</button></td></form></tr></table>
+		
+[showif "[post_custom_right]"="yes"]
+
+[append db=[fldr]/client/[client_id]/role_local.db]section=[section]&seq=[seq]&right=[right]&uid=[uid]&client_id=[client_id][/append]
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc]&action=[action]&thisuid=[thisuid][!]
+		[/!]&user_list=no&manage_client_custom_user=yes[/url]]
+<a href="[thispage]?[security]&thedoc=[thedoc]&action=[action]&thisuid=[thisuid][!]
+		[/!]&user_list=no&manage_client_custom_user=yes">ok</a>
+
+[/showif]
+
+<hr>
+			<table border=1>
+			<tr><td>Seq</td><td>Section</td><td>Right</td><td>Action</td></tr>
+			[founditems]
+			<tr><td>[seq]</td><td>[section]</td><td>[right]</td><td><a href="[thispage]?[security]&thedoc=[thedoc]&action=[action]&thisuid=[thisuid][!]
+		[/!]&user_list=no&manage_client_custom_user=yes&delete_custom_right=yes&delete_seq=[seq]">Delete</a></td></tr>
+			
+			[/founditems]
+			</table>
+[/search]
+
+[showif "[delete_custom_right]"="yes"]
+Delete [delete_seq]
+[delete db=[fldr]/client/[client_id]/role_local.db&eqseqdata=[delete_seq]]
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc]&action=[action]&thisuid=[thisuid][!]
+		[/!]&user_list=no&manage_client_custom_user=yes[/url]]
+<a href="[thispage]?[security]&thedoc=[thedoc]&action=[action]&thisuid=[thisuid][!]
+		[/!]&user_list=no&manage_client_custom_user=yes">ok</a>
+[/showif]
+		</div>
+        </td></tr>
+        </table>
+        <br><br>
+	</div>
+	</center>
+	</div>
+[!]===modal==[/!]
+[/showif]
+
+	</td><td>
+
+	[hideif [countchars][search db=[fldr]/data/client_u.db&equiddatarq=[thisuid]&eqclient_iddatarq=[client_id]][founditems][assign_role][!]
+	[/!][/founditems][/search][/countchars]=0]Edit Role[/hideif]
+	
+	<a href="[thispage]?[security]&thedoc=[thedoc]&action=[action]&thisuid=[thisuid]&sub_action=delete_myclient&this_ref=[ref]&user_list=no" class="printable">delete</a>
+
+
+	
+	[showif "[sub_action]"="delete_myclient"]
+	deleting...
+	[delete db=[fldr]/data/client_u.db&eqrefdata=[this_ref]]
+	[redirect url=[url][thispage]?[security]&thedoc=[thedoc]&action=[action]&thisuid=[thisuid]&user_list=no[/url]]
+	[/showif]</td></tr>
+	[/founditems]
+	</table>
+	[/search]
+	
+
+
+
+[if "[search db=[remote]checkme.db&equiddata=[thisuid]][founditems][myrole][/founditems][/search]"="recorder"]
+[then]
+[capitalize]
+[search db=[fldr]/data/uid.db&equiddata=[thisuid]]<b>[founditems][first_name] [last_name][/founditems]</b>[/search][/capitalize] is a <code>recorder</code>, 
+which can only be allowed one (1) client at a time.
+[/then][else]
+	<form method="post" action="toc.tpl?[security]&thedoc=[thedoc]&thisuid=[thisuid]&sub_action=add_client_u">
+	<input type="hidden" name="nextref" value="[search db=[fldr]/data/client_u.db&nerefdata=[blank]][!]
+	[/!][if [numfound]=0][then]1[/then][else][math][max field=ref]+1[/math][/else][/if][!]
+	[/!][/search]">
+	<select name="addclient_id">
+	<option></option>
+	[if "[role]"="author"][then]
+		[search db=[fldr]/data/client.db&neclient_iddata=[blank]]
+		[founditems]
+		[showif [search db=[fldr]/data/client_u.db&equiddatarq=[thisuid]&eqclient_iddatarq=[client_id]][numfound][/search]=0]
+		<option value="[client_id]">[logo]</option>
+		[/showif]
+		[/founditems]
+		[/search]
+	[/then][else]
+		[search db=[fldr]/data/client_u.db&equiddata=[uid]]
+		[founditems]
+		[showif "[search db=[fldr]/data/client.db&eqclient_iddata=[client_id]][founditems][site][/founditems][/search]"="client"]
+		<option value="[client_id]">[search db=[fldr]/data/client.db&eqclient_iddata=[client_id]][founditems][logo][/founditems][/search]</option>
+		[/showif]
+		[/founditems]
+		[/search]
+	[/else][/if]
+	</select>
+		[!]========delete====
+		[search db=[fldr]/data/client.db&[!]
+		[/!][if "[role]"="author"][then]neclient_iddata=[blank][/then][else]eqsitedata=client[/else][/if][!]
+		[/!]&client_idsort=1]
+		[founditems]
+		[showif [search db=[fldr]/data/client_u.db&eqclient_iddatarq=[client_id]&equiddatarq=[thisuid]][numfound][/search]=0]
+		<option value="[client_id]">[logo]</option>
+		[/showif]
+		[/founditems]
+		[/search]
+		==================[/!]
+
+
+	<input type="submit" value="Dont Add Client Here">
+	</form>
+[/else][/if]
+
+
+[/showif]
+	
+[showif "[sub_action]"="add_client_u"]
+	[append db=[fldr]/data/client_u.db]ref=[nextref]&uid=[thisuid]&client_id=[addclient_id][/append]
+	[redirect url=[url]toc.tpl?[security]&thedoc=[thedoc]&action=mg_my_client&thisuid=[thisuid]&user_list=no[/url]]
+	
+	
+[/showif]
+
+	
+	
+	
+	
+
+
+

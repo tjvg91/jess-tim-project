@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949660954	09/02/2024	16:55:54	G2 176			walk-in												
+2	73949660954	09/02/2024	16:56:24							Bulletproof - Magnum	10011	1	240						
+3	73949660954	09/02/2024	17:11:02							Cheese Sticks	10068	1	80						

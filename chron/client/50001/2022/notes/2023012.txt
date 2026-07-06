@@ -1,0 +1,7 @@
+
+Receipts sent by or thru <a href="https://www.trinitymontville.org/" target=_blank class="printable">[!]
+[/!]Trinity Baptist Church of Montville, New Jersey</a>
+
+[!]<a href="https://sermon.org" target_blank class="printable">Grace Baptist Church of Canton, Michigan</a>[/!]
+ <i class="fa">&#xf08e;</i>, &nbsp; 
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100163" class="printable"><b>PHP 239,650.00</b></a>.

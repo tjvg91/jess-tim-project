@@ -1,0 +1,594 @@
+<table border=0 cellspacing=0 cellpadding=0 width=[inner_width] style="border:2px solid #000;">
+<tr>
+  <td rowspan=2 style="padding: 4px; width:201px;">
+<img src=[fldr]/client/[theclient]/files/logo.png width=210 height=98 border=0>
+  </td>
+  <td colspan=2>
+  
+  <div style="font-size:17px;  word-spacing: 3px; font-weight:bold; letter-spacing: 1.3px;"><u>WATER METER MAINTENANCE SUPPORT SERVICES</u></div>
+  <div style="font-size:14px; padding-top:2px;">D' Family Park, Nasipit, Talamban, Cebu CIty, Cebu 6000 &nbsp; <img src=[fldr]/client/[theclient]/files/phone.png width=15 height=12> 254-8434 local 816</div>
+  
+  <div style="font-size:20px;">PROFORMA METER MAINTENANCE JOB ORDER</div>
+  </td>
+ </tr>
+ <tr><td>
+	<table cellpadding=0 cellspacing=0 border=0 width=100%>
+	<tr><td valign=top>
+	[hideif "[pre_testing]"="yes"]
+	<span style="border:1px solid #000;padding:0px 6px;border-radius:15px; font-size:10px;">UNOFFICIAL</span>
+	[/hideif]
+	</td><td align=right>
+	<img src=[fldr]/client/[theclient]/files/logo_new.png width=38> [!]
+	[/!]<img src=[fldr]/client/[theclient]/files/logo_orig_small.png width=38> <img src=[fldr]/client/[theclient]/files/logo_hand_small.png width=38>
+	</td></tr></table>
+  </td><td valign=bottom align=right style="padding-right:10px;padding-bottom:7px;width:235px;position:relative;">
+  
+
+	[if [countchars][jo_no][/countchars]=0][then]
+	
+	<div style="text-align:center;padding-bottom:10px;">No Job Order</div>
+	[/then][else]
+	
+	<table border=0 cellpadding=1 cellspacing=0 style="border:1px solid #000;border-radius:2px;padding-left:2px;padding-right:2px;">
+	<tr><td valign=center><div style="border:1px solid #000;padding:2px;text-align:center;">CM</div>
+	</td><td>&nbsp; JO No. &nbsp;
+	</td><td style="font-family:courier;font-size:24px;font-weight:bold;">
+
+	
+	[if [countchars][jo_no][/countchars]<10][then][!]
+	[/!][format .10d][jo_no][/format][!]
+	[/!][/then][else][!]
+	[/!][jo_no][!]
+	[/!][/else][/if]
+	
+	
+	
+	
+	</td></tr></table>
+	
+	[/else][/if]
+
+
+ </td>
+ </tr>
+</table>
+
+
+<div style="padding:1px;"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+[!]============[fldr]/inc/mssd/jo2_profile.txt=======[/!]
+
+[if [math][showif [countchars][lat][/countchars]>0]1[/showif][!]
+[/!][showif [countchars][long][/countchars]>0]+1[/showif][/math]<2][then][text]showmap=no[/text][/then][else][text]showmap=yes[/text][/else][/if]
+[text]qrcode=http://www.google.com/maps/search/?api=1&query=[lat],[long][/text]
+
+<table border=0 cellspacing=0 cellpadding=0 width=[inner_width] style="color:#000;">
+<tr>
+<td colspan=2 valign=top class="l2 t2" width=100>
+<div style="padding-left:5px;">Account Code</div>
+</td><td valign=center class="l2 r2 t2" width=485>
+<div style="padding-left:5px;">Account Name</div>
+<td width=2 class="r2" valign=top bgcolor=#fff><img src=[fldr]/img/indent.gif border=0 width=2 height=10></td>
+<td width=120 rowspan=6 valign=center align=center class="t2 r2">
+
+
+
+<script type="text/javascript" src="[fldr]\qrcode\qrcode.js"></script>
+[showif "[showmap]"="no"]
+<div style="height:120; width:120;">
+<div style="height:30;"></div>
+<i style='font-size:48px;color:gray;' class='fa'>&#xf041;</i>
+</div>
+[/showif]
+
+[showif "[showmap]"="yes"]
+<div style=" width: 120px; padding: 5px; background-color: #fff;">
+<a href="[qrcode]" target=_blank alt="View map"><div id="address"></div></a>
+</div>
+<script type="text/javascript">
+var qrcode = new QRCode("address", {
+	text: "[qrcode]",
+	width: 120,
+	height: 120,
+	colorDark : "#000000",
+	colorLight : "#ffffff",
+	correctLevel : QRCode.CorrectLevel.H
+});
+</script>
+[/showif]
+</td></tr>
+
+<tr>
+<td colspan=2 valign=top class="l2 b2" width=120 align=center>
+	<table cellpadding=0 cellspacing=0 border=0 width=100%>
+	<tr><td style="font-family:courier;font-size:[if [countchars][concode][/countchars]>5][then]24[/then][else]26[/else][/if]px; [!]
+	[/!]font-weight:bold; text-align:center;"><div style="white-space: nowrap;">[!]
+	[/!]<a href="[thispage]?[security]&q=[q]" style="color:#000; text-decoration: none;">[concode]</a></div></td></tr>
+	</table>
+</td><td valign=center class="l2 r2 b2" width=485>
+	<div style="padding-left:5px;">
+	<b>[uppercase][account_name][/uppercase]</b>
+	</div>
+</td>
+<td width=2 class="r2" valign=top bgcolor=#fff><img src=[fldr]/img/indent.gif border=0 width=2 height=30></td>
+</tr>
+
+
+<tr>
+<td><div style="height:2px;width:1px;"></div></td>
+<td><div style="height:2px;width:1px;"></div></td>
+<td><div style="height:2px;width:1px;"></div></td>
+<td class="r2"><div style="height:2px;width:2px;"></div></td>
+</tr>
+
+<tr>
+<td width=80 valign=top class="l2 t2 b2"><div style="padding-left:5px;padding-top:5px;">Address</div>
+<div style=padding:2px;"></div>
+<div style="font-size:10px;padding-left:5px;">
+
+[hideif [countchars][acct_no][/countchars]>3]ZONE [/hideif]
+
+[!]===[showif "[group]"="HYD"]ZONE [/showif][showif "[group]"="PROD"]ZONE [/showif]===[/!]
+
+<a href="unaccomp_zone.tpl?thezone=[getchars start=1&end=[math][findstring source=[acct_no]&find=-]-1[/math]][acct_no][/getchars]" [!]
+[/!] class="noprint">[acct_no]</a>
+<span class="printthis">[acct_no]</span>
+</div>
+</td>
+<td width=500 colspan=2 valign=center class="l2 t2 r2 b2"><div style="padding-left:5px;">[address]</div></td>
+<td width=2 class="r2" valign=top><img src=[fldr]/img/indent.gif border=0 width=2 height=50></td>
+</tr>
+
+<tr>
+<td width=85 class="l2 b2"><div style="padding-left:5px;">Contact</div></td>
+<td width=212 colspan=2 class="l2 r2 b2 space">
+	<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td>
+	<div style="padding-left:5px;"><small>[tel_no] [contact]</small></div>
+	</td><td align=right>
+
+	[hideif [countchars][listfiles path=[fldr]/client/[theclient]/files/rehab/&name=[concode]&exact=f][filename][/listfiles][/countchars]=0]
+	<a href=[thispage]?[security]&ref_id=[ref_id]&pic_box=map style="color:#000;"><i class="fa">&#xf279;</i></a> &nbsp; 
+	<a href=[thispage]?[security]&ref_id=[ref_id]&pic_box=rehab style="color:#000;"><i class="fa">&#xf030;</i></a> &nbsp; 
+	[/hideif]
+	
+		 
+	
+	<a href="[thispage]?[security]&q=[q]&pic_box=arcgis" style="color:#000;"><i class="fa">&#xf278;</i></a> &nbsp;
+	</td></tr></table>
+</td>
+<td width=2 class="r2"><img src=[fldr]/img/indent.gif border=0 width=2 height=1></td>
+</tr>
+
+
+<tr>
+<td colspan=3 class="b2"><div style="height:2px;width:1px;"></div></td>
+<td class="r2 b2"><div style="height:2px;width:1px;"></div>
+</td>
+</tr>
+
+
+<tr>
+<td colspan=5 class="l2 b2 r2 space" valign=center align=center>
+
+[if "[pic_box]"="arcgis"][then]
+<iframe src="https://bit.ly/mcwdassets" style="width:100%;border-top:1px solid #000;height: 380px;position:relative;" id="arcgis" [!]
+[/!]frameborder="0" scrolling="no" marginheight="0" marginwidth="0">
+</iframe>[/then][else]
+[!]====include [fldr]/client/[theclient]/inc/leaflet.txt===[/!]
+
+
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.4.0/dist/leaflet.css"
+  integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
+  crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.4.0/dist/leaflet.js"
+  integrity="sha512-QVftwZFqvtRNi0ZyCtsznlKSWOStnDORoefr1enyq5mVL4tmKB3S/EnC3rRJcxCPavG10IcrVGSmPh6Qw5lwrg=="
+  crossorigin=""></script>  
+
+
+[!]== inc/mssd/01_job_order==
+[map_desc]
+==[/!]
+
+<div id="mapid" style="width: 723px; height: 500px; border:1px solid #000;z-index:2;position:relative;">
+
+	<div style="position:absolute;top:10px;right:10px;padding:5px 15px;border:1px solid #000;[!]
+	[/!]z-index:401;opacity:0.6;background:#fff;border-radius:5px;" class="effect2">
+			<i class="fa" style="font-size:28px;">&#xf062;</i><br>SCAN HERE<br>
+			<small>(to access map)</small></div>
+	[hideif "[off_url]"="yes"]
+	<div style="position:absolute;bottom:1px;left:1px;padding:0px 5px;z-index:401;opacity:0.6;background:#fff;">
+	http://157.230.9.81/mssd &nbsp;
+	</div>
+	[/hideif]
+	
+	[!]=====vertical====
+	<div style="position:absolute;bottom:65px;left:-65px;padding:1px 5px;z-index:401;opacity:0.3;background:#fff;transform:rotate(-90deg);color:#222;">
+	http://157.230.9.81/mssd &nbsp;</div>
+	==============[/!]
+	
+</div>
+
+<script>
+
+	var mymap = L.map('mapid').setView([[lat], [long]], 20);
+
+	L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+		maxZoom: 18,
+		attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, ' +
+			'<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>, ' +
+			'Imagery © <a href="https://www.mapbox.com/">Mapbox</a>',
+		id: 'mapbox.streets'
+	}).addTo(mymap);
+
+	L.marker([[lat], [long]]).addTo(mymap)
+		.bindPopup("[map_desc]").openPopup();
+
+	var popup = L.popup();
+
+	function onMapClick(e) {
+		popup
+			.setLatLng(e.latlng)
+			.setContent("You clicked the map at " + e.latlng.toString())
+			.openOn(mymap);
+	}
+
+	mymap.on('click', onMapClick);
+
+</script>
+
+
+[/else][/if]
+</td>
+</tr>
+</table>
+
+
+<div style="padding:1px;"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[!]======================== [fldr]/inc/mssd/jo3_meter.txt=================[/!]
+
+
+
+<table width=[inner_width] border=0 cellpadding=0 cellspacing=0>
+<tr><td class="l2 b2 t2 space" width=136>Meter Replacement
+</td><td align=center class="l2 t2 b2 space" style="font-variant: small-caps;">
+
+[if "[pre_testing]"="yes"][then]
+<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[this_sku]" class="printnolink">Old Meter Data</a>
+[/then][else]
+Old Meter Data
+[/else][/if]
+
+</td>
+<td style="border-left:2px solid #000;"><img src="[fldr]/img/indent.gif" width=2 height=1 border=0></td>
+<td align=center class="l2 b2 t2 space" style="font-variant: small-caps;[showif "[pre_testing]"="yes"] color:#fff;background-color:#000;[/showif]">
+
+
+
+[if [countchars][search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[this_sku]][founditems][test_calib][/founditems][/search][/countchars]>0]
+[then]
+	[if "[pre_testing]"="yes"][then]New Meter Data[/then][else]
+	<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[this_sku]&pre_testing=yes" class="printnolink">New Meter Data</a>
+	[/else][/if]
+[/then][else]
+	New Meter Data
+[/else][/if]
+
+
+</td>
+
+
+<td align=center class="l2 t2[hideif "[pre_testing]"="yes"] b2[/hideif]" rowspan=5 style="padding:0px;" valign=top width=140>
+	<table height=100% width=100% cellpadding=0 cellspacing=0 border=0>
+	<tr><td rowspan=2><img src=[fldr]/img/indent.gif width=1 height=113 border=0></td>
+	<td valign=top align=center style="font-size:9px;">Lead Plumber's Signature</td></tr>
+	<tr><td valign=bottom align=center>
+&nbsp;
+	
+	</td></tr></table>
+	
+</td><td rowspan=5 class="t2 l2 r2[hideif "[pre_testing]"="yes"] b2[/hideif]" align=center valign=top>
+	<table height=100% width=100% cellpadding=0 cellspacing=0 border=0>
+	<tr><td rowspan=2><img src=[fldr]/img/indent.gif width=1 height=115 border=0></td>
+	<td valign=top align=center><small>Name & Signature<br>of Concessionaire</small></td></tr>
+	<tr><td valign=bottom align=center>
+		
+		<div style="padding:25px;font-size:16px;">[showif "[group]"="HYD"]N/A[/showif]</div>
+		
+
+	
+		&nbsp;
+
+	</td></tr>
+	</table>
+
+</td>
+
+
+
+</tr>
+
+[text]gap=padding-top:4px;padding-bottom:4px;[/text]
+<tr><td class="l2 b2 space" style="[gap]">Brand / Size</td><td align=center class="l2 b2">
+[uppercase][brand][/uppercase] - 
+[search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[size]]
+[founditems][sign][/founditems][/search]" &#216;
+</td><td class="l2"><img src=[fldr]/img/indent.gif width=2 height=1 border=0></td>
+<td align=center class="l2 b2 space">&nbsp;</td>
+</tr>
+<tr><td class="l2 b2 space" style="[gap]">Serial No.</td><td align=center class="l2 b2 space">
+[sn]</td><td style="border-left:2px solid #000;"><img src=[fldr]/img/indent.gif width=2 height=1 border=0></td>
+<td align=center class="l2 b2 space">&nbsp;</td></tr>
+<tr><td class="l2 b2 space" style="[gap]">Date Installed</td><td align=center class="l2 b2 space">
+[ins_date]
+</td><td class="l2"><img src=[fldr]/img/indent.gif width=2 height=1 border=0></td><td align=center class="l2 b2 space">
+
+	<table border=0 cellpadding=0 cellspacing=0>
+	<tr><td>&nbsp;&nbsp;</td><td>
+	
+		_____/_____/ [format days_to_date %Y][math]{[date]}[/math][/format]
+	
+	</td><td align=left>&nbsp;*</td></tr></table>
+</td></tr>
+<tr><td class="l2 space[showif "[pre_testing]"="yes"] b2[/showif]">Reading Todate *
+
+</td><td class="l2" align=right style="padding-right: 10px;">
+
+  m<sup>3</sup>
+
+</td><td class="l2"><img src=[fldr]/img/indent.gif width=2 height=25 border=0></td><td align=center class="l2[hideif "[pre_testing]"="yes"] b2[/hideif]">
+&nbsp;
+</td></tr>
+
+
+
+<tr>
+<td class="l2 b2"><div style="padding:2px;"></div></td>
+<td class="l2 b2"><div style="padding:2px;"></div></td>
+<td colspan=4 class="l2 b2"><div style="padding:2px;"></div></td>
+</tr>
+
+<tr><td colspan=6 class="l2 r2 b2">
+
+[!]========================include [fldr]/inc/mssd/post_test_remarks.txt============[/!]
+[!]========================remarks sections starts==========================[/!]
+
+	<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td width=1><img src=[fldr]/img/indent.gif height=73 width=1 border=0></td>
+	<td valign=top class="space" width=60>Remarks:
+	
+	<button onclick="document.getElementById('custom_remarks').style.display='block'" style="cursor:pointer;" class="noprint">Post</button>
+	
+	
+	
+	</td><td>
+	
+
+
+	<div style="height:100px; margin-top:10px;" class="hide-scrollbar_y">
+	<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf00c;</i> &nbsp; FOLLOW-UP [!]
+	[/!]<i class="fa">&#xf073;</i> [date format=%m/%d/%Y] <i class="fa">&#xf017;</i> [lowercase][time format=%I:%M %p][/lowercase]</span></span> [!]
+	[/!]&nbsp;[remarks]
+
+
+
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[this_sku]][founditems]
+		[showif "[job]"="corr"]
+			[showif [search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&nesndata=[blank]&deins_datesort=1&ins_datetype=date&max=1][!]
+			[/!][founditems][math]([theyear]-[format days_to_date %Y][math]{[ins_date]}[/math][/format])-[!]
+			[/!][search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[size]][founditems][term][/founditems][/search][/math][!]
+			[/!][/founditems][/search]>-1]
+			<span class='remarks'><span style="background-color:#666;color:#fff;" class='remarks_p'>[!]
+			[/!]<i class='fa'>&#xf071;</i>&nbsp; Due for Preventive Maintenance</span></span> &nbsp;
+			[/showif]
+		[/showif]
+	[/founditems][/search]
+
+
+
+	[showif [math]{[date]}-{[!]
+	[/!][search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[old_sku]][founditems][ins_date][/founditems][/search][!]
+	[/!]}[/math]<350][!]
+	[/!]<span class='remarks'><span class='remarks_p' style="background: #000;color: #fff;" ><i class='fa'>&#xf0f3;</i> Newly installed </span></span> &nbsp;[/showif]
+
+	[hideif [search table=prev_acknow&neseqdata=[blank]&seqsort=1&seqtype=number][numfound][/search]=0][!]
+	[/!]<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf0c0;</i> [!]
+	[/!][search table=prev_acknow&neseqdata=[blank]&seqsort=1&seqtype=number&max=5][!]
+	[/!][capitalize][founditems][!]
+	[/!][acknow_names][hideif [index]=[if [numfound]<5][then][numfound][/then][else]5[/else][/if]], [/hideif][!]
+	[/!][/founditems][/capitalize][!]
+	[/!][/search] </span></span>&nbsp; [!]
+	[/!][/hideif]
+
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[this_sku]][founditems]
+	[remarks][/founditems][/search]
+	
+	</div>
+
+	
+	
+	</td></tr></table>
+
+
+[!]========================remarks sections ends==========================[/!]
+</td></tr>
+</table>
+
+
+
+
+
+
+[!]====================test result sectior==============[/!]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	[!]===================include [fldr]/inc/mssd/post_test_result.txt=====================[/!]
+
+
+
+
+<table width=[inner_width] border=0 cellpadding=0 cellspacing=0 style="border-bottom: 4px double #000;" class="r2">
+<tr><td class="l2 b2" width=136>
+<div style="padding-left:2px;">Meter Size: 
+
+
+[search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[size_1]][founditems][sign]" ([mm]mm)[/founditems][/search] &#216;
+
+</div>
+</td><td align=center class="l2 b2" width=132 style="font-family:serif;">Q<sub>max</sub> ±2%</td>
+<td align=center class="l2 b2" width=132 style="font-family:serif;">Q<sub>n</sub> ±2%</td>
+<td align=center class="l2 b2" width=132 style="font-family:serif;">Q<sub>t</sub> ±2%</td>
+<td align=center class="l2 b2" width=132 style="font-family:serif;">Q<sub>min</sub> ±5%</td></tr>
+
+
+
+
+<tr><td class="b2 l2 space">Flow Rate</td>
+<td align=center class="l2 b2">1000-3000 LPH</td>
+<td align=center class="l2 b2">n/a</td>
+<td align=center class="l2 b2">120 LPH</td>
+<td align=center class="l2 b2">30 LPH</td>
+</tr>
+
+<tr><td class="b2 l2 space">Tank Volume</td>
+<td align=center class="l2 b2">400 liters</td>
+<td align=center class="l2 b2">n/a</td>
+<td align=center class="l2 b2">20 liters</td>
+<td align=center class="l2 b2">20 liters</td>
+</tr>
+
+
+
+<tr><td class="b2 l2 space">Final Reading</td>
+<td align=center class="l2 b2">&nbsp;</td>
+<td align=center class="l2 b2">&nbsp;</td>
+<td align=center class="l2 b2">&nbsp;</td>
+<td align=center class="l2 b2">&nbsp;</td>
+</tr>
+
+<tr><td class="b2 l2 space">Initial Reading</td>
+<td align=center class="l2 b2">&nbsp;</td>
+<td align=center class="l2 b2">&nbsp;</td>
+<td align=center class="l2 b2">&nbsp;</td>
+<td align=center class="l2 b2">&nbsp;</td>
+</tr>
+
+<tr><td class="b2 l2 space">Accuracy</td>
+<td align=center class="l2 b2">&nbsp;</td>
+<td align=center class="l2 b2">&nbsp;</td>
+<td align=center class="l2 b2">&nbsp;</td>
+<td align=center class="l2 b2">&nbsp;</td>
+</tr>
+
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[!]=======================include [fldr]/inc/mssd/post_test_comment.txt==============[/!]
+
+<table width=[inner_width] border=0 cellpadding=0 cellspacing=0 style="border-right: 2px solid #000;border-bottom: 2px solid #000;border-left: 2px solid #000;">
+<tr><td style="border-right:2px solid #000;padding-left:2px;" colspan=2>Test Result</td>
+
+
+<td style="border-right:2px solid #000;" width=110>&nbsp; Accuracy Rate</td>
+<td style="border-right:2px solid #000;">&nbsp; Test Remarks</td>
+
+<td style="border-right:2px solid #000;" width=130>&nbsp; Tested by:</td><td align=center width=90>Testing Date</td></tr>
+
+<tr>
+<td><img src=[fldr]/img/indent.gif border=0 height=55 width=1></td>
+<td valign=center style="border-right:2px solid #000;">
+
+	<div style="font-size:18px;padding-left:40px;">
+		<table border=0><tr><td style="font-size:18px;width:230px;">
+		
+		[ &nbsp; ] PASSED &nbsp; &nbsp;  [ &nbsp; ] FAILED   
+		</td></tr></table>
+	</div>
+
+
+</td><td style="border-right:2px solid #000;" align=center valign=center>
+&nbsp;</td><td style="border-right:2px solid #000;" valign=center>
+&nbsp;</td>
+<td align=center valign=bottom style="border-right:2px solid #000; ">
+
+
+
+	
+	
+		<br><small>Instrument Technician</small>
+
+
+
+</td><td align=center valign=center>&nbsp;</td></tr>
+</table>
+
+
+
+
+
+
+
+
+
+

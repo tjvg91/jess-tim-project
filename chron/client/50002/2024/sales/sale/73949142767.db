@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949142767	08/28/2024	11:52:47	T2 77			walk-in												
+3	73949142767	08/28/2024	11:53:35							The Negra	10051	1	200						
+4	73949142767	08/28/2024	11:53:46							Vietnamese	10005	1	150						
+5									y	Bangus L.		1	220						

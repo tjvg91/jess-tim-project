@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73953450003	10/10/2024	13:53:23	Sheena Essa			walk-in												
+2	73953450003	10/10/2024	13:53:42							The Negra	10051	1	200						
+3	73953450003	10/10/2024	13:53:53							Mashed Potato	10042	1	25						
+4									y	Lola P		1	100						

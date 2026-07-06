@@ -1,0 +1,31 @@
+<div style="width: 180px;"><center>
+
+<hr>
+Daily Sales Report<br>
+[what_sales_date]<br>
+<hr>
+
+	<table border=0 cellpadding=4 cellspacing=0 style="border-collapse:collapse;" width=100%>
+
+	[search db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_datedata=[what_sales_date]&pay_modesumm=t&pay_modesort=1]
+	[founditems]
+	<tr><td[showif [index]=[numfound]] class="thick"[/showif]>[capitalize][pay_mode][/capitalize]</td>
+	<td align=right[showif [index]=[numfound]] class="thick"[/showif]>
+		[search db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_datedatarq=[what_sales_date]&eqpay_modedatarq=[pay_mode]]
+		[format thousands .2f][math][founditems]+[sales_amount][/founditems][/math][/format]
+		[/search]
+	</td></tr>
+	[/founditems]
+	[/search]
+	
+	<tr><td class="thick">Total</td><td align=right class="thick">
+	[search db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_datedata=[what_sales_date]]
+	[format thousands .2f][math][founditems]+[sales_amount][/founditems][/math][/format]
+	[/search]
+	</td></tr>
+	</table>
+
+<p>
+
+
+</center></div>

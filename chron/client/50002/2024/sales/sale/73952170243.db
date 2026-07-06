@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952170243	09/27/2024	19:30:43	T10 109			walk-in												
+2	73952170243	09/27/2024	19:31:04							Thick Bestek	10050	2	190						
+3	73952170243	09/27/2024	19:31:12							The Negra	10051	1	200						
+4	73952170243	09/27/2024	19:31:23							Bintana Roast Beef, with rice or mash	10058	1	200						
+5	73952170243	09/27/2024	19:31:33							Four Seasons Pitcher	10015	1	160						

@@ -1,0 +1,37 @@
+
+
+<form method="post" action="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&create_qr=yes">
+<input type="text" name="this_label" value="" placeholder="Label">
+
+<button>Generate</button>
+(lower case & no blank space)
+</form>
+
+for Tableside ordering
+
+
+
+
+[showif "[create_qr]"="yes"]
+<div style="padding:50px;"></div>
+[text]qrcode=http://157.230.9.81/bintana/order.tpl?food_order=yes&qr_locate=[url][lowercase][this_label][/lowercase][/url]&order_mode=dine_in[/text]
+<script type="text/javascript" src="[fldr]\qrcode\qrcode.js"></script>
+<center>
+<div style="width: 250px; padding: 5px; background-color: #fff;">
+<a href="[qrcode]" target=_blank alt="View map"><div id="address"></div></a>
+</div>
+<script type="text/javascript">
+var qrcode = new QRCode("address", {
+	text: "[qrcode]",
+	width: 250,
+	height: 250,
+	colorDark : "#000000",
+	colorLight : "#ffffff",
+	correctLevel : QRCode.CorrectLevel.H
+});
+</script>
+<h3>[lowercase][this_label][/lowercase]</h3>
+</center>
+<div style="padding:50px;"></div>
+[/showif]
+

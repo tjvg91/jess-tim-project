@@ -1,0 +1,24 @@
+note_seq	file_id	header_note	acct_id	sub_acct	page_break	custom_title
+1	2025001	custom			yes	Corporate Information
+2	2025002	custom			yes	Board of Trustees
+4	2025003	account	100180		yes	Receivables
+5	2025004	custom			yes	Fixed Assets
+6	2025005	custom				Modified Working Fund Balances (non-<a href='https://www.google.com/search?q=gaap' target=_blank class='printable'><small>GAAP</small></a>)
+9	2025006	custom			yes	Operating Budget Performance
+11	2025007	custom			yes	Disbursement Summary (Operating Expense / <small>OPEX</small>)
+7	2025008	custom			yes	Book Fund
+16	2025009	custom			yes	Cleaning Supplies
+22	2025010	custom				Benevolence
+13	2025011	custom			yes	Electricity, water & internet
+10	2025012	custom			yes	Receipts
+21	2025013	custom			yes	Travel & Visits
+17	2025014	custom			yes	Church Supplies
+14	2025015	custom			yes	Repairs & Maintenance Summary
+15	2025016	custom		yes	yes	General Repairs
+8	2025017	custom			yes	Capital Expenses (<small>CAPEX</small>)
+23	2025018	custom				Unclassified Contributed Resources
+19	2025019	custom			yes	Other Church Events
+12	2025020	custom				Salaries
+3	2025021	custom				Financial Stewardship
+18	2025022	account	100050			Annual Pastors' Conference
+20	2025023	custom			yes	Disaster Relief Operations

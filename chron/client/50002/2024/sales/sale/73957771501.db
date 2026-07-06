@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957771501	11/22/2024	19:51:41	T6			walk-in												
+2	73957771501	11/22/2024	19:51:54							Mango-Banana Shake	10024	1	120						
+3	73957771501	11/22/2024	19:52:03							Four Seasons Glass	10013	1	60						
+4	73957771501	11/22/2024	19:52:11							Brownie ala Mode	10031	1	120						

@@ -1,0 +1,64 @@
+seq	item	tag	exp	acct_id	side	amount
+1	blank		tithes	100022	cr	2000000
+2	blank	personnel	Salaries, JFM	100025	dr	330000
+3	blank	personnel	Salaries, PGC	100026	dr	360000
+4	blank	personnel	PHIC	100030	dr	4800
+5	blank	personnel	13th month	100031	dr	61500
+6	blank	personnel	Office assistance (Nita)	100091	dr	48000
+7	blank	personnel		100042	dr	32500
+8	blank	personnel	JFM	100032	dr	6000
+9	blank	personnel	PGC	100034	dr	6000
+10	blank	facility	VECO, JFM (75-80%)	100035	dr	150000
+11	blank	facility	VECO, Annex (20-25%)	100036	dr	50000
+12	blank	facility	MCWD, JFM (90%)	100037	dr	19800
+13	blank	facility	MCWD, Annex (10%)	100038	dr	2200
+14	blank	facility	Internet, Converge	100039	dr	19200
+15	blank	facility	Internet, Website	100053	dr	7000
+16	blank	facility	Internet, Zoom Virtual Meeting	100115	dr	10000
+17	blank	facility	Repairs & Maintenance, Cleaning Supplies	100040	dr	10000
+18	blank	facility	Repairs & Maintenance, Repairs	100041	dr	50000
+19	blank	facility	Repairs & Maintenance, Aircon Maintenance	100043	dr	20000
+20	blank	facility	Repairs & Maintenance, Audio-Visual Support	100166	dr	7000
+21	blank	facility	Repairs & Maintenance, Garbage Truck	100168	dr	1000
+22	blank	facility	Office Expense	100181	dr	4320
+23	blank	facility	Office Expense, Wire Charges	100136	dr	2000
+24	blank	facility	Office Expense, Logistics	100138	dr	1000
+25	blank	facility	Office Expenses, Checkbook	100169	dr	2000
+26	blank	facility	Church Supplies, Lord's Supper	100044	dr	2000
+27	blank	facility	Church Supplies, Potable Water	100045	dr	7000
+28	blank	facility	Church Supplies, LPG	100085	dr	15000
+29	blank	facility	Church Supplies, Sunday School	100171	dr	2000
+30	blank	facility	Taxes & Licenses, Realty Tax	100074	dr	7000
+31	blank	facility	Taxes & Licenses, Professional Fees	100075	dr	40000
+32	blank	facility	Aircon	100155	dr	100000
+33	blank	facility	Neighbor	100154	dr	30000
+34	blank	facility	Parking	100154	dr	250000
+35	blank	ministry	Elders' Retreat	100047	dr	10000
+36	blank	ministry	Honorariums and Tokens	100048	dr	10000
+37	blank	ministry	Conferences & Meetings, Modular Pastoral Training Class	100049	dr	70000
+38	blank	ministry	Baptism	100070	dr	5000
+39	blank	ministry	Weddings	100089	dr	5000
+40	blank	ministry	Funerals	100071	dr	5000
+41	blank	ministry	Camps / picnic	100072	dr	20000
+42	blank	ministry	Sportsfest	100073	dr	5000
+43	blank	ministry	Evangelism, Snacks	100080	dr	4000
+44	blank	ministry	Printing & Publication, Sinulog Tracks	100056	dr	7000
+45	blank	ministry	Travels / bacolod	100082	dr	7000
+46	blank	ministry	Travel, Emergency	100172	dr	10000
+47	blank	ministry	Other Churches Support, Travel: Ozamiz	100058	dr	
+48	blank	ministry	Other Churches Support, Travel: Bay-bay, Allos (Eval, Cris)	100059	dr	
+49	blank	ministry	Other Churches Support, Travel: Kanangga	100060	dr	
+50	blank	ministry	Other Churches Support, Travel: Merida / Hilltop	100061	dr	36000
+51	blank	ministry	Other Churches Support, Travel: CDO - Gethsemane	100062	dr	
+52	blank	ministry	Other Churches Support, Travel: Inopakan (Ptr. Timmy)	100063	dr	
+53	blank	ministry	Other Churches Support, Travel: Ormoc	100064	dr	
+54	blank	ministry	Other Churches Support, Travel: Siargao (Alfred)	100066	dr	
+55	blank	ministry	Other Churches Support, Travel: Tagum (Clint)	100065	dr	7000
+56	blank	ministry	Other Churches Support, Travel: Surigao (Dodo)	100067	dr	
+57	blank	ministry	Other Churches Support, Travel: Mabua (Ronald)	100068	dr	
+58	blank	ministry	Other Churches Support, Travel: Gen San		dr	
+59	blank	ministry	Other Churches Support, Ormoc Fellowship	100069	dr	
+60	blank	ministry	Other Churches Support, Siargao		dr	
+61	blank	ministry	Benevolence, External	100083	dr	30000
+62	blank	ministry	Benevolence, Internal	100084	dr	35000
+						

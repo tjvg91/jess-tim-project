@@ -1,0 +1,10 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952246044	09/28/2024	12:47:24	G5 111			walk-in												
+2	73952246044	09/28/2024	12:47:44							Burger Steak	10048	1	180						
+3	73952246044	09/28/2024	12:48:14							Spaghetti Filipina	10047	1	140						
+4	73952246044	09/28/2024	12:48:23							Grilled Cheese Sandwich, Original	10070	1	80						
+5	73952246044	09/28/2024	12:48:33							Cheese Sticks	10068	1	80						
+6	73952246044	09/28/2024	12:48:42							Thick Fries	10069	1	120						
+7	73952246044	09/28/2024	12:48:50							Tuna Omelette	10064	1	150						
+8	73952246044	09/28/2024	12:49:05							Iced Tea Glass	10012	2	60						
+9	73952246044	09/28/2024	12:49:13							Iced Mocha	10001	1	100						

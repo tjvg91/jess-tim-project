@@ -1,0 +1,10 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948948542	08/26/2024	13:29:02	T4 56			walk-in												
+2	73948948542	08/26/2024	13:29:29							Bintana Roast Beef, with rice, mash 	10061	1	230						
+3	73948948542	08/26/2024	13:29:49							Pork Sinigang	10054	1	290						
+4	73948948542	08/26/2024	13:30:01							Binagoongang Pork	10052	1	210						
+5	73948948542	08/26/2024	13:51:06							Plain Rice	10041	1	25						
+7	73948948542	08/26/2024	15:42:03							Vietnamese	10005	1	150						
+8	73948948542	08/26/2024	15:42:10							Brownie ala Mode	10031	1	120						
+9									y	Americano 		1	150						
+10									y	Iced Latte 		1	150						

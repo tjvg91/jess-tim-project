@@ -1,0 +1,149 @@
+seq	entry_date	doc	doc_no	cancel	check_no	payee	desc
+1	01/03/2024	dv	2024100001		3301394933	Jess Villamor	JAN salary, accrual
+2	01/04/2024	dv	2024100002	yes	3301394934		Cancelled
+3	01/06/2024	dv	2024100003		3301394935	Quality Care Trading & Services	Aircon unit
+4	01/10/2024	dv	2024100004		3301224509	RCBCCI	Fund Transfer
+5	01/11/2024	rv	2024200001			100001	Tithes & Offerings for Jan 07
+6	01/17/2024	rv	2024200002			100001	Tithes & Offerings for Jan 14
+7	01/17/2024	dv	2024100005		3301394936	Jess Villamor	MCWD, Benevolence
+8	01/22/2024	dv	2024100006		3301394937	Jess Villamor	Jesmar, tracks, roofing
+9	01/26/2024	dv	2024100007		3301394938	Jess Villamor	fans, converge
+10	01/22/2024	rv	2024200003			100001	Tithes & Offerings for Jan 21
+11	01/29/2024	rv	2024200004			100001	Tithes & Offerings for Jan 28
+12	01/31/2024	rv	2024200005			100001	Nemar Jan
+13	01/26/2024	dv	2024100008		3301394939	Jess Villamor	CR repair, Feb Sal & Veco
+14	02/05/2024	dv	2024100009	yes	3301394940		CANCELLED
+15	02/05/2024	dv	2024100010		3301394941	Jess Villamor	Jesmar, benevolence, water, garbage
+16	02/07/2024	rv	2024200006			100001	Tithes & Offerings for Feb 4
+17	01/01/2024	jv	2024300001				beginning balance
+18	01/02/2024	jv	2024300002				reversing entry
+19	02/13/2024	rv	2024200007			100001	Tithes & Offerings for Feb 11
+20	02/13/2024	dv	2024100011		3301394942	Jess Villamor	Siargao chanelled grant
+21	02/19/2024	rv	2024200008			100001	Tithes & Offerings for Feb 18
+22	02/15/2024	dv	2024100012		3301394943	Jess Villamor	Converge, Siargao, Do
+23	02/21/2024	dv	2024100013	yes	3301394944		Cancelled
+24	02/21/2024	dv	2024100014		3301394945	Quality Care Trading & Services	Aircon unit
+25	02/21/2024	dv	2024100015		3301394946	Jess Villamor	MCWD, Jesmar, Book
+26	02/28/2024	dv	2024100016	yes	3301539901		damaged check
+27	02/28/2024	dv	2024100017		3301539902	Jess Villamor	Veco, PHIC
+28	02/27/2024	rv	2024200009			100001	Tithes & Offerings for Feb 25
+29	01/10/2024	jv	2024300003				fund transfer
+30	01/19/2024	jv	2024300004				checkbook new format
+31	02/29/2024	dv	2024100018		3301539903	Jess Villamor	Jesmar, benevolence, water
+32	03/01/2024	dv	2024100019	yes	3301539904		Cancelled
+33	03/08/2024	rv	2024200010			100001	Tithes & Offerings for Mar 3
+34	03/09/2024	dv	2024100020		3301539905	Jess Villamor	 salaries, books 
+35	03/11/2024	rv	2024200011			100001	Tithes & Offerings for Mar 10
+36	02/29/2024	jv	2024300005				mabua payment
+37	03/16/2024	dv	2024100021		3301539906	Jess Villamor	wine, tissue, Jesmar
+38	03/16/2024	dv	2024100022		3301539907	Jess Villamor	aircon transfer
+39	03/18/2024	rv	2024200012			100001	Tithes & Offerings for Mar 17
+40	03/23/2024	dv	2024100023		3301539908	Jess Villamor	converge (mar), mcwd, books
+41	03/25/2024	rv	2024200013			100001	Tithes & Offerings for Mar 24
+42	03/26/2024	dv	2024100024		3301539909	Jess Villamor	veco, CCLEX
+43	04/01/2024	dv	2024100025		3301539910	Crispin Ostia	audit fee
+44	04/02/2024	dv	2024100026		3301539911	Jess Villamor	salaries APR
+45	03/31/2024	rv	2024200014			100001	Tithes & Offerings for Mar 31
+46	04/08/2024	rv	2024200015			100001	Tithes & Offerings for Apr 7
+47	03/29/2024	jv	2024300006				bank interest
+48	04/14/2024	rv	2024200016			100001	Tithes & Offerings for Apr 14
+49	04/25/2024	dv	2024100027		3301539912	Jess Villamor	Jesmar, book, Inopakan
+50	04/24/2024	jv	2024300007				mabua payment
+51	04/24/2024	rv	2024200017			100001	Tithes & Offerings for Apr 21
+52	04/29/2024	rv	2024200018			100001	Tithes & Offerings for Apr 28
+53	04/29/2024	dv	2024100028		3301539913	Jess Villamor	veco, mcwd
+54	04/29/2024	rv	2024200019			100001	Nemar Apr
+55	05/03/2024	dv	2024100029		3301539914	Jess Villamor	salaries, May
+56	05/07/2024	rv	2024200020			100001	Tithes & Offerings for May 05
+57	05/04/2024	dv	2024100030	yes	3301539915		Cancelled
+58	05/09/2024	dv	2024100031		3301539916	Jess Villamor	tissue, Zach Lebante
+59	05/12/2024	rv	2024200021			100001	Tithes & Offerings for May 12
+60	05/15/2024	dv	2024100032		3301539917	Jess Villamor	benevolence, agusan, freon, digital ocean
+61	05/21/2024	rv	2024200022			100001	Tithes & Offerings for May 19
+62	05/21/2024	dv	2024100033		3301539918	Jess Villamor	mcwd, ricky, tissue etc
+63	05/28/2024	dv	2024100034	yes	3301539919		cancelled
+64	05/29/2024	dv	2024100035		3301539920	Jess Villamor	Veco, Jesmar
+65	05/30/2024	dv	2024100036		3301539921	Jess Villamor	Dinagat, book, Jesmar, Support
+66	06/01/2024	dv	2024100037		3301539922	Jess Villamor	Salaries, JUNE
+67	05/27/2024	rv	2024200023			100001	Tithes & Offerings for May 26
+68	06/04/2024	rv	2024200024			100001	Tithes & Offerings for Jun 02
+69	06/10/2024	rv	2024200025			100001	Tithes & Offerings for Jun 09
+70	06/10/2024	dv	2024100038		3301539923	Jess Villamor	Davao, cleaning supplies, ITR
+71	06/21/2024	rv	2024200026			100001	Tithes & Offerings for Jun 16
+72	06/21/2024	dv	2024100039		3301539924	Jess Villamor	Jesmar, axe, water
+73	06/24/2024	dv	2024100040		3301539925	Jess Villamor	MCWD, VECO, BVS
+74	06/24/2024	rv	2024200027			100001	Tithes & Offerings for Jun 23
+75	06/30/2024	jv	2024300008				bank interest
+76	07/01/2024	rv	2024200028			100001	Tithes & Offerings for Jun 30
+77	06/27/2024	dv	2024100041		3301539926	Jess Villamor	Jesmar, water, tissue, support
+78	06/27/2024	dv	2024100042		3301539927	Jess Villamor	Converge (June), salary (July)
+79	07/08/2024	rv	2024200029			100001	Tithes & Offerings for Jul 07
+80	07/09/2024	dv	2024100043		3301539928	Jess Villamor	Cloud hosting, Token
+81	07/16/2024	jv	2024300009				Jayross
+82	07/16/2024	rv	2024200030			100001	Tithes & Offerings for Jul 14
+83	07/16/2024	dv	2024100044		3301539929	Jess Villamor	MCWD, Jesmar
+84	07/24/2024	rv	2024200031			100001	Tithes & Offerings for Jul 21
+85	07/22/2024	dv	2024100045		3301539930	Jess Villamor	Construction, Converge (Jul), Benevolence, Repairs
+86	07/29/2024	dv	2024100046		3301539931	Jess Villamor	Veco, Tissue
+87	07/29/2024	rv	2024200032			100001	Tithes & Offerings for Jul 28
+88	07/31/2024	dv	2024100047		3301539932	Jess Villamor	Jelson, Jesmar, JFM book, Benevolence
+89	07/31/2024	dv	2024100048		3301539933	Jess Villamor	Salary:JFM, PGC
+90	08/01/2024	dv	2024100049	yes	3301799301		Cancelled
+91	08/05/2024	rv	2024200033			100001	Tithes & Offerings for Aug 04
+92	08/01/2024	dv	2024100050	yes	3301799302		Cancelled
+93	08/12/2024	dv	2024100051		3301799303	RCBCCI	Fund transfer
+94	08/12/2024	dv	2024100052	yes	3301539934		Cancelled
+95	08/15/2024	rv	2024200034			100001	Tithes & Offerings for Aug 11
+96	08/12/2024	dv	2024100053		3301539935	Jess Villamor	speaker remounting, improvements, 110v transformer 
+97	08/19/2024	rv	2024200035			100001	Tithes & Offerings for Aug 18
+98	08/30/2024	dv	2024100054		3301539936	Jess Villamor	parking lot materials & labor
+99	09/30/2024	jv	2024300010				bank interest
+100	08/31/2024	rv	2024200036			100001	Tithes & Offerings for Aug 25
+101	09/07/2024	dv	2024100055		3301539937	Jess Villamor	Jesmar (Aug), Converge (Aug), parking
+102	09/07/2024	dv	2024100056		3301539938	Jess Villamor	Libho, Benevolences (aug), water, tissue
+103	09/02/2024	rv	2024200037			100001	Tithes & Offerings for Sep 01
+104	09/07/2024	dv	2024100057		3301539939	Jess Villamor	week 8 payroll, Veco, Mcwd
+105	09/19/2024	dv	2024100058		3301539940	Jess Villamor	week9 labor, materials, tissue, tarp, benevolence
+106	09/10/2024	rv	2024200038			100001	Tithes & Offerings for Sep 08
+107	09/17/2024	rv	2024200039			100001	Tithes & Offerings for Sep 15
+108	09/20/2024	dv	2024100059	yes	3301539941		damaged check
+109	09/20/2024	dv	2024100060		3301539942	Jess Villamor	Sep salaries, Jesmar Sep, Converge, tarp
+110	09/30/2024	dv	2024100061		3301539943	Jess Villamor	Wk10/11 labor, Jesmar, Surigao
+111	10/02/2024	dv	2024100062		3301539944	Jess Villamor	veco, mcwd, monthly benevolence
+112	10/02/2024	dv	2024100063		3301539945	Jess Villamor	Oct salaries
+113	09/23/2024	rv	2024200040			100001	Tithes & Offerings for Sep 22
+114	09/30/2024	rv	2024200041			100001	Tithes & Offerings for Sep 29
+115	10/08/2024	dv	2024100064		3301539946	Jess Villamor	week12 labor, converge, materials
+116	10/08/2024	rv	2024200042			100001	Tithes & Offerings for Oct 6
+117	10/13/2024	rv	2024200043			100001	Tithes & Offerings for Oct 13
+118	10/25/2024	rv	2024200044			100001	Tithes & Offerings for Oct 20
+119	10/25/2024	dv	2024100065	yes	3301539947		cancelled
+120	10/25/2024	dv	2024100066		3301539948	Jess Villamor	tissue, gravel
+121	10/25/2024	dv	2024100067	yes	3301539949		Cancelled
+122	10/25/2024	dv	2024100068	yes	3301539950		Cancelled
+123	10/25/2024	dv	2024100069		3301539951	Jess Villamor	sheena, veco, mcwd
+124	10/28/2024	rv	2024200045			100001	Tithes & Offerings for Oct 27
+125	11/04/2024	rv	2024200046			100001	Tithes & Offerings for Nov 03
+126	11/13/2024	rv	2024200047			100001	Tithes & Offerings for Nov 10
+127	11/19/2024	rv	2024200048			100001	Tithes & Offerings for Nov 17
+128	11/25/2024	rv	2024200049			100001	Tithes & Offerings for Nov 24
+129	11/16/2024	dv	2024100070		3301539952	Jess Villamor	salary NOV, Jesmar  OCT
+130	11/19/2024	dv	2024100071		3301539953	Jess Villamor	Merida, Jesmar, notarial
+131	11/21/2024	dv	2024100072		3301539954	Jess Villamor	mcwd, converge
+132	11/25/2024	dv	2024100073		3301539955	Jess Villamor	Veco, doulous, benevolence
+133	12/01/2024	rv	2024200050			100001	Tithes & Offerings for Dec 01
+134	12/08/2024	rv	2024200051			100001	Tithes & Offerings for Dec 08
+135	12/19/2024	jv	2024300011				mabua payment
+136	12/11/2024	dv	2024100074		3301539956	Jess Villamor	jesmar, support, kanangga
+137	12/11/2024	dv	2024100075		3301539957	Jess Villamor	13th month
+138	12/11/2024	dv	2024100076		3301539958	Jess Villamor	salary DEC, Jesmar G
+139	12/16/2024	rv	2024200052			100001	Tithes & Offerings for Dec 15
+140	12/22/2024	rv	2024200053			100001	Tithes & Offerings for Dec 22
+141	12/30/2024	rv	2024200054			100001	Tithes & Offerings for Dec 29
+142	12/26/2024	dv	2024100077	yes	3301539959		Cancelled
+143	12/26/2024	dv	2024100078		3301539960	Jess Villamor	mcwd, support, converge 
+144	12/31/2024	dv	2024100079		3301539961	Jess Villamor	tissue, Veco, garbage collector
+145	12/31/2024	dv	2024100080		3301539962	Jess Villamor	digital ocean, water, jesmar, ink, water
+146	12/31/2024	jv	2024300012				interests
+147	12/31/2024	jv	2024300013				Accruals
+148	12/31/2024	jv	2024300014				Depreciation

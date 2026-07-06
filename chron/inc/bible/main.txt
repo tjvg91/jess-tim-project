@@ -1,0 +1,117 @@
+[text]numitemspertr=3[/text]
+<style>
+* {
+  box-sizing: border-box;
+}
+
+/* Create two equal bible_columns that floats next to each other */
+.bible_column {
+  float: left;
+  width: 50%;
+  padding: 10px;
+  height: 540px; /* Should be removed. Only for demonstration */
+}
+
+/* Clear floats after the bible_columns */
+.bible_row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Responsive layout - makes the two bible_columns stack on top of each other instead of next to each other */
+@media screen and (max-width: 600px) {
+  .bible_column {
+    width: 100%;
+  }
+}
+</style>
+
+
+<div class="bible_row">
+  <div class="bible_column">
+
+<table border=0 cellpadding=10 cellspacing=0 width=100% class="top right">
+<tr><td colspan=3 align=center class="left bottom">
+Old Testament
+</td></tr>
+[search db=[fldr]/inc/bible/data/tabling.db&eqcovdata=old&refsort=1&reftype=number&startat=[url][startat][/url]]
+[text]totalitems_old=[numfound][/text]
+[founditems]
+[showif [index]=1]
+<tr>
+[text]trstatus_old=open[/text]
+[text]tdsthistr_old=0[/text]
+[/showif]
+[text]tdsthistr_old=[math][tdsthistr_old]+1[/math][/text]
+<td align=center valign=center class="left bottom bible_hover">
+
+
+[search db=[fldr]/inc/bible/data/bk_id.db&eqbk_iddata=[bk_id]][founditems]
+<a href="[thispage]?[security]&view=directory&book=[book]&bk_id=[bk_id]&this_bk_id=[bk_id]&thischapter=1" class="printable">[book]</a>
+[/founditems][/search]
+</td>
+[showif [index]\[numitemspertr]]</tr>
+[text]trstatus_old=closed[/text]
+	[hideif [index]=[totalitems_old]]<tr>
+	[text]trstatus_old=open[/text]
+	[text]tdsthistr_old=0[/text]
+	[/hideif]
+[/showif]
+[/founditems]
+[if ("[trstatus_old]"="open")]
+[then]
+[text]numblankstdsneeded=[math][numitemspertr]-[tdsthistr_old][/math][/text]
+[loop start=1&end=[numblankstdsneeded]&advance=1]
+<td> &nbsp; </td>
+[/loop]
+</tr>
+[/then]
+[/if]
+
+[/Search]
+</table>
+  </div>
+  <div class="bible_column">
+
+<table border=0 cellpadding=10 cellspacing=0 width=100% class="top right">
+<tr><td colspan=3 align=center class="left bottom">
+New Testament
+</td></tr>
+[search db=[fldr]/inc/bible/data/tabling.db&eqcovdata=new&refsort=1&reftype=number&startat=[url][startat][/url]]
+[text]totalitems_new=[numfound][/text]
+[founditems]
+[showif [index]=1]
+<tr>
+[text]trstatus_new=open[/text]
+[text]tdsthistr_new=0[/text]
+[/showif]
+[text]tdsthistr_new=[math][tdsthistr_new]+1[/math][/text]
+<td align=center valign=center class="left bottom bible_hover">
+
+[search db=[fldr]/inc/bible/data/bk_id.db&eqbk_iddata=[bk_id]][founditems]
+<a href="[thispage]?[security]&view=directory&book=[book]&bk_id=[bk_id]&this_bk_id=[bk_id]&thischapter=1" class="printable">[book]</a>
+[/founditems][/search]
+</td>
+[showif [index]\[numitemspertr]]</tr>
+[text]trstatus_new=closed[/text]
+	[hideif [index]=[totalitems_new]]<tr>
+	[text]trstatus_new=open[/text]
+	[text]tdsthistr_new=0[/text]
+	[/hideif]
+[/showif]
+[/founditems]
+[if ("[trstatus_new]"="open")]
+[then]
+[text]numblankstdsneeded=[math][numitemspertr]-[tdsthistr_new][/math][/text]
+[loop start=1&end=[numblankstdsneeded]&advance=1]
+<td> &nbsp; </td>
+[/loop]
+</tr>
+[/then]
+[/if]
+
+[/Search]
+</table>
+  </div>
+</div>

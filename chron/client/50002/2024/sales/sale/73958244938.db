@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958244938	11/27/2024	12:28:58	G3			walk-in												
+2	73958244938	11/27/2024	12:29:46							Banana Cue ala Mode	10032	1	120						
+3	73958244938	11/27/2024	12:29:54							The Negra	10051	1	200						
+4	73958244938	11/27/2024	12:30:02							Thick Fries	10069	1	120						
+5	73958244938	11/27/2024	12:30:12							Grilled Cheese Sandwich, with Tomato	10071	1	90						

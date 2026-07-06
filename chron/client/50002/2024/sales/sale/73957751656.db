@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957751656	11/22/2024	14:20:56	G2			walk-in												
+2	73957751656	11/22/2024	14:21:13							Vietnamese	10005	2	150						
+3	73957751656	11/22/2024	14:21:30							Iced Mocha	10001	1	100						
+4	73957751656	11/22/2024	14:21:40							Iced Chocolate	10027	1	120						
+5	73957751656	11/22/2024	14:22:05							Grilled Cheese Sandwich, with Tomato	10071	1	90						
+6	73957751656	11/22/2024	14:22:21							Ice Cream	10030	1	80						

@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958258189	11/27/2024	16:09:49	T4			walk-in												
+2	73958258189	11/27/2024	16:10:09							Kare-kare Bowl	10063	1	320						
+3	73958258189	11/27/2024	16:10:18							Spicy Beef Caldereta	10062	1	230						
+4	73958258189	11/27/2024	16:10:27							Thick Fries	10069	1	120						
+5	73958258189	11/27/2024	16:10:36							Mango Shake	10022	1	120						
+6	73958258189	11/27/2024	16:10:47							Sagada Beans via Press	10006	1	120						

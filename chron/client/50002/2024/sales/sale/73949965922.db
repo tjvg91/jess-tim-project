@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949965922	09/05/2024	18:18:42	T10 144			walk-in												
+2	73949965922	09/05/2024	18:19:02							Chicken Curry	10055	1	190						
+3	73949965922	09/05/2024	18:19:12							All-day Breakfast Bangus, medium cut	10066	1	210						
+4	73949965922	09/05/2024	18:19:22							Bintana Roast Beef, with mash 	10060	1	220						
+5	73949965922	09/05/2024	18:19:31							Bintana Roast Beef, with rice or mash	10058	1	200						
+6	73949965922	09/05/2024	18:19:39							Plain Rice	10041	1	25						

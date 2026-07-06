@@ -1,0 +1,234 @@
+[if "[export_budget]"="excel_budget"][then]
+[text]temp_file=[math]{[date]}[/math][math]{[time]}[/math][/text]
+<a href="[fldr]/temp/[temp_file].xls">[temp_file].xls</a>
+[/then][else]
+<a href="[thispage]?[security]&theyear=[theyear]&display=[display]&themonth=[themonth]&export_budget=excel_budget">Export to Excel</a>
+[/else][/if]
+
+
+
+[table name=tb_budget&fields=line,acct_id,default_bal,classification,amount,budget,unblank,exp][!]
+[/!][search table=trial_balance&neacct_iddata=[blank]&linesort=1&linetype=number][founditems]
+[line]	[acct_id]	[default_bal]	[url][classification][/url]	[amount]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=[acct_id]][founditems][amount][/founditems][/search]	[!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=[acct_id]][amount]+[if [numfound]=0][!]
+[/!][then]0[/then][else][founditems][amount][/founditems][/else][/if][/search][/math]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=[acct_id]][founditems][exp][/founditems][/search][/founditems]
+[/search][/table]
+
+[text]zero_dash=<span style="padding-right:10px;">—</span>[/text]
+
+
+[showif "[export_budget]"="excel_budget"]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	 <div style="width:400px;;padding:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0>
+        <tr><td style="padding:10px;">
+        <div style="overflow:auto;height:200px;">
+<h1>[temp_file].xls</h1>
+<a href="[fldr]/temp/[temp_file].xls"><button>Download Excel File</button></a>
+[!]writefile [fldr]/temp/[temp_file].xls[/!]
+<a href="[thispage]?[security]&theyear=[theyear]&display=[display]&themonth=[themonth]">ok</a>
+		</div>
+        </td></tr>
+        </table>
+        <br><br>
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+[showif "[export_budget]"="excel_budget"]
+[writefile [fldr]/temp/[temp_file].xls][!]
+[/!][search table=tb_budget&neunblankdatarq=0&eqclassificationdatarq=receipt&linesort=1&linetype=number][!]
+[/!]	Actual	Projection	Variance
+RECEIPTS[founditems]
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems][!]
+[/!][acct_title][hideif [countchars][sub_ledger][/countchars]=0], [sub_ledger][/hideif][!]
+[/!][/founditems][/search]	[!]
+[/!][if [amount]=0][then][zero_dash][/then][else][format thousands .2f][amount][/format][/else][/if][!]
+[/!]	[if [countchars][budget][/countchars]=0][then]0.00[/then][else][format thousands .2f][budget][/format][/else][/if][!]
+[/!]	[format thousands .2f][math][amount]-[if [countchars][budget][/countchars]=0][then]0[/then][else][budget][/else][/if][/math][/format][!]
+[/!][/founditems]
+
+Total Receipts	[math][founditems]+[amount][/founditems][/math]	[!]
+[/!][math][founditems][hideif [countchars][budget][/countchars]=0]+[budget][/hideif][/founditems][/math]	[!]
+[/!][math][founditems]+([amount]-[if [countchars][budget][/countchars]=0][then]0.00[/then][else][budget][/else][/if])[/founditems][/math][!]
+[/!][/search]
+
+Less Disbursements:
+[search table=tb_budget&neunblankdatarq=0&eqclassificationdatarq=disbursement&linesort=1&linetype=number][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems][!]
+[/!][acct_title][hideif [countchars][sub_ledger][/countchars]=0], [sub_ledger][/hideif]	[!]
+[/!][if [amount]=0][then]0.00[/then][else][format thousands .2f][amount][/format][/else][/if]	[!]
+[/!][if [countchars][budget][/countchars]=0][then]0.00[/then][else][format thousands .2f][budget][/format][/else][/if]	[!]
+[/!][format thousands .2f][math][if [countchars][budget][/countchars]=0][then]0[/then][else][budget][/else][/if]-[amount][/math][/format]
+[/founditems][/search][!]
+[/!][/founditems]Less: Total Disbursements:	[!]
+[/!][format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]	[!]
+[/!][format thousands .2f][math][founditems]+[if [countchars][budget][/countchars]=0][then]0.00[/then][else][budget][/else][/if][/founditems][/math][/format]	[!]
+[/!][format thousands .2f][math][!]
+[/!][math][founditems]+[if [countchars][budget][/countchars]=0][then]0[/then][else][budget][/else][/if][/founditems][/math]-[!]
+[/!][math][founditems]+[amount][/founditems][/math][/math][/format][!]
+[/!][/search]
+
+Excess of Receipts over Disbursements	[!]
+[/!][format thousands .2f][math][search table=tb_budget&neunblankdatarq=0&eqclassificationdatarq=receipt][math][founditems]+[amount][/founditems][/math][/search]-[!]
+[/!][search table=tb_budget&neunblankdatarq=0&eqclassificationdatarq=disbursement][math][founditems]+[amount][/founditems][/math][/search][/math][/format]	[!]
+
+[/!][format thousands .2f][math][search table=tb_budget&neunblankdatarq=0&eqclassificationdatarq=receipt][!]
+[/!][math][founditems][hideif [countchars][budget][/countchars]=0]+[budget][/hideif][/founditems][/math][/search]-[!]
+[/!][search table=tb_budget&neunblankdatarq=0&eqclassificationdatarq=disbursement&linesort=1&linetype=number][!]
+[/!][math][founditems]+[if [countchars][budget][/countchars]=0][then]0[/then][else][budget][/else][/if][/founditems][/math][/search][!]
+[/!][/math][/format]	[!]
+
+[/!][format thousands .2f][math][!]
+[/!][math][search table=tb_budget&neunblankdatarq=0&eqclassificationdatarq=receipt][math][founditems]+[amount][/founditems][/math][/search]-[!]
+[/!][search table=tb_budget&neunblankdatarq=0&eqclassificationdatarq=disbursement][math][founditems]+[amount][/founditems][/math][/search][/math]-[!]
+[/!][math][search table=tb_budget&neunblankdatarq=0&eqclassificationdatarq=receipt][!]
+[/!][math][founditems][hideif [countchars][budget][/countchars]=0]+[budget][/hideif][/founditems][/math][/search]-[!]
+[/!][search table=tb_budget&neunblankdatarq=0&eqclassificationdatarq=disbursement&linesort=1&linetype=number][!]
+[/!][math][founditems]+[if [countchars][budget][/countchars]=0][then]0[/then][else][budget][/else][/if][/founditems][/math][/search][!]
+[/!][/math][!]
+[/!][/math][/format]
+
+
+[/writefile]
+[/showif]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table border=0 cellpadding=4 cellspacing=0 style="font-size:12px;" width=100%>
+<tr><td class="top bottom">&nbsp;</td><td align=right width=110 class="top bottom">Actual<br>Balances</td>
+<td align=right width=110 class="top bottom">Annual<br>Projections</td><td align=right width=110 class="top bottom">Annual<br>Variance</td></tr>
+
+<tr><td colspan=4>RECEIPTS</td></tr>
+[search table=tb_budget&neunblankdatarq=0&eqclassificationdatarq=receipt&linesort=1&linetype=number]
+[founditems]
+<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td style="padding-left:10px;">
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems]
+[acct_title][hideif [countchars][sub_ledger][/countchars]=0], [sub_ledger][/hideif]
+[/founditems][/search]
+</td><td align=right>
+[if [amount]=0][then][zero_dash][/then][else][format thousands .2f][amount][/format][/else][/if]
+</td><td align=right>
+[if [countchars][budget][/countchars]=0][then][zero_dash][/then][else][format thousands .2f][budget][/format][/else][/if]
+</td><td align=right[!]
+[/!][showif [math][amount]-[if [countchars][budget][/countchars]=0][then]0[/then][else][budget][/else][/if][/math]<0] style="color:[!]
+[/!][if "[t]"="d"][then]orange[/then][else]red[/else][/if];"[/showif]>
+
+[format thousands .2f][math][amount]-[if [countchars][budget][/countchars]=0][then]0[/then][else][budget][/else][/if][/math][/format]
+</td></tr>
+[/founditems]
+
+
+[text]receipts=[math][founditems]+[amount][/founditems][/math][/text]
+[text]receipts_budget=[math][founditems][hideif [countchars][budget][/countchars]=0]+[budget][/hideif][/founditems][/math][/text]
+[text]receipt_budgetbal=[math][founditems]+([amount]-[if [countchars][budget][/countchars]=0][then]0[/then][else][budget][/else][/if])[/founditems][/math][/text]
+
+[/search]
+
+<tr><td class="top bottom">Total Receipts</td><td align=right class="top bottom">[format thousands .2f][receipts][/format]</td>
+<td align=right class="top bottom">[format thousands .2f][receipts_budget][/format]</td><td align=right class="top bottom"[!]
+[/!][showif [receipt_budgetbal]<0] style="color:[!]
+[/!][if "[t]"="d"][then]orange[/then][else]red[/else][/if];"[/showif]>
+[format thousands .2f][receipt_budgetbal][/format]
+</td></tr>
+
+
+<tr><td colspan=4>Less: Disbursement</td></tr>
+
+[search table=tb_budget&neunblankdatarq=0&eqclassificationdatarq=disbursement&linesort=1&linetype=number]
+[founditems]
+
+[if "[budget_action]"="edit_[line]"][then]
+	<tr style="background:[if "[t]"="d"][then]#000[/then][else]gray[/else][/if];">
+<form method="post" action="[thispage]?[security]&theyear=[theyear]&display=[display]&themonth=[themonth]&budget_action=modal_budget_edit">
+	<td style="padding-left:10px;">
+	[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems]
+	[acct_title][hideif [countchars][sub_ledger][/countchars]=0], [sub_ledger][/hideif]
+	[/founditems][/search]
+	<span style="float:right;">
+	<button style="display:none;">Save</button>
+	<a href="[thispage]?[security]&theyear=[theyear]&display=[display]&themonth=[themonth]" [!]
+	[/!]style="text-decoration:none;" class="printable fa">&#xf00d;</a></span>
+	</td><td align=right>[if [amount]=0][then][zero_dash][/then][else][format thousands .2f][amount][/format][/else][/if]
+	</td><td align=right>
+	<input type="hidden" name="acct_id" value="[acct_id]">
+	<input type="text" size="10" name="amount" value="[budget]" style="text-align:right;" class="top left right bottom">
+	</td>
+</form>
+	<td align=right[!]
+	[/!][showif [math][if [countchars][budget][/countchars]=0][then]0[/then][else][budget][/else][/if]-[amount][/math]<0] style="color:[!]
+	[/!][if "[t]"="d"][then]orange[/then][else]red[/else][/if];"[/showif]>
+	[format thousands .2f][math][if [countchars][budget][/countchars]=0][then]0[/then][else][budget][/else][/if]-[amount][/math][/format]
+	</td></tr>
+[/then][else]
+	<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td style="padding-left:10px;">
+	[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems]
+	[acct_title][hideif [countchars][sub_ledger][/countchars]=0], [sub_ledger][/hideif]
+	[/founditems][/search]
+	
+	[showif "[myrights_budget]"="edit"]
+	<span style="float:right;" title="[search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=[acct_id]][!]
+	[/!][if [numfound]=0][then]No Budget[/then][else][founditems][item][/founditems][/else][/if][/search]">
+	<a href="[thispage]?[security]&theyear=[theyear]&display=[display]&themonth=[themonth]&budget_action=edit_[line]" [!]
+	[/!]style="text-decoration:none;" class="printable fa" title="edit budget">&#xf040;</a></span>
+	[/showif]
+	
+	</td><td align=right>[if [amount]=0][then][zero_dash][/then][else][format thousands .2f][amount][/format][/else][/if]
+	</td><td align=right>[if [countchars][budget][/countchars]=0][then][zero_dash][/then][else][format thousands .2f][budget][/format][/else][/if]
+	</td><td align=right[!]
+	[/!][showif [math][if [countchars][budget][/countchars]=0][then]0[/then][else][budget][/else][/if]-[amount][/math]<0] style="color:[!]
+	[/!][if "[t]"="d"][then]orange[/then][else]red[/else][/if];"[/showif]>
+	[format thousands .2f][math][if [countchars][budget][/countchars]=0][then]0[/then][else][budget][/else][/if]-[amount][/math][/format]
+	</td></tr>
+[/else][/if]
+
+
+[/founditems]
+
+[text]disbursements=[math][founditems]+[amount][/founditems][/math][/text]
+[text]disbursements_budget=[math][founditems]+[if [countchars][budget][/countchars]=0][then]0[/then][else][budget][/else][/if][/founditems][/math][/text]
+
+
+[/search]
+
+<tr><td class="top bottom">Less: Total Disbursements</td><td align=right class="top bottom">[format thousands .2f][disbursements][/format]</td>
+<td align=right class="top bottom">
+[format thousands .2f][disbursements_budget][/format]
+</td><td align=right class="top bottom">
+
+[format thousands .2f][math][disbursements_budget]-[disbursements][/math][/format]
+
+
+</td></tr>
+
+<tr><td class="thick">Excess of Receipts over Disbursements</td><td align=right class="thick">
+[format thousands .2f][math][receipts]-[disbursements][/math][/format]</td>
+<td align=right class="thick">
+[format thousands .2f][math][receipts_budget]-[disbursements_budget][/math][/format]</td>
+</td><td align=right class="thick">
+[format thousands .2f][math][!]
+[/!][math][receipts]-[disbursements][/math]-[!]
+[/!][math][receipts_budget]-[disbursements_budget][/math][!]
+[/!][/math][/format]
+</td></tr>
+
+
+</table>

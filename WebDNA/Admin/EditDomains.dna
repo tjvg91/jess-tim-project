@@ -1,0 +1,154 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"
+        "http://www.w3.org/MarkUp/Wilbur/HTML32.dtd">
+<!--
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+        "http://www.w3.org/TR/html4/loose.dtd">
+-->
+<!--HAS_WEBDNA_TAGS-->
+<!--[protect admin]-->
+<!--
+[showif |[raw][WebDNA_Not_Configured][/raw]||^|[WebDNA_Not_Configured]|]
+	[text]WebDNA_Not_Configured=Welcome[/text]
+[/showif]
+-->
+[include file=[showif [url][platform][/url]^[url]Windows[/url]]../../../wwwroot[/showif]/WebCatalog/incs/admn_head.inc&WebDNA_Not_Configured=Config - Domain List]
+
+[ShowIf [lookup db=../Users.db&value=UPDATEDONE&lookInField=user&returnField=user&notFound=]!UPDATEDONE]
+[!]
+
+<h3>If you can see this text, then your web server is not configured properly, or you are not viewing this page through your web server.  You can solve this problem yourself right now.</h3>
+<OL>
+<LI>Make sure your web server has a suffix mapping set up for ".tpl" files to use WebDNA.  Refer to your web server documentation for details on how to set up a suffix mapping
+<LI>On a Windows web server, make sure you shut down and then restart your web server software after installing WebDNA, and make sure either WebDNA Standalone program is running (DBServer.exe) or the WebCat Service is installed and running in the Services Control Panel
+<LI>In your web browser window, look at the "Location" textbox and make sure that the URL begins with "http://".  If it begins with "file://" then you are <b>not</b> using your web server, and you should proceed to step 4.
+<LI>Use your web browser to go to the URL http://www.<b><your server></b>.com/WebCatalog
+</OL>
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+[/!]
+
+WebDNA encrypts passwords in the Users.db database.  You are seeing this message because WebDNA has determined that the passwords in Users.db have not been encrypted yet.  In order to ensure that your administration pages and [raw][Protect][/raw] tags work, it is necessary to encrypt the passwords now, by clicking the link below.  Only the passwords will be encrypted -- the other fields will remain unchanged.<br /><br />
+If you want to make a backup copy of your original Users.db file, you should do that now before clicking this link.<br />
+<h3><a href="update_users.dna[showif [passthru]=T]?username=[url][username][/url]&password=[url][password][/url][/showif]">Encrypt Passwords in Users.db Now</a></h3>
+[/ShowIf]
+
+[ShowIf [lookup db=../Users.db&value=UPDATEDONE&lookInField=user&returnField=user&notFound=]=UPDATEDONE]
+	[!] ** Edit Domains ** [/!]
+[!] Decide if we need to pass username/password through every link [/!]
+[text]passthru=[FileInfo file=^../AuthenticateChecker][Exists][/FileInfo][/text]
+
+[showif [action]=Save]
+You are about to change the Domain list<p>Are you sure you wish to continue?<br />
+
+<form action="EditDomains.dna" method="POST" ENCTYPE="application/x-www-form-urlencoded">
+<input type="hidden" name="command" value="AdminPut">
+<input type="hidden" name="action" value="SaveConfirmed">
+<input type="hidden" name="DomainListText" value="[url][DomainListText][/url]">
+<input type=submit value="Yes">
+</form>
+
+[/showif]
+
+
+[showif [action]=SaveConfirmed]
+[writefile file=../DomainList][unurl][DomainListText][/unurl][/writefile]
+[flushCache]
+<b>
+Your changes have been saved to the 'DomainList' file.
+<p>
+If the server is busy, it may take a few moments for your changes to take effect.
+<p>
+Click on the 'Refresh View' button to reload this page, until your changes show up in the text area window below.
+<hr>
+[/showif]
+
+[hideif [action]=Save]
+<form action="EditDomains.dna" method="POST" enctype="application/x-www-form-urlencoded">
+
+<table border="0" cellpadding="4" cellspacing="0" width="100%">
+	<tr>
+		<td>
+		<table cellpadding="4" cellspacing="0" border="0" width="100%" class="pageHead">
+		<tr>
+			<td width="25%">
+				<span class="mssg">Updated [FileInfo file=^../DomainList][moddate], [modtime][/FileInfo]</span>
+			</td>
+			<th width="50%">
+				<h3>Domain List</h3>
+			</th>
+			<th width="25%" align="right">
+				<a href="javascript:popUp('Help.dna#DomainList')"><img src="imgs/question.gif" border="0"></a>    
+			</th>
+		</tr>
+		</table>
+		</td>
+	</tr>
+	<tr>
+		<td>Maximum number of Domains allowed: [showif [MaxDomains]>0][MaxDomains][/showif][hideif [MaxDomains]>0]<b>Unlimited - It is not necessary to list your Domains!</b>[/hideif]
+		[showif [lookup db=[PrefsDB]&lookInField=preference&value=SerialNumber&returnField=value&notFound=demo]^WISP-]
+		    <a href="http://store.webdna.us/" Target=_new>Order Additional Domain Space</a>
+		[/showif]
+		<p>
+		    Enter one domain per line in the textarea below, for example...<p>
+		    yourdomain.com<br />
+		    yourdomain.org<br />
+		    yourdomain2.net<p>
+		    Do not include any sub-domains, i.e. 'www', 'beta', 'store', etc...
+		    <p>
+		    You do not need to include 'localhost', '127.0.0.1', or local machine names that do not contain '.'.
+		    <p><b>Note:</b><br />WebDNA will automatically enter domains 
+		    into the list below, as they are encountered, 
+		    up to the limit of your 'domain count' license.<br />
+		    WebDNA will not alter or remove any entries 
+		    you enter manually.
+		</td>
+	</tr>
+	<tr>
+		<td>
+		<input type="submit" value="Refresh View">
+		<input type="submit" name=action value="Save"><br />
+		<textarea name="DomainListText" cols="60" rows="20" wrap="off">[showif [fileinfo file=../DomainList][IsFile][/fileinfo]=T][input][include file=../DomainList&raw=T][/input][/showif]</textarea><br />
+		<input type="submit" value="Refresh View">
+		<input type="submit" name="action" value="Save">
+		</td>
+	</tr>
+	<tr>
+		<td>
+		</td>
+	</tr>
+<tr><td align="center" class="PageSubHead"></td></tr>
+</table>
+</form>
+[/hideif] [!] [action]=Save [/!]
+
+[include file=[showif [url][platform][/url]^[url]Windows[/url]]../../../wwwroot[/showif]/WebCatalog/incs/admn_foot.inc]

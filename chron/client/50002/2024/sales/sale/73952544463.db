@@ -1,0 +1,10 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952544463	10/01/2024	12:21:03	Grabfood			walk-in												
+2	73952544463	10/01/2024	12:21:18							Burger Steak	10048	2	180						
+3	73952544463	10/01/2024	12:21:28							Pork Sinigang	10054	1	290						
+4	73952544463	10/01/2024	13:31:06							Spicy Beef Caldereta	10062	1	230						
+5	73952544463	10/01/2024	13:31:14							Plain Rice	10041	1	25						
+6	73952544463	10/01/2024	13:31:24							Saba	10039	1	20						
+7	73952544463	10/01/2024	15:18:35							Spaghetti Filipina	10047	1	140						
+8	73952544463	10/01/2024	15:18:45							Corn 	10040	1	20						
+9	73952544463														271.25				

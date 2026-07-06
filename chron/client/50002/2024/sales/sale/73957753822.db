@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957753822	11/22/2024	14:57:02	T4			walk-in												
+2	73957753822	11/22/2024	14:57:20							Paksiw na Liempo	10053	1	210						
+3	73957753822	11/22/2024	14:57:32							Iced Calamansi	10019	1	120						
+4	73957753822	11/22/2024	14:59:32							Plain Rice	10041	1	25						

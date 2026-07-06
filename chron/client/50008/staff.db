@@ -1,0 +1,47 @@
+staffid	last_name	first_name	middle_name	nick	alias	bmn	bdy	byr	blood	sex	marital	active	adviser	position	staffname	bank	monthly	tin	sss	phic	hdmf	mobile	address	fb
+100	music				music					x		yes												https://www.facebook.com/
+314	Martinez	Susan	Jimenez	totit	T. Totit	03	14	1957	O	f	s	yes	no	School Head	Susan Martinez	101120032631	30000	306478097000	606206541	120503570837	164001194786	09426847181 / 09330621624	Garden Grove, Sapangdaku, Guadalupe, Cebu City	totit.martinez
+315	Martinez	Jose Francis	Jimenez		Ptr. Nene	08	21	1958	O+	m	m	yes	no		Jose Francis Martinez		15500	284093264				9338574631		
+316	Martinez	Ophelia	Yano			01	23	1956		f	m	no	no		Ophelia Martinez		22200		608277691	120508034429	164001204806			
+317	Hentapan	Marlyn	Bayonas		Ms. M	05	20	1988		f	s	yes	no		Marlyn Hentapan	101120040901		278333417000	628160733	120507803216	164001295929	9327801140	53 P Abella St., Labangon, Cebu City	
+318	Martinez	Irma Florentina	Yap			06	20	1962	O	f	m	no	no		Irma Martinez	101120034846		417962087000				9255026799	Garden Grove, Sapangdaku, Guadalupe, Cebu City	
+319	Cuevas	Paul		paul	Ptr. Paul	02	01	1970		m	m	yes	no		Paul Cuevas							9165517277		pgcuevas
+320	Diores	Luis Manuel	Martinez		T. Luis	08	27	1991		m	s	yes	no		Luis Diores	101120045133	22400	453563544000	635902764	120513395480	915127871931	09238381171 / 09426847181	Garden Grove, Sapangdaku, Guadalupe, Cebu City	luis.diores
+321	Diores	Ana	Martinez			03	12	1989		f	s	yes	yes		Ana M. Diores	101120036090		283811741000	629153312	120507989883	913156083371	09238381171 / 09426847181	Garden Grove, Sapangdaku, Guadalupe, Cebu City	
+322	Cabatingan	Rosario	Martinez			01	31	1964		f	m	no	yes		Rosario Cabatingan	101120032588					164001194764			rosario.cabatingan
+323	Labares	Miraflor	Yu			12	19	1978	O+	f	m	no	yes		Miraflor Labares	101120032620		209460608000	618593747	120504146141	164001204797	9325449058	J. Panis Street, Banilad, Cebu City	
+324	Piezas	Jeffrey	Nemenzo	jeff	T. Jeffrey	04	23	1985	O	m	s	yes	yes		Jeffrey Piezas	101120032667	21500	257342915000	627263246	120506718258	164001211947	9225968288	Sitio Arcos, Sapangdaku, Cebu City	jeffrey.piezas
+326	Martinez	Kristine	Yap			09	30	1985		f	s	no	yes	Librarian, Teacher	Kristine Martinez	101120039583	22650	260355471000	629194313	120608929477	164000958813	09255026799 / 09329458641	Garden Grove, Sapangdaku, Guadalupe, Cebu City	keena.martinez
+327	Angeles	Montesa	Leyson	tesa	T. Tesa	11	25	1982	A+	f	m	yes	yes		Montesa L. Angeles	101120032590	21600	228107391000	621894572	120506748874	76455354508	9128822564	732 E. San Roque St. Mambaling, Cebu City	tesa.angeles
+328	Paires	Sera Amada	Rubi	love	T. Love	09	11	1980	O+	f	m	yes	yes	Teacher	Sera Amada Paires	101120032618	24000	231848151000	616590865	120503570861	164001196873	9207502788	Cabrera St. Cansojong Talisay City	seraamada.paires
+329	Martinez	Ma. Kim	Yap			09	09	1990	O	f	s	no	yes	Math Teacher	Ma. Kim Y. Martinez	101120044580	17400	453563264000	634850079	120513395456	121118596387		Garden Grove, Sapangdaku, Guadalupe, Cebu City	makimsky
+330	Logan	Evelyn	T							f	m	no	yes		Evelyn Logan		17800							
+331	Gandionco	Lucille	Virtudazo			12	12	1962	O+	f	m	no	yes	Teacher	Lucille Gandionco		11650	103679668000				9173247863	Southills, Tisa, Cebu City	cgandionco
+332	Martinez	Chiara	Jimenez	chiara	T. Chiara	05	10	1979	O	f	s	yes	yes	Teacher	Chiara Martinez	101120032898	20900	241545693000	623259270	120503570845	164001194776	09562857623 / 402-4929	Door 11 Beverly Glen, Lahug, Cebu City	
+333	Villamor	Crisitina	Balnaja	teena	T. Teena	03	27	1974	B+	f	m	yes	yes	Registrar	Cristina B. Villamor		8500	229235497000	810597978	120503570918	164001194797	9229375664	53 P Abella St., Labangon, Cebu City	teena.villamor
+334	Abadies	April Joy								f	f	no	yes		April Joy Abadies									
+335	Casiple	Anita								f	f	no	yes		Anita Casiple									
+336	Cabarubias	Miah								f	f	no	yes		Miah Cabarrubias									
+337	Romero	Abasolo								m		no	yes		Abasolo Romero 									
+338	Juarez	Marilyn				00	00	0		f	f	no	yes		Marilyn Juarez									
+339	Cuevas	Alyeska Eirjelle	Cuervo	alyeska	T. Alyeska	09	05	1996	O	f	s	yes	yes	Science Teacher	Alyeska Cuevas	101120046680	13800	482773750000	638312306	120255316651	121172380803	09165517277 / 401-2599	Salvador, Labangon, Cebu City	alyeskaec
+340	Martinez	Juan Antonio	Jimenez			08	21	1958	O+	m	m	no	no	Physics Teacher	Juan Antonio Martinez			108453573				9231459501		
+341	Rosales	Elpedia	Bazar			07	07	1958		f	m	no	no	Maintenance					632309645	120511050761	913155014617			
+342	Espinas	Mercy	Miaga			05	31	1977		f	m	yes	no	Canteen In-Charge					627146208	120505897256	916155199250	9229351518	3rd St., Happy Valley, Guadalupe, Cebu City	
+343	Alijanio	Dominador	Libaton			05	25	1969		m	m	no	no	Maintenance Personnel				481242092000	636863420	120254381824	915168077987	9438368048	Pahumay Laray, San Roque, Talisay City	dominador.alijanio
+344	Abella	Arjane	Paubsanon Saromines	Arjane		07	18	1993		f	s	yes	no	Teacher Aide		101120046678	9000	487494786000	638301647	120255301808	916155167711	9254687657	Sitio Kanhai, Tisa, Cebu City	arjane.saromines
+345	Bermudez	Merchel	R			10	03	1996	B	f	s	no	no	Filipino Teacher	Merchel Bermudez		11000	339363087000	639888606	120256441131	121202029163	9435162753	BSP Camp, Capitol Hills, Lahug, Cebu City	merchel.bermudez
+346	Cesar	Cecil	C			07	24	1985	O+	f	s	no	yes	Civics Teacher	Cecil Cesar		13200	263897896000	627531525	120508065383	164001767283	9438258909	292 Sacris, Bakilid, Mandaue City	
+347	Lasiste	Charlnette Mae	Tirol			00	00	0		f	s	no	no	Economics Teacher	Manete Lasiste		4000							manetlasiste
+348	Abangan	Archel	Nuez	archel	T. Archel	12	22	1983		f	s	yes		Teacher	Archel Abangan	101120041942		417848150000	631174606	120511050745	913156064786	9974333412	Langtad, Naga, Cebu	archel.abangan
+349	Rosales	Noeme	Bazar			02	03	1986	O+	f	s	no	no	Teacher Aide	Noeme Rosales		8000	453563853000	632584981	120513395405	913150103276	09330120687 / 09325693757	South Hills, Tisa, Cebu City	
+350	Rosales	Mitos Sheila	Bazar			05	12	1983		f	s	no	no	Canteen Staff	Mitos Rosales							09330120687 / 09325693757	Housing San Jose Village Upper Kalunasan, Guadalupe, Cebu City	
+351	Cabatingan	Amanda		amanda						f	s	yes												
+352	Ulie	Maryjane	Bilar	maryjane	T. Maryjane					f	m	yes												
+353	Asingua	Joshua Gavin		joshua	T. Josh					m	s	yes												joshgvn
+354	Branzuela	Joe		joe	T. Joe					f	s	yes												
+355	Cernal	Albios Myrla	Singson	cernal	T. Myrla					f	m	yes												
+356	Tuzon	Pilar Bin		pilar						f		no												
+357	Temple	Evamie	Cantila		T. Evamie					f		yes												profile.php?id=100060520800892
+358	Cabatingan	Isabel	Martinez	Isha	T. Isha					f		yes												isha.cabatingan
+359	Lauron	Analiza								f		no												

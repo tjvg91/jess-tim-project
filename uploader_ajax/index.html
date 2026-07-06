@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <title>HTML5 File Drag and Drop for WebDNA</title>
+        <!-- Our CSS stylesheet file -->
+        <link rel="stylesheet" href="assets/css/styles.css" />
+        <!--[if lt IE 9]>
+          <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+        <![endif]-->
+    </head>
+    <body>
+		<div id="dropbox">
+			<span class="message">Drop images here to upload. <br /><i>(secondary message)</i></span>
+		</div>
+        <!-- Including The jQuery Library -->
+		<script src="http://code.jquery.com/jquery-1.6.3.min.js"></script>
+		<!-- Including the HTML5 Uploader plugin -->
+		<script src="assets/js/jquery.filedrop.js"></script>
+		<!-- The main script file -->
+        <script src="assets/js/script.js"></script>
+        <br>
+        http://html5shiv.googlecode.com/svn/trunk/html5.js
+
+<div style="border:1ps solid #333;">
+
+
+<table border=1>
+<tr><th>Filename</th><th>Modified</th><th>Size</th></tr>
+[listfiles path=uploads/] 
+<tr><td>[filename]</td><td>
+[moddate]</td><td>
+[size]</td></tr>
+[/listfiles] 
+</table>
+</div>
+
+
+    </body>
+</html>
+

@@ -1,0 +1,10 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950042404	09/06/2024	11:46:44	T7 150			walk-in												
+2	73950042404	09/06/2024	11:47:13							Binagoongang Pork	10052	1	210						
+3	73950042404	09/06/2024	11:47:22							Spicy Beef Caldereta	10062	1	230						
+4	73950042404	09/06/2024	11:47:33							Chicken Curry	10055	1	190						
+5	73950042404	09/06/2024	11:47:43							Wings 	10057	1	280						
+6	73950042404	09/06/2024	11:47:51							Cheese Sticks	10068	1	80						
+7	73950042404	09/06/2024	11:47:59							Plain Rice	10041	1	25						
+8	73950042404	09/06/2024	11:48:08							Four Seasons Pitcher	10015	1	160						
+9	73950042404	09/06/2024	12:07:17							Cold Brew - Puti	10003	1	120						

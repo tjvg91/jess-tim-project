@@ -1,0 +1,143 @@
+<table border=0 cellpadding=10 cellspacing=0>
+<tr><td colspan=2><h1>Check Writer</h1></td></tr>
+<tr><td valign=top>
+
+	<table cellpadding=4 cellspacing=0 border=0>
+	<form method="post" action="[thispage]?[security]">
+
+	<tr><td>Date</td><td><input type="text" name="check_date" value="[date]" id="datepicker"></td></tr>
+	<tr><td>Cross Check?</td><td>
+	<input type="radio" name="check_action" value="cross"[showif "[check_action]"="cross"] checked[/showif]> Yes	
+	<input type="radio" name="check_action" value=""[hideif "[check_action]"="cross"] checked[/hideif]> No
+	<input type="hidden" name="validate" value="yes">
+	</td></tr>
+	<tr><td colspan=2>Payee</td></tr>
+	<tr><td colspan=2>
+	<input type="text" size="40" name="payee" value="[hideif "[payee]"="[raw][payee][/raw]"][uppercase][payee][/uppercase][/hideif]" list="payees" placeholder="PAYEE">
+	</td></tr>
+	<tr><td>Amount</td><td>
+	<input type="text" name="cheque" [!]
+	[/!]value="[hideif "[check_amt]"="[raw][check_amt][/raw]"][hideif [check_amt]=0][format .2f][check_amt][/format][/hideif][/hideif]" [!]
+	[/!]placeholder="0.00" style="text-align:right;"></td></tr>
+	<tr><td>&nbsp;</td><td><button style="cursor:pointer;">Fill</button></form>
+	<a href="[thispage]?[security]"><button style="cursor:pointer;">Reset</button></a>
+	</td></tr>
+	</table>
+
+<br>
+
+	<table cellpadding=4 cellspacing=0 border=1 style="collapse:collapse;" width=250>
+	<tr><td colspan=3>Tested in the following:</td></tr>
+	<tr><th>Printer</th><th>Size</th><th>Bank Check</th></tr>
+	<tr><td valign=top>
+	Canon PIXMA iP2770
+	</td><td align=center valign=top>A4
+	</td><td valign=top>Metrobank AccountOne Commercial Check</td></tr>
+	<tr><td valign=top>HP LaserJet P1102
+	</td><td align=center valign=top>A4
+	</td><td valign=top>Metrobank AccountOne Commercial Check</td></tr>
+	<tr><td valign=top>PDF
+	</td><td align=center valign=top>Letter
+	</td><td valign=top>Metrobank AccountOne Commercial Check</td></tr>
+	</table>
+
+
+</td><td valign=top>
+
+
+
+
+
+
+[showif "[validate]"="yes"]
+<a href="[thispage]?[security]&payee=[url][payee][/url]&check_amt=[grep search= ,&replace=][cheque][/grep]">validating...</a>
+[redirect url=[url][thispage]?[security]&payee=[url][payee][/url]&check_amt=[format 0.2f][grep search= &replace=][grep search=,&replace=][cheque][/grep][/grep][/format][!]
+[/!]&check_date=[check_date]&printthis=check[/url]]
+[/showif]
+
+
+
+
+
+[text]whole_no=[getchars start=1&end=[math][countchars][check_amt][/countchars]-3[/math]][check_amt][/getchars][/text]
+[text]dec_no=[getchars start=[math][countchars][check_amt][/countchars]-1[/math]&end=[countchars][check_amt][/countchars]][check_amt][/getchars][/text]
+[text]spell=[whole_no][/text]
+[include [fldr]/inc/voucher/english.txt]	
+
+[hideif "[check_amt]"="[raw][check_amt][/raw]"]
+[hideif "[whole_no].[dec_no]"="[check_amt]"]<span class="blink">Error Detected: Just click the <button>Fill</button> button again.</span>[/hideif]
+[/hideif]
+	
+	<table border=0 cellpadding=5 cellspacing=0 border=0>
+	<tr><td>
+	<div style="position: relative;">
+	
+	[!]
+	<img src=[fldr]/img/mbtc_comm.jpg style="width:738px;border:1px solid #000;" class="effect1">
+	<img src=[fldr]/img/mcwd_new.png style="width:738px;border:1px solid #000;" class="effect1">
+	[/!]
+	
+	<img src=[fldr]/img/mbtc_comm.jpg style="width:738px;border:1px solid #000;" class="effect1">
+	
+	[showif "[check_action]"="cross"]
+	<div id="acct_payee_bg"><div id="acct_payee_text" style="top: 35px; left: -7px;color:#000;">&nbsp; &nbsp;A/C PAYEE ONLY &nbsp; &nbsp; </div></div>
+	[/showif]
+
+	[hideif "[check_date]"="[raw][check_date][/raw]"]
+	<div style="position: absolute;top: 43px; left: 570px; font-size:12px;color:#000;">
+	[uppercase][format days_to_date %B %d, %Y][math]{[check_date]}[/math][/format][/uppercase]
+	</div>	
+	[/hideif]
+
+
+
+	[hideif [countchars][payee][/countchars]=0]
+	[hideif "[payee]"="[raw][payee][/raw]"]
+	<div style="position: absolute;top:75px;left:120px;font-size:12px;color:#000;">***[uppercase][payee][/uppercase]***</div>
+	[/hideif]
+	[/hideif]
+	
+	[hideif [check_amt]=0]
+	[hideif "[check_amt]"="[raw][check_amt][/raw]"]
+	<div style="position: absolute;top: 75px; left: 560px; font-size:12px;color:#000;">***[format thousands 0.2f][check_amt][/format]***</div>
+	
+	<div style="position: absolute;top: 102px; left: 75px; width:650px;font-size:12px;color:#000;">
+	[if "[whole_no].[dec_no]"="[check_amt]"][then]
+	***[uppercase][english][/uppercase][if [dec_no]=0][then] PESO[showif [check_amt]>1]S[/showif] ONLY.[/then][else] PESO[showif [whole_no]>1]S[/showif] & [dec_no]/100 ONLY.[/else][/if]***
+	[/then][else]&nbsp;Error[/else][/if]
+	</div>
+	
+	[/hideif]
+	[/hideif]
+
+	
+	
+	</div>
+	<div style="padding-top:7px;">Used & tested: in Canon PIXMA iP2770 using (above) 8"x3", MBTC commercial check.</div>
+	
+		<table cellpadding=14 cellspacing=0 border=1 style="border-collapse:collapse;"><tr><td align=center style="font-size:14px;">
+		Canon<br>PIXMA<br>iP2770 
+		</td><td align=center><span style="font-size:48px;">A4</span><br>Paper Size
+		</td><td align=center>
+		<div class="fa" style="font-size:38px;">&#xf0f6;</div>
+		
+		<div style="padding-top:10px;">Portrait</div>
+		
+		</td></tr></table>
+	
+	</td><td valign=top class="fa"><a href="[thispage]?[security]" style="text-decoration:none;font-size:24px;" class="printable">&#xf021; </a></td></tr>
+	</table>
+</td></tr>
+<tr><td colspan=2>
+
+<a href="https://www.metrobank.com.ph/articles/new-check-format-advisory" target=_blank class="printable">New date format, starting May 2023</a>
+	<p>
+	[if "[printthis]"="check"][then]
+	<button onclick="window.print()" style="cursor:pointer;background:#00A1E4;border:none;padding:14px;">Prepare Check / Print at your own risk</button>
+	[/then][else]
+	<button Class="disallow" style="border:none;padding:14px;">Prepare Check / Print at your own risk</button>
+	[/else][/if]
+	&nbsp; <span class="fa">&#xf071;</span>&nbsp; Warning: Preview first before printing. Simulate or test print if needed to make sure not to damage bank check.
+
+</td></tr></table>
+

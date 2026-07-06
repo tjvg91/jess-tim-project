@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73953558161	10/11/2024	16:09:21	T192			walk-in												
+2	73953558161	10/11/2024	16:09:41							Bintana Burger	10046	2	130						
+3	73953558161	10/11/2024	16:09:49							Iced Mocha	10001	1	100						
+4	73953558161	10/11/2024	16:10:05							Sagada Beans via Press	10006	1	120						

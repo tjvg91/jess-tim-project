@@ -1,0 +1,215 @@
+[!]==
+tables @ class_sched.txt
+==[/!]
+
+
+[!]===
+<br>
+this_staffid=[this_staffid]
+<br>
+[search db=[fldr]/client/[theclient]/schedule.db&eqstaffiddata=[this_staffid]]
+[founditems]
+[adlaw] - [poscode] 
+[getchars start=1&end=[math][findstring source=[poscode]&find=g]-1[/math]][poscode][/getchars] Gr=
+<br>
+[/founditems]
+[/search]
+====[/!]
+
+
+
+
+<form method="post" action="[thispage]?[security]&display_set=[display_set]&adlaw=[adlaw][!]
+[/!]&sched_display=[sched_display]&this_staffid=[this_staffid]&save_week_day_info=yes">
+
+
+
+	<table border=0 cellpadding=7 cellspacing=0 class="top right">
+	<tr><td colspan=6 class="left bottom">
+		<table cellpadding=0 cellspacing=0 border=0 width=100%>
+		<tr><td>
+			<table cellpadding=0 cellspacing=0 border=0><tr><td>
+				[search table=staff_photo&bwpicsdata=[this_staffid]]
+				[if [numfound]=0][then]t.
+					[search db=[fldr]/client/[theclient]/staff.db&eqstaffiddata=[staffid]][founditems]
+						[if [countchars][alias][/countchars]=0][then]T. [first_name][/then][else][alias][/else][/if]
+					[/founditems][/search]
+				[/then][else]
+				<img border=0 src="[fldr]/client/[theclient]/files/staff/[founditems][pics][/founditems]" [!]
+				[/!]style="width:38px;height:38px;border-radius:50%;" class="top right bottom left">[!]
+				[/!][/else][/if]
+				[/search]
+			</td><td valign=center style="padding-left:10px;font-size:14px;">
+				[search db=[fldr]/client/[theclient]/staff.db&eqstaffiddata=[this_staffid]][founditems]
+				[capitalize][first_name] [last_name][/capitalize]
+				[/founditems][/search]
+			</td></tr></table>
+		
+			
+		</td><td align=right>
+		<span style="font-size:16px;padding-right:10px;">SY [theyear]-[math][theyear]+1[/math] Schedule</span>
+		<button class="b3d green noprint" style="padding: 4px 12px;">Save</button>
+		</td></tr>
+		</table>
+	</td></tr>
+	
+	
+
+	<tr><td class="left bottom" align=center>Time</td>
+	[search table=fiveschoolday&ned_seqdata=[blank]&d_seqsort=1&d_seqtype=number]
+	[founditems]
+	<td align=center class="left bottom" width=100>
+	
+	<a href="[thispage]?[security]&display_set=[display_set]&the_d_ref=[d_seq]" [!]
+	[/!]class="printable">[uppercase][mga_adlaw][/uppercase]</a>
+	
+	</td>
+	[/founditems]
+	[/search]
+	</tr>
+	
+	[search table=clftime&nerefdata=[blank]&alltimesort=1&alltimetype=time]
+	[founditems]
+	<tr[showif [search table=all_schedule&eqstaffiddatarq=[this_staffid]&eqt_refdatarq=t[ref]][numfound][/search]=0] class="noprint"[/showif]>
+	<td class="left bottom">[format seconds_to_time %I:%M %p][math]{[alltime]}[/math][/format]
+	
+	
+	
+	
+	</td>
+		
+		[search table=fiveschoolday&ned_seqdata=[blank]&d_seqsort=1&d_seqtype=number]
+		
+		[founditems]
+		
+			
+			<td valign=top align=center ondrop="drop(event)" ondragover="allowDrop(event)" class="sched_cont left bottom" [!]
+			[/!]id="t[ref]xxxd_[mga_adlaw]" ondrop="drop(event)" ondragover="allowDrop(event)">
+
+			[!]id=t[ref]xxxd_[mga_adlaw]<br>[/!]
+
+
+
+				[search table=all_schedule&eqstaffiddatarq=[this_staffid]&eqd_refdatarq=[mga_adlaw]&eqt_refdatarq=t[ref]&g_refsort=1&g_reftype=number]
+				
+				[if [numfound]=0][then]
+					<div style="position: absolute;bottom:5px; right:5px;" class="noprint">
+					<a href="[thispage]?[security]&display_set=[display_set]&sched_display=[sched_display]&this_staffid=[this_staffid][!]
+					[/!]&show_level=yes&add_sched=yes&this_poscode=t[ref]xxxd_[mga_adlaw]&d_full=[d_full]" [!]
+					[/!]class="printable" title="Add to [capitalize][d_full][/capitalize]"><i class="fa">&#xf067;</i></a>
+					</div>
+				[/then][else]
+			
+						[!]===reformat due to quantity starts===[/!]
+						[if [numfound]=1][then]
+			
+							[founditems]
+							<div style="padding:2px;" id="[sched_id]" draggable="true" ondragstart="dragStart(event)" title="[!]
+							[/!][search table=onlygrade&eqseqdata=[g_ref]][founditems][grade][/founditems][/search]">
+							<div class="sched_item top right bottom left">
+								<div style="float:right;cursor:pointer;" class="optiondown fa">&#xf0d7; 
+								<div class="optiondown-content" style="font-family:arial;background-color: #f9f9f9; padding-top:25px;[!]
+								[/!]border:1px solid gray; text-align:left;right: 0;min-width: 135px;">
+								<a href="[thispage]?[security]&display_set=[display_set]&sched_display=[sched_display]&edit_this_sched=yes[!]
+								[/!]&this_sched=[sched_id]&this_staffid=[staffid]&this_g_ref=[g_ref]" title="[sched_id]"><i class='fa'>&#xf040;</i> &nbsp; Edit</a>
+								<a href="[thispage]?[security]&display_set=[display_set]&sched_display=[sched_display]&this_staffid=[this_staffid][!]
+								[/!]&show_level=yes&add_sched=yes&this_poscode=t[ref]xxxd_[mga_adlaw]&d_full=[d_full]" [!]
+								[/!]title="[capitalize][d_full][/capitalize]"><i class='fa'>&#xf067;</i> &nbsp; Add more</a>
+								<a href="" style="text-decoration:none;color:#000;"><i class='fa'>&#xf1f8;</i> &nbsp; <strike>Delete</strike></a>
+								</div> 
+								</div>
+							<center>
+							[search table=onlygrade&eqseqdata=[g_ref]][founditems]
+							<div style="padding:2px;width:32px;height:32px;line-height:32px;border-radius:50%;font-size:14px;" class="top right bottom left">
+							<a href="[thispage]?[security]&display_set=[display_set]&sched_display=student_sched&g_level=[seq]" class="printable" [!]
+							[/!]style="text-decoration:none;">[grade]</a>
+							</div>
+							[/founditems][/search]
+							</center>
+							<div class="remarks">[subject]</div>
+			
+							<div><small>[t_range]</small></div>
+							<div style="width:100px;">&#151;</div>
+							<input type="hidden" name="pos_[sched_id]" value="[t_ref]xxxd_[d_ref]" style="width:80px;">
+							<input type="hidden" name="subj_[sched_id]" value="[g_ref]">
+							</div></div>
+							[/founditems]
+			
+						[/then][else]
+							[founditems]
+							<div style="padding:2px;" id="[sched_id]" draggable="true" ondragstart="dragStart(event)" title="[!]
+							[/!][search table=onlygrade&eqseqdata=[g_ref]][founditems][grade][/founditems][/search]">
+							<div class="sched_item top right bottom left">
+							<table border=0 cellapdding=0 cellspacing=0 width=100%><tr>
+							<td style="width:25px;padding:1px 4px;border-radius:5px;" class="top right bottom left">
+								[search table=onlygrade&eqseqdata=[g_ref]][founditems]
+								<a href="[thispage]?[security]&display_set=[display_set]&sched_display=student_sched&g_level=[seq]" class="printable" [!]
+								[/!]style="text-decoration:none;">[grade]</a>
+								[/founditems][/search]
+							</td><td style="padding-left:4px;">
+							<div class="remarks">[subject]</div>
+							<div><small>[t_range]</small></div>
+							</td><td valign=top>
+								<div style="float:right;cursor:pointer;" class="optiondown fa">&#xf0d7; 
+								<div class="optiondown-content" style="font-family:arial;background-color: #f9f9f9; border:1px solid gray; [!]
+								[/!]text-align:left;right: 0;min-width: 135px; padding-top:10px;">
+								<a href="[thispage]?[security]&display_set=[display_set]&sched_display=[sched_display]&edit_this_sched=yes[!]
+								[/!]&this_sched=[sched_id]&this_staffid=[staffid]&this_g_ref=[g_ref]" title="[sched_id]"><i class='fa'>&#xf040;</i> &nbsp; Edit</a>
+								<a href="[thispage]?[security]&display_set=[display_set]&sched_display=[sched_display]&this_staffid=[this_staffid][!]
+								[/!]&show_level=yes&add_sched=yes&this_poscode=t[ref]xxxd_[mga_adlaw]&d_full=[d_full]" [!]
+								[/!]title="[capitalize][d_full][/capitalize]"><i class='fa'>&#xf067;</i> &nbsp; Add more</a>
+								<a href="" style="text-decoration:none;color:#000;"><i class='fa'>&#xf1f8;</i> &nbsp; <strike>Delete</strike></a>
+								<input type="hidden" name="pos_[sched_id]" value="[t_ref]xxxd_[d_ref]" style="width:80px;">
+								<input type="hidden" name="subj_[sched_id]" value="[g_ref]">
+								</div> 
+								</div>
+							</td></tr></table>
+							</div></div>
+							[/founditems]
+						[/else][/if]
+						[!]===reformat due to quantity ends===[/!]
+	
+				[/else][/if]
+				
+				[/search]
+			
+
+			</td>
+			
+		
+		[/founditems]
+		[/search]
+	
+	</tr>
+	[/founditems]
+	[/search]
+		<tr class="noprint"><td colspan=6 style="padding: 4px;" class="left bottom">
+		<button class="b3d green" style="width: 100%;">Save</button>
+	</td></tr>
+	</table>
+
+
+
+
+</form>
+
+<div style="padding"25px;"></div>
+
+
+
+[showif "[save_week_day_info]"="yes"]
+
+[search table=all_schedule&eqstaffiddatarq=[this_staffid]&neposcodedatarq=[blank]&sched_idsort=1&sched_idtype=number]
+[founditems]
+[replace db=[fldr]/client/[theclient]/schedule.db&eqsched_iddata=[sched_id]][!]
+[/!]poscode=[grep search=xxx&replace=g[interpret][subj_[sched_id]][/interpret]][interpret][pos_[sched_id]][/interpret][/grep][!]
+[/!][/replace]
+[/founditems]
+[/search]
+
+[redirect url=[url][thispage]?[security]&display_set=[display_set]&sched_display=[sched_display]&this_staffid=[this_staffid][/url]]
+
+
+
+[/showif]
+

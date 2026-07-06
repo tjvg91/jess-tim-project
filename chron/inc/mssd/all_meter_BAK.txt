@@ -1,0 +1,188 @@
+[search table=all_meter&neseqdatarq=[blank][parameter]]
+<tr><td colspan=13 class="left bottom" align=right>
+
+
+
+Parameter: [parameter]
+
+
+[table name=list_counter&fields=count_option,qty]
+max20	20
+max30	30
+max100	100
+[/table]
+
+
+Page: 
+
+
+[shownext position=begin]
+<a href="[thispage]?[security]&thisparamater=[thisparameter]&starthere=[start]" class="printable">
+[math]ceil([end]/[search table=list_counter&eqcount_optiondata=[howmany]][founditems][qty][/founditems][/search])[/math]</a> |
+[/shownext]
+
+[shownext position=middle]
+<b>[math]ceil([end]/[search table=list_counter&eqcount_optiondata=[howmany]][founditems][qty][/founditems][/search])[/math]</b> |
+[/shownext]
+
+[shownext position=end]
+<a href="[thispage]?[security][parameter]&starthere=[start]" class="printable">[!]
+[/!][math]ceil([end]/[search table=list_counter&eqcount_optiondata=[howmany]][founditems][qty][/founditems][/search])[/math]</a> 
+[/shownext]
+&nbsp;
+
+
+</td></tr>
+
+[founditems]
+<tr>
+<td  class="left bottom" align=center valign=top>[format .2d][index][/format]</td>
+
+
+
+<td class="left bottom" align=center valign=top>
+
+[listfiles path=[fldr]/client/[theclient]/files/maps/&name=[ref_id]&exact=f]
+[text]pic[ref_id]=[showif [countchars][filename][/countchars]![blank]]y[/showif][/text]
+[/listfiles]
+
+
+
+[if "[interpret][pic[ref_id]][/interpret]"="y"][then]
+<span class='fa'>&#xf030;</span>
+[/then][else]
+[if "[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]][!]
+[/!][founditems][showif [math][if [countchars][long][/countchars]=0][then]0[/then][else]1[/else][/if]+[!]
+[/!][if [countchars][lat][/countchars]=0][then]0[/then][else]1[/else][/if][/math]=2]y[/showif][!]
+[/!][/founditems][/search]"="Y"][then]
+<span class='fa'>&#xf041;</span>
+[/then][else]&nbsp;[/else]
+[/if]
+[/else][/if]
+
+
+
+
+[!]=====THUMBNAIL============
+[if "[interpret][Pic[ref_id]][/interpret]"="Y"][then]
+<a href="mapcapture.tpl?ref_id=[ref_id]&concode=[concode]&lat=[lat]&long=[long]" style="color:#000;font-size:14px;text-decoration:none;">
+<span class='fa thumbnail'>&#xf083;<span><img src="maps/[ref_id].png" width=800 height=421></span></span></a>
+[/then][else]
+[if "[coord]"="Y"][then]
+<span class='fa'><a href="mapcapture.tpl?concode=[concode]&account_name=[account_name]&address=[address]&lat=[lat]&long=[long]" style="color:#000;font-size:14px;text-decoration:none;">&#xf041;</a></span>
+[/then][else]&nbsp;[/else]
+[/if]
+[/else][/if]
+====[/!]
+
+</td>
+
+
+
+<td align=center class="left bottom" valign=top>
+
+[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]][founditems]
+<a href="mssd.tpl?[security]&ref_id=[ref_id]" class="printable">[concode]</a>
+[/founditems][/search]
+</td><td class="left bottom noprint" align=center valign=top>
+
+[uppercase]<small>[group]</small>[/uppercase]</td><td class="left bottom noprint" valign=top>
+
+[if "[status]"=""][then]
+[hideif [countchars][whatstatus][/countchars]=0]
+<center>Active</center>
+[/hideif]
+[/then][else][status][/else][/if]
+
+
+</td><td class="left bottom" valign=top align=center>
+
+
+[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddata=[ref_id]&ins_datesort=1&ins_datetype=date]
+[founditems]
+[showif [countchars][ins_date][/countchars]=0][jo_no][/showif]
+[/founditems]
+[/search]
+
+
+</td><td class="left bottom" align=center valign=top>
+
+
+
+[hideif [zone]=0][format .2d][zone][/format][/hideif]
+
+</td>
+<td class="left bottom" valign=top>
+
+[search db=[fldr]/client/[theclient]/db/stat.db&eqref_iddata=[ref_id]][!]
+[/!][hideif [numfound]=0][!]
+[/!][founditems][search db=[fldr]/client/[theclient]/db/stat_icon.db&eqstat_iddata=[stat_id]][!]
+[/!][founditems][!]
+[/!]<b class="fa noprint" style="color:[if "[t]"="d"][then]#ffd700[/then][else]#ff0000[/else][/if];">[stat_icon]</b>[!]
+[/!]<b class="fa printthis" style="color:#ff0000;">[stat_icon]</b>[!]
+[/!][/founditems][/search][!]
+[/!][/founditems][!]
+[/!]&nbsp;[/hideif][/search]
+
+[hideif [search db=[fldr]/client/[theclient]/db/pending.db&eqref_iddata=[ref_id]][numfound][/search]=0]
+
+<b class="fa noprint" style="color:[if "[t]"="d"][then]#ffd700[/then][else]#ff0000[/else][/if];">&#xf2d3;</b>[!]
+[/!]<b class="fa printthis" style="color:#ff0000;">&#xf0ad;</b>
+
+[/hideif]
+
+
+[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]]
+[founditems]
+<span class="noprint">[account_name]</span>
+<span class="printthis"><small>
+[getchars start=1&end=35][account_name][/getchars]
+[showif [countchars][account_name][/countchars]>40]...[/showif]</small>
+</span>
+[/founditems][/search]
+</td><td class="left bottom" valign=top>
+
+[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]]
+[founditems]
+[unurl][address][/unurl]
+[/founditems][/search]
+
+</td><td align=center class="left bottom" valign=top style="word-wrap:normal;">[brand]-[!]
+[/!][search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[size]][founditems][!]
+[/!][sign]"[/founditems][/search]
+</td><td align=center class="left bottom" valign=top>
+<a href="meter_sn.tpl?[security]&sn=[sn]" class="printable">[sn]</a>
+
+</td><td align=center class="left bottom" valign=top>
+<small>[uppercase][cond][/uppercase]</small>
+
+</td><td align=center class="left bottom" valign=top>
+
+[ins_date]
+
+</td>
+</tr>
+
+[/founditems]
+
+[showif "[role]"="author"]
+<tr><td colspan=13 class="left bottom noprint">
+
+[if [countchars][howmany][/countchars]=0][then]End of List[/then][else]
+	[shownext position=begin]begin
+	[showif [end]=[numfound]]End of List[/showif]
+	[/shownext]
+
+	[shownext position=middle]middle
+	[showif [end]=[numfound]]End of List[/showif]
+	[/shownext]
+	
+	[shownext position=end]End
+	
+	[/shownext]
+[/else][/if]
+
+</td></tr>
+[/showif]
+
+[/search]

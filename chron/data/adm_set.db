@@ -1,0 +1,6 @@
+ref	set_value	explanation
+1001	14400	seconds to terminate inactive session
+1002	3600	seconds to update long session
+1003	1800	seconds inactive, auto-log-off
+1004	48	# of character key strength
+1005	acctg	

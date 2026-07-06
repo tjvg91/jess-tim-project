@@ -1,0 +1,3 @@
+[table name=card&fields=card][listfiles path=[fldr]/client/[theclient]/files/card/]
+[showif [isfolder]=f][filename][/showif]
+[/listfiles][/table]

@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952864390	10/04/2024	17:53:10	Grabfood			walk-in												
+2	73952864390	10/04/2024	17:54:04							Bintana Roast Beef, with mash 	10060	2	220						
+3	73952864390														110				

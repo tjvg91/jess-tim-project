@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73947949180	08/16/2024	13:39:40	T3 132	others		walk-in												
+2	73947949180	08/16/2024	13:52:39							Chicken Curry	10055	1	190						
+3	73947949180	08/16/2024	13:53:01							Paksiw na Liempo	10053	1	210						
+4	73947949180	08/16/2024	13:53:18							Buwad	10044	2	25						
+5	73947949180	08/16/2024	13:53:34							Saba	10039	4	20						
+6	73947949180	08/16/2024	13:53:54							Cold Brew - Puti	10003	1	120						

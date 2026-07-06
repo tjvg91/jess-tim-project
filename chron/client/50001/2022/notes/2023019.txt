@@ -1,0 +1,29 @@
+This account consist of:<p>
+
+<table cellpadding=4 cellspacing=0 style="padding-left:25px;" class="content">
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><th colspan=3 class="top bottom" align=center>Trips made this year</th><th colspan=3 class="left top bottom" align=center>Budget Schedule</th></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Feb</td><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100177" class="printable">Gen San</a></td><td align=right>5,914.64</td><td class="left">Gen San </td><td align=right>6,000.00</td><td>&nbsp;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>May</td><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100064" class="printable">Ormoc</a></td><td align=right>2,510.00</td><td class="left">Ormoc</td><td align=right>24,400.00</td><td>10x 610 x 2pax x 2way</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>June</td><td>Inopakan</td><td align=center>&#151;</td><td class="left">Inopakan (Ptr. Timmy)</td><td align=right>2,440.00</td><td>1x 610 x 2pax x 2way</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Jun</td><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100068" class="printable">Mabua / Dinagat</a></td><td align=right>5,225.00</td><td class="left">Mabua (Ronald)</td><td align=right>6,000.00</td><td>1x 1500 x 2pax x 2way</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Jul/Aug</td><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100066" class="printable">Siargao (Alfred)</a></td><td align=right>6,040.00</td><td class="left">Siargao (Alfred)</td><td align=right>6,000.00</td><td>1x 1500 x 2pax x 2way</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Sep</td><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100172" class="printable">Palompon</a></td><td align=right>2,920.00</td><td class="left">Emergency</td><td align=right>5,000.00</td><td>&nbsp;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Oct</td><td>Merida</td><td align=center>&#151;</td><td class="left">Merida / Hilltop </td><td align=center>&#151;</td><td>&nbsp;</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Nov</td><td><a href="acctg_ledger.tpl?[security]&theyear=2022&acct_id=100058" class="printable">Ozamiz</a>
+</td><td align=right>8,245.40</td><td class="left">Ozamiz</td><td align=right>4,400.00</td><td>1x 1,100 x 2pax x 2way</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Dec</td><td>Bay-bay</td><td align=center>&#151;</td><td class="left">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>&nbsp;</td><td>Naga</td><td align=center>&#151;</td><td class="left">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>&nbsp;</td><td>Inopakan</td><td align=center>&#151;</td><td class="left">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>&nbsp;</td><td>Merida</td><td align=center>&#151;</td><td class="left">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>&nbsp;</td><td>Mabua</td><td align=center>&#151;</td><td class="left">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>&nbsp;</td><td>Talibon</td><td align=center>&#151;</td><td class="left">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>&nbsp;</td><td>&nbsp;</td><td align=right>&nbsp;</td><td class="left">CDO - Gethsemane</td><td align=right>9,600.00</td><td>2x 1,200 x 2pax x 2way</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top thick">&nbsp;</td><td class="top thick">TOTAL</td><td align=right class="top thick">32,235.04</td>
+<td class="top thick left">&nbsp;</td><td align=right class="top thick">63,840.00</td><td class="top thick"&nbsp;</td></tr>
+
+
+</table>

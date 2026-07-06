@@ -1,0 +1,18 @@
+seq	section	section_title	section_value
+1	non_profit	Non-Profit Entity? (yes/no)	yes
+2	fs_bs	Balance Sheet Title	statement of financial condition
+3	fs_is	Profit & Loss Title	statement of activities
+4	fs_cf	Cash Flow Title	statement of cash flow
+5	voucher_header	Voucher Header Line 1	MZED
+6	voucher_header	Voucher Header Line 2	Christian
+7	voucher_header	Voucher Header Line 3	School Inc.
+8	voucher_addr	Voucher Address Line 1	2nd St. Happy Valley
+9	voucher_addr	Voucher Address Line 2	V. Rama Ave., Guadalupe
+10	voucher_addr	Voucher Address Line 3	Cebu City Cebu, Philippines 6000
+11	voucher_tel	Landline Phone	(032) 254-8033
+12	voucher_web	Web URL Address	https://mzedchristianschool.com
+13	voucher_email	Emaill Address	mzedchristianschoolcebu@gmail.com
+14	facebook	Facebook	CLFCebu
+15	gps_lat	GPS Latitude Value	
+16	gps_long	GPS Longitude Value	
+17	diploma	diploma_date	04/25/2026

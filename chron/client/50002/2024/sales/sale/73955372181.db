@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73955372181	10/29/2024	20:03:01	Food panda			walk-in												
+2	73955372181	10/29/2024	20:03:19							Spicy Beef Caldereta	10062	1	230						
+3	73955372181	10/29/2024	20:03:34							Thick Bestek	10050	1	190						
+4	73955372181														105				

@@ -1,0 +1,88 @@
+<tr>
+<form method="post" action="[thispage]?[security]&doc_action=add_thisvoucher">
+<td class="tdi" align=center>
+<i class="fa">&#xf0fe;</i>
+<input type="hidden" name="theyear" value="[theyear]">
+<input type="hidden" name="doc" value="[doc]">
+[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&neseqdata=[blank]]
+
+<input type="hidden" size=5 name="next_seq" value="[if [numfound]=0][then]1[/then][else][math][max field=seq]+1[/math][/else][/if]">
+[!]==[if [numfound]=0][then]1[/then][else][math][max field=seq]+1[/math][/else][/if]==[/!]
+
+[/search]
+</td><td class="tdn">
+[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdocdatarq=[doc]]
+
+
+[if [numfound]=0][then]
+<input type="type" size="8" name="next_doc_no" value="[theyear][!]
+[/!][showif "[doc]"="dv"]10000[/showif][!]
+[/!][showif "[doc]"="rv"]20000[/showif][!]
+[/!][showif "[doc]"="jv"]30000[/showif][!]
+[/!]1">
+[/then][else]
+<input type="hidden" size=5 name="next_doc_no" value="[math][max field=doc_no]+1[/math]">
+[math][max field=doc_no]+1[/math]
+[/else][/if]
+
+
+	</td><td class="tdi"><input tye="text" style="width:95%;" size="8" name="entry_date" id="datepicker" value="[date]">
+	</td><td>&nbsp</td><td>
+	
+		
+	
+	[showif "[doc]"="dv"]
+	<input type="text" style="width:95%;" size="8" name="next_check_no" [!]
+	[/!]value="[hideif [numfound]=0][math][search db=[fldr]/client/[theclient]/[theyear]/voucher.db&doc_nodata=[max field=doc_no]][!]
+	[/!][founditems][check_no][/founditems][/search]+1[/math][/hideif]"[showif [numfound]=0] placeholder="Check Number"[/showif]>
+	[/showif]
+
+[/search]
+
+</td><td colspan=2 class="tdi">
+<input type="text" style="width:97%;" name="desc" value="" list="desc1">
+<datalist id="desc1">
+[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&nedoc_nodata=[blank]&descsumm=t]
+[founditems]
+<option>[desc]</option>
+[/founditems]
+[/search]
+</datalist>
+
+
+</td><td class="tdi" align=center>
+[showif "[doc]"="dv"]<input type="text" style="width:97%;" name="payee" value="" list="payees">
+	<datalist id="payees">
+	[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&nedoc_nodata=[blank]&payeesumm=t]
+	[founditems]
+	<option>[payee]</option>
+	[/founditems]
+	[/search]
+	</datalist>
+
+[/showif]
+[showif "[doc]"="rv"]
+
+	[search db=[fldr]/client/[theclient]/acct_chart.db&bwacct_titledata=cash&linesort=1&linetype=number]
+	[if [numfound]=0][then]
+	<a href="coa.tpl?[security]" class="printable">Blank Chart of Accounts</a>
+	[/then][else]
+	<select name="payee">
+	<option></option>
+	[founditems]
+	<option value="[acct_id]">
+	[capitalize][acct_title][hideif [countchars][sub_ledger][/countchars]=0], [sub_ledger][/hideif][/capitalize]
+	</option>
+	[/founditems]
+	</select>
+	[/else][/if]
+	[/search]
+	[!]<input type="text" style="width:97%;" name="payee" value="100001">[/!]
+
+[/showif]
+
+</td><td colspan=4 align=center>
+<button style="cursor:pointer;">Add</button>
+</form>
+<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]"><button style="cursor:pointer;">Cancel</button></a>
+</td></tr>

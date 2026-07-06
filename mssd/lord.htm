@@ -1,0 +1,164 @@
+<!HAS_WEBDNA_TAGS>
+
+[text]t=d[/text]
+<!--
+
+
+
+[text]fldr=../[if [ipaddress]=127.000.000.001 ][then]webdna[/then][else]chron[/else][/if][/text]
+
+[text]theclient=50009[/text]
+[listwords delimiters=/&words=[thisurl]]
+[text]thispage=[word][/text]
+[/listwords]
+[!]==detect if safari===[/!]
+
+[text]safari_ver=[showif [findstring source=[browsername]&find=safari]>0][!]
+[/!][showif [findstring source=[browsername]&find=Version/]>0][!]
+[/!][getchars start=[findstring source=[math][browsername]&find=version/]+7[/math]&end=[math][browsername]&find=version/]+7[/math]][browsername][/getchars][!]
+[/!][/showif][!]
+[/!][/showif][/text]
+-->
+
+
+<!DOCTYPE html>
+
+
+<html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+
+
+
+<title>Absence Leave Monitor</title>
+
+
+
+
+<link rel="shortcut icon" type="image/x-icon" href="[search table=files&eqfilenamedata=favicon.ico][!]
+[/!][if [numfound]=0][then][fldr]/img/favicon.ico[!]
+[/!][/then][else][fldr]/client/[theclient]/files/favicon.ico[!]
+[/!][/else][/if][!]
+[/!][/search]">
+
+<link rel="stylesheet" href="[fldr]/css/font-awesome.min.css">
+
+
+
+[include [fldr]/inc/003_darktheme.txt]
+[include [fldr]/inc/004_header.txt]
+
+
+
+
+<body topmargin=0 leftmargin=0 rightmargin=0 bottommargin=0 bgcolor=#212121>
+
+
+
+<div class="selector navshadow" style="position:fixed;width:100%;z-index:1000;">
+<div class="nav_mobile">[include inc/navmobile.txt]</div>
+<div class="nav_tab">[include inc/navdesk.txt]</div>
+</div>
+<div style="padding-bottom:43px;"></div>
+<div class="nav_mobile"><div style="padding-bottom:13px;"></div></div>
+
+
+[text]theyear=2026[/text]
+[text]themonth=12[/text]
+
+
+[search db=[fldr]/data/client.db&eqclient_iddata=[theclient]]
+[founditems]
+[text]c=[public_id][/text]
+
+[/founditems]
+[/search]
+
+
+
+[table name=myyearfolder&fields=yr_folder]
+[listfiles path=[fldr]/client/[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][client_id][/founditems][/search]/]
+[showif "[isfolder]"="t"][hideif "[filename]"="files"][filename][/hideif][/showif]
+[/listfiles][/table]
+
+
+
+[!]===
+https://web.facebook.com/lordbenson.benolerao
+===[/!]
+
+<div style="padding:5px;">&nbsp;</div>
+
+
+
+<center>
+<div style="overflow-x:auto;">
+
+
+
+[showif "[the_year]"="[raw][the_year][/raw]"][text]the_year=[format days_to_date %Y][math]{[date]}[/math][/format][/text][/showif]
+[showif "[the_month]"="[raw][the_month][/raw]"][text]the_month=[format days_to_date %m][math]{[date]}[/math][/format][/text][/showif]
+	
+	<center>
+	<table>
+	<tr><td><h1><i class="fa">&#xf073;</i> MSSD Absence / Leave Monitor</h1></td></tr>
+		<tr><td>
+	[include file=[fldr]/calen/calendar.inc&the_contents=[fldr]/calen/c_cell.inc&the_month=[the_month]&the_year=[the_year]]
+	</td></tr>
+	<tr class="printthis"><td align=left>Printed: [date]</td></tr>
+	</table>
+	
+	</center>
+
+
+
+
+
+	
+
+</div>
+
+</center>
+
+
+<div style="padding:25px;">
+
+&nbsp;
+
+</div>
+
+
+
+
+[!]====footer===[/!]
+
+
+<div style="background-color:#111111;padding:14px;color:#fff;font-size:12px;border-top:1px solid #333;">
+
+<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td>
+
+<a href="index.htm" style="color:#fff;">Login</a> &nbsp; | &nbsp; [!]
+[/!]<a href="../hymn" style="color:#fff;" target=_blank>Hymnal</a> &nbsp; | &nbsp; Copyright &copy; 2020 - [format days_to_date %Y][math]{[date]}[/math][/format]
+
+</td><td align=right>
+<div class="nav_tab">
+
+
+[!]
+[/!]<i class="fa">&#xf05a;</i> This site does not use cookies | [!]
+[/!] 
+
+
+<a href="https://www.webdna.us" target=_blank style="color:#fff;">WebDNA</a> | 
+<a href="https://www.digitalocean.com" target=_blank style="color:#fff;">DigitalOcean</a>
+
+
+</div>
+</td></tr></table>
+
+
+</div>
+
+
+</body>
+</html>

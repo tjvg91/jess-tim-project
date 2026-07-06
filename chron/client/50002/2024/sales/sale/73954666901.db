@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954666901	10/22/2024	18:35:01	Food panda			walk-in												
+2	73954666901	10/22/2024	18:35:40							Bintana Roast Beef, with rice or mash	10058	1	200						
+3	73954666901	10/22/2024	18:35:53							Spicy Beef Caldereta	10062	1	230						
+4	73954666901	10/22/2024	18:36:02							Egg	10043	2	25						
+5	73954666901	10/22/2024	18:36:11							Buwad	10044	2	25						
+6	73954666901	10/22/2024	18:36:22							Plain Rice	10041	1	25						
+7	73954666901														138.75				

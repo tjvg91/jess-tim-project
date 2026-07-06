@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958268940	11/27/2024	19:09:00	T10			walk-in												
+2	73958268940	11/27/2024	19:09:20							Kare-kare Bowl	10063	1	320						
+3	73958268940	11/27/2024	19:09:29							Plain Rice	10041	1	25						
+4	73958268940	11/27/2024	19:09:44							Watermelon Shake	10021	1	120						
+5	73958268940	11/27/2024	19:09:55							Brownie ala Mode	10031	1	120						

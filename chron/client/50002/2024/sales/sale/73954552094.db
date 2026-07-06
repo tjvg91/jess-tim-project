@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954552094	10/21/2024	14:28:14	T6			walk-in												
+2	73954552094	10/21/2024	14:28:35							Bintana Roast Beef, with mash 	10060	3	220						
+3	73954552094	10/21/2024	14:28:48							Bintana Roast Beef, with rice or mash	10058	1	200						
+4	73954552094	10/21/2024	14:28:56							Thick Bestek	10050	1	190						
+5	73954552094	10/21/2024	14:29:04							Hot Calamasi	10018	1	120						

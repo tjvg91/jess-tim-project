@@ -1,0 +1,3 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73953949665	10/15/2024	13:47:45	T5 100			walk-in												
+2	73953949665	10/15/2024	13:48:13							Banana Shake	10023	1	120						

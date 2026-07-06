@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951345008	09/19/2024	12:30:08	T2 208			walk-in												
+2	73951345008	09/19/2024	12:30:31							Binagoongang Pork	10052	1	210						
+3	73951345008	09/19/2024	12:30:41							Paksiw na Liempo	10053	1	210						
+4	73951345008	09/19/2024	12:30:50							Thick Fries	10069	1	120						
+5	73951345008	09/19/2024	12:30:58							Yakult - Lemon Shake	10020	1	120						
+6	73951345008	09/19/2024	12:31:06							Avocado Shake	10025	1	120						

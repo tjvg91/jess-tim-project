@@ -1,0 +1,174 @@
+
+[hideif "[the_parser]"="off"]
+<table>
+<form method="post" action="[thispage]?[security]&school_action=enroll&enroll_mode=csv&theyear=[theyear]&parse_this=yes&the_parser=off">
+<tr><td>
+<textarea name="parse_data" style="width: 600px; height: 200px;"></textarea>
+</td></tr><tr><td><button>Parse</button>
+</td></tr>
+</form>
+</table>
+[/hideif]
+
+[showif "[parse_this]"="yes"]
+
+
+
+[table name=parsed_data&fields=lastname,firstname,mdlname,extn,sex,citz,bmn,bdy,byr,bplace,address,bgy,city,prov,father,mother]
+[grep search=,&replace=[url]&#44;[/url]][parse_data][/grep]
+[/table]
+
+[search db=[fldr]/client/[theclient]/school_profile.db&neidnodata=[blank]]
+[text]end_ref=[max field=ref][/text]
+[text]end_idno=[max field=idno][/text]
+[/search]
+
+end_ref=[end_ref], end_idno=[end_idno]<br>
+
+[table name=count_no_id&fields=ref,count_id][search table=parsed_data&nelastnamedata=[blank]][founditems]
+[index]	[search db=[fldr]/client/[theclient]/school_profile.db&eqlastnamedatarq=[lastname]&wofirstnamedatarq=[firstname]][!]
+[/!][if [numfound]=0][then]1[/then][else]0[/else][/if][/search]
+[/founditems][/search][/table]
+
+[table name=new_ids&fields=ref,counter,new_ref,new_id][search table=count_no_id&nerefdata=[blank]&refsort=1&reftype=number][founditems]
+[ref]	[count_id]	[math][end_ref][search table=count_no_id&nerefdata=[blank]&refsort=1&reftype=number&max=[index]][!]
+[/!][founditems]+[count_id][/founditems][/search][/math]	[!]
+[/!][math][end_idno][search table=count_no_id&nerefdata=[blank]&refsort=1&reftype=number&max=[index]][!]
+[/!][founditems]+[count_id][/founditems][/search][/math]
+[/founditems][/search][/table]
+
+[search table=new_ids&nerefdata=[blank]&refsort=1&reftype=number]
+[founditems]
+[ref] = [new_ref] = [new_id]<br>
+[/founditems][/search]
+
+
+
+[search table=parsed_data&nelastnamedata=[blank]]
+<table border=1 bgcolor=red>
+<tr>
+<td>X</td>
+<td>#</td>
+<td>ID No.</td><td>Lastname</td>
+<td>Firstname</td>
+<td>Mdlname</td>
+<td>Extn</td>
+<td>Sex</td>
+<td>Citz</td>
+<td>Bmn</td>
+<td>Bdy</td>
+<td>Byr</td>
+<td>Bplace</td>
+<td>Address</td>
+<td>Bgy</td>
+<td>City</td>
+<td>Prov</td>
+<td>Father</td>
+<td>Mother</td>
+</tr>
+
+
+<form method="post" action="[thispage]?[security]&theyear=[theyear]&school_action=[school_action][!]
+[/!]&enroll_mode=[enroll_mode]&confirm_post_csv=yes&the_parser=off">
+<input type="hidden" name="qty_batch" value="[numfound]">
+
+[founditems]
+<tr><td>
+[search db=[fldr]/client/[theclient]/school_profile.db&eqlastnamedatarq=[lastname]&wofirstnamedatarq=[firstname]]
+[if [numfound]=0][then]
+<input type="checkbox" class="checkbox" name="enroll_[index]" value="[math][end_ref]+[index][/math]" checked>
+[/then][else]&nbsp;[/else][/if]
+[/search]
+</td><td>[index]</td>
+<td align=center>
+[search db=[fldr]/client/[theclient]/school_profile.db&eqlastnamedatarq=[lastname]&wofirstnamedatarq=[firstname]]
+[if [numfound]=0][then]
+
+<input type="hidden" name="ref_[index]" value="[search table=new_ids&eqrefdata=[index]][founditems][new_ref][/founditems][/search]">
+
+
+<input type="text" name="idno_[index]" value="[search table=new_ids&eqrefdata=[index]][founditems][new_id][/founditems][/search]" style="width:40px;">
+
+[/then][else]
+
+[founditems]
+<a href="student.tpl?[security]&idno=[idno]&school_action=getprofile" class="printable">[idno]</a>
+
+[/founditems]
+[/else][/if]
+[/search]
+
+<input type="hidden" name="lastname_[index]" value="[unurl][lastname][/unurl]">
+<input type="hidden" name="firstname_[index]" value="[unurl][firstname][/unurl]">
+<input type="hidden" name="mdlname_[index]" value="[unurl][mdlname][/unurl]">
+<input type="hidden" name="extn_[index]" value="[unurl][extn][/unurl]">
+<input type="hidden" name="sex_[index]" value="[unurl][sex][/unurl]">
+<input type="hidden" name="citz_[index]" value="[unurl][citz][/unurl]">
+<input type="hidden" name="bmn_[index]" value="[unurl][bmn][/unurl]">
+<input type="hidden" name="bdy_[index]" value="[unurl][bdy][/unurl]">
+<input type="hidden" name="byr_[index]" value="[unurl][byr][/unurl]">
+<input type="hidden" name="bplace_[index]" value="[unurl][bplace][/unurl]">
+<input type="hidden" name="address_[index]" value="[unurl][address][/unurl]">
+<input type="hidden" name="bgy_[index]" value="[unurl][bgy][/unurl]">
+<input type="hidden" name="city_[index]" value="[unurl][city][/unurl]">
+<input type="hidden" name="prov_[index]" value="[unurl][prov][/unurl]">
+<input type="hidden" name="father_[index]" value="[unurl][father][/unurl]">
+<input type="hidden" name="mother_[index]" value="[unurl][mother][/unurl]">
+
+
+
+
+</td>
+<td>[unurl][lastname][/unurl]</td>
+<td>[unurl][firstname][/unurl]</td>
+<td>[unurl][mdlname][/unurl]</td>
+<td>[unurl][extn][/unurl]</td>
+<td>[unurl][sex][/unurl]</td>
+<td>[unurl][citz][/unurl]</td>
+<td>[unurl][bmn][/unurl]</td>
+<td>[unurl][bdy][/unurl]</td>
+<td>[unurl][byr][/unurl]</td>
+<td>[unurl][bplace][/unurl]</td>
+<td>[unurl][address][/unurl]</td>
+<td>[unurl][bgy][/unurl]</td>
+<td>[unurl][city][/unurl]</td>
+<td>[unurl][prov][/unurl]</td>
+<td>[unurl][father][/unurl]</td>
+<td>[unurl][mother][/unurl]</td>
+</tr>
+[/founditems]
+<tr><td colspan=19>
+<button style="cursor:pointer;padding:10px;">Extract</button>
+</td></tr>
+</form>
+</table>
+[/search]
+
+	
+
+[/showif]
+
+[showif "[confirm_post_csv]"="yes"]
+<pre>[loop start=1&end=[qty_batch]][!]
+[/!][hideif "[interpret][enroll_[index]][/interpret]"="[enroll_[index]]"][!]
+[/!]ref=[interpret][ref_[index]][/interpret]&idno=[interpret][idno_[index]][/interpret][!]
+[/!]&lastname=[interpret][lastname_[index]][/interpret][!]
+[/!]&firstname=[interpret][firstname_[index]][/interpret][!]
+[/!]&mdlname=[interpret][mdlname_[index]][/interpret][!]
+[/!]&extn=[interpret][extn_[index]][/interpret][!]
+[/!]&sex=[interpret][sex_[index]][/interpret][!]
+[/!]&citz=[interpret][citz_[index]][/interpret][!]
+[/!]&bmn=[interpret][bmn_[index]][/interpret][!]
+[/!]&bdy=[interpret][bdy_[index]][/interpret][!]
+[/!]&byr=[interpret][byr_[index]][/interpret][!]
+[/!]&bplace=[interpret][bplace_[index]][/interpret][!]
+[/!]&address=[interpret][address_[index]][/interpret][!]
+[/!]&bgy=[interpret][bgy_[index]][/interpret][!]
+[/!]&city=[interpret][city_[index]][/interpret][!]
+[/!]&prov=[interpret][prov_[index]][/interpret][!]
+[/!]&father=[interpret][father_[index]][/interpret][!]
+[/!]&mother=[interpret][mother_[index]][/interpret]
+[/hideif][/loop]</pre>
+Parse Done <a href="[thispage]?[security]&school_action=enroll&enroll_mode=csv&theyear=[theyear]" class="printable">ok</a>
+
+[/showif]

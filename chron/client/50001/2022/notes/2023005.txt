@@ -1,0 +1,8 @@
+This account consist of:
+<p>
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" width=500 class="content">
+
+<tr><td class="top thick"><a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100115" class="printable">Zoom &trade; Virtual Meeting Subscription</a> 
+expires: Jan 29, 2023</td>
+<td align=right class="top thick">642.34</td></tr>
+</table>

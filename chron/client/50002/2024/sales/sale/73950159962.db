@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950159962	09/07/2024	16:39:22	Grabfood			walk-in												
+2	73950159962	09/07/2024	16:39:36							Spicy Beef Caldereta	10062	2	230						
+3	73950159962	09/07/2024	19:18:53							Spaghetti Filipina	10047	1	140						
+4	73950159962	09/07/2024	19:19:03							Grilled Cheese Sandwich, Original	10070	1	80						
+5	73950159962	09/07/2024	19:19:16							Iced Tea Glass	10012	1	60						
+6	73950159962														185				

@@ -1,0 +1,171 @@
+entryid	seq	surname	firstname	nick	middle	ext	sex	citizen	status	group	econ	male	phy	keep	bmon	bday	byear	address	acceptance	end_date	facebook
+10001	1	Climaco	Jennifer	Jenny	Catingub		F		Resigned										03/14/1982		jennifer.climaco.718
+10002	2	Climaco	Virgilio	Elieu			M		Resigned						03	24			03/14/1982		profile_id=1171570779
+10003	3	Martinez	Carmen	Mameng	Fortich		f		Deceased										03/14/1982		
+10004	4	Martinez	Jose Francis	Ptr. Nene	Jimenez		M	Filipino	Regular	5	100	0	0	0	08	21	1958	53 P. Abella St., Labangon, Cebu City, Cebu, Philippines	03/14/1982		jose.f.martinez.790
+10005	5	Martinez	Josephine	Jojo	Jimenez		F	Filipino	Regular	4	100		50		05	11	1953		03/14/1982		jojo.martinez.528
+10006	6	Martinez	Juan Antonio	Ptr. Edo	Jimenez		M	Filipino	Resigned	4	100	50	50		08	21	1958	Garden Grove, Sapangdaku  Guadalupe Cebu City, Cebu, Philippines,  6000	03/14/1982		edonmaloy.martinez
+10007	7	Juan	Maria Cristina	Anting	Martinez		F		Transfered										03/14/1982		cristina.martinezjuan
+10008	8	Cabatingan	Rosario	Tayong	Martinez		F		Deceased	3	100				01	31	1964		03/14/1982	03/04/2019	rosario.cabatingan
+10009	9	Martinez	Susan	Totit	Jimenez		F	Filipino	Regular	3	100		50		03	14	1957	Garden Grove, Sapangdaku Guadalupe Cebu City, Cebu, Philippines, 6000	03/14/1982		totit.martinez
+10010	10	Timonera	Angelica	Geca			F		Excommunicated										09/19/1982		
+10011	11	Martinez	Carmen	Cally	Jimenez		F		Transfered										11/14/1982		cally.martinezmccullough
+10012	12	Martinez	Irma Florentina	Maloy	Yap		F	Filipino	resigned	4	100		100		06	20	1962	Garden Grove, Sapangdaku  Guadalupe Cebu City, Cebu, Philippines,  6000	03/13/1983		maloy.martinez.735
+10013	13	Chacon	Eugene	Edna			F		Transfered										11/27/1983		
+10014	14	Aloba	Antoniette	Toniette			F												05/20/1984		
+10015	15	Martinez	Ophelia		Yano		F		Deceased	5					01	23	1956		11/04/1984	05/28/2019	ophelia.martinez.397
+10016	16	Trinidad	Ana Maria Teresa		D		F												11/04/1984		
+10017	17	Gasataya	Sally				F		Transfered										11/06/1994		
+10018	18	Picardal-Suson	Myrna		L		F		Transfered										12/16/1984		myrna.picardalsuson
+10019	19	Zalsos	Jaena Lou	Jae			F		Transfered										03/17/1985		
+10020	20	Jimenez	Esperanza	Esper	B		F		Deceased						08	09	1928		03/17/1985	01/12/2013	
+10021	21	Jao	Elizabeth				F												12/01/1985		
+10022	22	Diores	Luis	Chito	Fernan		M		Excommunicated										12/01/1985		
+10023	23	Simbajon	Joel				M		Transfered										08/03/1986		
+10024	24	Canoy	Daisy				F		Transfered										10/12/1986		
+10025	25	Suson	Peter		D		M		Transfered										06/07/1987		peter.suson.31
+10026	26	Flores	Leo				M		Transfered						01	01			05/01/1988		leo.flores.9028
+10027	27	Rivera	Cheryl		Catingub		F		Resigned										05/01/1988		cheryl.culver.39
+10028	28	Villamor	Gerald	Gerry	Saniel		M		Excommunicated						11	05			12/17/1989		gerald.villamor.7374
+10029	29	Tabaco	Elizabeth				F												02/04/1990		
+10030	30	Catingub-Idong	Minnie Lourdes	Minnie	Escañan		F		Resigned										10/07/1990		mpaeci
+10031	31	Lopez	Bernadette				F		Restored										12/01/1991		
+10032	32	Fanlo	Joji Ann		S		F		Resigned										08/16/1992		joji.fanlo.18
+10033	33	Cardona	Grace		G		F		Excommunicated										08/16/1992		
+10034	34	Rubi	Rosela Rose	Rose	Ibarra		F		Transfered						06	26			08/16/1992		profile.php?id=100009994263889
+10035	35	Villamor	Jess Lucas	Jess	Sañiel		M	Filipino	Regular	2	100	50	100		07	25	1970	P Abella St., Labangon, Cebu City, Cebu, Philippines	12/06/1992		jess.villamor.5
+10036	36	Reganot	Elvis	Bong	Salazar		M	Filipino	resigned	5	100	50	50		01	25	1964	Tigbao, Talamban, Cebu City, Cebu, Philippines	03/15/1993		bong.reganot
+10037	37	Reganot	Judy	Grace	Castillo		F	Filipino	resigned	5	100		75		01	25	1961	Tigbao, Talamban, Cebu City, Cebu, Philippines	03/15/1993		grace.castilloreganot
+10038	38	Jizmundo	Edgar		Gawala		M	Filipino	resigned	1	50	50	50		09	26	1955	Lahug, Cebu City, Cebu, Philippines	11/06/1994		edgar.jizmundo
+10039	39	McCullough Jr	John				M	American	Transfered										05/07/1995		john.mccullough.39108
+10040	40	Cabatingan	Derek Benedict				M		Deceased						06	17	1969		08/06/1995	06/30/2018	derek.cabatingan
+10041	41	Juan	Jovi				M		Transfered										09/02/1995		
+10042	42	Jizmundo	Evangeline	Vangie	Amarila		F	Filipino	resigned	1	50		50		12	26	1951	Lahug, Cebu City, Cebu, Philippines	11/05/1995		evangeline.jizmundo.1
+10043	43	Gurbuxani	Teresita	Titang	Celdran		F	Filipino	Deceased	1	50	0	0	0	03	15	1933		06/09/1996	08/15/2021	gurbuxani
+10044	44	Gurbuxani	Vashti				F		Excommunicated										06/09/1996		vashticeldrangurbuxani
+10045	45	Rubi	Francisco Frank	Frank			M		Transfered						04	02			08/04/1996		
+10046	46	Cuevas	Paul	Ptr. Paul	Gabaca		M	Filipino	regular	3	100	50	50		02	01	1970	Advent Homes Salvador Extension  Labangon, Cebu City, Cebu, Philippines	02/02/1997		pgcuevas
+10047	47	Cuevas	Phoebe		Cuervo		F	Filipino	Regular	3			100	100	05	11	1964	Advent Homes Salvador Extension  Labangon, Cebu City, Cebu, Philippines	02/02/1997		phoebe.cuevas.3
+10048	48	Cuevas	Aubrey				F		Excommunicated										02/02/1997		aubrey.cuevas
+10049	49	Cuevas	Almira				F		Resigned										02/02/1997		
+10050	50	Padin	Richard				M		Excommunicated										09/07/1997		RichardPadin52
+10051	51	Martinez	Chiara		Jimenez		F	Filipino	Regular	4	100		50		05	10	1979		09/07/1997		chiarzzz
+10052	52	Padin	Ione				f		Resigned						06	22			09/07/1997		ione.padin
+10053	53	Montehermoso	Delia		Rayco		F	Filipino	Regular	5	100		50	50	05	09	1955		09/07/1997		delia.montehermoso.5
+10054	54	Martinez	Manuel III	Mañol	Jimenez		M		Excommunicated										09/06/1998		Manueld3rd
+10055	55	Martinez	Tess				F		Resigned						05	09			09/06/1998		tess.s.martinez
+10056	56	Francisco	Elizabeth	Maling	Aseniero		F		Transfered										04/04/1999		elizabeth.francisco.39
+10057	57	Aseniero	Marian	Mimai	Jimenez		F	Filipino	Resigned	1	100				06	04	1955		06/03/1999		marian.aseniero
+10058	58	Aseniero	Boy				M		Deceased										08/01/1999		
+10059	59	Aseniero	Luz	Tita Luz	Jimenez		F	Filipino	Resigned	1	100				02	08	1932		08/01/1999		luz.aseniero
+10060	60	Jimenez	Rosario	Ayong	Fortich		F		Deceased						10	26	1924		08/01/1999		
+10061	61	Gravens	Esther	Inday	Monzon		F	Filipino	Associate	3	50				09	13	1949		08/01/1999		esther.gravens
+10062	62	Sarmiento	Maria Cynthia	Cissie	Querubin		f	Filipino	resigned	2	100		50		07	26	1962		06/04/2017		cynthia.sarmiento.37
+10063	63	Peters	Myrle		Lim		F	Filipino	Regular	5	100		50	50	08	05	1956		01/09/2000		profile.php?id=100008772272892
+10064	64	Mariano	June Agnes		Tan		F		resigned						06	21	1969		01/09/2000		juneagnestan.mariano
+10065	65	Mariano	Rodolfo Jr	Jun			M		resigned						08	03	1970		01/09/2000		profile.php?id=100001098451811
+10066	66	Demetillo	Eunice		P		F		Excommunicated										03/11/2001		
+10067	67	Rubi	Martee		Ibarra		M	Filipino	excommunicated	5	100	50	100		03	31	1979		06/02/2002		martee.rubi
+10068	68	Uy	Ferdinand Elrich	Rico			M		Resigned										06/02/2002		Elrich101
+10069	69	Villamor	Cristina	Teena	Balnaja		F	Filipino	Regular	2	100		100		03	27	1974	P Abella St., Labangon, Cebu City, Cebu, Philippines	10/06/2002		teena.villamor
+10070	70	Granada	Elna				f		Transfered						06	22			05/03/2003		elna.mosqueda
+10071	71	Rubi	Ivy				F		Excommunicated										05/03/2003		
+10072	72	Gandionco	Benjamin	Benjie	Leaño		M	Filipino	resigned	1	100	50	100		09	11	1964	Sunglow Lane, South Hills Subd, Tisa, Cebu City	07/06/2003		benjie.gandionco
+10073	73	Gandionco	Lucille	Chi-chi	Virtudazo		F	Filipino	resigned	1	100		50		12	12	1962		07/06/2003		cgandionco
+10074	74	Rosales	Elvinea	Elvic	Bazar		F	Filipino	Regular	1	100		100	100	07	03	1983		07/06/2003		cive11
+10075	75	Mier	Elizabeth	Majal	Corong		F	Filipino	Regular	2	100		50		09	26	1979	Garden Grove, Sapangdaku Guadalupe Cebu City, Cebu, Philippines, 6000	10/05/2003		elizabeth.corong
+10076	76	Martinez	David		Yano		M	Filipino	transfered	5	100	100	100		10	04	1987		01/04/2004		davidymartz
+10077	77	Dandoy-Bacierto	Ermalyn	Irma	D		F		Transfered						10	23			01/04/2004		profile.php?id=100009230721622
+10078	78	Mier	Winston		Borlaza		M	Filipino	Regular	2	100	100	100		02	09	1975	Garden Grove, Sapangdaku  Guadalupe Cebu City, Cebu, Philippines,  6000	09/05/2004		winston.mier.5
+10079	79	Danuco	Niza	Inday	Y		F		Excommunicated										09/05/2004		niza.danuco
+10080	80	Cagulada	Vanessa May	Vanessa			F		Resigned										11/04/2005		vanessamay.cagulada
+10081	81	Jacobs	David		A		M	American	Resigned						03	26			11/05/2006		david.a.jacobs.7
+10082	82	Martinez	Kristine	Keena	Yap		F	Filipino	Resigned	4	100		100	50	09	30	1985	Garden Grove, Sapangdaku Guadalupe Cebu City, Cebu, Philippines, 6000	11/05/2006		keena.martinez
+10083	83	Martinez	Nikki				F		Resigned										11/05/2006		nikki4162003
+10084	84	Lasiste	Antonia	Tonette	Tirol		F	Filipino	Regular	2	100		50		06	07	1959		02/04/2007		tonette.lasiste
+10085	85	Cagulada	Patrick				M		Resigned										03/02/2008		cvanpatrick
+10086	86	Infiesto	Ana		Diores		F	Filipino	Regular	3	100		100		03	12	1989		03/02/2008		anamilkshake
+10087	87	Ibarra	Proconia	Nene	Tayong		F	Filipino	Regular						12	23	1935		04/06/2008		
+10088	88	Paires	Sera Amada	Love	Rubi		F	Filipino	Regular	2	50		50		09	11	1980		04/06/2008		seraamada.paires
+10089	89	Lastimosa	Bea		Martinez		F	Filipino	Resigned	4	100		100	50	04	25	1988	Garden Grove, Sapangdaku  Guadalupe Cebu City, Cebu, Philippines,  6000	05/04/2008		beaibsen
+10090	90	Dizon	Anya		Martinez		F	Filipino	Resigned	4	100		100	50	10	09	1992	Garden Grove, Sapangdaku Guadalupe Cebu City, Cebu, Philippines, 6000	05/04/2008		anya.martinez.90
+10091	91	Casiple	Rowie	Roy	Castor		M		Resigned										07/06/2008		royrowiecastor.casiple
+10092	92	Casiple	Anita Rodrigo	Nita	Encila		F		Resigned										07/06/2008		casiple.anita
+10093	93	Diores	Luis Manuel	Ing-ong	Martinez		M	Filipino	Regular	3	100	50	100		09	27	1991	Garden Grove, Sapangdaku Guadalupe Cebu City, Cebu, Philippines, 6000	07/06/2008		luis.diores
+10094	94	De Leon	Maria Kim	Kim	Martinez		F	Filipino	Resigned	4	100		100	50	09	09	1990	Garden Grove, Sapangdaku Guadalupe Cebu City, Cebu, Philippines, 6000	07/06/2008		makimsy
+10095	95	Gandionco	Timothy John	Tim	Virtudazo		M	Filipino	Regular	1	100	50	100		06	24	1991		07/06/2008		tjvg91
+10096	96	Diores	Daniel	Dane	Martinez		M	Filipino	Regular	3	100	100	100		03	03	1987	Garden Grove, Sapangdaku  Guadalupe Cebu City, Cebu, Philippines,  6000	04/05/2009		daniel.diores
+10097	97	Rosales	Mirasol	Mira	Bazar		F	Filipino	Resigned	3	0	0	0	0	05	12	1988		04/05/2009		profile.php?id=1482140116
+10098	98	Piezas	Jeffrey		Nemenzo		M	Filipino	Regular	2	100	100	100		04	23	1985		07/05/2009		jeffrey.piezas
+10099	99	Alvarez	Jacobo	Jun	Halibas		M		Resigned						11	01			11/06/2009		pasjunalvarez
+10100	100	Alvarez	Emelie		Erandio		F		Resigned						06	19			11/06/2009		emelie.e.alvarez
+10101	101	Alvarez	Jacelie		Erandio		F		Resigned						05	16			11/06/2009		jacelie
+10102	102	Alvarez	Alver James		Erandio		M		Resigned										11/06/2009		alveralvarez
+10103	103	Hentapan	Marlyn		Bayonas		F	Filipino	Regular	4	50		100	100	05	20	1988		09/06/2009		marlyn.hentapan
+10104	104	Rosales	Elpedia	Pediang	Bazar		F	Filipino	Regular	3			100	100	07	07	1958		03/07/2010		pediang.rosales
+10105	105	Lasiste	Charlnette Mae	Manet	Tirol		F	Filipino		2	100		100	100	05	01	1982		03/07/2010		manetlasiste
+10106	106	Cabaluna	Euler				M		Transfered						10	14			10/03/2010		euler.cabaluna
+10107	107	Peters	Catrina Mary	Catrina	Lim		F	Filipino	Regular	5	50		100		09	05	1995		07/01/2012		catrina.peters.995
+10108	108	Montehermoso	Renee Grace	Gracia	Rayco		F		Excommunicated	5					02	05	1991		11/07/2012		reneegrace.montehermoso
+10109	109	Javier	Sarah Leia		Raya		F	Filipino	Regular	4			100	100	05	12	1990		01/06/2013		sarahrjavier
+10110	110	Gera	Nicole Marie	Nicole	Leonado		F	Filipino	Regular	4	100		100	100	10	08	1989		09/01/2013		nicole.m.gerra
+10111	111	Martinez	Roberto	Bobong	Jimenez		M		suspended						08	27	1955		09/01/2013		bobongmenese
+10112	112	Nehls	Garrick				m		deceased						08	31	1981		10/06/2013		garrick.nehls
+10113	113	Lee	Joseff Bryant	Joseff	Tan		M	Filipino	Regular	4	100	100	100		07	27	1987		07/05/2014		iamjbtl
+10114	114	Cabatingan	Amanda Giannina	Manding	Martinez		F	Filipino	Regular	3	100		100		07	31	1998	Garden Grove, Sapangdaku Guadalupe Cebu City, Cebu, Philippines, 6000	07/05/2014		amanda.cabatingan
+10115	115	Ulie	Racky		Alili		M	Filipino	Regular	2	0	100	100		11	05	1983		07/05/2014		racky.ulie
+10116	116	Ulie	Mary Jane		Bilar		F	Filipino	Regular	2			50		07	19	1986		07/05/2014		maryjane.bilar
+10117	117	Hamile	Analiza	Liza	Malaqui		F	Filipino	Regular	1	100		50		05	20	1983		11/07/2014		analiza.hamile
+10118	118	Hamile	Nemar		Beltran		M	Filipino	Regular	1	0	100	100	100	01	12	1986		11/07/2014		nemar.hamile
+10119	119	Codoy	Legielyn		P.		F		Excommunicated										11/09/2014		ledge.codoy
+10120	120	Martinez	Darlene		Lanoy		F	Filipino	transfered	5	100		100	100	06	12	1991		01/04/2015		dglanoy
+10121	121	Cañete	Stephanie	Steph	Yuson		F	Filipino	Regular	2	100		50		09	15	1990		05/01/2016		stepcanete
+10122	122	Dizon	Ernesto Roman Emmanuel	Maoui	Juezan		M	Filipino	Resigned	4	100	100	100		04	16	1988		08/07/2016		maoui.dizon.58
+10123	123	Javier	Grace		Raya		F	Filipino	Regular	4	50		100		07	03	1958		08/07/2016		grace.javier
+10124	124	Lava	Esteban Vincent	Steven	Jurado		M	Filipino	resigned	5	100	100	100		11	19	1989	Cebu City	10/02/2016		stevenlava
+10125	125	Calansingin	Sheena Esa 	Sheena	Pacudan		F	Filipino	Regular	5	100		100	75	04	07	1988		10/02/2016		SheenaEsa
+10126	126	Ricaña	John Joseph	JJ	Abella		M	Filipino	Regular	5	100	50	100		07	05	1987		04/02/2017		johnjoseph.ricana
+10127	127	Infiesto	Lester James	Lester	Barba		M	Filipino	Regular	3	100	50	100		11	04	1991		04/02/2017		OreoCookies143
+10128	128	Alombro	Jan Nazar	Jano	Añana		M	Filipino	resigned	4	100	100	100	50	01	09	1988		06/04/2017		profile.php?id=723909423
+10129	129	Sarabosing	Sherwyn		Ompad		F	Filipino	Regular	1					01	20	1990		11/05/2017		happy.little.thing
+10130	130	Sarabosing	Raymond	Monsiok	Gerodias		M	Filipino	Regular	1	100	100	100		11	30	1988		12/03/2017		raymond.sarabosing
+10131	131	Branzuela	Joeanah Faith	Joe	Lariosa		F	Filipino	Regular	3	100		50		05	22	1991		12/03/2017		joebranzuela
+10132	132	De Leon	Patrick Kevin	Bench	Quiñonez		M	Filipino	Resigned	1	100	100	100		03	04	1993		08/05/2018		benchdl
+10133	133	Lastimosa	Paulo Celestino	Paulo	Onahon		M	Filipino	Resigned	1	100	100	100		11	17	1988		08/05/2018		paulocelestino.lastimosa
+10134	134	Lasiste	Charles Samuel	Sam	Tirol		M	Filipino	Regular	2	100	100	100	100	08	26	1996		08/05/2018		samuelasiste
+10135	135	Sarceno	Edgar		Fortun		M		Suspended	3	100	100	100		04	05	1983		09/02/2018		sarcenoedgar
+10136	136	Seno	Opalyn		Ferraren		F	Filipino	Regular	5	100		100	75	12	24	1990		09/02/2018		opalynee
+10137	137	Branzuela	Gemstar Shangrila	Shang	Lariosa		F	Filipino	Regular	3	100		100		06	08	1996		02/03/2019		gemmiewtvr
+10138	138	Codilla	John Alexander		L.		M		Associate						09	12	1992		02/09/2019		john.a.codilla
+10139	139	Ornopia	Alyssa	Ysa	Pasores		F	Filipino	Regular						03	18	1993		08/04/2019		ysa.ornopia
+10140	140	Besañez	Louella		Jayme		F	Filipino	Regular						01	18	1988		12/01/2019		louiejayme
+10141	141	Cuevas	Alyeska Eirjelle	Alyeska	Cuervo		F	Filipino	Regular						09	05	1996	Advent Homes Salvador Extension  Labangon, Cebu City, Cebu, Philippines	12/01/2019		alyeskaec
+10142	142	Lastimosa	Triane Claire	Claire	Onahon		F	Filipino	Regular		100		100	0	05	17	1992		03/01/2020		triane.lastimosa.5
+10143	143	Piloton	Leonita	Nita	Amper		F	Filipino	Regular						11	07	1967	Cebu	10/04/2020		leonita.piloton.5
+10144	144	Laputan	Jeanne Marie		Sato		F	Filipino	Associate						11	01	1998		11/01/2020		jeannemarie.laputan
+10145	145	Haosen	Katrina	Kate	Rufil		F	Filipino	transfered						01	26	1993		03/07/2021		katehaosen
+10146	146	Sardido	Bianca		Abelgas		F	Filipino	Regular						08	26	1995		04/04/2021		bianca.sardido
+10147	147	Quilit	Miah Rhina	Miah	Batuhinay		F	Filipino	Regular						10	18	1996		07/04/2021		amaiahhauneishi
+10148	148	Uy	Allaine		Salibo		F	Filipino	Regular						08	30	1997	Cebu City	08/01/2021		lainieuy
+10149	149	Cabatingan	Isabella Joana	Isha	Martinez		F	Filipino	Regular						03	12	2001	Garden Groove, Sapangdaku, Guadalupe, Cebu City	10/03/2021		isha.cabatingan
+10150	150	Calvo	Denice				f	Filipino	excommunicated						08	28	1993	CEBU	04/03/2022		denise.calvo.161
+10151	151	Onod	Norbert Jordan Victor	JV	G	IV	m	Filipino	Regular						11	20	1983				jordanvictor.onod
+10152	152	Holbrook	Jason Royce	Jase	Gonzales		m	English	regular						07	06	1989				Jas3y
+10153	153	Lamique	Angelli	Angie			f	Filipino	regular						08	21	1995				angelli.lamique
+10154	154	Lim	Mark Anthony	Marky			m	Filipino	regular						08	24	1987				markanthony.lim.39
+10155	155	Laurente	Danielle	Leslie	Branzuela		f	Filipino	regular						02	25	2005				lesliedanielle.laurente
+10156	156	Moralde	Francisco	Franki	Bereso	III	m	Filipino	regular						06	01	1994				franki.moralde
+10157	157	Racaza	Nerisa	Neri			f	Filipino	regular						10	29	1995				neriracaza
+10158	158	Amandoron	Jhandy		G		m	Filipino	regular						04	05	1996				jhandy.amandoron.7
+10159	159	Cesar	Cecilia	Cecil			f	Filipino	regular						07	24	1985				cecil.cesar.9
+10160	160	Cañete	Lucila	Lucy	Y		f	Filipino	regular						10	31	1961				plantita.lucila
+10161	161	Co	Christopher Daniel	Chris	Young		m	Filipino	regular						02	04	1991				christopher.co.50
+10162	162	Ranuco	Evelyn	Aya	Dalisay		f	Filipino	regular						07	11	1985				aya.ranoco
+10163	163	Ranoco	Bambi Angeli 	Bambi			f	Filipino	regular						06	30	1990				bambi.ranoco
+10164	164	Canlom	Kemuel Jude	Kem	C		m	Filipino	regular						10	03	1996				KemCCCCC
+10165	165	Gorrea	Iren		M		f	Filipino	regular						11	08	1991				iren.blessed
+10166	166	Dumael	Jiffy	Jipi	Kaindoy		m	Filipino	regular						09	23	1983	Tisa, Cebu			jiffy.dumael
+10167	167	Dumael	Eushemini	Shem	Rustia		f	Filipino	regular						12	12	1984				shem.dumael
+10168	168	Gandionco	David John		P		m	Filipino	regular						06	01	1995				david.john.gandionco
+10169	169	Codina	Evth Renan	Bong			m	Filipino	regular						05	20	1997				evth.codina
+10170	170	Sumagpao	Gerald Paul	GP	Longinos		m	Filipino	regular												geraldpaul.sumagpao

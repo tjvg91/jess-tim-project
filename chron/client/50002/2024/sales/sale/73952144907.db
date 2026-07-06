@@ -1,0 +1,9 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952144907	09/27/2024	12:28:27	T4 102			walk-in												
+2	73952144907	09/27/2024	12:28:46							Binagoongang Pork	10052	1	210						
+3	73952144907	09/27/2024	12:28:56							All-day Breakfast Bangus, whole	10067	1	300						
+4	73952144907	09/27/2024	12:30:08							Kare-kare Bowl	10063	1	320						
+5	73952144907	09/27/2024	12:30:16							Pork Sinigang	10054	1	290						
+6	73952144907	09/27/2024	12:30:32							Bintana Roast Beef, with rice or mash	10058	1	200						
+7	73952144907	09/27/2024	12:30:40							Plain Rice	10041	1	25						
+8	73952144907														100				

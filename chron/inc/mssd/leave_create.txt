@@ -1,0 +1,256 @@
+<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+<center>
+<div style="max-width:90%;">
+<div style="max-width:700px;padding-left:20px;padding-right:20px;" class="modal_bg">
+<div style="overflow-x:auto;">
+
+<table width=100% cellpadding=0 cellspacing=0 border=0><tr><td valign=center>
+	<table width=100%><tr><td style="font-size:24px;">Leave Application</td><td>
+	<a href="https://bit.ly/mcwdportal" target=_blank><button style="cursor:pointer;">IAR</button></a>
+</td><td align=right>
+<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&the_month=[the_month]&the_year=[the_year]" [!]
+[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+</td></tr>
+
+<tr><td colspan=3 style="padding:10px;" class="top">
+
+
+[hideif "[post_leave2]"="yes"]
+
+	<form method="post" action="[thispage]?[security]&createleave=yes&post_leave2=yes&the_month=[the_month]&the_year=[the_year]">
+	
+	<table border=0 cellpadding=7 cellspacing=0>
+	<tr><td>Names</td><td>
+	<input type="radio" name="emp_toggle" id="radio1" onclick="enableTxtBox1()" checked>
+	<select id="text1" name="this_emp_id" required[showif "[error]"="no_emp"] id="error"[/showif]>
+	<option value="">MSSD Employee</option>
+	[search db=[fldr]/client/[theclient]/db/employees.db&nedivdata=[blank]&surnamesort=1]
+	[founditems]
+	<option value="[emp_id]"[showif [this_emp_id]=[emp_id]] selected[/showif]>[surname], [first_name]</option>
+	[/founditems]
+	[/search]
+	</select></td><td>
+	ID No</td><td>
+	<input type="radio" name="emp_toggle" id="radio2" onclick="enableTxtBox1()">
+	<input type="text" list="mga_id" name="this_emp_id" id="text2" disabled="disabled" Value="" placeholder="Employee ID">
+	<datalist id="mga_id">
+	[search db=[fldr]/client/[theclient]/db/employees.db&neemp_iddata=[blank]]
+	[founditems]
+	<option>[emp_id]</option>
+	[/founditems]
+	[/search]
+	</datalist>
+	
+<script>
+function enableTxtBox1()
+{
+    document.getElementById("text1").disabled = !document.getElementById("radio1").checked;
+    document.getElementById("text2").disabled = document.getElementById("radio1").checked;
+}
+function enableTxtBox()
+{
+    if (document.getElementById("radio1").checked)
+    {
+        document.getElementById("text1").disabled = false;
+        document.getElementById("text2").disabled = true;
+    }
+    else if (document.getElementById("radio2").checked)
+    {
+        document.getElementById("text1").disabled = true;
+        document.getElementById("text2").disabled = false;
+    }
+}
+</script> &nbsp; (mssd, fab, electro)
+	</td></tr>
+	<tr><td>Leave Type</td><td colspan=3>
+	<input type="text" name="leave_type" value="[hideif "[leave_type]"="[raw][leave_type][/raw]"][leave_type][/hideif]" placeholder="Leave Type" required> 
+	
+	
+	
+	<input type="text" name="tran_no" value="[hideif "[tran_no]"="[raw][tran_no][/raw]"][tran_no][/hideif]" placeholder="Transaction Number" autocomplete="off">
+	</td></tr>
+	
+	<tr><td>&nbsp;</td><td colspan=3>
+	<input type="text" name="leave_det" value="[hideif "[leave_det]"="[raw][leave_det][/raw]"][leave_det][/hideif]" placeholder="Memo"> 
+	
+	<input type="text" name="leave_hr" value="[hideif "[leave_hr]"="[raw][leave_hr][/raw]"][leave_hr][/hideif]" placeholder="Hours" style="width:50px;"> 
+	</td></tr>
+	<tr><td>Date/s</td><td colspan=3>
+	From <input type="text" name="start_date" value="[hideif "[start_date]"="[raw][start_date][/raw]"][math date]{[start_date]}[/math][/hideif]" id="datepicker">
+	To <input type="text"  name="end_date" value="[hideif "[end_date]"="[raw][end_date][/raw]"][end_date][/hideif]" id="datepicker1" placeholder="blank" autocomplete="off">
+	</td></tr>
+	<tr><td colspan=4>
+	<button style="padding:4px 8px;width:100%;">Save</button>
+	</td></tr>
+	</form>
+	</table>
+[/hideif]
+
+[!]====ready post leave begin=====[/!]
+[showif "[post_leave2]"="yes"]
+
+	[if [math]{[end_date]}[/math]<[math]{[start_date]}[/math]][then]
+	<h3>Please check end date</h3>
+	[/then][else]
+
+
+ 
+
+
+[table name=inclusive_dates&fields=leave_dates,leave_days]
+[loop start=0&end=[math]{[end_date]}-{[start_date]}[/math]]
+[hideif [format days_to_date %w][math]{[math date]{[start_date]}+[index][/math]}[/math][/format]=[!]
+[/!][search db=[fldr]/client/[theclient]/db/employees.db&eqemp_iddata=[this_emp_id]][founditems][rest1][/founditems][/search]][!]
+[/!][hideif [format days_to_date %w][math]{[math date]{[start_date]}+[index][/math]}[/math][/format]=[!]
+[/!][search db=[fldr]/client/[theclient]/db/employees.db&eqemp_iddata=[this_emp_id]][founditems][rest2][/founditems][/search]][!]
+[/!][showif [!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/leave.db&eqleave_datedatarq=[math date]{[start_date]}+[index][/math]&eqemp_iddatarq=[this_emp_id]][numfound][/search]=0][!]
+[/!][math date]{[start_date]}+[index][/math]	[format days_to_date %a][math]{[math date]{[start_date]}+[index][/math]}[/math][/format][!]
+[/!][/showif][/hideif][/hideif]
+[/loop][/table]
+
+
+
+[!]===
+[search table=inclusive_dates&neleave_daysdata=[blank]&leave_datessort=1&leave_datestype=date]
+[numfound]<br>
+[founditems]
+[index] - [leave_dates], [leave_days]<br>
+[/founditems]
+[/search]
+<br>===[/!]
+
+Proceed to file this leave application?
+
+
+
+	<table cellpadding=7 cellspacing=0 border=0>
+	<tr><td>ID No.</td><td> [this_emp_id]</td></tr>
+	[search db=[fldr]/client/[theclient]/db/employees.db&eqemp_iddata=[this_emp_id]][founditems]
+		<tr><td>Name</td><td>[surname], [first_name]
+		([search table=semana&eqadlaw1data=[rest1]][founditems][capitalize][adlaw2][/capitalize][/founditems][/search], 		
+		[search table=semana&eqadlaw1data=[rest2]][founditems][capitalize][adlaw2][/capitalize][/founditems][/search])
+		
+		</td></tr>
+		<tr><td>Birthday</td><td>[b_day]
+		[math show=f]birthdatemonth=[getchars start=1&end=2][b_day][/getchars][/math]
+		[math show=f]birthdateday=[getchars start=4&end=5][b_day][/getchars][/math]
+		[math show=f]birthdateyear=[getchars start=7][b_day][/getchars][/math]
+		[showif [date %m]>[birthDateMonth]]
+		[math show=f]age=[date %Y]-[birthDateYear][/math]
+		[/showif]
+		[showif [date %m]<[birthDateMonth]]
+		[math show=f]age=([date %Y]-[birthDateYear])-1[/math]
+		[/showif]
+		[showif [date %m]=[birthDateMonth]]
+		[showif [date %d]=[birthDateDay]]
+		[math show=f]age=[date %Y]-[birthDateYear][/math]
+		[/showif]
+		[showif [date %d]>[birthDateDay]]
+		[math show=f]age=[date %Y]-[birthDateYear][/math]
+		[/showif]
+		[showif [date %d]<[birthDateDay]]
+		[math show=f]age=([date %Y]-[birthDateYear])-1[/math]
+		[/showif]
+		[/showif]
+		
+		([age] years old)
+		</td></tr>
+		<tr><td>Pass Code</td><td>
+		<input type="text" value="[format days_to_date %m%d%y][math]{[b_day]}[/math][/format]">
+		</td></tr>
+	[/founditems][/search]
+			<form method="post" action="[thispage]?[security]&createleave=yes&post_leave2=yes&confirm_leave2=yes&the_month=[the_month]&the_year=[the_year]">
+			<tr><td colspan=2><input type="hidden" name="this_emp_id" value="[this_emp_id]"></td></tr>
+			<tr><td>Leave Date[showif [math]{[end_date]}-{[start_date]}[/math]>1]s[/showif]</td><td>
+			[if [countchars][end_date][/countchars]=0][then]
+			
+			
+			[if [search db=[fldr]/client/[theclient]/[theyear]/leave.db&eqleave_datedatarq=[start_date]&eqemp_iddatarq=[this_emp_id]][numfound][/search]=0]
+			[then]1 day: [start_date]
+			<input type="hidden" name="no_of_leaves" value="1">
+			<input type="hidden" name="leave_1" value="[start_date]">
+			[/then][else][start_date] has already been filed per transaction #
+			[search db=[fldr]/client/[theclient]/[theyear]/leave.db&eqleave_datedatarq=[start_date]&eqemp_iddatarq=[this_emp_id]][founditems][tran_no][/founditems][/search]
+			[/else][/if]
+			
+			[/then][else]
+				[if [math]{[end_date]}[/math]=[math]{[start_date]}[/math]][then]1-day[/then][else]
+				[!]===[math]{[end_date]}-{[start_date]}+1[/math] days===[/!]
+				
+				[search table=inclusive_dates&neleave_daysdata=[blank]&leave_datessort=1&leave_datestype=date]
+					[numfound] day[showif [numfound]>1]s[/showif]
+					[!]===
+					[if [numfound]>1][then][founditems][showif [index]=1]from [leave_dates][/showif][showif [index]=[numfound]]to [leave_dates][/showif][/founditems][/then]
+					[else][founditems][leave_dates][/founditems][/else][/if]
+					===[/!]
+					
+				[/search]
+				from [start_date] to [end_date]
+				[!]--from: [start_date] to [end_date]--[/!]
+				[/else][/if]
+
+				[search table=inclusive_dates&neleave_daysdata=[blank]&leave_datessort=1&leave_datestype=date]
+				<input type="hidden" name="no_of_leaves" value="[numfound]">
+				[founditems]
+				<input type="hidden" name="leave_[index]" value="[leave_dates]">
+
+				
+				[/founditems]
+				[/search]
+			[/else][/if]
+			</td></tr>
+			<tr><td>Leave Type</td><td><input type="text" name="leave_type" value="[leave_type]" required>
+		
+			<input type="hidden" name="leave_det" value="[leave_det]">
+			<input type="hidden" name="leave_hr" value="[leave_hr]">
+			
+			</td></tr>
+			<tr><td>Transaction No.</td><td><input type="text" name="tran_no" value="[tran_no]"></td></tr>
+			<tr><td colspan=2 align=center>
+			
+			
+			
+			[if [countchars][end_date][/countchars]=0][then]
+			<button[hideif [search db=[fldr]/client/[theclient]/db/leave.&eqemp_iddatarq=[this_emp_id]&eqleave_datedatarq=[start_date]][numfound][/search]=0] disabled[/hideif]>Save</button>
+			Cancel 
+			[/then][else]
+			<button>Save</button>
+			[/else][/if]
+			
+			</td></tr>
+			</form>
+
+	</table>	
+
+
+	[showif "[confirm_leave2]"="yes"]
+	append<br>
+	
+	
+	[text]next_ref_leave=[search db=[fldr]/client/[theclient]/[the_year]/leave.db&nerefdata=[blank]][!]
+	[/!][if [numfound]=0][then]1[/then][else][max field=ref][/else][/if][/search][/text]
+	[loop start=1&end=[no_of_leaves]]
+	[append db=[fldr]/client/[theclient]/[the_year]/leave.db][!]
+	[/!]ref=[math][next_ref_leave]+[index][/math]&leave_date=[interpret][leave_[index]][/interpret][!]
+	[/!]&emp_id=[this_emp_id]&leave_type=[leave_type]&tran_no=[tran_no]&leave_det=[leave_det]&leave_hr=[leave_hr][/append]
+	[/loop]
+	[commitdatabase db=[fldr]/client/[theclient]/[the_year]/leave.db]
+	[redirect url=[url][thispage]?[security]&the_month=[the_month]&the_year=[the_year][/url]]
+	[/showif]
+
+[/else][/if]
+[/showif]
+[!]====ready post leave end=====[/!]
+
+
+
+</td></tr></table>
+				
+				
+</div>
+</div>
+</div>
+</center>
+</div>

@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956743718	11/12/2024	12:08:38	T1			walk-in												
+2	73956743718	11/12/2024	12:08:57							Grilled Cheese Sandwich, Original	10070	1	80						
+3	73956743718	11/12/2024	12:09:07							Iced Chocolate	10027	1	120						
+4	73956743718	11/12/2024	13:08:51							The Basic Porkchop	10049	1	190						
+5	73956743718	11/12/2024	13:09:32							Saba	10039	3	20						
+6	73956743718	11/12/2024	14:28:08							Spaghetti Filipina	10047	1	140						

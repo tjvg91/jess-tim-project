@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957657500	11/21/2024	15:58:20	T4			walk-in												
+2	73957657500	11/21/2024	15:58:35							Iced Tea Glass	10012	2	60						
+3	73957657500	11/21/2024	15:58:43							Iced Mocha	10001	1	100						
+4	73957657500	11/21/2024	15:58:49							Bintana Burger	10046	1	130						

@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948668265	08/23/2024	18:57:45	Walk in			walk-in												
+2	73948668265	08/23/2024	18:58:38							Grilled Cheese Sandwich, with Tomato	10071	1	90						
+3	73948668265	08/23/2024	18:59:15							Bintana Roast Beef, with rice or mash	10058	1	200						
+4	73948668265	08/23/2024	18:59:43							Avocado Shake	10025	1	120						
+5	73948668265	08/23/2024	19:00:00							Sagada Beans via Press	10006	1	120						
+6	73948668265	08/23/2024	19:00:24							Iced Tea Glass	10012	1	60						
+7	73948668265	08/23/2024	19:01:07							Mango Shake	10022	1	120						

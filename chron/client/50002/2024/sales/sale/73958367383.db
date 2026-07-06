@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958367383	11/28/2024	18:43:03	T2			walk-in												
+3	73958367383	11/28/2024	18:44:15							Bintana Roast Beef, with rice, mash 	10061	1	230						
+4	73958367383	11/28/2024	18:44:26							Iced Tea Glass	10012	1	60						
+5	73958367383	11/28/2024	18:45:26							Iced Mocha	10001	1	100						
+6	73958367383	11/28/2024	18:45:57							The Basic Porkchop	10049	1	190						

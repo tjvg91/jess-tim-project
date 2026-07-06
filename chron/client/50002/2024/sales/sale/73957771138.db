@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957771138	11/22/2024	19:45:38	T4			walk-in												
+2	73957771138	11/22/2024	19:45:53							Canned Soda	10029	1	80						
+3	73957771138	11/22/2024	19:46:01							Grilled Cheese Sandwich, Original	10070	1	80						
+4	73957771138	11/22/2024	19:46:09							Bintana Roast Beef, with rice or mash	10058	1	200						
+5	73957771138	11/22/2024	19:46:21							Brownie ala Mode	10031	1	120						

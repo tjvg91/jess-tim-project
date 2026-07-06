@@ -1,0 +1,9 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951066690	09/16/2024	18:31:30	T6 224			walk-in												
+2	73951066690	09/16/2024	18:31:55							Thick Fries	10069	1	120						
+3	73951066690	09/16/2024	18:32:54							Bintana Burger	10046	2	130						
+4	73951066690	09/16/2024	18:33:04							Canned Soda	10029	1	80						
+5	73951066690	09/16/2024	19:34:06							Burger Steak	10048	1	180						
+6	73951066690	09/16/2024	19:45:51							Hot Chocolate	10026	1	120						
+8	73951066690	09/16/2024	20:02:41							Cold Brew - Itom	10004	1	120						
+9									y	Latte 		1	150						

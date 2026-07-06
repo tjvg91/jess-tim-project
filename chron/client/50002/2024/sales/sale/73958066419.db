@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958066419	11/25/2024	18:26:59	G2			walk-in												
+2	73958066419	11/25/2024	18:27:15							Spicy Chicken	10056	1	190						
+3	73958066419	11/25/2024	18:27:23							Thick Fries	10069	2	120						
+4	73958066419	11/25/2024	18:27:30							Iced Calamansi	10019	1	120						
+5	73958066419	11/25/2024	18:27:39							Iced Chocolate	10027	1	120						
+6	73958066419	11/25/2024	18:27:53							Yakult - Lemon Shake	10020	1	120						

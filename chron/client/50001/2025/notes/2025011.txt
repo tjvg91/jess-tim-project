@@ -1,0 +1,535 @@
+[table name=utility&fields=sku,the_class,acct_id,mons,actual,target,ratio]
+1	the_base	12345	12	12	12	[math]12/12[/math]
+2	veco_bldg	100035	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100035&eqsidedatarq=dr][numfound]	[!]
+[/!][math][founditems]+[amount][/founditems][/math]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100035][math][founditems]+[amount][/founditems][/math][/search]	[!]
+[/!][math]([math][founditems]+[amount][/founditems][/math])/[!]
+[/!]([search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100035][math][founditems]+[amount][/founditems][/math][/search])[/math][!]
+[/!][/search]
+3	veco_res	100036	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100036&eqsidedatarq=dr][numfound]	[!]
+[/!][math][founditems]+[amount][/founditems][/math]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100036][math][founditems]+[amount][/founditems][/math][/search]	[!]
+[/!][math]([math][founditems]+[amount][/founditems][/math])/[!]
+[/!]([search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100036][math][founditems]+[amount][/founditems][/math][/search])[/math][!]
+[/!][/search]
+4	mcwd_bldg	100037	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100037&eqsidedatarq=dr][numfound]	[!]
+[/!][math][founditems]+[amount][/founditems][/math]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100037][math][founditems]+[amount][/founditems][/math][/search]	[!]
+[/!][math]([math][founditems]+[amount][/founditems][/math])/[!]
+[/!]([search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100037][math][founditems]+[amount][/founditems][/math][/search])[/math][!]
+[/!][/search]
+5	mcwd_res	100038	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100038&eqsidedatarq=dr][numfound]	[!]
+[/!][math][founditems]+[amount][/founditems][/math]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100038][math][founditems]+[amount][/founditems][/math][/search]	[!]
+[/!][math]([math][founditems]+[amount][/founditems][/math])/[!]
+[/!]([search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100038][math][founditems]+[amount][/founditems][/math][/search])[/math][!]
+[/!][/search]
+6	internet	100039	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100039&eqsidedatarq=dr][math][numfound]+2[/math]	[!]
+[/!][math][founditems]+[amount][/founditems][/math]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100039][math][founditems]+[amount][/founditems][/math][/search]	[!]
+[/!][math]([math][founditems]+[amount][/founditems][/math])/[!]
+[/!]([search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100039][math][founditems]+[amount][/founditems][/math][/search])[/math][!]
+[/!][/search]
+7	sample	10002	12	15	12	[math]12/12[/math]
+[/table]
+
+
+
+[search table=utility&neskudata=[blank]&skusort=1&skutype=number]
+[text]max_ratio2=[max field=ratio][/text]
+[!]===
+
+	<table border=1>
+	[founditems]
+	<tr><td>[sku]</td><td>[the_class]</td><td>[mons]</td><td>[acct_id]</td><td>[actual]</td><td>[target]</td><td>[format .2f][ratio][/format]</td><td>
+	[format .2f][math]([ratio]/[max field=ratio])[/math][/format]
+	</td><td width=200>
+	[hideif [countchars][ratio][/countchars]=0]
+	<div style="background: red; width:[math]([ratio]/[max_ratio])*100[/math]%;">&nbsp;</div>
+	[/hideif]
+	</td></tr>
+	[/founditems]
+	</table>
+<p>
+===[/!]
+
+[/search]
+
+
+<table cellpadding=0 cellspacing=0 border=0 width=100%>
+<tr><td colspan=2 class="top bottom">&nbsp;</td><td class="top bottom" style="width:500px;">
+
+
+
+		[search table=utility&eqthe_classdata=the_base][founditems]
+		
+
+	
+
+		<table cellpadding=0 cellspacing=0 border=0 style="font-size:.8em;width:[math]([ratio]/[max_ratio2])*100[/math]%;">
+		<tr>
+		<td align=center>JAN</td><td align=center>FEB</td><td align=center>MAR</td><td align=center>APR</td>
+		<td align=center>MAY</td><td align=center>JUN</td><td align=center>JUL</td><td align=center>AUG</td>
+		<td align=center>SEP</td><td align=center>OCT</td><td align=center>NOV</td><td align=center>DEC</td>
+		</tr>
+		</table>
+		[/founditems][/search]
+</td></tr>
+
+
+[!]===veco====[/!]
+<tr><td rowspan=2 style="vertical-align: center; text-align: center;width:20px;" class="bottom right">
+  <span style="-ms-writing-mode: tb-rl; -webkit- writing-mode: vertical-tb; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;">VECO</span>
+  </td><td style="padding: 4px;" align=right>
+  
+	[showif "[notes_to_fs]"="edit"]<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100035" class="printable">[/showif][!]
+	[/!]Church Building[showif "[notes_to_fs]"="edit"]</a>[/showif]
+	</td><td style="padding: 4px 0px 4px 0px;">
+	
+	[search table=utility&eqthe_classdata=veco_bldg][founditems]
+	<div style="text-align:right;padding:12px 5px 12px 0px;background:#c0504e;color:#fff;width:[math]([ratio]/[max_ratio2])*100[/math]%;">&nbsp;[!]
+	[/!][format thousands .2f][actual][/format]</div>
+	<div style="background:#9bbb58;width:[!]
+	[/!][math]([mons]/12)*[!]
+	[/!]([search table=utility&eqthe_classdata=the_base][founditems][ratio]/[max_ratio2][/founditems][/search])[!]
+	[/!]*100[/math]%;"><div style="padding:4px;"></div></div>
+	[/founditems][/search]
+
+
+</td></tr>
+<tr><td style="padding: 4px;" class="bottom" align=right>
+	[showif "[notes_to_fs]"="edit"]<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100036" class="printable">[/showif][!]
+	[/!]Parsonage[showif "[notes_to_fs]"="edit"]</a>[/showif]</td><td class="bottom" style="padding: 0px 0px 4px 0px;">
+
+
+	[search table=utility&eqthe_classdata=veco_res][founditems]
+	<div style="text-align:right;padding:12px 5px 12px 0px;background:#c0504e;color:#fff;width:[math]([ratio]/[max_ratio2])*100[/math]%;">&nbsp;[!]
+	[/!][format thousands .2f][actual][/format]</div>
+	<div style="background:#9bbb58;width:[!]
+	[/!][math]([mons]/12)*[!]
+	[/!]([search table=utility&eqthe_classdata=the_base][founditems][ratio]/[max_ratio2][/founditems][/search])[!]
+	[/!]*100[/math]%;"><div style="padding:4px;"></div></div>
+	[/founditems][/search]
+
+</td></tr>
+
+
+[!]===mcwd====[/!]
+<tr><td rowspan=2 style="vertical-align: center; text-align: center;width:20px;" class="bottom right">
+  <span style="-ms-writing-mode: tb-rl; -webkit- writing-mode: vertical-tb; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;">MCWD</span>
+  </td><td style="padding: 4px;" align=right>
+  [showif "[notes_to_fs]"="edit"]<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100037" class="printable">[/showif][!]
+  [/!]Church Building[showif "[notes_to_fs]"="edit"]</a>[/showif]
+  </td><td style="padding: 4px 0px 4px 0px;">
+
+	[search table=utility&eqthe_classdata=mcwd_bldg][founditems]
+	<div style="text-align:right;padding:12px 5px 12px 0px;background:#c0504e;color:#fff;width:[math]([ratio]/[max_ratio2])*100[/math]%;">&nbsp;[!]
+	[/!][format thousands .2f][actual][/format]</div>
+	<div style="background:#9bbb58;width:[!]
+	[/!][math]([mons]/12)*[!]
+	[/!]([search table=utility&eqthe_classdata=the_base][founditems][ratio]/[max_ratio2][/founditems][/search])[!]
+	[/!]*100[/math]%;"><div style="padding:4px;"></div></div>
+	[/founditems][/search]
+
+</td></tr>
+<tr><td style="padding: 4px;" class="bottom" align=right>
+	[showif "[notes_to_fs]"="edit"]<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100038" class="printable">[/showif][!]
+	[/!]Parsonage[showif "[notes_to_fs]"="edit"]</a>[/showif]</td><td class="bottom" style="padding: 0px 0px 4px 0px;">
+
+	[search table=utility&eqthe_classdata=mcwd_res][founditems]
+	<div style="text-align:right;padding:12px 5px 12px 0px;background:#c0504e;color:#fff;width:[math]([ratio]/[max_ratio2])*100[/math]%;">&nbsp;[!]
+	[/!][format thousands .2f][actual][/format]</div>
+	<div style="background:#9bbb58;width:[!]
+	[/!][math]([mons]/12)*[!]
+	[/!]([search table=utility&eqthe_classdata=the_base][founditems][ratio]/[max_ratio2][/founditems][/search])[!]
+	[/!]*100[/math]%;"><div style="padding:4px;"></div></div>
+	[/founditems][/search]
+
+</td></tr>
+
+[!]===converge====[/!]
+<tr><td style="vertical-align: center; text-align: center;" class="bottom right">
+<span style="-ms-writing-mode: tb-rl; -webkit- writing-mode: vertical-tb; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;">Converge&nbsp;</span>
+</td>
+<td class="bottom" align=right style="padding: 4px;">
+  [showif "[notes_to_fs]"="edit"]<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100039" class="printable">[/showif][!]
+  [/!]Internet[showif "[notes_to_fs]"="edit"]</a>[/showif]
+  </td><td style="padding: 4px 0px 4px 0px;" class="bottom">
+
+	[search table=utility&eqthe_classdata=internet][founditems]
+	
+	
+	
+	<div style="text-align:right;padding:12px 5px 12px 0px;background:#c0504e;color:#fff;width:[math]([ratio]/[max_ratio2])*100[/math]%;">&nbsp;[!]
+	[/!][format thousands .2f][actual][/format]</div>
+	<div style="background:#9bbb58;width:[!]
+	[/!][math]([mons]/12)*[!]
+	[/!]([search table=utility&eqthe_classdata=the_base][founditems][ratio]/[max_ratio2][/founditems][/search])[!]
+	[/!]*100[/math]%;"><div style="padding:4px;"></div></div>
+
+
+
+
+</td></tr>
+
+
+
+
+
+
+</table>
+
+
+
+
+<p>
+[text]max_excel_veco=1141[/text]
+[text]max_excel_mcwd=75[/text]
+
+[table name=consumption&fields=sku,tuig,buwan,veco_bldg,veco_res,mcwd_bldg,mcwd_res]
+1	2024	JAN	796	156	75	4
+2	2024	FEB	784	209	65	4
+3	2024	MAR	790	186	34	3
+4	2024	APR	951	277	29	7
+5	2024	MAY	1141	239	18	9
+6	2024	JUN	964	255	20	3
+7	2024	JUL	905	158	17	4
+8	2024	AUG	984	247	26	7
+9	2024	SEP	916	777	28	20
+10	2024	OCT	1017	678	24	41
+11	2024	NOV	910	654	10	13
+12	2024	DEC	854	492	14	12
+13	2025	JAN	923	551	26	11
+14	2025	FEB	900	661	17	12
+15	2025	MAR	874	498	48	21
+16	2025	APR	948	546	41	12
+17	2025	MAY	900	553	22	19
+18	2025	JUN	1146	605	15	18
+19	2025	JUL	809	475	18	36
+20	2025	AUG	1005	532	21	19
+21	2025	SEP	869	575	32	20
+22	2025	OCT	800	550	11	19
+23	2025	NOV	793	514	9	16
+24	2025	DEC	994	531	7	18
+[/table]
+
+
+[text]the_bar_height=100[/text]
+
+
+
+[!]==
+[search table=consumption&eqtuigdata=2024]
+veco_bldg_hi=[max field=veco_bldg] = height: [max field=veco_bldg]/[max_excel_veco] x [the_bar_height]<br>
+veco_res_hi=[max field=veco_res] = height: [max field=veco_res]/[max_excel_veco] x [the_bar_height]
+[/search]
+===[/!]
+
+
+
+
+
+
+
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word;padding:15px 0px;">
+Web hosting expense is provided through a non-budgeted service, providing the church its own website presense.
+<p>
+<ul>
+<span style="padding:2px 8px;border-radius: 15px;white-space: nowrap;" class="top right bottom left">[!]
+[/!]<i class="fa">&#xf245;</i> &nbsp;<a href="http://rcbcc.net/" target=_blank class="printable">rcbcc.net</a></span>
+</ul>
+
+<p>
+The church also maintains other online channels with remnants from its former name:
+
+<ul>
+<span style="padding:2px 8px;border-radius: 15px;white-space: nowrap;" class="top right bottom left">[!]
+[/!]<i class="fa">&#xf19c;</i> &nbsp;<a href="https://archive.org/details/@sgbc_cebu_com" target=_blank class="printable">Archive.org</a></span> &nbsp; 
+
+ 
+
+<span style="padding:2px 8px;border-radius: 15px;white-space: nowrap;" class="top right bottom left">[!]
+[/!]<i class="fa">&#xf230;</i> &nbsp;<a href="https://www.facebook.com/RCBCCI" target=_blank class="printable">Facebook Page</a></span> &nbsp; 
+
+<span style="padding:2px 8px;border-radius: 15px;white-space: nowrap;" class="top right bottom left">[!]
+[/!]<i class="fa">&#xf166;</i> &nbsp;<a href="https://www.youtube.com/channel/UCu8R4a5APXaFNmxzgvlVyvw" target=_blank class="printable">Youtube Channel</a></span>
+
+</ul>
+Archived content may include individuals who are no longer part of the present community.
+</div>
+
+
+[!]
+
+https://lets.church/channel/redeemerscovenant_cebu
+
+[/!]
+
+<div style="page-break-before: always;padding-top:25px;" class="printthis">
+<b>Electricity, water & internet</b> (continued)<p>
+</div>
+<p>
+
+Metered Consumption Levels &nbsp; 
+
+<span style="background:#007bff;padding:2px 6px;border-radius: 15px;">Church Building Account</span> &nbsp; 
+<span style="background:#ffcc3b;padding:2px 6px;border-radius: 15px;color:#000;">Parsonage Account</span>
+
+<p>
+
+<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;width:100%;">
+<tr><td align=center>Utility Service</td><td align=center width=200>2024</td><td align=center width=200>2025</td></tr>
+<tr><td align=center>
+
+<img src=[fldr]/client/[theclient]/[theyear]/notes/veco.png width=150>
+</td><td valign=bottom>
+
+	<table cellpadding=0 cellspacing=0 border=0 width=100% style="font-size:.8em;">
+	[search table=consumption&eqtuigdata=2024&skusort=1&skutype=number]
+	<tr>
+	[founditems]
+	<td align=center valign=bottom><div style="height:[!]
+	[/!][math][!]
+	[/!]([veco_bldg]/[max field=veco_bldg])*[!]
+	[/!](([max field=veco_bldg]/[max_excel_veco])*[the_bar_height])[!]
+	[/!][/math][!]
+	[/!]px;background:#007bff;" title="[veco_bldg]"></div>
+	</td><td valign=bottom><div style="height:[!]
+	[/!][math][!]
+	[/!]([veco_res]/[max field=veco_res])*[!]
+	[/!](([max field=veco_res]/[max_excel_veco])*[the_bar_height])[!]
+	[/!][/math][!]
+	[/!]px;background:#ffcc3b;" title="[veco_res]"></div>
+	</td>
+	[/founditems]
+	</tr>
+	[/search]
+	<tr>
+	[loop start=1&end=12]
+	<td align=center colspan=2>[format .2d][index][/format]</td>
+	[/loop]
+	</tr>
+	</table>
+
+</td><td valign=bottom>
+
+	<table cellpadding=0 cellspacing=0 border=0 width=100% style="font-size:.8em;">
+	[search table=consumption&eqtuigdata=2025&skusort=1&skutype=number]
+	<tr>
+	[founditems]
+	<td align=center valign=bottom><div style="height:[!]
+	[/!][math][!]
+	[/!]([veco_bldg]/[max field=veco_bldg])*[!]
+	[/!](([max field=veco_bldg]/[max_excel_veco])*[the_bar_height])[!]
+	[/!][/math][!]
+	[/!]px;background:#007bff;" title="[veco_bldg]"></div>
+	</td><td valign=bottom><div style="height:[!]
+	[/!][math][!]
+	[/!]([veco_res]/[max field=veco_res])*[!]
+	[/!](([max field=veco_res]/[max_excel_veco])*[the_bar_height])[!]
+	[/!][/math][!]
+	[/!]px;background:#ffcc3b;" title="[veco_res]"></div>
+	</td>
+	[/founditems]
+	</tr>
+	[/search]
+		<tr>
+	[loop start=1&end=12]
+	<td align=center colspan=2>[format .2d][index][/format]</td>
+	[/loop]
+	</tr>
+	</table>
+
+</td></tr>
+
+
+<tr><td align=center>
+<img src=[fldr]/client/[theclient]/[theyear]/notes/mcwd.png width=150>
+</td><td valign=bottom>
+
+	<table cellpadding=0 cellspacing=0 border=0 width=100% style="font-size:.8em;">
+	[search table=consumption&eqtuigdata=2024&skusort=1&skutype=number]
+	<tr>
+	[founditems]
+	<td align=center valign=bottom><div style="height:[!]
+	[/!][math][!]
+	[/!]([mcwd_bldg]/[max field=mcwd_bldg])*[!]
+	[/!](([max field=mcwd_bldg]/[max_excel_mcwd])*[the_bar_height])[!]
+	[/!][/math][!]
+	[/!]px;background:#007bff;" title="[mcwd_bldg]"></div>
+	</td><td valign=bottom><div style="height:[!]
+	[/!][math][!]
+	[/!]([mcwd_res]/[max field=mcwd_res])*[!]
+	[/!](([max field=mcwd_res]/[max_excel_mcwd])*[the_bar_height])[!]
+	[/!][/math][!]
+	[/!]px;background:#ffcc3b;" title="[mcwd_res]"></div>
+	</td>
+	[/founditems]
+	</tr>
+	[/search]
+	<tr>
+	[loop start=1&end=12]
+	<td align=center colspan=2>[format .2d][index][/format]</td>
+	[/loop]
+	</tr>
+	</table>
+
+</td><td valign=bottom>
+
+	<table cellpadding=0 cellspacing=0 border=0 width=100% style="font-size:.8em;">
+	[search table=consumption&eqtuigdata=2025&skusort=1&skutype=number]
+	<tr>
+	[founditems]
+	<td align=center valign=bottom><div style="height:[!]
+	[/!][math][!]
+	[/!]([mcwd_bldg]/[max field=mcwd_bldg])*[!]
+	[/!](([max field=mcwd_bldg]/[max_excel_mcwd])*[the_bar_height])[!]
+	[/!][/math][!]
+	[/!]px;background:#007bff;" title="[mcwd_bldg]"></div>
+	</td><td valign=bottom><div style="height:[!]
+	[/!][math][!]
+	[/!]([mcwd_res]/[max field=mcwd_res])*[!]
+	[/!](([max field=mcwd_res]/[max_excel_mcwd])*[the_bar_height])[!]
+	[/!][/math][!]
+	[/!]px;background:#ffcc3b;" title="[mcwd_res]"></div>
+	</td>
+	[/founditems]
+	</tr>
+	[/search]
+	<tr>
+	[loop start=1&end=12]
+	<td align=center colspan=2>[format .2d][index][/format]</td>
+	[/loop]
+	</tr>
+	</table>
+
+</td></tr>
+
+
+
+</table>
+
+<p>
+[!]
+scrn shot graph
+
+these are still its old comments , pls continue to update accordingly based on graph. still focus on 2025, 
+although you may comment something when comparing to 2024, like whats shown. note that sunday group study stops somewhere in June, 
+and has the annual pastors conference (June 17-20) increasing electricyt in the church building, and water use 
+in the parsonage where it takes (water) for food preparation (for the attendees)
+
+
+[/!]
+
+<script>
+// --- SCRIPT 2: NEW SHOW / HIDE SCRIPT WITH TYPEWRITER ANIMATION ---
+
+// The typewriter animation function
+function typewriterEffect(element) {
+  // Stop any existing animation to prevent conflicts
+  clearTimeout(window.typewriterTimeout);
+
+  let fullText = element.getAttribute('data-text');
+  let i = 0;
+
+  // Add a blinking cursor effect
+  element.innerHTML = '<span class="typewriter-cursor"></span>';
+
+  function type() {
+    if (i < fullText.length) {
+      // Remove the cursor, add the next character, and then re-add the cursor
+      element.innerHTML = fullText.substring(0, i + 1) + '<span class="typewriter-cursor"></span>';
+      i++;
+      // Use window.typewriterTimeout to be able to clear it later
+      window.typewriterTimeout = setTimeout(type, 0.1);
+    } else {
+      // Once typing is complete, remove the blinking cursor
+      element.innerHTML = fullText;
+    }
+  }
+
+  // Start the typing process
+  type();
+}
+
+// Handles the show/hide logic and triggers the animation
+function ToggleAnimatedContent(d, textId) {
+  let element = document.getElementById(d);
+  if (element.style.display === "none") {
+    element.style.display = "";
+    // Find the element to animate using the passed ID and start the typing effect
+    let textElement = document.getElementById(textId);
+    typewriterEffect(textElement);
+  } else {
+    // When hiding, we also need to reset the text content
+    let textElement = document.getElementById(textId);
+    textElement.innerHTML = '';
+    element.style.display = "none";
+  }
+}
+</script>
+<div id="anim1">
+  <a href="javascript:ToggleAnimatedContent('anim1', 'animatedText4'); ToggleAnimatedContent('anim2', 'animatedText4');">[!]
+  [/!]<button style="cursor:pointer;">Show Artificial Analysis</button></a><p>
+</div>
+<div id="anim2" style="display:none;">
+  <a href="javascript:ToggleAnimatedContent('anim1', 'animatedText4'); ToggleAnimatedContent('anim2', 'animatedText4');">[!]
+  [/!]<button style="cursor:pointer;">Hide Artificial Analysis</button></a><p>
+  <div class="content-box">
+  
+	<div style="padding-left:20px; padding-top:7px; padding-bottom:7px;width:90%;line-height: 1.5;font-family: Verdana, Tahoma, sans-serif;" class="left" [!]
+	[/!]id="animatedText4" data-text="<u>Electricity Consumption:</u><p>
+	Electricity consumption for the church building in 2025 shows a significant upward trend, particularly from April (04) to June (06). 
+	June (06) records the highest usage observed in 2025 so far, which can be attributed to the Annual Pastors Conference held from June 17-20, 
+	increasing demand within the building. Compared to 2024, the usage in these months of 2025 is notably higher due to the reintroduction 
+	of the conference after the pandemic.
+	<p>
+	For the parsonage account, electricity usage remained elevated throughout the first quarter of 2025, continuing the trend from late 2024. 
+	However, usage declined from April (04) to June (06) compared to the preceding months. This decline aligns with the 
+	Sunday Doctrinal Study group study stopping on April 27, which previously contributed to higher consumption. Despite this, 
+	overall usage remains significantly higher than the earlier periods of 2024.
+	Despite this, overall usage remains significantly higher than the earlier periods of 2024.
+	<p>
+	<u>Water Consumption</u>
+	<p>
+	The church building's water consumption in 2025 saw a dramatic spike in March (03), consistent with the previously 
+	noted water leak in the CR. Usage remained elevated through April (04) and May (05), though June (06) shows a slight reduction 
+	from the May peak. The sustained higher levels after March suggest that the underlying issue might be ongoing or recurring.
+	<p>
+	In contrast, the parsonage's water usage in 2025, while generally low, shows a noticeable increase from March (03) onwards. 
+	This trend is consistent with the reintroduction of the Sunday lunch fellowship meal on May 11, which required food preparation. 
+	This culminates in a significant peak in July (07), making it the highest water consumption for the parsonage in the entire period shown. 
+	This substantial rise in July directly corresponds to the Annual Pastors Conference (June 17-20), as the billing for the 
+	high usage that occurred during the conference was likely recorded in the July reading. The kitchen located within the parsonage 
+	was used for food preparation for the attendees, and the water consumption for this activity is accounted for under the 
+	parsonage account, which led to the surge in demand.<p>">
+	
+	</div>
+	
+  </div>
+  <div class="left" style="padding-left:20px; padding-top:7px; padding-bottom:20px;">
+  <a href="javascript:ToggleAnimatedContent('anim1', 'animatedText4'); ToggleAnimatedContent('anim2', 'animatedText4');" [!]
+  [/!]class="printable" style="text-decoration:none;"><span class='top right left bottom' style='padding:2px 6px;border-radius:15px;'>[!]
+  [/!]Ai Generated</span></a></div>
+  <p>
+</div>
+
+
+
+
+[!]
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+Electricity consumption in the church building remained consistent with the preceding year. 
+However, parsonage electricity usage increased significantly since the last trimester of 2024 and has remained elevated, 
+which could be attributed to the use as group study during Sunday afternoons that started last year.
+<p>
+Regarding water consumption, the church building saw a notable rise, potentially due to a leak (March) in the ladies' CR . 
+In contrast, while parsonage water usage also increased (a spike in March), it remains low relative to overall consumption.
+</div>
+[/!]
+

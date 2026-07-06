@@ -1,0 +1,856 @@
+
+
+<table border=0 cellpadding=2 cellspacing=0 class="noprint">
+[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]]
+[founditems]
+<tr><td valign=top>
+
+
+
+
+[if "[clf_profile]"="y"][then]
+<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&edit_profile=yes"><button style="cursor:pointer;">Edit Profile</button></a>
+[/then][else]<button class="disallow">Edit Profile</button>[/else][/if]
+
+<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&add_alert=yes"><button style="cursor:pointer;">Alert</button></a>
+
+[showif "[add_alert]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				School Alert</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+					[search db=[fldr]/client/[theclient]/notice.db&eqidnodata=[idno]&dedate_stampsort=1&date_stamptype=date&detime_stampsort=2&time_stamptype=time]
+					[founditems]
+					
+					[if "[interpret][edit_alert_[seq]][/interpret]"="yes"][then]
+					<form method="post" action="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&add_alert=yes&update_alert=yes&seq=[seq]">
+					<input type="text" name="update_msg" value="[message]" style="width:400px;padding:7px;">
+					<button>Save</button></form>
+					<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&add_alert=yes"><button>cancel</button></a>
+					[/then][else]
+					[seq]-[date_stamp]	[time_stamp]	[message] 
+					<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&add_alert=yes&edit_alert_[seq]=yes&null_msg=yes" class="printable"><i class="fa">&#xf040;</i></a>
+					[/else][/if]
+					
+					[/founditems]
+					[/search]
+					[showif "[update_alert]"="yes"]
+				[flushcache] 
+				[flushdatabases]
+					[replace db=[fldr]/client/[theclient]/notice.db&eqseqdata=[seq]]message=[update_msg][/replace]
+					[redirect url=[url][thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&add_alert=yes[/url]]
+					<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&add_alert=yes">loading</a>
+					[/showif]
+				</td></tr>
+				
+				<form method="post" action="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&post_alert=yes">
+				<tr><td>
+				<input type="hidden" name="idno" value="[idno]">
+				<input type="hidden" name="date_stamp" value="[date]">
+				<input type="hidden" name="time_stamp" value="[time]">
+				<input type="text" name="message" value="" style="width:400px; padding:7px;" placeholder="Short message here"[showif "[null_msg]"="yes"] disabled[/showif]>
+				<button style="cursor:pointer;padding:7px;"[showif "[null_msg]"="yes"] disabled[/showif]>Save</button>
+				</td></tr>
+				</form>
+				
+				</table>
+				<div style="padding:20px;"></div>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]
+
+[showif "[post_alert]"="yes"]
+[flushcache] 
+[flushdatabases]
+[append db=[fldr]/client/[theclient]/notice.db][!]
+[/!]seq=[search db=[fldr]/client/[theclient]/notice.db&neseqdata=[blank]][math][max field=seq]+1[/math][/search]&idno=[idno]&date_stamp=[date_stamp]&time_stamp=[time_stamp]&message=[message][!]
+[/!][/append]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile[/url]]
+<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile">loading</a>
+[/showif]
+
+	[!]----- Profile data starts--------[/!]
+	<table cellpadding=7 cellspacing=0 border=0 width=500>
+	<tr><td>ID No.</td><td>:</td><td>[idno]</td></tr>
+	<tr><td>Student Name</td><td>:</td><td>[firstname] [mdlname] 
+	[if [findstring source=[lastname]&find=-]=0]
+	[then][capitalize][lastname][/capitalize][/then][else]
+	[getchars start=1&end=[findstring source=[lastname]&find=-]][capitalize][lastname][/capitalize][/getchars][!]
+	[/!][getchars start=[math][findstring source=[lastname]&find=-]+1[/math]&end=[countchars][lastname][/countchars]][!]
+	[/!][lowercase][lastname][/lowercase][/getchars]
+	[/else][/if] [extn]</td></tr>
+	<tr><td>LRN</td><td>:</td><td>
+	<a href="https://lis.deped.gov.ph/learner/search/dialog?lrn=[lrn]" title="Get Deped LIS" target=_blank class="printable">
+	<span style="font-family: courier;">[lrn]</span></a> 
+	<b><span style="color:#0348fb;">Dep</span><span style="color:#e11c38;">ED</span></b> &nbsp;<i class="fa">&#xf14c;</i>
+	
+	[showif [countchars][lrn][/countchars]=0]
+	<a href="https://lis.deped.gov.ph/learner/search/dialog/searchName?[!]
+	[/!]search%5Blast_name%5D=[url][lastname][/url]&search%5Bfirst_name%5D=[url][firstname][/url]&submit=" class="printable" target=_blank>Find</a>
+	[/showif]
+	
+	
+	</td></tr>
+	<tr><td>Sex</td><td>:</td><td>[if "[sex]"="M"][then]Male[/then][else]
+				[if "[sex]"="F"][then]Female[/then][else][/else][/if]
+				[/else][/if]</td></tr>
+	<tr><td>Citizenship</td><td>:</td><td>[citz]</td></tr>
+	<tr><td>Birthday</td><td>:</td><td>
+	
+		[if [math][if [countchars][bmn][/countchars]=0][then]+0[/then][else]+1[/else][/if][!]
+		[/!][if [countchars][bdy][/countchars]=0][then]+0[/then][else]+1[/else][/if][!]
+		[/!][if [countchars][byr][/countchars]=0][then]+0[/then][else]+1[/else][/if][/math]=0][then]
+		<span class="top right bottom left" style="padding: 2px 4px;" id="error">No Birthdate</span>
+		[/then][else]
+			[if [math][if [countchars][bmn][/countchars]=0][then]+0[/then][else]+1[/else][/if][!]
+			[/!][if [countchars][bdy][/countchars]=0][then]+0[/then][else]+1[/else][/if][!]
+			[/!][if [countchars][byr][/countchars]=0][then]+0[/then][else]+1[/else][/if][/math]=3][then]
+			
+			[format days_to_date %b. %d, %Y][math]{[bmn]/[bdy]/[byr]}[/math][/format] 
+			<small>(age [math]
+			[showif [date %m]>[bmn]]
+			[date %Y]-[byr]
+			[/showif]
+			[showif [date %m]<[bmn]]
+			([date %Y]-[byr])-1
+			[/showif]
+			[showif [date %m]=[bmn]]
+			[showif [date %d]=[bdy]]
+			[date %Y]-[byr]
+			[/showif]
+			[showif [date %d]>[bdy]]
+			[date %Y]-[byr]
+			[/showif]
+			[showif [date %d]<[bdy]]
+			([date %Y]-[byr])-1
+			[/showif]
+			[/showif]
+			[/math])</small>			
+			
+			[/then][else]Incomplete[/else][/if]
+		[/else][/if]
+	
+	
+
+
+	</td></tr>
+	<tr><td>Birth Place</td><td>:</td><td>[bplace]</td></tr>
+	<tr><td>Blood Type</td><td>:</td><td>[blood]</td></tr>
+	<tr><td>Medical Info</td><td>:</td><td>[medical]</td></tr>
+	<tr><td>Address</td><td>:</td><td>[address]</td></tr>
+	<tr><td align=right>Deped's LIS specific</td><td>&nbsp;</td><td>
+	<span class="left top bottom right" style="padding:2px 4px;border-radius:5px;">[bgy]</span> &nbsp; 
+	<span class="left top bottom right" style="padding:2px 4px;border-radius:5px;">[city]</span> &nbsp; 
+	<span class="left top bottom right" style="padding:2px 4px;border-radius:5px;">[prov]</span></td></tr>
+	<tr><td>Religion</td><td>:</td><td>[rel]</td></tr>
+	
+	<tr><td>Father's Name</td><td>:</td><td>[father]</td></tr>
+	<tr><td>Mother's MaidenName</td><td>:</td><td>[mother]</td></tr>
+	<tr><td>Guardian</td><td>:</td><td>[guardian]</td></tr>
+	<tr><td>Occupation</td><td>:</td><td>[occupation]</td></tr>
+	<tr><td>Relation</td><td>:</td><td>[relat]</td></tr>
+	<tr><td>Contact Person</td><td>:</td><td>[cont_person]</td></tr>
+	<tr><td valign=top>Telephone No.</td><td>:</td><td>[tel_nos]
+	</td></tr>
+	<tr><td valign=top>Enrollment</td><td valign=top>:</td><td valign=top>
+
+[!]========detect start===[/!]
+	[search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodata=[idno]&levelsort=1&leveltype=number]
+	[if [numfound]=0][then]
+	Inactive / No class enrollment
+	[/then][else]
+		<table border=1 cellpadding=2 cellspacing=0 style="border-collapse:collapse;">
+		<tr><td align=center>#</td><td align=center>Grade</td><td align=center>SY</td><td align=center>Class No.</td><td align=center>School</td><td align=center>Age</td></tr>
+		[founditems]
+		<tr><td align=center>[index]</td><td align=center>
+		[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[level]][founditems][grade][/founditems][/search]
+		</td><td align=center>[syear]</td><td align=center>
+		<a href="[thispage]?[security]&idno=[idno]&class=[class]&school_action=getprofile&school_subaction=edit_card" class="printable">[class]</a></td>
+		<td>
+		 
+		
+		[search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodatarq=[idno]&eqclassdatarq=[class]][founditems]
+		[if "[school]"="clf"][then]CLF[/then][else]
+		[capitalize][school][/capitalize]
+		[/else][/if][/founditems][/search]
+		
+		
+		
+		</td><td align=center>
+
+		[if [findstring source=[getchars start=1&end=2&from=end][math date]{[bmn]/[bdy]/[syear]}-{[bmn]/[bdy]/[byr]}[/math][/getchars]&find=/]=0]
+		[then]
+		[math][getchars start=1&end=2&from=end][math date]{[bmn]/[bdy]/[syear]}-{[bmn]/[bdy]/[byr]}[/math][/getchars][/math]
+		[/then][else]
+		[getchars start=1&end=1&from=end][math date]{[bmn]/[bdy]/[syear]}-{[bmn]/[bdy]/[byr]}[/math][/getchars]
+		[/else][/if]
+		
+		</td>
+		</tr>
+		[/founditems]
+		</table>
+	
+
+	[/else][/if]
+	[/search]
+[!]========detect end===[/!]
+
+
+	
+	</td></tr>
+	</table>
+	[!]----- profile data ends--------[/!]
+</td><td valign=top>
+
+[search db=[fldr]/client/[theclient]/notice.db&eqidnodata=[idno]]
+[hideif [numfound]=0]
+	<div style="padding:14px;border-radius:10px;background-color: #f44336;color: white;" class="left top right bottom">
+	<table width=100%>
+	[founditems]
+	<tr><td>[date_stamp]. [message]</td><td align=right>
+	<a href="[thispage]?[security]&idno=[idno]&class=[class]&school_action=getprofile&delete_alert=yes&seq=[seq]" class="printable"><i class="fa" style="color:#fff;">&#xf00d;</i></a>
+	
+	</td></tr>
+	[/founditems]
+	</table>
+	</div>
+
+[/hideif]
+[/search]
+
+[showif "[delete_alert]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				Delete this Alert?</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+
+	
+				<tr><td align=center style="font-size:18px;">
+				<div style="padding:20px;"></diV>
+				<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&exec_del_alert=yes&seq=[seq]" class="printable">Yes</a> &nbsp;
+				<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile" class="printable">No</a>
+				<div style="padding:50px;"></diV>
+				</td></tr>
+
+				</table>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+
+[/showif]
+
+[showif "[exec_del_alert]"="yes"]
+[delete db=[fldr]/client/[theclient]/notice.db&eqseqdata=[seq]]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile[/url]]
+<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile">loading</a>
+[/showif]
+
+<h2><i class="fa">&#xf0f6;</i> Documents on File</h2>
+
+[table name=nso&fields=nsoname][listfiles path=[fldr]/client/[theclient]/files/nso/]
+[filename]
+[/listfiles][/table]
+
+[table name=my_files&fields=file_folder,verify_type][listfiles path=[fldr]/client/[theclient]/files/stud_files/]
+[filename]	 [isfolder]
+[/listfiles][/table]
+
+
+
+
+
+
+<table><tr><td valign=top>
+
+
+
+	<table><tr><td style="padding:4px;background:#fff;">
+			[search table=nso&eqnsonamedata=[idno].jpg&skusort=1]
+			[if [numfound]=1][then]
+			[founditems]
+			<a href=[fldr]/client/[theclient]/files/nso/[idno].jpg target=_blank><img src=[fldr]/img/dox/psa.png width=100 height=100></a>
+			[/founditems]
+			[/then][else]<div style="width:100px;height:141px;text-align:center;" class="left top right bottom"><div style="padding-top:50%;">No Birth Certificate</div></div>[/else]
+			[/if]
+			[/search]
+	</td></tr>
+	<tr><td align=center style="background-color:#84cc16;">
+	<a href="https://psahelpline.ph/" target=_blank><button style="width:100%;background-color:#84cc16;border:none;cursor:pointer;"><small>PSA/NSO</small>[!]
+	[/!][hideif [search table=nso&eqnsonamedata=[idno].jpg&skusort=1][numfound][/search]=0] &nbsp; <i class="fa">&#xf00c;</i>[/hideif]</button></a>
+	
+	
+	</td></tr>
+	</table>
+
+</td><td valign=top>
+
+
+[hideif [search table=my_files&eqfile_folderdata=[idno]][numfound][/search]=0]
+
+<fieldset class="top right bottom left" style="padding:10px;border-radius:5px;">
+<legend class="top right bottom left" style="padding:5px;"> <i class="fa">&#xf0c6;</i> <b>File / Scanned Documents</b> &nbsp; &nbsp; 
+<i class="fa">&#xf013;</i> <a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action]&scanned_file_slider=yes" class="printable">Manage</a>
+</legend>
+
+
+[listfiles path=[fldr]/client/[theclient]/files/stud_files/[idno]/]
+
+<span class="remarks optiondown">[!]
+[/!]<span style="line-height: 210%;padding:2px 5px;border-radius:10px;[showif "[renamed_file]"="[filename]"]background-color:red;[/showif]" [!]
+[/!][showif "[renamed_file]"="[filename]"] title="Just renamed" [/showif]class="top right bottom left">[!]
+[/!]<a href="[fldr]/client/[theclient]/files/stud_files/[idno]/[filename]" target=_blank class="printable" style="text-decoration:none;">[filename]</a>[!]
+[/!]&nbsp;[!]
+[/!]<span style="cursor:pointer;" class=""> <i class="fa">&#xf107;</i>
+		<div class="optiondown-content top right bottom left" style="text-align:left;right: 0;min-width: 85px;">
+			<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&rename_file=yes&origfilename=[filename]" class="printable">
+			<i class="fa">&#xf040;</i> &nbsp; Rename &nbsp;</a>
+			<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&delete_now=yes&del_this_file=[filename]" title="Delete Now"><i class="fa">&#xf1f8;</i> &nbsp; Delete</a>
+		</div> 
+	</span>
+ </span></span> &nbsp; 
+
+[/listfiles]
+
+</fieldset>
+[/hideif]
+
+[showif "[scanned_file_slider]"="yes"]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:90%;">
+	<div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Scanned Files</td><td align=right>
+		<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action]" [!]
+		[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+		</td></tr></table>
+		<div style="overflow-x:auto;">
+
+
+[include [fldr]/inc/school/get_profile_slide.txt]
+
+		<div style="padding: 13px;"></div>
+		</div>
+	</div>
+	</div>
+	</center>
+	</div>
+
+[/showif]
+
+[showif "[delete_now]"="yes"]
+[deletefile file=[fldr]/client/[theclient]/files/stud_files/[idno]/[del_this_file]]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile[/url]]
+[/showif]
+
+[showif "[rename_file]"="yes"]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:90%;">
+	<div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Rename</td><td align=right>
+		<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile" [!]
+		[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+		</td></tr></table>
+		<div style="overflow-x:auto;">
+
+		<table width=100% cellpadding=0 cellspacing=0>
+		<tr><td style="padding:10px;" class="top">
+		<h1>New Filename must be without space & must include the same extention of the original</h1>
+		
+		[hideif "[rename_this_file]"="yes"]
+		<form method="post" action="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile[!]
+		[/!]&rename_file=yes&origfilename=[filename]&rename_this_file=yes">
+		<input type="text" name="theorigfilename" value="[origfilename]">
+		[origfilename] to 
+		<input type="text" name="newfilename" value="" placeholder="nospace.ext">
+		<button>Rename</button>
+		</form>
+		[/hideif]
+		
+		[showif "[rename_this_file]"="yes"]
+
+		[renamefile from=[fldr]/client/[theclient]/files/stud_files/[idno]/[theorigfilename]&to=[fldr]/client/[theclient]/files/stud_files/[idno]/[newfilename]]
+		[redirect url=[url][thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&renamed_file=[newfilename][/url]]
+		
+
+[!]		
+		New filename "[newfilename]"  
+		<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&rename_file=yes&origfilename=[newfilename]">Close</a>
+		<br>Delete the orignal / old filename: <u style="background-color:yellow;color:#000;">[theorigfilename]</u>? &nbsp; 
+		
+		
+		<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&del_this_file=[theorigfilename]&delete_now=yes" class="printable">[!]
+		[/!]Yes</a> &nbsp; | &nbsp; 
+		<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&manage_file=[theorigfilename][!]
+		[/!]&the_new_file=[newfilename]" class="printable">No</a>
+[/!]
+		[/showif]
+		<div style="width:500px;background:blue;">
+		
+		
+		</div>
+		</td></tr></table>
+
+		<div style="padding: 13px;"></div>
+		</div>
+	</div>
+	</div>
+	</center>
+	</div>
+[/showif]
+
+</td></tr>
+</table>
+
+
+
+
+
+
+
+
+<div style="padding:5px;"></div>
+
+
+
+
+<div>
+
+[search db=[fldr]/client/[theclient]/common_id_tag.db&eqidnodata=[idno]]
+[if [numfound]=0][then]
+	
+	[search db=[fldr]/client/[theclient]/common_id.db&eqfamily_namedata=[lastname]]
+	[if [numfound]=0][then]
+		<div style="padding:7px;line-height:1.6;" class="left top right bottom">
+		
+		
+		[search table=related&neidnosdata=[thisidno]&idnossumm=t]
+		[showif [numfound]=0]No [/showif]Related search associated to [lastname]
+		
+			<a href="student.tpl?[security]&theyear=[theyear]&idno=[thisidno]&school_action=getprofile&create_new_common_id=yes&this_lastname=[lastname]">
+			<button>Tag/Create [lastname]</button></a>	
+		<p>
+		[founditems]
+
+			[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idnos]]
+			[founditems]
+			
+			<a href="student.tpl?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile" [!]
+			[/!]class="printable">[capitalize][firstname] [mdlname] [lastname][/capitalize]</a>
+			
+	
+			<br>
+			[/founditems][/search]
+		
+		[/founditems]
+		[/search]	
+		</div>
+	
+	
+	[/then][else]
+	[founditems]
+	
+	<a href="student.tpl?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&append_common_id=yes&this_lastname=[lastname]&this_common_id=[common_id]">
+	
+	<button>Tag/append as [lastname]</button></a>
+	[/founditems]
+	[/else][/if]
+	[/search]
+
+[/then][else]
+	
+	<table cellpadding=0 cellspacing=0 border=0 width=100%>
+	<tr><td><table padding=7 cellpading=0 border=0 class="left top right"><tr><td>[lastname]</td></tr></table>
+	</td></tr>
+	<tr><td style="padding:7px;" class="top right bottom left">
+	[founditems]
+		[search db=[fldr]/client/[theclient]/common_id_tag.db&eqcommon_iddata=[common_id]]
+		[founditems]
+			[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]][founditems]
+				[if [thisidno]=[idno]][then]
+				<span style="padding:1px 6px;border-radius:15px; " class="top right bottom left">
+				[capitalize][firstname] [mdlname] [lastname][/capitalize]</span>
+				[/then][else]
+				
+				<a href="student.tpl?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile" [!]
+				[/!]class="printable">[capitalize][firstname] [mdlname] [lastname][/capitalize]</a>
+
+						<br>
+						More...<br>
+						[search table=related&neidnosdata=[thisidno]&idnossumm=t][founditems]
+							[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idnos]]
+							[founditems]
+							[showif [search db=[fldr]/client/[theclient]/common_id_tag.db&eqidnodata=[idno]][numfound][/search]=0]
+								<a href="student.tpl?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile" [!]
+								[/!]class="printable">[capitalize][firstname] [mdlname] [lastname][/capitalize]</a><br>
+							[/showif]
+							[/founditems]
+							[/search]
+						[/founditems][/search]
+								
+				[/else][/if]
+			[/founditems][/search]<br>
+		[/founditems]
+			
+		[/search]
+	[/founditems]
+	</td></tr></table
+
+					
+[/else][/if]
+[/search]
+</div>
+<br>
+
+[!]====table=related @ student.tpl=======[/!]
+<div style="padding:7px;line-height:1.6;" class="left top right bottom">
+	[search table=related&neidnosdata=[thisidno]&idnossumm=t]
+	[showif [numfound]=0]No [/showif]Related search:<p>
+	[founditems]
+		
+	
+	
+		[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idnos]]
+		[founditems]
+		
+		[showif [search db=[fldr]/client/[theclient]/common_id_tag.db&eqidnodata=[idno]][numfound][/search]=0]
+			<a href="student.tpl?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile" [!]
+			[/!]class="printable">[capitalize][firstname] [mdlname] [lastname][/capitalize]</a>
+			<a href="student.tpl?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&create_new_common_id=yes&this_lastname=[lastname]">
+			<button>Create [lastname]</button></a>		
+			<br>
+		[/showif]
+		[/founditems][/search]
+	
+	[/founditems]
+	[/search]
+</div>
+
+
+[showif "[append_common_id]"="yes"]
+[append db=[fldr]/client/[theclient]/common_id_tag.db]ref=[search db=[fldr]/client/[theclient]/common_id.db&nerefdata=[blank]][!]
+[/!][math][max field=ref]+1[/math][/search]&idno=[idno]&common_id=[this_common_id][/append]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action][/url]]
+[/showif]
+
+[showif "[create_new_common_id]"="yes"]
+[search db=[fldr]/client/[theclient]/common_id.db&nerefdata=[blank]]
+[if [numfound]=0][then]
+[text]new_ref=1[/text]
+[text]new_common_id=7800001[/text]
+[append db=[fldr]/client/[theclient]/common_id.db]ref=[new_ref]&common_id=[new_common_id]&family_name=[this_lastname][/append]
+[append db=[fldr]/client/[theclient]/common_id_tag.db]ref=[new_ref]&idno=[idno]&common_id=[new_common_id][/append]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action][/url]]
+
+[/then][else]
+
+[text]new_ref=[math][max field=ref]+1[/math][/text]
+[text]new_common_id=[math][max field=common_id]+1[/math][/text]
+[append db=[fldr]/client/[theclient]/common_id.db]ref=[new_ref]&common_id=[new_common_id]&family_name=[this_lastname][/append]
+[append db=[fldr]/client/[theclient]/common_id_tag.db]ref=[new_ref]&idno=[idno]&common_id=[new_common_id][/append]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action][/url]]
+
+[/else][/if]
+[/search]
+
+[/showif]
+
+
+
+[showif "[clf_upload]"="y"]<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&uploadstudpic=yes">uploads</a> [/showif]
+[search table=photos&eqphotoiddata=[idno].jpg]
+		<table><tr>
+			[founditems]
+			<td align=center>
+			[folderyear] 
+			<br>
+			<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&from=[from]&temp=[temp]&myphoto=[folderyear]&promotion=[promotion]&wall=[wall]">
+			<img src=[fldr]/client/[theclient]/files/photo_stud/[folderyear]/[idno].jpg width=75 height=75[!]
+			[/!][hideif "[folderyear]"="[myphoto]"] style="filter: grayscale(100%);"[/hideif][!]
+			[/!][showif "[folderyear]"="[myphoto]"] style="border:4px solid #2da01c;"[/showif]></a>
+			[showif "[folderyear]"="[myphoto]"]<br>
+			<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&myphoto=[myphoto]&delete_this_pic=yes&this_photo=[myphoto]">[!]
+			[/!]<button>Delete</button></a>[/showif]
+			</td>
+			[/founditems]
+			</tr></table>
+[/search]
+
+[showif "[confirm_delete_photo]"="yes"]
+[deletefile file=[fldr]/client/[theclient]/files/photo_stud/[myphoto]/[idno].jpg]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action][/url]]
+[/showif]
+
+[showif "[delete_this_pic]"="yes"]
+
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:90%;">
+	<div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Are you sure to delete this  photo?</td><td align=right>
+		<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&myphoto=[myphoto]" [!]
+		[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+		</td></tr></table>
+		<div style="overflow-x:auto;">
+		
+		
+		
+		<table width=100% cellpadding=0 cellspacing=0>
+		<tr><td style="padding:10px;"><img src="[fldr]/client/[theclient]/files/photo_stud/[this_photo]/[idno].jpg" width=100></td><td>
+		
+		<h1>[!]
+		[/!]<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&myphoto=[myphoto]&confirm_delete_photo=yes" class="printable">Yes</a> &nbsp; &nbsp; [!]
+		[/!]<a href="[thispage]?[security]&idno=[idno]&school_action=[school_action]&myphoto=[myphoto]" class="printable">No</a>[!]
+		[/!]</h1>
+		</td></tr></table>
+
+		<div style="padding: 13px;"></div>
+		</div>
+	</div>
+	</div>
+	</center>
+	</div>
+[/showif]
+
+<p>destroy [idno]<p>
+
+
+[if [search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodata=[idno]][numfound][/search]=0][then]
+
+
+	[if [search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]][numfound][/search]=0][then]No record exist (nothing to delete)[/then][else]
+	Delete ID no [idno]
+	[/else][/if]
+
+[/then][else]
+Cannot delete this record : Enrollment record/s exist
+[/else][/if]
+
+<hr>
+<br>[search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodata=[idno]][numfound] enroll[/search]
+<br>[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]][numfound] profile[/search]
+<br>[search db=[fldr]/client/[theclient]/form137_req.db&eqidnodata=[idno]][numfound][/search] request form137
+<br>[search db=[fldr]/client/[theclient]/notice.db&eqidnodata=[idno]][numfound][/search] notice
+<br>[search db=[fldr]/client/[theclient]/totit.db&eqidnodata=[idno]][numfound][/search] totit
+
+
+</td></tr>
+</table>
+
+
+	<div class="printthis">
+	<center>
+	[include [fldr]/client/[theclient]/files/letter01.txt]
+	</center>
+	</div>
+
+[/founditems]
+[/search]
+	
+
+
+
+
+[!]============modal==========[/!]
+
+[showif "[edit_profile]"="yes"]
+	<div style="z-index:3;display:block;padding-top:75px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	 <div style="width:800px;;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Edit Profile</td><td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile" [!]
+        [/!]style="text-decoration:none;" class="printable">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+        <div style="overflow:auto;height:360px;">
+
+<form method="post" action="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&edit_profile=yes&saveeditedprofile=yes">
+        
+		[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]]
+<table border=0 cellpadding=4 cellspacing=0><tr><td valign=top>
+		<table border=1>
+		[founditems]
+		<tr><td align=right>Name:</td><td><input type="text" name="lastname" value="[lastname]" placeholder="Last Name">
+		<input type="text" name="firstname" value="[firstname]" placeholder="First Name">
+		<input type="text" name="mdlname" value="[mdlname]" placeholder="Middle Name"><input type="text" name="extn" value="[extn]" placeholder="Extention">
+		</td></tr>
+		<tr><td align=right>LRN:</td><td><input type="text" name="lrn" value="[lrn]">
+		
+			[showif [countchars][lrn][/countchars]=0]
+	<a href="https://lis.deped.gov.ph/learner/search/dialog/searchName?[!]
+	[/!]search%5Blast_name%5D=[url][lastname][/url]&search%5Bfirst_name%5D=[url][firstname][/url]&submit=" class="printable" target=_blank>Find</a>
+	[/showif]
+	
+		</td></tr>
+		<tr><td align=right>Sex:</td><td><select name="sex" required>
+		<option value="m"[showif "[sex]"="m"] selected[/showif]>Male</option>
+		<option value="f"[showif "[sex]"="f"] selected[/showif]>Female</option>
+		</select>
+		
+
+		<input type="text" name="citz" list="all_cit" value="[citz]" placeholder="Citizenship">
+		<datalist id="all_cit">
+		[search db=[fldr]/client/[theclient]/school_profile.db&necitzdata=[blank]&citzsumm=t]
+		[founditems]
+		<option>[citz]</option>
+		[/founditems]
+		[/search]
+		</datalist>
+
+		</td></tr>
+		<tr><td align=right>Birthday:</td><td>
+		
+		<select name="bmn">
+		<option value=""></option>
+		<option value="01"[showif [bmn]=01] selected[/showif]>01-Jan</option>
+		<option value="02"[showif [bmn]=02] selected[/showif]>02-Feb</option>
+		<option value="03"[showif [bmn]=03] selected[/showif]>03-Mar</option>
+		<option value="04"[showif [bmn]=04] selected[/showif]>04-Apr</option>
+		<option value="05"[showif [bmn]=05] selected[/showif]>05-May</option>
+		<option value="06"[showif [bmn]=06] selected[/showif]>06-Jun</option>
+		<option value="07"[showif [bmn]=07] selected[/showif]>07-Jul</option>
+		<option value="08"[showif [bmn]=08] selected[/showif]>08-Aug</option>
+		<option value="09"[showif [bmn]=09] selected[/showif]>09-Sep</option>
+		<option value="10"[showif [bmn]=10] selected[/showif]>10-Oct</option>
+		<option value="11"[showif [bmn]=11] selected[/showif]>11-Nov</option>
+		<option value="12"[showif [bmn]=12] selected[/showif]>12-Dec</option>
+		</select>
+		/
+		<select name="bdy">
+		<option value=""></option>
+		<option value="01"[showif [bdy]=01] selected[/showif]>01</option>
+		<option value="02"[showif [bdy]=02] selected[/showif]>02</option>
+		<option value="03"[showif [bdy]=03] selected[/showif]>03</option>
+		<option value="04"[showif [bdy]=04] selected[/showif]>04</option>
+		<option value="05"[showif [bdy]=05] selected[/showif]>05</option>
+		<option value="06"[showif [bdy]=06] selected[/showif]>06</option>
+		<option value="07"[showif [bdy]=07] selected[/showif]>07</option>
+		<option value="08"[showif [bdy]=08] selected[/showif]>08</option>
+		<option value="09"[showif [bdy]=09] selected[/showif]>09</option>
+		<option value="10"[showif [bdy]=10] selected[/showif]>10</option>
+		<option value="11"[showif [bdy]=11] selected[/showif]>11</option>
+		<option value="12"[showif [bdy]=12] selected[/showif]>12</option>
+		<option value="13"[showif [bdy]=13] selected[/showif]>13</option>
+		<option value="14"[showif [bdy]=14] selected[/showif]>14</option>
+		<option value="15"[showif [bdy]=15] selected[/showif]>15</option>
+		<option value="16"[showif [bdy]=16] selected[/showif]>16</option>
+		<option value="17"[showif [bdy]=17] selected[/showif]>17</option>
+		<option value="18"[showif [bdy]=18] selected[/showif]>18</option>
+		<option value="19"[showif [bdy]=19] selected[/showif]>19</option>
+		<option value="20"[showif [bdy]=20] selected[/showif]>20</option>
+		<option value="21"[showif [bdy]=21] selected[/showif]>21</option>
+		<option value="22"[showif [bdy]=22] selected[/showif]>22</option>
+		<option value="23"[showif [bdy]=23] selected[/showif]>23</option>
+		<option value="24"[showif [bdy]=24] selected[/showif]>24</option>
+		<option value="25"[showif [bdy]=25] selected[/showif]>25</option>
+		<option value="26"[showif [bdy]=26] selected[/showif]>26</option>
+		<option value="27"[showif [bdy]=27] selected[/showif]>27</option>
+		<option value="28"[showif [bdy]=28] selected[/showif]>28</option>
+		<option value="29"[showif [bdy]=29] selected[/showif]>29</option>
+		<option value="30"[showif [bdy]=30] selected[/showif]>30</option>
+		<option value="31"[showif [bdy]=31] selected[/showif]>31</option>
+		</select>/
+		<input type="number" name="byr" value="[byr]">
+		
+		</td></tr>
+		<tr><td align=right>Birthplace:</td><td><input type="text" name="bplace" value="[bplace]"></td></tr>	
+		<tr><td align=right>Blood Type:</td><td><input type="text" name="blood" value="[blood]"></td></tr>	
+		<tr><td align=right>Medical Info:</td><td><input type="text" name="medical" value="[medical]"></td></tr>	
+		<tr><td align=right>Father's Name:</td><td><input type="text" name="father" value="[father]" placeholder="Surname, Firstname Middlename" size=50></td></tr>
+		<tr><td align=right>Mother's MaidenName:</td><td><input type="text" name="mother" value="[mother]" placeholder="Maidenname, Firstname Middlename" size=50></td></tr>
+		[/founditems]
+		</table>
+</td><td valign=top>
+		<table border=1>
+		[founditems]
+		<tr><td align=right>Religion:</td><td><input type="text" name="rel" value="[rel]"></td></tr>
+		<tr><td align=right>Mother Tongue:</td><td><input type="text" name="tongue" value="[tongue]"></td></tr>		
+		<tr><td align=right>Address1:</td><td><input type="text" name="address" value="[address]"></td></tr>	
+		
+		<tr><td align=right>Address2:</td><td>
+		<input type="text" name="bgy" value="[bgy]" placeholder="Barangay">
+		<input type="text" name="city" value="[city]" placeholder="Municipality">
+		<input type="text" name="prov" value="[prov]" placeholder="Province">
+		</td></tr>	
+		
+		
+		<tr><td align=right>Guardian:</td><td><input type="text" name="guardian" value="[guardian]"></td></tr>
+		<tr><td align=right>Occupation:</td><td><input type="text" name="occupation" value="[occupation]"></td></tr>
+		<tr><td align=right>Relation to Guardian:</td><td><input type="text" name="relat" value="[relat]"></td></tr>
+		<tr><td align=right>Contact Person:</td><td><input type="text" name="cont_person" value="[cont_person]"></td></tr>
+		<tr><td align=right>Tel Nos:</td><td><input type="text" name="tel_nos" value="[tel_nos]"></td></tr>
+
+			
+		
+		[/founditems]
+		</table>
+</td></tr>
+<tr><td colspan=2><button>Save</button></td></tr>
+</table>
+
+</form>
+
+		[/search]
+		</div>
+        </td></tr>
+        [!]<tr><td colspan=2 style="padding:10px;" class="top">xxx</td></tr>[/!]
+         
+        </table>
+        
+[showif "[saveeditedprofile]"="yes"]
+[flushcache] 
+[flushdatabases]
+[replace db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]][!]
+[/!]lastname=[capitalize][lastname][/capitalize]&firstname=[capitalize][firstname][/capitalize]&mdlname=[capitalize][mdlname][/capitalize]&extn=[extn][!]
+[/!]&sex=[sex]&citz=[citz]&rel=[rel]&tongue=[tongue]&lrn=[lrn][!]
+[/!]&bmn=[bmn]&bdy=[bdy]&byr=[byr]&bplace=[bplace]&blood=[url][blood][/url][!]
+[/!]&address=[address]&bgy=[bgy]&city=[city]&prov=[prov][!]
+[/!]&father=[url][capitalize][father][/capitalize][/url][!]
+[/!]&mother=[url][capitalize][mother][/capitalize][/url][!]
+[/!]&guardian=[guardian]&occupation=[occupation]&relat=[relat][!]
+[/!]&medical=[medical]&cont_person=[cont_person]&tel_nos=[tel_nos][!]
+[/!][/replace]
+
+
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action][/url]]
+
+<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&edit_profile=yes">ok</a>
+[/showif]
+
+     
+        <br><br>
+        
+
+	</div>
+	</center>
+	</div>
+[/showif]
+[!]============modal==========[/!]

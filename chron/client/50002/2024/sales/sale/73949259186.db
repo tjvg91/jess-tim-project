@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949259186	08/29/2024	16:26:26	T7 87			walk-in												
+2	73949259186	08/29/2024	16:26:49							Kare-kare Bowl	10063	1	320						
+3	73949259186	08/29/2024	16:26:58							Spicy Beef Caldereta	10062	1	230						
+4	73949259186	08/29/2024	16:27:10							Chicken Curry	10055	1	190						
+5	73949259186	08/29/2024	16:34:53							Pork Sinigang	10054	1	290						
+6	73949259186	08/29/2024	16:35:12							Plain Rice	10041	3	25						
+7	73949259186	08/29/2024	16:35:21							Four Seasons Pitcher	10015	1	160						

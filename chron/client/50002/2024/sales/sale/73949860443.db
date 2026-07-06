@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949860443	09/04/2024	16:47:23	G2 36			walk-in												
+2	73949860443	09/04/2024	16:47:46							Bulletproof - Senorita	10010	1	140						
+3	73949860443	09/04/2024	16:47:56							Hot Chocolate	10026	1	120						

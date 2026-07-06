@@ -1,0 +1,287 @@
+
+  
+<form method="post" action="[thispage]?[security]&ref_id=[ref_id]&thesku=[sku]&save_meter_test=yes">
+
+[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[sku]]
+
+<i class="fa">&#xf060;</i> &nbsp; <a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&meter_rep=yes" class="printable">Replacement</a>
+
+<table border=1>
+<tr><td>SKU</td><td colspan=5>[sku]</td></tr>
+[founditems]
+<tr><td>Testdate</td><td colspan=3>
+[text]petsa=[if [countchars][test_date][/countchars]!0][then][test_date][/then][else][date][/else][/if][/text]
+[!]
+<input type=text name="thetest_date" autocomplete="off" value="[test_date]" id="datepicker2" class="select">
+  [/!]
+
+<table><tr><td>
+
+<input type="radio" name="tdate" id="radio_1" onclick="enableTxtBox01()">
+</td><td>
+<input type="text" name="thetest_date" id="datepicker" autocomplete="off" disabled="disabled" class="select" value="[hideif "[test_date]"="n/a"][test_date][/hideif]">
+</td><td>
+ "N/A" 
+</td><td>
+
+<input type="radio" name="tdate" id="radio_2" onclick="enableTxtBox01()"[showif "[test_date]"="n/a"]checked="checked"[/showif]>
+<input type="hidden" name="thetest_date" id="nodate" disabled="disabled" Value="n/a"> 
+<script>
+function enableTxtBox01()
+{
+  document.getElementById("datepicker").disabled = !document.getElementById("radio_1").checked;
+  document.getElementById("nodate").disabled = document.getElementById("radio_1").checked;
+}
+function enableTxtBox00()
+{
+  if (document.getElementById("radio_1").checked)
+  {
+      document.getElementById("datepicker").disabled = false;
+      document.getElementById("nodate").disabled = true;
+  }
+  else if (document.getElementById("radio_2").checked)
+  {
+      document.getElementById("datepicker").disabled = true;
+      document.getElementById("nodate").disabled = false;
+  }
+}
+</script>  
+</td></tr></table>
+
+
+
+</td><td colspan=1>
+[if [countchars][test_date][/countchars]!0][then][test_date][/then][else][petsa]
+[/else][/if]
+Installed: [search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]][founditems][ins_date][/founditems][/search]
+</td></tr>
+
+<tr><td><a href="meter_tester.tpl?[security]" class="printable">Tester</a></td><td>
+
+
+
+<select name="thetester" class="select">
+
+[if [size_1]>2.9][then]
+<option value="rcom"[showif "[tester]"="rcom"] selected[/showif]>R Com</option>
+[!]<option value="edmund"[showif "[tester]"="edmund"] selected[/showif]>Edmund</option>[/!]
+
+[/then][else]
+<option value=""></option>
+<option value="glenn"[showif "[tester]"="glenn"] selected[/showif]>Glenn</option>
+<option value="winston"[showif "[tester]"="winston"] selected[/showif]>Winston</option>
+[!]<option value="felix"[showif "[tester]"="felix"] selected[/showif]>Felix</option>[/!]
+<option value="raymond"[showif "[tester]"="raymond"] selected[/showif]>Raymond</option>
+<option value="rcom"[showif "[tester]"="rcom"] selected[/showif]>R COM</option>
+
+[/else][/if]
+</select>
+</td><td colspan=3>
+[if [countchars][tester][/countchars]!0][then][tester][/then][else]Winston, Glenn, Edmund[/else][/if]</td></tr>
+
+
+<tr><td>Initial Reading</td><td>
+<input name="thetest_rdg" value="[test_rdg]" autocomplete="off">
+</td><td colspan=3>
+simulated reading during test</td></tr>
+
+
+
+<tr><td>Status</td><td>
+<select name="thetest_stat" size="1" class="select">
+<option value=""></option>
+<option value="P"[showif "[test_stat]"="P"] selected[/showif]>Passed</option>
+<option value="F"[showif "[test_stat]"="F"] selected[/showif]>Failed</option>
+<option value="SU"[showif "[test_stat]"="SU"] selected[/showif]>Stuck-up</option>
+<option value="B"[showif "[test_stat]"="B"] selected[/showif]>Blank</option>
+<option value="S"[showif "[test_stat]"="S"] selected[/showif]>Stolen</option>
+</select>
+</td><td colspan=3>
+[if [countchars][test_stat][/countchars]!0][then][test_stat][/then][else]P,F,SU,B,S[/else][/if]</td></tr>
+
+
+  <tr><td align=right>Qmax Flow</td>
+    <td><input type="text" name="theqmax" value="[qmax]" id="theqmax"></td>
+    <td><div id="qmax_answer">
+		[showif [countchars][qmax][/countchars]!0][format thousands .2f][math]([qmax])*100[/math][/format] %[/showif]
+	</div></td>
+    <td colspan=2 [showif [countchars][qmax][/countchars]!0][!]
+    [/!][if ([math]([qmax])[/math]>0.9799) & ([math]([qmax])[/math]<1.0201)][then][/then][else] style="background-color:red;color:#fff;"[/else][/if][/showif]>
+    <span id="qmax_status">
+    [showif [countchars][qmax][/countchars]!0]
+		 [if ([math]([qmax])[/math]>0.9799) & ([math]([qmax])[/math]<1.0201)][then]Passed[/then][else]Failed[/else][/if]
+	[/showif]
+    </span></td>
+  </tr>
+  <tr><td align=right>Qn Flow</td>
+    <td><input type="text" name="theqn" value="[qn]" id="theqn" [showif [size_1]<3] style="display:none;"[/showif]>
+    [showif [size_1]<3]Not Applicable[/showif]
+    </td>
+    <td><div id="qn_answer">
+		[showif [countchars][qn][/countchars]!0][format thousands .2f][math]([qn])*100[/math][/format] %[/showif]
+    </div></td>
+    <td colspan=2[showif [countchars][qn][/countchars]!0][!]
+    [/!][if ([math]([qn])[/math]>0.9799) & ([math]([qn])[/math]<1.0201)][then][/then][else] style="background-color:red;color:#fff;"[/else][/if][!]
+    [/!][/showif]><span id="qn_status">
+    [if [size_1]<3][then]N/A[/then][else]
+		[showif [countchars][qn][/countchars]!0]
+		[if ([math]([qn])[/math]>0.9799) & ([math]([qn])[/math]<1.0201)][then]Passed[/then][else]Failed[/else][/if]
+		[/showif]
+	[/else][/if]
+    </span></td>
+  </tr>
+  <tr><td align=right>Qt Flow</td>
+    <td><input type="text" name="theqt" value="[qt]" id="theqt"></td>
+	<td><div id="qt_answer">
+		[showif [countchars][qt][/countchars]!0][format thousands .2f][math]([qt])*100[/math][/format] %[/showif]
+    </div></td>
+    <td colspan=2[showif [countchars][qt][/countchars]!0][!]
+    [/!][if ([math]([qt])[/math]>0.9799) & ([math]([qt])[/math]<1.0201)][then][/then][else] style="background-color:red;color:#fff;"[/else][/if][/showif]>
+    <span id="qt_status">
+    [showif [countchars][qt][/countchars]!0]
+    	[if ([math]([qt])[/math]>0.9799) & ([math]([qt])[/math]<1.0201)][then]Passed[/then][else]Failed[/else][/if]
+    [/showif]
+	</span></td>
+  </tr>
+  <tr><td align=right>Qmin Flow</td>
+    <td><input type="text" name="theqmin" value="[qmin]" id="theqmin"></td>
+    <td><div id="qmin_answer">
+		[showif [countchars][qmin][/countchars]!0][format thousands .2f][math]([qmin])*100[/math][/format] %[/showif]
+    </div></td>
+    <td colspan=2[showif [countchars][qmin][/countchars]!0][!]
+    [/!][if ([math]([qmin])[/math]>0.9499) & ([math]([qmin])[/math]<1.0501)][then][/then][else] style="background-color:red;color:#fff;"[/else][/if][/showif]>
+    <span id="qmin_status">
+    [showif [countchars][qmin][/countchars]!0]
+    
+		[if ([math]([qmin])[/math]>0.9499) & ([math]([qmin])[/math]<1.0501)][then]Passed[/then][else]Failed[/else][/if]
+	[/showif]
+	
+	
+	</span></td>
+  </tr>
+  
+
+
+
+
+<tr><td colspan=5>
+
+[math]([qmax])[/math] + [math]([qt])[/math] / 2 = 
+[text]result=[math]((([qmax])+([qt]))/2)[/math][/text]
+[format thousands .2f][math][result]*100[/math][/format]% 
+
+
+
+</td></tr>
+[!]======
+	<tr><td valing=top>Remarks</td><td colspan=4>
+	<textarea name="remarks" cols=28 rows=5>[remarks]</textarea>
+	</td></tr>
+=====[/!]
+[/founditems]
+<tr><td><button style="cursor:pointer;">Save</button></td>
+
+<td colspan=4>
+<span style="background-color:red;color:#fff;padding: 2px 6px;">for stuck-up write only 0 not 0/0</span> 
+Result= [format thousands .2f][math][result]*100[/math][/format]% 
+[if [countchars][result][/countchars]=0][then]blank[/then][else]
+	[if ([math]([result])[/math]>0.9799) & ([math]([result])[/math]<1.0201)][then]PASSED[/then]
+	[else]FAILED-
+		[if [math]([result])[/math]=0][then]STUCK-UP[/then]
+		[else]
+		[showif [math]([result])[/math]>1]over-register[/showif]
+		[showif [math]([result])[/math]<1]under-register[/showif]
+		[/else][/if]
+	[/else][/if]
+[/else][/if]
+</td></tr>
+[/search]
+</form> 
+</table>
+
+
+
+
+
+
+
+
+
+<script>
+  const inputFields = {
+    qmax: document.getElementById('theqmax'),
+    qn: document.getElementById('theqn'),
+    qt: document.getElementById('theqt'),
+    qmin: document.getElementById('theqmin')
+  };
+
+  const answerDivs = {
+    qmax: document.getElementById('qmax_answer'),
+    qn: document.getElementById('qn_answer'),
+    qt: document.getElementById('qt_answer'),
+    qmin: document.getElementById('qmin_answer')
+  };
+
+  const statusSpans = {
+    qmax: document.getElementById('qmax_status'),
+    qn: document.getElementById('qn_status'),
+    qt: document.getElementById('qt_status'),
+    qmin: document.getElementById('qmin_status')
+  };
+
+  for (const key in inputFields) {
+    inputFields[key].addEventListener('input', () => {
+      const equation = inputFields[key].value;
+
+      // Check if the equation is empty before proceeding
+      if (!equation) {
+        answerDivs[key].textContent = ''; // Clear the answer if empty input
+        statusSpans[key].textContent = ''; // Clear the status if empty input
+        return; // Exit the function early if no equation
+      }
+
+      try {
+        const result = eval(equation);
+        const percentage = result * 100;
+
+        // Use toFixed(2) to limit decimal places to 2
+        const formattedPercentage = percentage.toFixed(2) + "%";
+        const answerDiv = answerDivs[key];
+        const statusSpan = statusSpans[key];
+
+        answerDiv.textContent = formattedPercentage;
+
+        if (key === 'qmin') {
+          if (percentage < 95 || percentage > 105) {
+            answerDiv.style.backgroundColor = 'red';
+            answerDiv.style.color = 'white';
+            statusSpan.textContent = 'Failed';
+          } else {
+            answerDiv.style.backgroundColor = '';
+            answerDiv.style.color = '';
+            statusSpan.textContent = 'Passed';
+          }
+        } else {
+          if (percentage < 98 || percentage > 102) {
+            answerDiv.style.backgroundColor = 'red';
+            answerDiv.style.color = 'white';
+            statusSpan.textContent = 'Failed';
+          } else {
+            answerDiv.style.backgroundColor = '';
+            answerDiv.style.color = '';
+            statusSpan.textContent = 'Passed';
+          }
+        }
+      } catch (error) {
+        answerDivs[key].textContent = 'Invalid';
+      }
+    });
+  }
+</script>
+
+
+
+
+
+
+

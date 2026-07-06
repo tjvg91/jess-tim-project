@@ -1,0 +1,29 @@
+This includes interest-free loans extended to church members or non-member entities, among other.
+<p>
+<table border=0 cellpadding=7 cellspacing=0 style="padding-left:25px;" width=500>
+
+
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]>
+<td><a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100180" class="printable">Mabua Covenant Baptist Church</a></td>
+<td align=right>150,000.00</td></tr>
+
+<tr><td><a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100011" class="printable">Church Member</a>
+([if [search table=class_info&eqauth_iddata=[uid]][numfound][/search]=1][then]
+Nemar Hamile,  11/30/2020[/then][else][hidden][/else][/if])</td><td align=right>7,000.00</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Reimburseable Covid Test Kit</td><td align=right>4,200.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top thick">TOTAL</td><td align=right class="top thick">161,200.00</td></tr>
+
+
+
+</table>
+<p>
+
+
+
+
+
+The <b>Mabua Covenant Baptist Church</b> Loan of 150k was granted on 5 October 2022 and  will mature sometime in October 2037.  
+This was based on their planned payment of 10,200 pesos per year. Such loan is for their church building construction.
+

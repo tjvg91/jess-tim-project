@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948368017	08/20/2024	18:53:37	T1 151			walk-in												
+2	73948368017	08/20/2024	18:54:08							Pork Sinigang	10054	1	290						
+3	73948368017	08/20/2024	18:54:17							Kare-kare Bowl	10063	1	320						
+4	73948368017	08/20/2024	18:54:29							Buwad	10044	1	25						
+5	73948368017	08/20/2024	18:54:44							Canned Soda	10029	1	80						

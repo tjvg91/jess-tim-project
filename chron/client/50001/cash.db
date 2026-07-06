@@ -1,0 +1,19 @@
+ref	acct_id	desciption	bank_acct_no	prod_code	bank_prod	bank_currency	branch	bank_name	bank_code
+1	100001	#1 MBTC-OFFERINGS	330-733051595-0	S/A	Savings	PHP	Capitol	Metrobank	MBTC
+2	100002	#2 MBTC-EXPENSES	330-733051594-1	S/A	Savings	PHP	Capitol	Metrobank	MBTC
+3	100003	#3 DONATION PESO	330-3-33042702-8	S/A	Savings	PHP	Capitol	Metrobank	MBTC
+4	100004	#4 DOLLAR ACCT	330-2-33000676-0	S/A	Savings	USD	Capitol	Metrobank	MBTC
+5	100005	#5 OFFERING	000-017355-330	S/A	Savings	PHP	Osmena	Security Bank	SBC
+6	100006								
+7	100007								
+8	100008								
+9	100009								
+10	100010								
+11	100076	Capitol, checking	330-3-33090264-8	S/A	Savings	PHP	Capitol	Metrobank	MBTC
+12	100077	Dollar-Parkmall	533-253300006-6	S/A	Savings	USD	Parkmall	Metrobank	MBTC
+13	100093	UBP-Fuente	101-12003-4615	S/A	Savings	PHP	Fuente	Union Bank	UBP
+14	100094	BDO-Fuente	00231-023-5284	S/A	Savings	PHP	Fuente	Banco De Oro	BDO
+15	100095								
+16	100097								
+17	100109								
+18	100144								

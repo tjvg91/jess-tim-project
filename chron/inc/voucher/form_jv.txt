@@ -1,0 +1,364 @@
+
+
+[table name=this_voucher&fields=entry,col,doc,doc_no,acct_id,side,amount,line][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]][founditems]
+[entry]	[col]	[doc]	[doc_no]	[acct_id]	[side]	[amount]	[!]
+[/!][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems][line][/founditems][/search]
+[/founditems][/search]
+[/table]
+
+<table border=0 cellpadding=4 cellspacing=0 width=100%>
+<tr><td style="font-size:32px;">
+[!]<a href="acctg_voucher.tpl?[security]&theyear=[theyear]&doc=[doc]" style="text-decoration:none;" class="printable">Journal Voucher</a>[/!]
+
+Journal Voucher
+
+</td><td align=right>
+
+<table border=0 cellpadding=4 cellspacing=0>
+<tr><td>JV No.</td><td class="bottom" align=center>
+
+
+<b><a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" class="printable">[doc_no]</a></b>
+
+</td></tr>
+<tr><td>Date</td><td class="bottom" align=center>
+[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]]
+[founditems]
+[format days_to_date %m.%d.%Y][math]{[entry_date]}[/math][/format]
+[/founditems]
+[/search]
+</td></tr>
+</table>
+
+</td></tr></table>
+
+<div style="padding:5px;"></div>
+<table width=100% cellpadding=2 cellspacing=0 border=0 style="font-family:sans-serif;font-size:12px;" class="top right">
+<tr><td align=center colspan=2 class="left bottom" style="background-color:#000;color:#fff;padding:7px;"><b>P A R T I C U L A R S</b></td>
+<td align=center width=150 class="left bottom" style="background-color:#000; color:#fff;"><b>Debit</b></td>
+<td align=center width=150 class="left bottom" style="background-color:#000; color:#fff;"><b>Credit</b></td>
+</tr>
+
+<tr><td width=10 class="left" style="padding-top:25px;">&nbsp;</td><td>
+JV No. <a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" class="printable">[doc_no]</a>
+
+</td><td class="left">&nbsp;</td><td class="left">&nbsp;</td></tr>
+
+
+
+[search table=this_voucher&neentrydata=[blank]&desidesort=1&linesort=2&linetype=number]
+[founditems]
+
+<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td class="left">[!][line]-[acct_id][/!]&nbsp;</td>
+<td[showif "[side]"="cr"] style="padding-left:25px;"[/showif]>
+
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]
+[founditems][acct_title]
+[showif [countchars][sub_ledger][/countchars]>0]-[sub_ledger][/showif]
+[/founditems]
+[/search]
+</a>
+
+</td>
+<td align=right class="left" style="padding-right:10px;">
+[text]dr[entry]=[showif "[side]"="dr"][amount][/showif][/text]
+
+[hideif [countchars][interpret][dr[entry]][/interpret][/countchars]=0][!]
+[/!][format thousands .2f][math][interpret][dr[entry]][/interpret][/math][/format][!]
+[/!][/hideif]
+</td>
+<td align=right class="left" style="padding-right:10px;">
+[text]cr[entry]=[showif "[side]"="cr"][amount][/showif][/text]
+[hideif [countchars][interpret][cr[entry]][/interpret][/countchars]=0][!]
+[/!][format thousands .2f][math][interpret][cr[entry]][/interpret][/math][/format][!]
+[/!][/hideif]
+
+
+</td></tr>
+[/founditems]
+[/search]
+
+
+[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]]
+[founditems]
+<tr><td width=10 class="left" style="padding-top:25px;">&nbsp;</td><td># [desc] 
+</td><td class="left">&nbsp;</td><td class="left">&nbsp;</td></tr>
+[/founditems]
+[/search]
+
+
+
+
+
+[search db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&neseqdata=[blank]&seqsort=1&seqtype=number]
+[founditems]
+
+[if "[action]"="editseq_[seq]"][then]
+
+[!]==========form mode begin=========[/!]
+<tr><td width=10 class="left noprint" valign=top>
+<span class="fa"><a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" style="text-decoration:none;color:[theme_link];">&#xf13e;</a></span>
+
+</td><td>
+
+[hideif "[sub_action]"="tag_[seq]"]
+	<table width=100%>
+	<form method="post" action="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&update_journal_items=yes">
+
+[!]===remove
+<input type="hidden" name="command" value="Replace">
+<input type="hidden" name="template" value="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]">
+<input type="hidden" name="db" value="[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db">
+<input type="hidden" name="eqseqdata" value="[seq]">
+====[/!]
+	
+	<input type="hidden" name="seq" value="[seq]">
+	<tr><td>
+	<input type=text size=30 name="particulars" value="[particulars]">
+	</td><td>
+	<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&action=editseq_[seq]&sub_action=tag_[seq]" style="color:[theme_link];">Tag</a>
+	</td><td align=right>
+	<input type=text size=10 name="amount" value="[amount]" style="text-align:right">
+	<button>Save</button>
+	</form>
+	</td></tr></table>
+[/hideif]
+
+
+
+[showif "[sub_action]"="tag_[seq]"]
+	<table width=100%><tr>
+	
+	<form method="post" action="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&action=tag_voucher">
+	<td>
+		[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&neDoc_NoData=[blank]&doc_nosort=1&doc_notype=number]
+		<select name="linkage_[seq]">
+		<option value="">Select Voucher No.</option>
+		[founditems]
+		<option value="&theyearkini=[theyear]&dockini=[doc]&doc_nokini=[doc_no]">[uppercase][doc][/uppercase] [doc_no]</option>
+		[/founditems]
+		</select>
+		[/search]
+	</td><td><a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&action=editseq_[seq]" style="color:[theme_link];">untag</a></td><td align=right>
+	<input type=text size=10 name="amount" value="[amount]" style="text-align:right">
+	</td></form></tr></table>
+[/showif]
+
+
+</td><td align=right class="left">
+
+
+
+</td>
+
+[!]--unhidden---<td class="left">&nbsp;writefile</td></tr>[/!]
+
+
+[!]==========form mode ends=========[/!]
+[/then][else]
+
+[!]===========display mode begin===========[/!]
+<tr><td width=10 class="left" valign=top>
+<span class="fa"><a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&action=editseq_[seq]" class="noprint" style="text-decoration:none;color:[theme_link];">&#xf023;</a></span>
+
+</td><td>
+	[!]============ledger=====[/!]
+	<table width=100% cellpadding=0 cellspacing=0 border=0><tr><td>
+
+	[if [countchars][taglink][/countchars]!0][then]
+	[particulars]
+		[showif [math][if [countchars][tag][/countchars]>0][then]1[/then][else]0[/else][/if]+[!]
+		[/!][if [countchars][taglink][/countchars]>0][then]1[/then][else]0[/else][/if][/math]=2]
+		<a href="[thispage]?[security]&[taglink]"># [tag]</a>
+		[/showif]
+	[/then][else]
+	[interpret][particulars][/interpret][/else][/if]
+	
+	[hideif [numfound]=1]
+		[hideif [countchars][particulars][/countchars]=0]
+		&nbsp; <a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&deletejvledgerline=yes&this_seq=[seq]" class="printable" title="Delete this line">[!]
+		[/!]<i class="fa">&#xf00d;</i></a>
+		
+		[/hideif]
+	[/hideif]
+	
+	</td><td align=right>
+	[hideif [countchars][amount][/countchars]=0]
+	[format thousands .2f][math][amount][/math][/format]
+	[/hideif]
+	</td></tr>
+	</table>
+
+
+[showif "[action]"="tag_voucher"]
+xxx
+[doc_no].db = "[interpret][linkage_[seq]][/interpret]"
+[/showif]
+
+</td><td align=right class="left" style="padding-right:10px;">
+
+
+&nbsp;
+
+</td>
+
+[!]--UNHIDDEN---<td class="left">&nbsp; xxxx</td></tr>[/!]
+
+
+[!]===========display mode ends===========[/!]
+[/else][/if]
+
+
+[!]--UNHIDDEN---[/!]
+<td class="left">
+&nbsp;
+
+
+[hideif "[interpret][linkage_[seq]][/interpret]"="[linkage_[seq]]"]
+<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no][!]
+[/!][interpret][linkage_[seq]][/interpret]&tag_this_[seq]=now">Write This</a>
+[/hideif]
+[showif "[interpret][tag_this_[seq]][/interpret]"="now"]
+
+
+[replace db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&eqseqdata=[seq]]taglink=[url]&theyear=[theyearkini]&doc=[dockini]&doc_no=[doc_nokini][/url][/replace] 
+[replace db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&eqseqdata=[seq]]tag=[doc_nokini][/replace]
+
+<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]">OK</a>
+
+[/showif]
+
+
+[!]
+[theyearkini], [dockini], [doc_nokini]
+[/!]
+</td></tr>
+
+
+[/founditems]
+
+<tr><td class="left">&nbsp;</td><td>
+	[!]============ledger=====[/!]
+	<table width=100% cellpadding=0 cellspacing=0 border=0><tr><td class="top thick"><b>Total</b></td>
+	<td align=right style="width:80px;" class="top thick">
+
+
+	[format thousands .2f][math][!]
+	[/!][search db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&neSeqData=[blank]][!]
+	[/!][founditems][hideif [amount]<0][hideif [countchars][amount][/countchars]=0]+[/hideif][/hideif][!]
+	[/!][amount][/founditems][!]
+	[/!][/search][/math][/format]
+	
+	</td></tr></table>
+
+</td><td class="left">&nbsp;</td><td class="left">&nbsp;</td></tr>
+<tr><td class="left">&nbsp;</td><td>
+
+[showif "[deletejvledgerline]"="yes"]
+[delete db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&eqseqdata=[this_seq]]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no][/url]]
+[/showif]
+
+
+<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&add_ledger_seq=yes" class="noprint printable">+ Add More line</a>
+
+[showif "[add_ledger_seq]"="yes"]
+[append db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db][!]
+[/!]seq=[search db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&neseqdata=[blank]][!]
+[/!][if [numfound]=0][then]1[/then][else][math][max field=seq]+1[/math][/else][/if][!]
+[/!][/search][/append]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no][/url]]
+[/showif]
+
+</td><td class="left">&nbsp;</td><td class="left">&nbsp;</td></tr>
+[loop start=1&end=[math]10-[numfound][/math]&advance=1]
+<tr><td class="left">&nbsp;</td><td>&nbsp;</td><td class="left">&nbsp;</td><td class="left">&nbsp;</td></tr>
+[/loop]
+
+[!]===================move to entry_form link @ left menu of acct_form.tpl=================
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodatarq=[doc_no]&eqsidedatarq=dr]
+[text]total_dr=[math][founditems]+[amount][/founditems][/math][/text]
+[/search]
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodatarq=[doc_no]&eqsidedatarq=cr]
+[text]total_cr=[math][founditems]+[amount][/founditems][/math][/text]
+[/search]
+===================================================[/!]
+
+<tr[hideif [math][total_dr]-[total_cr][/math]=0] id="error"[/hideif]><td class="left bottom top">&nbsp;</td><td align=right class="bottom top">
+
+[hideif [total_dr]=[total_cr]]
+<span style="float:left">
+Error: [format thousands .2f][math][total_dr]-[total_cr][/math][/format]
+</span>
+[/hideif]
+
+
+BALANCE &nbsp; &#9658;
+
+
+
+</td>
+<td align=right class="left bottom top" style="padding-right:10px;">
+
+[format thousands .2f][total_dr][/format]
+
+
+</td><td align=right class="left bottom top" style="padding-right:10px;">
+
+[format thousands .2f][total_cr][/format]
+
+</td></tr>
+[/search]
+</table>
+
+
+<div style="padding:2px;"></div>
+
+
+
+[include [fldr]/inc/voucher/attach.txt]
+
+
+
+[!]==================
+	<div style="border:2px solid #000;padding:5px;">
+	[table name=SUB&fields=seq,attach]
+	[ListFiles path=data/[theyear]/Sub/&name=[doc_no]&exact=f] 
+	[index]	[FileName]
+	[/ListFiles][/table]
+	[search table=SUB&bwAttachData=[doc_no]]
+	[founditems]
+	[showif [index]=1]<img src="[fldr]/client/[theclient]/[theyear]/sub/[attach]" width=500>[/showif]
+	[/founditems]
+	[/search]
+	</div>
+[include acctg/inc/entry_form.txt]
+=======================[/!]
+
+<div align=left class="noprint">
+
+<div style="padding:10px;"></div>
+
+[showif "[right]"="edit"]
+[include acctg/inc/upload.txt]
+[/showif]
+
+
+	
+[showif "[update_journal_items]"="yes"]
+[replace db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&eqseqdata=[seq]][!]
+[/!]particulars=[particulars]&amount=[url][grep search= &replace=][grep search=,&replace=][amount][/grep][/grep][/url][!]
+[/!][/replace]
+[flushdatabases]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no][/url]]
+[/showif]
+
+
+[!]====
+[include acctg/inc/attachment.txt]
+
+journal ends=========[/!]
+
+
+</div>

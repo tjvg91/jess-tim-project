@@ -1,0 +1,31 @@
+[table name=all_client_folder&fields=client_fold,file_type]
+[listfiles path=[fldr]/client/]
+[showif "[isfolder]"="t"][filename][/showif]
+[/listfiles][/table]
+
+
+[search table=all_client_folder&neclient_folddata=[blank]&client_foldsort=1&client_foldtype=number]
+[numfound] client folders<br>
+<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;">
+<tr><th>#</th><th>Client ID</th><th>Client Name</th><th>COA size</th><th>Client DB size</th><th># of vouchers, # of images</th></tr>
+[founditems]
+<tr><td>[index]</td><td>[client_fold]</td>
+<td>[search db=[fldr]/data/client.db&eqclient_iddata=[client_fold]][founditems]
+<a href="main.tpl?[security]&c=[public_id]" style="color:[theme_link];">[logo]</a>[/founditems][/search]</td>
+<td>
+[listfiles path=[fldr]/client/[client_fold]/&name=db&exact=f]
+[filename] = 
+[search db=[fldr]/client/[client_fold]/[filename]&nelinedata=[blank]][numfound] acct titles[/search]
+= [size] bytes<br>
+[/listfiles]
+</td><td>
+[listfiles path=[fldr]/client/[client_fold]/]
+[showif "[isfolder]"="t"]
+Year [filename] - [math][listfiles path=[fldr]/client/[client_fold]/[filename]][showif "[isfolder]"="f"]+[size][/showif][/listfiles][/math] bytes
+<br>[/showif]
+[/listfiles]
+</td><td>ledger, sub</td></tr>
+[/founditems]
+</table>
+
+[/search]

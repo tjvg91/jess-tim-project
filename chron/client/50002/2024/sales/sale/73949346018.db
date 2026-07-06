@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949346018	08/30/2024	12:46:58	Grabfood 972			walk-in												
+2	73949346018	08/30/2024	12:47:46							Thick Bestek	10050	1	190						
+3	73949346018	08/30/2024	12:47:58							Saba	10039	1	20						
+4	73949346018	08/30/2024	12:48:11							Mashed Potato	10042	1	25						
+5	73949346018	08/30/2024	16:34:29							Spaghetti Filipina	10047	1	140						
+6	73949346018	08/30/2024	16:34:36							Saba	10039	1	20						
+7	73949346018														98.75				

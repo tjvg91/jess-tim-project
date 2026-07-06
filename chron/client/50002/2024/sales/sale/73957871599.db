@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957871599	11/23/2024	19:53:19	G1			walk-in												
+2	73957871599	11/23/2024	19:53:30							Cheese Sticks	10068	1	80						
+3	73957871599	11/23/2024	19:53:39							Thick Fries	10069	1	120						
+4	73957871599	11/23/2024	19:53:47							Four Seasons Glass	10013	1	60						

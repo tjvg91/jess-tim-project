@@ -1,0 +1,120 @@
+seq	entry_date	doc	doc_no	cancel	check_no	payee	desc
+2	01/03/2022	rv	2022200001			100001	Tithes & Offerings for Jan 02
+2	01/03/2022	dv	2022100001		3301394825	Jess Villamor	Salaries: JAN
+3	01/13/2022	dv	2022100002		3301224504	RCBCCI	Fund Transfer
+4	01/17/2022	dv	2022100003		3301394826	Jess Villamor	Revolving Fund Replenishment
+5	01/18/2022	dv	2022100004		3301394827	LBP Transfer	Reimbursed to CLF: Odette Typhoon
+3	01/09/2022	rv	2022200002			100001	Tithes & Offerings for Jan 09
+4	01/16/2022	rv	2022200003			100001	Tithes & Offerings for Jan 16
+5	01/23/2022	rv	2022200004			100001	Tithes & Offerings for Jan 23
+6	01/31/2022	rv	2022200005			100001	Tithes & Offerings for Jan 30
+6	02/09/2022	dv	2022100005		3301394828	Jess Villamor	Salaries: FEB
+7	02/12/2022	dv	2022100006		3301394829	Jess Villamor	Revolving Fund Replenishment
+7	02/07/2022	rv	2022200006			100001	Tithes & Offerings for Feb 06
+8	02/14/2022	rv	2022200007			100001	Tithes & Offerings for Feb 13
+9	02/20/2022	rv	2022200008			100001	Tithes & Offerings for Feb 20
+8	02/26/2022	dv	2022100007	yes	3301394830		Chk # 3301394830 damaged
+9	03/05/2022	dv	2022100008		3301394831	Jess Villamor	Revolving Fund Replenishment
+10	03/05/2022	dv	2022100009		3301394832	Jess Villamor	Salaries MAR
+11	03/05/2022	dv	2022100010		3301394833	Jess Villamor	Revolving Fund Replenishment
+12	03/19/2022	dv	2022100011		3301394834	Child Learning Foundation Inc	Aircon Unit @ CLF
+10	02/28/2022	rv	2022200009			100001	Tithes & Offerings for Feb 27
+11	03/07/2022	rv	2022200010			100001	Tithes & Offerings for Mar 06
+12	03/14/2022	rv	2022200011			100001	Tithes & Offerings for Mar 13
+13	03/23/2022	rv	2022200012			100001	Tithes & Offerings for Mar 20
+14	03/23/2022	rv	2022200013				Donation
+13	04/06/2022	dv	2022100012		3301394835	Jess Villamor	Revolving Fund Replenishment
+14	04/06/2022	dv	2022100013		3301394836	Eflida Perez Nillo	Professional Fee
+15	04/06/2022	dv	2022100014		3301394837	Jess Villamor	Salaries APR
+16	04/06/2022	dv	2022100015		3301394838	Jess Villamor	Revolving Fund Replenishment
+17	05/11/2022	dv	2022100016		3301394839	Jess Villamor	Salaries May
+18	05/17/2022	dv	2022100017		3301394840	Jess Villamor	Revolving Fund Replenishment (JV 2022300006)
+19	06/04/2022	dv	2022100018		3301394841	Jess Villamor	Salaries June
+20	03/27/2022	rv	2022200014			100001	Tithes & Offerings for Mar 27
+21	04/03/2022	rv	2022200015			100001	Tithes & Offerings for Apr 03
+22	04/10/2022	rv	2022200016			100001	Tithes & Offerings for Apr 10
+23	04/17/2022	rv	2022200017			100001	Tithes & Offerings for Apr 17
+24	04/24/2022	rv	2022200018			100001	Tithes & Offerings for Apr 24
+25	05/01/2022	rv	2022200019			100001	Tithes & Offerings for May 01
+26	05/08/2022	rv	2022200020			100001	Tithes & Offerings for May 08
+27	05/15/2022	rv	2022200021			100001	Tithes & Offerings for May 15
+28	05/22/2022	rv	2022200022			100001	Tithes & Offerings for May 22
+29	05/29/2022	rv	2022200023			100001	Tithes & Offerings for May 29
+30	06/05/2022	rv	2022200024			100001	Tithes & Offerings for Jun 05
+31	06/12/2022	rv	2022200025			100001	Tithes & Offerings for Jun 12
+32	01/01/2022	jv	2022300001				Beginning Balances
+33	01/01/2022	jv	2022300002				Reversing Entry for DV 2022100001
+34	01/17/2022	jv	2022300003				Reversing Entry in DV 2022100003
+35	02/12/2022	jv	2022300004				DV 2022100006, adjustment & reversing entry
+36	06/20/2022	rv	2022200026			100001	Tithes & Offerings for Jun 19
+37	06/21/2022	dv	2022100019		3301394842	Jess Villamor	Revolving Fund Replenishment
+38	03/31/2022	jv	2022300005		[next_check_no]		Bank Interest
+39	04/19/2022	jv	2022300006		[check_no]		Adjustment for DV # 2022100017 
+40	06/26/2022	rv	2022200027		[next_check_no]	100001	Tithes & Offerings for June 26
+41	07/06/2022	dv	2022100020		3301394843	Jess Villamor	Salaries: July
+42	07/07/2022	rv	2022200028		[next_check_no]	100001	Tithes & Offerings for Jul 03
+43	07/09/2022	dv	2022100021		3301394844	Jess Villamor	CLF Electricity, Jeff Advance
+44	07/13/2022	rv	2022200029		[next_check_no]	100001	Tithes & Offerings for Jul 10
+45	05/31/2022	jv	2022300007		[check_no]		Adjustments: 2020 camp
+46	06/21/2022	jv	2022300008		[check_no]		 Adjustment for DV-2022100019
+47	06/30/2022	jv	2022300009		[next_check_no]		Bank Interest
+48	06/30/2022	jv	2022300010		[next_check_no]		Expiration of Antigens
+49	07/16/2022	dv	2022100022		3301394845	Jess Villamor	Revolving Fund Replenishment
+50	07/18/2022	rv	2022200030		[next_check_no]	100001	Tithes & Offerings for Jul 17
+51	07/26/2022	rv	2022200031		[next_check_no]	100001	Tithes & Offerings for Jul 24
+52	07/28/2022	jv	2022300011		[next_check_no]		Liquidation of Jeff advances
+53	08/02/2022	dv	2022100023		3301394846	Jess Villamor	Revolving Fund Replenishment
+54	08/06/2022	dv	2022100024		3301394847	Jess Villamor	Revolving Fund Replenishment
+55	08/06/2022	dv	2022100025		3301394848	Jess Villamor	Salaries - AUG
+56	07/31/2022	rv	2022200032		[next_check_no]	100001	Tithes & Offerings for Jul 31
+57	08/08/2022	rv	2022200033		[next_check_no]	100001	Tithes & Offerings for Aug 07
+58	08/10/2022	rv	2022200034		[check_no]	100001	Ptr David Martinez
+59	08/15/2022	rv	2022200035		[next_check_no]	100001	Tithes & Offerings for Aug 14
+60	08/23/2022	rv	2022200036		[next_check_no]	100001	Tithes & Offerings for Aug 21
+61	08/31/2022	dv	2022100026		3301394849	Jess Villamor	Revolving Fund Replenishment
+62	09/03/2022	dv	2022100027		3301394850	Jess Villamor	Revolving Fund Replenishment
+63	09/03/2022	dv	2022100028		3301394851	Jess Villamor	Salaries: SEP
+64	08/29/2022	rv	2022200037		[next_check_no]	100001	Tithes & Offerings for Aug 28
+65	09/05/2022	rv	2022200038		[next_check_no]	100001	Tithes & Offerings for Sep 04
+66	09/12/2022	rv	2022200039		[next_check_no]	100001	Tithes & Offerings for Sep 11
+67	10/04/2022	dv	2022100029		3301394852	Jess Villamor	Revolving Fund Replenishment
+68	10/04/2022	dv	2022100030		3301394853	Jess Villamor	Revolving Fund Replenishment
+69	10/05/2022	dv	2022100031		3301394854	Leemiebeth D. Equibal	Mabua Loan
+70	10/05/2022	dv	2022100032		3301224505	RCBCCI	Fund Transfer
+71	10/05/2022	dv	2022100033		3301394855	Jess Villamor	Salaries Oct
+72	09/19/2022	rv	2022200040		[check_no]	100001	Tithes & Offerings for Sep 18
+73	09/26/2022	rv	2022200041		[next_check_no]	100001	Tithes & Offerings for Sep 25
+74	10/08/2022	rv	2022200042		[next_check_no]	100001	Tithes & Offerings for Oct 02
+75	10/10/2022	rv	2022200043		[next_check_no]	100001	Tithes & Offerings for Oct 09
+76	10/18/2022	rv	2022200044		[next_check_no]	100001	Tithes & Offerings for Oct 16
+77	10/24/2022	rv	2022200045		[next_check_no]	100001	Tithes & Offerings for Oct 23
+78	10/31/2022	rv	2022200046		[next_check_no]	100001	Tithes & Offerings for Oct 30
+79	11/04/2022	dv	2022100034		3301394856	Jess Villamor	Revolving Fund Replenishment 
+80	11/04/2022	dv	2022100035		3301394857	Jess Villamor	Salaries, NOV
+81	11/07/2022	rv	2022200047		[next_check_no]	100001	Tithes & Offerings for Nov 06
+82	11/26/2022	dv	2022100036		3301394858	Jess Villamor	Revolving Fund Replenishment 
+83	11/26/2022	dv	2022100037		3301394859	Jess Villamor	13th Month
+84	11/15/2022	rv	2022200048		[check_no]	100001	Tithes & Offerings for Nov 13
+85	11/21/2022	rv	2022200049		[check_no]	100001	Tithes & Offerings for Nov 20
+86	11/30/2022	rv	2022200050		[check_no]	100001	Tithes & Offerings for Nov 27
+87	12/06/2022	rv	2022200051		[check_no]	100001	Tithes & Offerings for Dec 04
+88	12/08/2022	dv	2022100038		3301394860	Jess Villamor	Revolving Fund Replenishment
+89	12/08/2022	dv	2022100039		3301394861	Jess Villamor	 Revolving Fund Replenishment
+90	12/08/2022	dv	2022100040	yes	3301394862		CANCELLED CHECK
+91	12/12/2022	dv	2022100041		3301394863	Jess Villamor	Salaries - DEC
+92	12/12/2022	rv	2022200052		[next_check_no]	100001	Tithes & Offerings for Dec 11
+93	12/19/2022	rv	2022200053		[next_check_no]	100001	Tithes & Offerings for Dec 18
+94	12/23/2022	dv	2022100042		3301394864	Jess Villamor	Revolving Fund Replenishment
+95	12/28/2022	rv	2022200054		[check_no]	100001	Tithes & Offerings for Dec 25
+96	09/27/2022	jv	2022300012		[check_no]		Jeff advances, closure
+97	09/30/2022	jv	2022300013		[next_check_no]		Bank Interest
+98	12/28/2022	dv	2022100043		3301394865	Jess Villamor	Revolving Fund Replenishment 
+99	12/31/2022	dv	2022100044		3301394866	Jess Villamor	Revolving Fund Replenishment
+100	10/31/2022	jv	2022300014		[check_no]		Subsidized, Covid Test Kits
+101	11/30/2022	jv	2022300015		[next_check_no]		Philam
+102	12/15/2022	jv	2022300016		[check_no]		Prepayments
+103	12/29/2022	jv	2022300017		[check_no]		Accruals
+104	12/31/2022	jv	2022300018		[next_check_no]		Depreciaition
+105	12/31/2022	jv	2022300019		[next_check_no]		Bank Interest
+106	12/31/2022	jv	2022300020		[next_check_no]		Philam, reversal
+107	12/31/2022	jv	2022300021		[next_check_no]		Writing off: Siargao Loan

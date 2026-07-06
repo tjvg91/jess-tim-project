@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950053279	09/06/2024	14:47:59	T4 157			walk-in												
+2	73950053279	09/06/2024	14:48:35							Bintana Roast Beef, with mash 	10060	1	220						
+3	73950053279	09/06/2024	14:48:55							Banana Cue ala Mode	10032	1	120						
+4	73950053279	09/06/2024	14:49:08							Cold Brew - Puti	10003	1	120						

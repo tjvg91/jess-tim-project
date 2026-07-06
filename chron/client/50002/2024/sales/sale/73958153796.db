@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958153796	11/26/2024	14:56:36	G2			walk-in												
+2	73958153796	11/26/2024	14:56:49							Kare-kare Bowl	10063	1	320						
+3	73958153796	11/26/2024	14:56:56							Paksiw na Liempo	10053	1	210						
+4	73958153796	11/26/2024	14:57:04							Spaghetti Filipina	10047	1	140						
+5	73958153796	11/26/2024	14:57:13							Mashed Potato	10042	4	25						
+6	73958153796														64				

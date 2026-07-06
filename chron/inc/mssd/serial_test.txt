@@ -1,0 +1,186 @@
+
+
+[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]]
+
+[founditems]
+
+[text]size=[size][/text]
+
+Initial Reading = [init_rdg]
+
+SN <a href="meter_sn.tpl?[security]&sn=[sn]" class="printable">[sn]</a> [brand]-[size]"
+
+	[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]]
+	[founditems]
+	<a href="mssd.tpl?[security]&ref_id=[ref_id]" class="printable">[concode]</a> - [account_name] 
+	[/founditems]
+	[/search]
+[ins_date]
+
+[text]ins_date=[ins_date][/text]
+<p>
+[/founditems]
+[/search]
+
+
+[hideif "[show_cert]"="yes"]
+
+	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[sku]]
+	
+	
+	
+	[founditems]
+	
+	
+	
+	
+	
+	<form method="post" action="[thispage]?[security]&sku=[sku]&action=testing&savetesting=yes&sn=[sn]">
+	
+	
+	
+	<input type="hidden" name="theclient" value="[theclient]">
+	<input type="hidden" name="sku" value="[sku]">
+	<input type="hidden" name="this_sn" value="[this_sn]">
+	
+	Tester: 
+	
+	
+	[search db=[fldr]/client/[theclient]/db/tester.db&neiddata=[blank]]
+	<select name="m_tester" required>
+	<option value="">Tester</option>
+	[founditems]
+	<option value="[tester]"[showif "[tester]"="[m_tester]"] selected[/showif]>[tester]</option>
+	[/founditems]
+	</select>
+	[/search]
+	
+	
+	Test Date :
+	
+	<input type=text name="test_calib" value="[test_calib]" id="datepicker" required autocomplete="off" [showif [test_calib]>[ins_date]] style="border:2px red solid;"[/showif]>
+	
+	[showif [test_calib]>[ins_date]]
+	<span class="blink">install date is [ins_date]</span>
+	[/showif]
+	
+	[!]
+	<input type="date" name="test_calib" value="" max="[format days_to_date %Y-%m-%d][math]{[ins_date]}[/math][/format]">
+	[ins_date]
+	=
+	convert to serial = [math]{[ins_date]}[/math]
+	format serial = 
+	[format days_to_date %Y-%m-%d][math]{[ins_date]}[/math][/format]
+	[/!]
+	
+	<table border=0 cellpadding=7 cellspacing=0 class="top right">
+	<th class="left bottom">Parameters</th>
+	<th class="left bottom">Qmax</th>
+	[hideif [size]<3]<th class="left bottom">Qn</th>[/hideif]
+	<th class="left bottom">Qt</th>
+	<th class="left bottom">Qmin</th>
+	
+	
+	<tr><td class="left bottom">Volume
+	([if [size]>2][then]cbm[/then][else]ltrs[/else][/if])
+	</td>
+	
+	
+	<td width=70 align=center class="left bottom qbg">
+	<input type=text size=7 style="text-align:center;" class="qform" name="Qmax_vol" value="[qmax_vol]" autocomplete="off" ></td>
+	[hideif [size]<3]<td width=70 align=center class="left bottom Qbg">
+	<input type=text size=7 style="text-align:center;" class="qform" name="qn_vol" value="[qn_vol]" autocomplete="off"></td>[/hideif]
+	<td width=70 align=center class="left bottom Qbg"><input type=text size=7 style="text-align:center;" class="qform" name="QT_vol" value="[qt_vol]" autocomplete="off"></td>
+	<td width=70 align=center class="left bottom Qbg"><input type=text size=7 style="text-align:center;" class="qform" name="Qmin_vol" value="[qmin_vol]" autocomplete="off"></td>
+	</tr>
+	
+	
+	<tr><td class="left bottom">Final Reading</td>
+	<td align=right class="left bottom Qbg"><input autocomplete="off" type=text size=10 style="text-align:right;" class="qform" name="Qmax_last" value="[showif [qmax_last]>0][Format .3f][qmax_last][/format][/showif]"></td>
+	[hideif [size]<3]<td align=right class="left bottom Qbg"><input type=text size=7 style="text-align:right;" class="qform" name="Qn_last" value="[showif [qn_last]>0][Format .3f][qn_last][/format][/showif]"></td>[/hideif]
+	<td align=right class="left bottom Qbg"><input autocomplete="off" type=text size=10 style="text-align:right;" class="qform" name="Qt_last" value="[showif [qt_last]>0][Format .4f][qt_last][/format][/showif]"></td>
+	<td align=right class="left bottom Qbg">
+	<input autocomplete="off" type=text size=10 style="text-align:right;" class="qform" name="Qmin_last" value="[showif [qmin_last]>0][Format .4f][qmin_last][/format][/showif]"></td>
+	</tr>
+	
+	<tr><td class="left bottom">Inital Reading</td>
+	<td align=right class="left bottom Qbg"><input autocomplete="off" type=text size=7 style="text-align:right;" class="qform" name="Qmax_init" value="[showif [qmax_init]>0][Format .3f][qmax_init][/format][/showif]"></td>
+	[hideif [size]<3]<td align=right class="left bottom Qbg"><input autocomplete="off" type=text size=10 style="text-align:right;" class="qform" name="Qn_init" value="[showif [qn_init]>0][Format .3f][qn_init][/format][/showif]"></td>[/hideif]
+	<td align=right class="left bottom Qbg"><input autocomplete="off" type=text size=10 style="text-align:right;" class="qform" name="Qt_init" value="[showif [qt_init]>0][Format .4f][qt_init][/format][/showif]"></td>
+	<td align=right class="left bottom Qbg"><input autocomplete="off" type=text size=10 style="text-align:right;" class="qform" name="Qmin_init" value="[showif [qmin_init]>0][Format .4f][qmin_init][/format][/showif]"></td>
+	</tr>
+	
+	<tr>
+	<td class="left bottom">Reqistered Vol.</td>
+	<td align=right class="left bottom">[format .3f][math][qmax_last]-[qmax_init][/math][/format]</td>
+	[hideif [size]<3]<td align=right class="left bottom">[Format .3f][math][qn_last]-[qn_init][/math][/format]</td>[/hideif]
+	<td align=right class="left bottom">[format .4f][math][qt_last]-[qt_init][/math][/format]</td>
+	<td align=right class="left bottom">[format .4f][math][qmin_last]-[qmin_init][/math][/format]</td>
+	</tr>
+	
+	[showif [size]<3]	
+		<tr><td class="left bottom">Accuracy</td>
+		<td class="left bottom" align=center>[Format .2f][math]((([qmax_last]-[qmax_init])*1000)/[qmax_vol])*100[/math][/format]%</td>
+		<td class="left bottom" align=center>[Format .2f][math]((([qt_last]-[qt_init])*1000)/[qt_vol])*100[/math][/format]%</td>
+		<td class="left bottom" align=center>[Format .2f][math]((([qmin_last]-[qmin_init])*1000)/[qmin_vol])*100[/math][/format]%</td></tr>
+	[/showif]
+		
+	[showif [size]>2.9]	
+		<tr><td class="left bottom">Accuracy</td>
+		<td class="left bottom" align=center>[Format .2f][math]((([qmax_last]-[qmax_init]))/[qmax_vol])*100[/math][/format]%</td>
+		<td class="left bottom" align=center>[Format .2f][math]((([qn_last]-[qn_init]))/[qn_vol])*100[/math][/format]%</td>
+		<td class="left bottom" align=center>[Format .2f][math]((([qt_last]-[qt_init]))/[qt_vol])*100[/math][/format]%</td>
+		<td class="left bottom" align=center>[Format .2f][math]((([qmin_last]-[qmin_init]))/[qmin_vol])*100[/math][/format]%</td></tr>
+	[/showif]
+		<tr><td class="left bottom"><input type="submit" value="Save"></td>
+		<td class="left bottom" colspan=[showif [size]<3]3[/showif][showif [size]>2.9]4[/showif]>
+		Overall Accuracy = 
+			[format .2f][math][!]
+			[/!]([!]
+			[/!]([!]
+			[/!](([qmax_last]-[qmax_init])/([qmax_vol]/1000))[!]
+			[/!]+[!]
+			[/!](([qt_last]-[qt_init])/([qt_vol]/1000))[!]
+			[/!])[!]
+			[/!]/2[!]
+			[/!])*100[!]
+			[/!][/math][/format]%
+		
+		</td></tr>
+	</table>
+		
+	
+	</form>
+	
+	
+	[/founditems]
+	[/search]
+
+
+	<a href="[thispage]?[security]&show_cert=yes&sku=[sku]&sn=[sn]&action=testing" class="printable">Calibration Certificate</a> 
+[/hideif]
+
+
+[showif "[savetesting]"="yes"]
+[replace db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[sku]][!]
+[/!]m_tester=[lowercase][m_tester][/lowercase]&test_calib=[test_calib]&qmax_vol=[qmax_vol][!]
+[/!][hideif "[qn_vol]"="[raw][qn_vol][/raw]"]&qn_vol=[qn_vol][/hideif][!]
+[/!]&qt_vol=[qt_vol]&qmin_vol=[qmin_vol][!]
+
+[/!]&qmax_last=[qmax_last][!]
+[/!][hideif "[qn_last]"="[raw][qn_last][/raw]"]&qn_last=[qn_last][/hideif][!]
+[/!]&qt_last=[qt_last]&qmin_last=[qmin_last][!]
+
+[/!]&qmax_init=[qmax_init][!]
+[/!][hideif "[qn_init]"="[raw][qn_init][/raw]"]&qn_init=[qn_init][/hideif][!]
+[/!]&qt_init=[qt_init]&qmin_init=[qmin_init][!]
+[/!][/replace]
+
+<a href="[thispage]?[security]&sku=[sku]&action=testing&sn=[sn]">ok</a>
+
+
+[redirect url=[url][thispage]?[security]&sku=[sku]&action=testing&sn=[sn][/url]]
+
+
+[/showif]
+

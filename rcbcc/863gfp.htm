@@ -1,0 +1,342 @@
+<!HAS_WEBDNA_TAGS>
+
+
+<!--
+[text]t=d[/text]
+[text]fldr=../[if [ipaddress]=127.000.000.001 ][then]webdna[/then][else]chron[/else][/if][/text]
+
+[text]theclient=50001[/text]
+[listwords delimiters=/&words=[thisurl]]
+[text]thispage=[word][/text]
+[/listwords]
+[!]==detect if safari===[/!]
+
+[text]safari_ver=[showif [findstring source=[browsername]&find=safari]>0][!]
+[/!][showif [findstring source=[browsername]&find=Version/]>0][!]
+[/!][getchars start=[findstring source=[math][browsername]&find=version/]+7[/math]&end=[math][browsername]&find=version/]+7[/math]][browsername][/getchars][!]
+[/!][/showif][!]
+[/!][/showif][/text]
+-->
+
+
+<!DOCTYPE html>
+
+
+<html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+
+[text]theyear=2025[/text]
+
+[text]confidential=yes[/text]
+
+[text]themonth=[!]
+[/!][showif [theyear]=[format days_to_date %Y][math]{[date]}[/math][/format]][format days_to_date %m][math]{[date]}[/math][/format][/showif][!]
+[/!][showif [theyear]<[format days_to_date %Y][math]{[date]}[/math][/format]]12[/showif][!]
+[/!][/text]
+
+<title>[theyear] RCBCCI Financial Report</title>
+
+
+
+
+<link rel="shortcut icon" type="image/x-icon" href="[search table=files&eqfilenamedata=favicon.ico][!]
+[/!][if [numfound]=0][then][fldr]/img/favicon.ico[!]
+[/!][/then][else][fldr]/client/[theclient]/files/favicon.ico[!]
+[/!][/else][/if][!]
+[/!][/search]">
+
+<link rel="stylesheet" href="[fldr]/css/font-awesome.min.css">
+
+
+
+[include [fldr]/inc/003_darktheme.txt]
+[include [fldr]/inc/004_header.txt]
+
+<style>
+
+
+/* Medium devices (tablets, 768px and up) The navbar toggle appears at this breakpoint */
+@media (min-width: 100px) {
+.fs_border_scale {}
+.font_scale {font-size:18px;}
+.notes {display:none;}
+}
+
+/* Large devices (laptop, 992px and up) */
+@media (min-width: 750px) {
+.fs_border_scale {border:1px solid [if "[t]"="d"][then] #ccc[/then][else] #000[/else][/if];}
+.font_scale {font-size:2.5vw;}
+.notes {display:block;}
+}
+
+</style>
+
+
+<body topmargin=0 leftmargin=0 rightmargin=0 bottommargin=0 bgcolor=#212121>
+
+[text]keywordLength=128[/text]
+[text]chars=abcdefghijkmprstuvwxyz0123456789~@$^*ABCDEFGHJKLMNPQRSTUVWXYZ[/text]
+[text]max=[countchars][chars][/countchars][/text]
+[text]key=[/text]
+[loop start=1&end=[keywordLength]]
+  [text]X=[math]ceil([random format=float]*[max])[/math][/text]
+  [text]key=[key][getchars start=[X]&end=[X]][Chars][/getchars][/text]
+[/loop]
+
+[text]security=[key][/text]
+
+
+
+
+[showif "[display]"="[raw][display][/raw]"]
+[text]display=pbs[/text]
+[/showif]
+
+
+
+<div class="noprint">	
+	<div class="selector navshadow" style="position:fixed;width:100%;z-index:1000;">
+	<div class="nav_mobile">[include inc/navmobile.txt]</div>
+	<div class="nav_tab">[include inc/navdesk.txt]</div>
+	</div>
+	<div style="padding-bottom:43px;"></div>
+	<div class="nav_mobile"><div style="padding-bottom:13px;"></div></div>
+</div>
+
+
+
+
+
+
+
+[search db=[fldr]/data/client.db&eqclient_iddata=[theclient]]
+[founditems]
+[text]c=[public_id][/text]
+[/founditems]
+[/search]
+
+
+
+
+[include [fldr]/inc/fs/table_trial_balance.txt]
+
+[include [fldr]/inc/fs/cash_flow_specs.txt]
+
+
+<div style="padding:5px;">&nbsp;</div>
+
+
+
+<center>
+
+[!]==============================================================
+[hideif [math]{[date]}[/math]>[math]{02/16/2024}[/math]]
+<div style="padding:25px;overflow-x:auto;" class="noprint">
+<div id="count_down" class="top right bottom left font_scale" style="border-radius:25px;padding:5px 25px;max-width:300px;"></div>
+</div>
+[/hideif]
+<p>
+<script>
+// Set the date we're counting down to
+var countDownDate = new Date("Feb 17, 2024 14:00:00").getTime();
+
+// Update the count down every 1 second
+var x = setInterval(function() {
+
+  // Get today's date and time
+  var now = new Date().getTime();
+    
+  // Find the distance between now and the count down date
+  var distance = countDownDate - now;
+    
+  // Time calculations for days, hours, minutes and seconds
+  var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    
+  // Output the result in an element with id="count_down"
+  document.getElementById("count_down").innerHTML = days + "d " + hours + "h "
+  + minutes + "m " + seconds + "s ";
+    
+  // If the count down is over, write some text 
+  if (distance < 0) {
+    clearInterval(x);
+    document.getElementById("count_down").innerHTML = "EXPIRED";
+  }
+}, 1000);
+</script>
+======================================[/!]
+
+
+<div style="padding-bottom:25px;overflow-x:auto;" class="noprint">
+
+
+
+	<div class="nav_mobile">
+
+	
+		[if "[display]"="pbs"][then]
+		<button class="b3d grey fa">&#xf24e;</button>[/then][else]
+		<a href="[thispage]?[security]&display=pbs">[!]
+		[/!]<button class="b3d green fa" title="Balance Sheet">&#xf24e;</button></a>
+		[/else][/if]
+		
+		[if "[display]"="pis"][then]
+		<button class="b3d grey fa">&#xf201;</button>[/then][else]
+		<a href="[thispage]?[security]&display=pis" title="Statement of Activities"><button class="b3d green fa">&#xf201;</button></a>
+		[/else][/if]
+		
+		[if "[display]"="pcf"][then]
+		<button class="b3d grey fa">&#xf1ec;</button>[/then][else]
+		<a href="[thispage]?[security]&display=pcf"><button class="b3d green fa" title="Cashflow Statement">&#xf1ec;</button></a>
+		[/else][/if]
+
+		[if "[display]"="notes"][then]
+		<button class="b3d grey fa">&#xf0f6;</button>[/then][else]
+		<a href="[thispage]?[security]&display=notes"><button class="b3d green fa" title="Notes">&#xf0f6;</button></a>
+		[/else][/if]
+			
+		
+		[if "[display]"="feedback"][then]
+		<button class="b3d grey fa">&#xf27b;</button>[/then][else]
+		<a href="[thispage]?[security]&display=feedback"><button class="b3d green fa" title="Feedback">&#xf27b;</button></a>
+		[/else][/if]
+		
+		
+		
+	</div>
+	
+	<div class="nav_tab">
+	
+		[if "[display]"="pbs"][then]
+		<button class="b3d grey">Balance Sheet</button>[/then][else]
+		<a href="[thispage]?[security]&display=pbs"><button class="b3d green">Balance Sheet</button></a>
+		[/else][/if]
+		
+		[if "[display]"="pis"][then]
+		<button class="b3d grey">Statement of Activities</button>[/then][else]
+		<a href="[thispage]?[security]&display=pis"><button class="b3d green">Statement of Activities</button></a>
+		[/else][/if]
+		
+		[if "[display]"="pcf"][then]
+		<button class="b3d grey">Cash Flow Statement</button>[/then][else]
+			[if "[display]"="pcf_ind"][then]
+			<button class="b3d grey">Cash Flow Statement</button>
+			[/then][else]
+			<a href="[thispage]?[security]&display=pcf_ind"><button class="b3d green">Cash Flow Statement</button></a>
+			[/else][/if]
+		
+		[/else][/if]
+		
+		[if "[display]"="notes"][then]
+		<button class="b3d grey">Notes</button>[/then][else]
+		<a href="[thispage]?[security]&display=notes"><button class="b3d green">Notes</button></a>
+		[/else][/if]
+		
+		[if "[display]"="feedback"][then]
+		<button class="b3d grey">Feedback</button>[/then][else]
+		<a href="[thispage]?[security]&display=feedback"><button class="b3d green">Feedback</button></a>
+		[/else][/if]
+		
+		
+	
+	</div>
+	
+	
+	
+</div>
+
+
+
+
+
+
+<div style="padding-top:5px;text-align:center;font-size:32px;font-family:courier;" class="printthis">&#151; Confidential &#151;</div>
+
+
+
+<div style="overflow-x:hidden;" class="[!]scrollbar[/!][hideif [ipaddress]=127.000.000.001] noprint[/hideif]">
+
+	[showif "[display]"="pbs"]
+		<div style="padding:15px;"></div>
+		<div style="max-width:720px;" class="fs_border_scale effect2">
+		[include [fldr]/inc/fs/proforma_bs.txt]
+		<div style="padding:15px;" class="noprint"></div>
+		</div>
+	[/showif]
+	
+	[showif "[display]"="pis"]
+		<div style="padding:15px;" class="noprint"></div>
+		<div style="max-width:720px;[!]overflow-x:auto;[/!]" class="fs_border_scale effect2">
+		[include [fldr]/inc/fs/proforma_is.txt]
+		<div style="padding:15px;" class="noprint"></div>
+		</div>
+	[/showif]
+	
+	[showif "[display]"="pcf"]
+		<div style="padding:15px;"></div>
+		<div style="max-width:720px;[!]overflow-x:auto;[/!]" class="fs_border_scale effect2">
+		[include [fldr]/inc/fs/proforma_cashflow.txt]
+		<div style="padding:15px;" class="noprint"></div>
+		</div>
+	[/showif]
+	
+	
+	[showif "[display]"="pcf_ind"]
+		<div style="padding:15px;"></div>
+		<div style="max-width:720px;[!]overflow-x:auto;[/!]" class="fs_border_scale effect2">
+		[include [fldr]/inc/fs/proforma_cashflow_ind.txt]
+		<div style="padding:15px;" class="noprint"></div>
+		</div>
+		
+	[/showif]
+
+
+	[showif "[display]"="notes"]
+		<div style="padding:15px;"></div>
+		<div style="max-width:720px;padding:7px;" class="fs_border_scale effect2">
+		[include [fldr]/inc/fs/note_insert.txt]
+		</div>
+	[/showif]
+		
+	[showif "[display]"="feedback"]
+		<div style="padding:15px;"></div>
+		<div style="max-width:720px;[!]overflow-x:auto;[/!]" class="top right bottom left effect2">
+		[include inc/comment.txt]
+		</div>
+	[/showif]
+		
+		
+	
+
+
+
+
+
+
+
+
+<div style="padding:5px;" class="noprint">&nbsp;</div>
+
+
+	
+
+</div>
+
+</center>
+
+
+<div style="padding:25px;" class="noprint">
+
+&nbsp;
+
+</div>
+
+
+<div class="noprint">
+[include inc/footer.txt]
+</div>
+</body>
+</html>

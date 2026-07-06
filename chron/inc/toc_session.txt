@@ -1,0 +1,360 @@
+[!]===================ALL SESSION================[/!]
+[table name=allsessions&fields=filename,moddate,therole,the_ip,log_time,mykey,the_os,screen,log_time,signal][!]
+[/!][listfiles path=[fldr]/tala/]
+[filename]	[moddate]	[search db=[fldr]/tala/[filename]&neuiddata=0][founditems][!]
+[/!][role]	[the_ip]	[log_time]	[mykey]	[the_os]	[screen]	[log_time]	[!]
+[/!][!]
+[/!][if [if [math]{[date]}-{[moddate]}[/math]>0][then][!]
+[/!][math](86400-[log_time])+{[time]}[/math][!]
+[/!][/then][else][math]{[time]}-[log_time][/math][!]
+[/!][/else][/if]>14400][then][!]
+[/!]OFFLINE[!]
+[/!][/then][else][!]
+[/!][showif [if [math]{[date]}-{[moddate]}[/math]>0][then][!]
+[/!][math](86400-[log_time])+{[time]}[/math][!]
+[/!][/then][else][math]{[time]}-[log_time][/math][!]
+[/!][/else][/if]>3600][!]
+[/!]ONLINE[/showif][!]
+[/!][showif [if [math]{[date]}-{[moddate]}[/math]>0][then][!]
+[/!][math](86400-[log_time])+{[time]}[/math][!]
+[/!][/then][else][math]{[time]}-[log_time][/math][!]
+[/!][/else][/if]<3600][!]
+[/!]ACTIVE[/showif][!]
+[/!][/else][/if][/founditems][/search]
+[/listfiles][/table]
+
+
+[!]==========hide this==========
+[search table=allsessions&nefilenamedata=[blank]&demoddatesort=1]
+<table border=1>
+[founditems]
+<tr><td>[index]</td><td>[filename]</td><td>[moddate]</td><td>[the_os]</td><td>[screen]</td><td>[signal]</td><td>
+[math time][log_time][/math]
+</td></tr>[/founditems]
+</table>
+[/search]
+=============================[/!]
+
+<i class="fa">&#xf00c;</i> All dormant logins are auto-deleted:
+
+[search table=allsessions&nemoddatedata=[blank]&moddatesort=1&moddatetype=date&log_timesort=2]
+[founditems]
+[showif [math]{[date]}-{[moddate]}[/math]>0]
+deleting...
+[deletefile file=[fldr]/tala/[filename]]
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc][/url]]
+[/showif]
+[/founditems]
+[/search]
+<hr>
+[!]=============
+[search table=allsessions&eqentryiddata=[thisentryid]]
+[showif [numfound]>1]Multiple sessions detected<br>[/showif]
+[founditems][hideif "[filename]"="[session].dna"]
+[entryid]-[filename]=[session].dna<br>[/hideif]
+[/founditems]
+[/search]
+=============[/!]
+
+
+
+[search table=allsessions&nemoddatedata=[blank]&demoddatesort=1&moddatetype=date&delog_timesort=2&log_timetype=time]
+Files: [numfound]<br>
+
+<table border=1 cellpadding=7 cellspacing=0 width=98% style="font-family:sans-serif;font-size:12px;">
+<tr><th colspan=2>Session / KeyID ([search db=[fldr]/data/adm_set.db&eqrefdata=1004][founditems]
+[set_value][/founditems][/search] characters)</th><th>Machine</th>
+<th>User ID</th><th>Time</th><th>Signal</th><th align=center>
+<a href="[thispage]?[security]&thedoc=[thedoc]" style="text-decoration:none;color:[theme_link];"><i class='fa'>&#xf021;</i></a> &nbsp;
+Duration<br>(secs)</th><th>For Action</th><th align=center>Status<br>[date]<br>@ 
+[format seconds_to_time %I:%M:%S %p][math]{[time]}[/math][/format]</th><th>Super-Action</th></tr>
+[founditems]
+<tr><td>[index]</td><td>[filename] (sneak in)<br><code>[mykey]</code></td><td>[screen]<br>[the_os]<br>IP = [the_ip]
+(<a href="https://jeroen.steeman.org/Blacklisted?IP=[the_ip]" target=_blank>Check</a>)
+</td>
+<td  align=center>
+[search db=[fldr]/tala/[filename]&neuiddata=[blank]]
+[founditems]
+[search db=[fldr]/data/uid.db&equiddata=[uid]]
+[founditems]
+[uid]<br>[capitalize][if [countchars][nick][/countchars]>0][then][nick][/then][else][first_name][/else][/if][/capitalize]
+[/founditems]
+[/search]
+[/founditems][/search]
+</td><td  align=center>[moddate]<br>
+[format seconds_to_time %I:%M:%S %p][log_time][/format]
+</td><td  align=center>
+[signal]</td><td  align=center>
+[text]dur[index]=[if [math]{[date]}-{[moddate]}[/math]>0][then][!]
+[/!][math](86400-[log_time])+{[time]}[/math][!]
+[/!][/then][else][math]{[time]}-[log_time][/math][!]
+[/!][/else][/if][!]
+[/!][/text]
+[interpret][dur[index]][/interpret]
+</td><td>
+[if [interpret][dur[index]][/interpret]>14400][then]delete > 14400[/then]
+[else]
+[showif [interpret][dur[index]][/interpret]>3600]
+update > 3600[/showif]
+[/else][/if]
+</td><td align=center>
+[if [math]{[date]}-{[moddate]}[/math]>1][then]delete [filename][/then][else]
+	[if [math]{[date]}-{[moddate]}[/math]=1][then]
+	[showif [math]86400-[log_time][/math]>[search db=[fldr]/data/adm_set.db&eqrefdata=1001][founditems][set_value][/founditems][/search]]
+	[math]86400-[log_time]+{[time]}[/math]=
+	
+	
+	>[search db=[fldr]/data/adm_set.db&eqrefdata=1001][founditems][set_value][/founditems][/search]
+	Update[/showif]
+	[/then][else]
+	[showif [math][math]{[time]}[/math]-[log_time][/math]<[search db=[fldr]/data/adm_set.db&eqrefdata=1001][founditems][set_value][/founditems][/search]]active[/showif]
+	[showif [math][math]{[time]}[/math]-[log_time][/math]>[search db=[fldr]/data/adm_set.db&eqrefdata=1001][founditems][set_value][/founditems][/search]]
+	[math][math]{[time]}[/math]-[log_time][/math]<[search db=[fldr]/data/adm_set.db&eqrefdata=1001][founditems][set_value][/founditems][/search]update
+	[/showif]
+[/else][/if]
+[/else][/if]
+</td><td align=center>
+
+[showif "[url][mykey][/url]"="[url][keyid][/url]"]<span class='fa' style="font-size:16px;">&#xf00c;</span> This is you[/showif]
+[hideif "[url][mykey][/url]"="[url][keyid][/url]"]
+	[hideif "[subaction]"="killreally[index]"]
+		[hideif "[action]"="kill[index]"]
+		<span class="fa">&#xf00d;</span> <a href="[thispage]?[security]&action=kill[index]&thedoc=[thedoc]" style="color:[theme_link];">Terminate</a>
+		[/hideif]
+	[/hideif]
+[/hideif]
+
+[showif "[action]"="kill[index]"]
+Sure?
+<a href="[thispage]?[security]&subaction=killreally[index]&thedoc=[thedoc]"><button>Yes</button></a>
+<a href="[thispage]?[security]&thedoc=[thedoc]"><button>No</button>
+[/showif]
+[showif "[subaction]"="killreally[index]"]
+[deletefile file=[fldr]/tala/[filename]]
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc][/url]]
+<a href="[thispage]?[security]&thedoc=[thedoc]"><button>Close</button>
+[/showif]
+
+
+</td></tr>
+[/founditems]
+</table>
+[/search]
+
+
+<button onclick="exportTableToExcel('tblData')">Export Table Data To Excel File</button>
+
+<button onclick="exportTableToExcel('tblData', 'members-data')">Export Table Data To Excel File</button>
+
+
+
+
+
+
+
+<hr>
+
+Loggers
+
+
+
+
+
+<script src="[fldr]/lib/jquery-3.3.1.min.js" type='text/javascript'></script>
+<script type='text/javascript'>
+            $(document).ready(function(){
+                // Check or Uncheck All checkboxes
+                $("#checkall").change(function(){
+                   var checked = $(this).is(':checked');
+                   if(checked){
+                     $(".checkbox").each(function(){
+                       $(this).prop("checked",true);
+                     });
+                   }else{
+                     $(".checkbox").each(function(){
+                       $(this).prop("checked",false);
+                     });
+                   }
+               });
+                
+               // Changing state of CheckAll checkbox 
+               $(".checkbox").click(function(){
+    
+                  if($(".checkbox").length == $(".checkbox:checked").length) {
+			         $("#checkall").prop("checked", true);
+		          } else {
+			         $("#checkall").removeAttr("checked");
+		          }
+
+               });
+            });
+  </script>
+
+
+
+<table border=1><tr><td valign=top>
+Logs:<p>
+<form method="post" action="[thispage]?[security]&thedoc=[thedoc]&del_log=yes">
+<input type="submit" value="Delete">
+
+[search db=[fldr]/data/logger.db&neseqdata=[blank]&depetsasort=1&depetsatype=date&deorassort=2&orastype=number]
+[text]thelimit=[numfound][/text]
+
+<input type="checkbox" id='checkall' /> Selectall [thelimit] entries<p>
+
+  
+<table border=1  id="tblData">
+[founditems]
+<tr><td>
+[showif [countchars][remarks][/countchars]=0]
+<input type="checkbox" class='checkbox' name="log[index]" value="[seq]">
+[/showif]
+</td><td>[index]</td><td>[uid]</td><td>
+[search db=[fldr]/data/uid.db&equiddata=[uid]]
+
+[if [numfound]=0][then]
+
+[search db=[remote]checkme.db&equiddata=[uid]]
+[founditems]
+[capitalize][the_user][/capitalize]
+[/founditems]
+[/search]
+
+[/then][else]
+[founditems]
+[if [countchars][nick][/countchars]=0][then][first_name][/then][else][nick][/else][/if]
+[/founditems]
+[/else][/if]
+[/search]
+</td><td>[ip_address]</td><td>[petsa]</td><td>[format seconds_to_time %I:%M:%S %p][oras][/format]</td><td>[o_s]</td><td>[screen_ht] x [screen_wd]</td>
+<td>
+[showif [countchars][remarks][/countchars]=0]
+[hideif "[action]"="delete_log_[index]"]
+<a href="[thispage]?[security]&thedoc=[thedoc]&action=delete_log_[index]" class="printable" >delete</a>
+[/hideif]
+[/showif]
+[showif "[action]"="delete_log_[index]"]
+
+[delete db=[fldr]/data/logger.db&eqseqdata=[seq]]
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc][/url]]
+<a href="[thispage]?[security]&thedoc=[thedoc]"><button>ok</button></a>
+[/showif]
+
+</td><td>
+
+[if [countchars][remarks][/countchars]=0][then]
+<a class="printable" href="[thispage]?[security]&thedoc=[thedoc]&markthissession=yes&kini_seq=[seq]">edit</a>
+[/then][else]
+<a class="printable" href="[thispage]?[security]&thedoc=[thedoc]&markthissession=yes&kini_seq=[seq]">[remarks]</a> &nbsp; 
+<a class="printable" href="[thispage]?[security]&thedoc=[thedoc]&delsessionremark=yes&kini_seq=[seq]"><i class="fa" style="color:red;">&#xf00d;</a>
+[/else][/if] 
+
+
+
+
+
+
+</td></tr>
+[/founditems]
+
+
+    
+</table>
+  <input type="submit" value="Delete">
+
+  
+  
+[/search]
+
+</form>
+
+</td><td valign=top>
+[showif "[del_log]"="yes"]
+[table name=del_logger&fields=seq]
+[loop start=1&end=[thelimit]&advance=1][!]
+[/!][hideif [interpret][log[index]][/interpret]=[log[index]]][!]
+[/!][interpret][log[index]][/interpret]
+[/hideif][!]
+[/!][/loop][/table]
+[search table=del_logger&neseqdata=[blank]]
+[founditems]
+[interpret][delete db=[fldr]/data/logger.db&eqseqdata=[seq]][/interpret]
+[/founditems]
+[/search]
+deleting, please wait...
+[flushdatabases][flushcache]
+
+[!]<meta http-equiv="refresh"  content=".1; url=[thispage]?[security]&thedoc=[thedoc]&toggle=logger">[/!]
+
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc][/url]]
+[/showif]
+
+
+
+</td></tr>
+</table>
+
+
+<button onclick="exportTableToExcel('tblData')">Export Table Data To Excel File</button>
+
+[showif "[markthissession]"="yes"]
+
+
+
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	 <div style="width:800px;;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Logger
+		</td><td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&thedoc=[thedoc]" [!]
+        [/!]style="text-decoration:none;" class="printable">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+        <div style="overflow:auto;height:300px;">
+        
+
+
+		<form method="post" action="[thispage]?[security]&thedoc=[thedoc]&postsessionremark=yes&kini_seq=[kini_seq]">
+		[search db=[fldr]/data/logger.db&eqseqdata=[kini_seq]]
+		
+		[founditems]
+        <table border=1 cellpadding=2 cellspacing=0 style="border-collapse:collapse;"><tr><td>
+       [search db=[remote]checkme.db&equiddata=[uid]]
+[founditems]
+[capitalize][the_user][/capitalize]
+[/founditems]
+[/search]
+</td>
+<td>[petsa]</td><td>[format seconds_to_time %I:%M:%S %p][oras][/format]</td>
+<td>
+[ip_address]</td><td>[o_s]</td><td>[screen_ht] x [screen_wd]</td><td>[remarks]</td></tr></table>
+<input type="text" name="remarks" value="[remarks]">
+		[/founditems]
+
+		[/search]
+		<button>Save</button>
+		</form>
+		</div>
+        </td></tr>
+        </table>
+        <br><br>
+	</div>
+	</center>
+	</div>
+
+
+[/showif]
+
+[showif "[postsessionremark]"="yes"]
+[flushcache] 
+[flushdatabases]
+[replace db=[fldr]/data/logger.db&eqseqdata=[kini_seq]]remarks=[remarks][/replace]
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc][/url]]
+[/showif]
+
+[showif "[delsessionremark]"="yes"]
+[delete db=[fldr]/data/logger.db&eqseqdata=[kini_seq]] 
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc][/url]]
+[/showif]

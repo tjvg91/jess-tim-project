@@ -1,0 +1,127 @@
+
+
+
+<div style="padding-left:25px;">
+<table cellpadding=7 cellspacing=0 border=0>
+<tr><td>Bacolod Conference airfare: JFM (net of Sam)</td><td align=right>5,011.68</td></tr>
+<tr><td>Davao Nov Trip: ptr Paul</td><td align=right>5,922.56</td></tr>
+<tr><td>Ozamis (8/1/2023)</td><td align=right>3,345.00</td></tr>
+<tr><td>Surigao (Libho covenanting)</td><td align=right>6,240.00</td></tr>
+<tr><td>Surigao (deficit 12k budget) see below</td><td align=right>1,672.80</td></tr>
+<tr><td>CDO</td><td align=right>3,195.00</td></tr>
+<tr><td>Merida (w/ Racky)</td><td align=right>3,440.00</td></tr>
+<tr><td class="top thick">TOTAL</td><td class="top thick">28,827.04</td></tr>
+
+
+
+
+</table>
+</div>
+<p>
+
+<h3>Surigao Travels Deficit (12k)</h3>
+
+<div style="padding-left:25px;">
+<table cellpadding=7 cellspacing=0 border=0>
+
+<tr><td class="top bottom" colspan=3>&nbsp;</td><td class="top bottom">Available funds (Barili)</td><td class="top bottom">&nbsp;</td><td align=right class="top bottom">12,000.00</td></tr>
+<tr><td>Roble</td><td>Merida</td><td>04/09/2023</td><td>2-way, 2pax (pgc+racky)</td><td align=right>780.00</td><td align=right>3,120.00</td></tr>
+<tr><td>Starlite Ferries</td><td>Surigao</td><td>05/24/2023</td><td>Ptr Paul, Phoebe</td><td align=right>1,560.00</td><td align=right>3,120.00</td></tr>
+<tr><td>??? Ferries</td><td>Surigao</td><td>06/15/2023</td><td>Ptr Paul</td><td align=right>1,560.00</td><td align=right>3,120.00</td></tr>
+<tr><td>Cebu Pacifc</td><td>Siargao</td><td>07/13/2023</td><td>&nbsp;</td><td align=right>&nbsp;</td><td align=right>4,312.80</td></tr>
+<tr><td class="top" colspan=3>&nbsp;</td><td class="top">Sub-total</td><td align=right class="top">&nbsp;</td><td align=right class="top">13,672.80</td></tr>
+<tr><td class="top thick" colspan=3>&nbsp;</td><td class="top thick">TOTAL</td><td class="top thick">&nbsp;</td><td class="top thick">(1,672.80)</td></tr>
+
+</table>
+</div>
+
+
+
+
+
+<p>
+
+
+[table name=all_minis&fields=line,acct_id,amount,budget,hide][search db=[fldr]/client/[theclient]/acct_chart.db&eqexp_monitdata=minis][founditems]
+[line]	[acct_id]	[!]
+[/!][math][!]
+[/!]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!]-[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!][/math]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=[acct_id]][founditems][amount][/founditems][/search]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/hide.db&eqhidedata=[acct_id]][numfound][/search]
+[/founditems][/search][/table]
+
+<p>
+<div id="close_min_bud">
+<a href="javascript:ReverseContentDisplay('close_min_bud'); ReverseContentDisplay('open_min_bud');" class="printable" style="text-decoration:none;">All Ministry Budget (show)</a></div>
+<div id="open_min_bud" style="display:none;">
+<a href="javascript:ReverseContentDisplay('close_min_bud'); ReverseContentDisplay('open_min_bud');" class="printable" style="text-decoration:none;">All Ministry Budget (hide)</a><br>
+<p>
+
+[!]@2023004.txt[/!]
+<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;">
+
+[search table=all_minis&eqhidedata=0&linesort=1&linetype=number]
+<tr><td>&nbsp;</td><td>Account</td><td>Amount</td><td>Budget</td></tr>
+[founditems]
+<tr><td align=center>[index]</td><td>
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]
+[founditems]
+<a href="acctg_ledger.tpl?[security]&theyear[theyear]&acct_id=[acct_id]" class="printable">[acct_title] [sub_ledger]</a>
+[/founditems][/search]
+</td><td align=right>
+
+[if [amount]=0][then]&nbsp;[/then][else][format thousands .2f][amount][/format][/else][/if]
+</td><td align=right>
+
+[if [countchars][budget][/countchars]=0][then]&nbsp;[/then][else]
+[format thousands .2f][budget][/format][/else][/if]
+</td></tr>
+[/founditems]
+
+<tr><td>&nbsp;</td><td>TOTAL</td><td align=right>
+
+[text]incurred_ministry=[math][founditems]+[amount][/founditems][/math][/text]
+
+[format thousands .2f][incurred_ministry][/format]
+</td><td align=right>
+
+[text]budget_ministry=[math][founditems][hideif [countchars][budget][/countchars]=0]+[budget][/hideif][/founditems][/math][/text]
+
+[format thousands .2f][budget_ministry][/format]
+</td></tr>
+
+[/search]
+</table>
+
+
+
+
+
+
+
+
+<p>
+
+
+
+<table width=100%><tr><td valign=bottom style="width:150px;font-size:18px;">
+Ministry Budget
+</td><td>
+<div style="position:relative;width:100%;height:15px;text-align:right;">
+	<div style="position: absolute;width:[!]
+	[/!][math][incurred_ministry]/[budget_ministry]*100[/math]%[!]
+	[/!];height:15px;text-align:right;">
+	[format thousands .2f][incurred_ministry][/format]&nbsp;
+	</div><span style="padding-right:10px;">[format thousands .2f][budget_ministry][/format]&nbsp;</span>
+</div>
+<div style="background: rgb(192,192,192);width:100%; border-radius:15px;">
+<div style="width:[math][rep_maint_incurred]/[rep_maint_budget]*100[/math]%;[!]
+[/!]background-color: green;color:#fff;border-radius:15px;text-align:right;padding:2px 5px;font-size:20px;">[!]
+[/!][format .0f][math][incurred_ministry]/[budget_ministry]*100[/math][/format]%</div>
+</div>
+</td></tr></table>
+
+
+</div>

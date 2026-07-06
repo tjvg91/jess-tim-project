@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948665379	08/23/2024	18:09:39	Ms. M			walk-in												
+2	73948665379	08/23/2024	18:10:10							Kare-kare Bowl	10063	1	320						
+3	73948665379	08/23/2024	18:10:20							Pork Sinigang	10054	1	290						
+4	73948665379	08/23/2024	18:10:42							Plain Rice	10041	2	25						
+5	73948665379	08/23/2024	18:10:54							Mashed Potato	10042	1	25						

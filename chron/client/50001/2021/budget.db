@@ -1,0 +1,62 @@
+seq	item	tag	exp	acct_id	side	amount
+1	Tithes		opex	100022	cr	2300000
+2	VECO	Utility	opex	100035	dr	126047.33
+3	VECO @ CLF	Utility	opex	100143	dr	95127.18
+4	MCWD	Utility	opex	100037	dr	56121.54
+5	PLDT	Utility	opex	100039	dr	29125.81
+6	Repairs & Maint - Cleaning Supplies	Repairs	opex	100040	dr	20900
+7	Repairs & Maint - Gen Repair	Repairs	opex	100041	dr	30800
+8	Repairs & Maint - Janitorial	Repairs	opex	100042	dr	9350
+9	Janitorial contract	Repairs	opex	100167	dr	5200
+10	Garbage personnel	Repairs	opex	100168	dr	700
+11	Aircon Maintenance	Repairs	opex	100043	dr	16500
+12	Church Supply, Lords Supper	Supplies	opex	100044	dr	1320
+13	Church Supply, pot water	Supplies	opex	100045	dr	8580
+14	Church Supply, LPG	Supplies	opex	100085	dr	22000
+15	Church supply	Supplies	opex	100088	dr	16500
+16	Church Supply, Covid	Supplies	opex	100116	dr	30000
+17	Publication, book title	Pub	opex	100055	dr	25000
+18	Prof fees	Tax	opex	100075	dr	20000
+19	Reaty tax	Tax	opex	100074	dr	5000
+20	Sal - JFM	Salaries	opex	100025	dr	330000
+21	Sal - PGC	Salaries	opex	100026	dr	330000
+22	Sal - JAM	Salaries	opex	100027	dr	180000
+23	Salaries, others	Salaries	opex	100091	dr	48000
+24	Jess allowance	Salaries		100164	dr	18000
+25	13th Month	Salaries		100031	dr	74000
+26	PhilAm	Salaries	opex	100029	dr	52305.6
+27	Philhealth	Salaries	opex	100030	dr	3600
+28	Cellphone Allowance	Salaries	opex	100028	dr	8800
+29	Bk-JFM	Salaries	opex	100032	dr	6000
+30	Bk-JAM	Salaries	opex	100034	dr	6000
+31	Bk-PGC	Salaries	opex	100033	dr	6000
+32	Library		opex	100165	dr	5000
+33	Elders' Retreat	Meetings	opex	100047	dr	7865
+34	Wire Transfer	Office	opex	100136	dr	440
+35	Checkbook	Office	opex	100169	dr	3300
+36	Office exp - logistics	Office	opex	100138	dr	11000
+37	Modular Classes	Meetings	opex	100049	dr	19500
+38	Honorariums, token	Meetings	opex	100048	dr	9000
+39	Webhosting	Pub	opex	100053	dr	4000
+40	Zoom	Utility	opex	100115	dr	9000
+41	Travel: Emergency	Travel	opex	100172	dr	6000
+42	Travel: Ozamiz	Travel	opex	100058	dr	5000
+43	Tarvel: Bay-bay	Travel	opex	100059	dr	2340
+44	Travel: Kanangga	Travel	opex	100060	dr	585
+45	Tarvel: Merida	Travel	opex	100061	dr	1170
+46	Travel: CDO	Travel	opex	100062	dr	8640
+47	Travel: Inopakan	Travel	opex	100063	dr	2340
+48	Travel: Ormoc	Travel	opex	100064	dr	9360
+49	Travel: Tagum	Travel				0
+50	Travel: Siargao	Travel	opex	100066	dr	5559.41
+51	Travel: Surigao (Dodo)	Travel	opex	100067	dr	5559.41
+52	Travel: Surigao, Mabua	Travel	opex	100068	dr	5559.41
+53	Ormoc Fellowship	Support	opex	100069	dr	60000
+54	Baptism	Events	opex	100070	dr	4500
+55	Benev-Int	Benev	opex	100084	dr	30000
+56	Benev-Ext	Benev	opex	100083	dr	25000
+57	Funerals	Events	opex	100071	dr	10000
+58	Evangelism	Events	opex	100080	dr	7000
+59	Weddings	Events	opex	100089	dr	1500
+60	Sportsfest	Events	opex	100073	dr	2000
+61	Depreciation		opex	100122	dr	90000

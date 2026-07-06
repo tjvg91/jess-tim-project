@@ -1,0 +1,326 @@
+[!]============inner text section starts==================[/!]
+
+
+
+<table border=0 cellpadding=12 cellspacing=0 width=728 border=0 align=center><tr><td align=center>
+
+
+[!]
+Republic of the Philippines<br>
+<div style="font-face:Monotype Corsiva;">Meptrolitan Cebu Water District</div>
+Lapu-Lapu – Magallanes Sts. Cebu City<br>
+Tel. Nos. (032) 254-8434, 412-1836, 256-0413 to 15, 256-0424<br>
+Fax Nos. 254-5391, 412-2774<br>
+MCWD is ISO Certified<br>
+[/!]
+
+
+
+<div style="height:133px;">
+
+	<div id="show_banner">
+	<a href="javascript:ReverseContentDisplay('show_banner'); ReverseContentDisplay('no_banner');" title="Click to turn-off this banner">[!]
+	[/!]<img src=[fldr]/client/[theclient]/files/mcwd_header.png width=540 height=133 style="padding-bottom:25px; padding-top:25px;" border=0>[!]
+	[/!]</a></div>
+	<div id="no_banner" style="display:none;">
+	<a href="javascript:ReverseContentDisplay('show_banner'); ReverseContentDisplay('no_banner');" title="Click to turn-on this banner">[!]
+	[/!]<img src=[fldr]/client/[theclient]/files/mcwd_header.png width=540 height=133 style="padding-bottom:25px; padding-top:25px; opacity: 0.2;" [!]
+	[/!]border=0 class="noprint"></a>
+	
+	</div>
+</div>
+
+<p>
+</td></tr>
+<tr><td style="padding-left:75px; padding-right:75px; font-family:courier;font-size: 14px;">
+<div style="height:50px;"></div>
+
+[format days_to_date %d %B %Y][math]{[date]}[/math][/format]
+<div style="padding:15px;"></div>
+[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]]
+[founditems]
+	[account_name]<br>
+	[address]
+	<div style="padding:15px;"></div>
+	Account Code: <b><code>[concode]</code></b>
+[/founditems]
+[/search]
+
+<div style="padding:15px;"></div>
+
+<style>
+
+#letter_edit:focus {
+    outline: none; /* Remove default focus outline */
+	border:1px solid #d32f2f;
+}
+</style>
+<div style="padding:15px; text-align:right;" class="noprint">
+<button id="toggleButton">Enable Editing</button>
+</div>
+
+<div id="letter_edit" contenteditable="false">
+<div style="line-height:1.6;">
+Dear Sir/Maam:
+
+[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[latest_sku]]
+[founditems]
+
+<p align=justify>
+This is to inform you that, 
+
+
+
+[if "[job]"="corr"][then]
+	as per Corrective Maintenance Job Order No. [jo_no], issued by the Billing Department, the 
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&nesndata=[blank]&deins_datesort=1&ins_datetype=date&max=1]
+	[founditems]
+		[search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[size]]
+	[founditems][sign][/founditems][/search]-inch diameter water meter with Serial No. [sn] 
+	 installed at your MCWD Service Connection will be replaced.
+	[/founditems]
+	[/search]
+
+	
+[/then][else]
+
+	as part of our Periodic Preventive Maintenance Program, the 
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&nesndata=[blank]&deins_datesort=1&ins_datetype=date&max=1]
+	[founditems]
+		[search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[size]]
+	[founditems][sign][/founditems][/search]-inch diameter water meter with Serial No. [sn] 
+	 installed at your MCWD Service Connection is due for replacement.
+	[/founditems]
+	[/search]
+
+
+[/else][/if]
+
+</p>
+<p align=justify>
+In [if "[job]"="corr"][then]response to this[/then][else]this regard[/else][/if], 
+our field maintenance personnel will be on-site to 
+[showif "[job]"="corr"] perform corrective maintenance and [/showif]
+replace the said water meter at any time.
+</p>
+
+[/founditems]
+[/search]
+
+<p align=justify>
+Rest assured that this water meter replacement procedure is free of charge, 
+and is conducted to ensure the continued accuracy of your water consumption records.
+</p>
+<p align=justify>
+For any concerns, please contact us at telephone number (032) 254-8434 (local 816) during regular office hours.
+</p>
+
+<p>
+Your cooperation on this matter is highly appreciated.
+<p>
+Thank you very much.
+
+</div>
+
+<div style="padding:20px;"></div>
+
+
+
+
+
+[search db=[fldr]/client/[theclient]/db/signatory.db&eqdefaultdata=y]
+[founditems]
+[sig_name] 
+<a href="[thispage]?[security]&ref_id=[ref_id]&show_letter=[show_letter]&edit_signatory=yes" [!]
+[/!]style="text-decoration:none; color:#000;" class="noprint" title="Manage Signatory"><i class="fa">&#xf044;</i></a><br>
+[desig]
+[/founditems]
+[/search]
+<br>
+Water Meter Maintenance Division<br>
+Production Department
+
+
+
+
+
+
+<div style="padding-top:50px;">
+
+
+<span id="close" class="noprint"><strike>Noted by:</strike> <a href="javascript:ReverseContentDisplay('close'); ReverseContentDisplay('open');">[!]
+[/!]<i class="fa" style="color:#000;">&#xf204;</i></a></span>
+
+<span id="open" style="display:none;">Noted by: 
+<a href="javascript:ReverseContentDisplay('close'); ReverseContentDisplay('open');" class="noprint"><i class="fa" style="color:#000;">&#xf205;</i></a><br>
+<p>
+	<div style="padding:25px;"></div>
+	ENGR. RAINIER T. QUIÑONES<br>
+	Production Department Manager
+	</div>
+</span>
+
+
+
+
+
+
+[!]
+
+
+
+
+EDGAR H. DONOSO<br>
+Acting General Manager<br>
+MCWD
+
+ENGR. JOSEPH Z. CABALLES<br>
+Meter Maintenance Div. Manager<br>
+Production Department
+
+ENGR. STEPHEN D. YEE<br>
+
+ENGR. STEPHEN D. YEE<br>
+Acting General Manager<br>
+MCWD
+
+ENGR. JOSE EUGENIO B. SINGSON, JR.
+
+<div style="padding:15px;"></div>
+
+cc: File[/!]
+
+</div>
+
+</td></tr></table>
+
+
+[showif "[edit_signatory]"="yes"]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:90%;">
+	<div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;color:#ddd;" valign=center>
+		Manage Signatory</td><td align=right>
+		<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&ref_id=[ref_id]&show_letter=[show_letter]" [!]
+		[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+		</td></tr></table>
+		<div style="overflow-x:auto;">
+
+		[search db=[fldr]/client/[theclient]/db/signatory.db&nerefdata=[blank]&sig_namesort=1]
+		<div style="background-color:#fff;padding:20px 10px;border-radius:15px;">
+		<table style="border-collapse:collapse;" cellpadding=7 cellspacing=0 border=1>
+		[founditems]
+		
+		[if [this_ref]=[ref]][then]<tr>
+		<form method="post" action="[thispage]?[security]&ref_id=[ref_id]&show_letter=[show_letter]&edit_signatory=yes&edit_name=yes&the_ref=[ref]">
+		<td style="padding:0px;"><input type="text" name="new_name" value="[sig_name]" style="width:230px;padding:6px;" required placeholder="Name in all caps"></td>
+		<td style="padding:0px;"><input type="text" name="new_desig" value="[desig]" style="width:150px;padding:6px;" required placeholder="Designation"></td><td align=center>
+		<button>save</button>
+		</td></form><td colspan=2>
+		<a href="[thispage]?[security]&ref_id=[ref_id]&show_letter=[show_letter]&edit_signatory=yes"><button>cancel</button></a></td></tr>
+		[/then][else]
+		<tr><td>[sig_name]</td><td>[desig]</td><td align=center style="font-size:20px;">
+		[if "[default]"="y"][then]<i class="fa">&#xf205;</i>[/then][else]
+		<a href="[thispage]?[security]&ref_id=[ref_id]&show_letter=[show_letter]&edit_signatory=yes&this_ref=[ref]&set_default=yes" style="color:#000;"><i class="fa">&#xf204;</a></a>[/else][/if]
+		</td><td style="font-size:16px;" align=center>
+		<a href="[thispage]?[security]&ref_id=[ref_id]&show_letter=[show_letter]&edit_signatory=yes&this_ref=[ref]" style="color:#000;"><i class="fa">&#xf040;</i></a>
+		</td><td align=center><a href="[thispage]?[security]&ref_id=[ref_id]&show_letter=[show_letter]&edit_signatory=yes"><i class="fa">&#xf00d;</i></a></td></tr>
+		[/else][/if]
+		
+		
+		[/founditems]
+		[if "[add_signatory]"="yes"][then]
+		<tr>
+		<form method="post" action="[thispage]?[security]&ref_id=[ref_id]&show_letter=[show_letter]&edit_signatory=yes&add_new_name=yes">
+		<td style="padding:0px;"><input type="text" name="new_name" value="" style="width:230px;padding:6px;" required placeholder="Name in all caps"></td>
+		
+		<td style="padding:0px;"><input type="text" name="new_desig" value="" style="width:150px;padding:6px;" required placeholder="Designation"></td>
+		<td><button>Save</button></td>
+		</form>
+		<td colspan=2>
+		<a href="[thispage]?[security]&ref_id=[ref_id]&show_letter=[show_letter]&edit_signatory=yes"><button>cancel</button></a></td></tr>
+		[/then][else]
+		
+		<tr><td colspan=5>
+		<a href="[thispage]?[security]&ref_id=[ref_id]&show_letter=[show_letter]&edit_signatory=yes&add_signatory=yes"><button>Add</button></a>
+		</td></tr>
+		[/else][/if]
+		
+		</table>
+		[/search]
+		
+		</div>
+	[showif "[add_new_name]"="yes"]
+	[append db=[fldr]/client/[theclient]/db/signatory.db][!]
+	[/!]ref=[search db=[fldr]/client/[theclient]/db/signatory.db&nerefdata=[blank]][math][max field=ref]+1[/math][/search][!]
+	[/!]&sig_name=[uppercase][new_name][/uppercase]&desig=[new_desig][/append]
+	[redirect url=[url][thispage]?[security]&ref_id=[ref_id]&show_letter=[show_letter]&edit_signatory=yes[/url]]
+
+	[/showif]
+	
+	[showif "[edit_name]"="yes"]
+	[replace db=[fldr]/client/[theclient]/db/signatory.db&eqrefdata=[the_ref]][!]
+	[/!]sig_name=[uppercase][new_name][/uppercase]&desig=[new_desig][/replace]
+	[redirect url=[url][thispage]?[security]&ref_id=[ref_id]&show_letter=[show_letter]&edit_signatory=yes[/url]]
+	[/showif]
+	[showif "[set_default]"="yes"]
+	[search db=[fldr]/client/[theclient]/db/signatory.db&nerefdata=[blank]]
+	[replacefounditems]default=[if [this_ref]=[ref]][then]y[/then][else][/else][/if][/replacefounditems]
+	[/search]
+	[redirect url=[url][thispage]?[security]&ref_id=[ref_id]&show_letter=[show_letter][/url]]
+	[/showif]
+
+		<div style="padding: 13px;"></div>
+		</div>
+	</div>
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+
+<script>
+const toggleButton = document.getElementById('toggleButton');
+const letter_edit = document.getElementById('letter_edit');
+
+toggleButton.addEventListener('click', () => {
+  const isEditable = letter_edit.contentEditable === "true";
+  letter_edit.contentEditable = !isEditable;
+  toggleButton.textContent = isEditable ? "Enable Editing" : "Disable Editing";
+
+    if (!isEditable) {
+        letter_edit.focus(); // Automatically focus the div when editing is enabled
+    }
+});
+</script>
+
+<div class="noprint" style="padding-top:100px;"></div>
+
+[!]=================remove 2 more copies===
+<div class="dontdisplay">
+<p style="page-break-before: always">
+[LETTER]
+<p style="page-break-before: always">
+[LETTER]
+</dv>
+=========================[/!]
+
+
+[!]==========++==inner text section ends==================[/!]
+
+
+
+[!]
+As part of our Periodic Preventative Maintenance Program, we will be installing a new gasket on your 6-inch diameter water meter (Serial No. 140711504) connected to your MCWD service.
+
+Our maintenance personnel will be on-site to perform this work. This procedure is free of charge.
+
+If you have any questions or concerns, please contact us at (032) 254-8434 (local 816) during office hours.
+
+We appreciate your cooperation.
+
+Sincerely,
+[/!]

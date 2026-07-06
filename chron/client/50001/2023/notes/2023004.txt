@@ -1,0 +1,278 @@
+
+
+[text]remuneration=[math][search db=[fldr]/client/[theclient]/acct_chart.db&eqexp_monitdata=renum][!]
+[/!][math][founditems]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/founditems][/math][!]
+[/!]-[!]
+[/!][math][founditems]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/founditems][/math][!]
+[/!][/search][/math][/text]
+
+[text]facility=[math][search db=[fldr]/client/[theclient]/acct_chart.db&eqexp_monitdata=facil][!]
+[/!][math][founditems]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/founditems][/math][!]
+[/!]-[!]
+[/!][math][founditems]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/founditems][/math][!]
+[/!][/search][/math][/text]
+
+[text]ministry=[math][search db=[fldr]/client/[theclient]/acct_chart.db&eqexp_monitdata=minis][!]
+[/!][math][founditems]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/founditems][/math][!]
+[/!]-[!]
+[/!][math][founditems]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/founditems][/math][!]
+[/!][/search][/math][/text]
+
+
+[text]tithes=[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/text]
+
+[text]interest=[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100023][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/text]
+
+
+    
+[!]====sample====
+<table><tr><td>blah</td><td width=700>
+<div style="width: 100%;height: 30px;border-radius: 15px;background-color: #b3b3b3;color: white;">
+    <div style="width: 50%;height: 100%;background-color: green;float: left;border-top-left-radius: 15px;border-bottom-left-radius: 15px;text-align:right;">
+        <div style="margin-top:7px;">50%</div>
+    </div>
+    <div style="width: 25%;height: 100%;background-color: orange;float: left;">
+        25%
+    </div>
+    <div style=" width: 10%;height: 100%;background-color: red;float: left;">
+        10%
+    </div>
+</div>
+</td></tr></table>
+=======[/!]
+
+<table border=0 cellspacing=0 cellpadding=7 width=100%>
+<tr><td width=200>Particulars</td><td align=right width=100>Annual Cash<br>Budget</td><td align=right width=100>Actual</td></tr>
+
+
+<tr><td class="top">Tithes & Offerings</td><td align=right class="top">1,700,000.00</td><td align=right class="top">
+[format thousands .2f][tithes][/format]
+</td><td class="top">
+[!]===
+<div style="background: rgb(192,192,192);width:100%; border-radius:15px;">
+<div style="background-color: green;color:#fff;border-radius:15px;text-align:right;padding:2px 5px;font-size:10px;width:[math]([tithes]/1700000)*100[/math]%;">
+[format .0f][math]([tithes]/1700000)*100[/math][/format]%</div>
+</div>
+===[/!]
+
+<div style="width: 100%;height: 15px;border-radius: 15px;background-color: #b3b3b3;color: white;">
+	<div style="width: 80%;height: 100%;background-color: green;float: left;border-top-left-radius: 15px;border-bottom-left-radius: 15px;text-align:right;">
+	</div>
+	<div style="width: 17%;height: 100%;background-color: green;float: left;border-left:#fff 2px solid;">
+		<div style="font-size:10px;">&nbsp;[format .0f][math]([tithes]/1700000)*100[/math][/format]%</div>
+    </div>
+</div>
+</td></tr>
+
+
+<tr><td class="bottom">Interest from banks, net of taxes</td><td class="bottom">&nbsp;</td><td align=right class="bottom">
+[format thousands .2f][interest][/format]
+</td><td class="bottom">
+
+&nbsp;
+</td></tr>
+
+
+<tr><td class="bottom">Total Receipts</td><td align=right class="bottom">1,700,000.00</td><td align=right class="bottom">
+[format thousands .2f][math][tithes]+[interest][/math][/format]
+</td><td class="bottom">
+
+&nbsp;
+</td></tr>
+
+
+<tr><td>Remuneration</td><td align=right>822,300.00</td><td align=right>[format thousands .2f][remuneration][/format]</td><td>
+[!]==
+<div style="background: rgb(192,192,192);width:100%; border-radius:15px;">
+<div style="background-color: red;color:#fff;border-radius:15px;text-align:right;padding:2px 5px;font-size:10px;[!]
+[/!]width:[math]([remuneration]/822300)*100[/math]%;">[format .0f][math]([remuneration]/822300)*100[/math][/format]%</div>
+</div>
+
+<div style="width: 100%;height: 15px;border-radius: 15px;background-color: #b3b3b3;color: white;font-size:10px;">
+	<div style="width:[math]([remuneration]/822300)*80[/math]%;height: 100%;background-color: red;float: left;border-radius: 15px;text-align:right;">
+	[format .0f][math]([remuneration]/822300)*100[/math][/format]% &nbsp; 
+	</div>
+</div>
+===[/!]
+
+
+
+
+
+<div style="background: rgb(192,192,192);width:80%; border-radius:15px;">
+<div style="background-color: red;color:#fff;border-radius:15px;text-align:right;padding:2px 5px;font-size:10px;[!]
+[/!]width:[math]([remuneration]/822300)*80[/math]%;">[format .0f][math]([remuneration]/822300)*100[/math][/format]%</div>
+</div>
+
+</td></tr>
+
+<tr><td>Facilities</td><td align=right>628,700.00</td><td align=right>
+[format thousands .2f][facility][/format]</td><td>
+
+[!]==<div style="background: rgb(192,192,192);width:100%; border-radius:15px;">
+<div style="background-color: red;color:#fff;border-radius:15px;text-align:right;padding:2px 5px;font-size:10px;[!]
+[/!]width:[math]([facility]/628700)*100[/math]%;">[format .0f][math]([facility]/628700)*100[/math][/format]%</div>
+</div>===[/!]
+
+
+<div style="background: rgb(192,192,192);width:80%; border-radius:15px;">
+<div style="background-color: red;color:#fff;border-radius:15px;text-align:right;padding:2px 5px;font-size:10px;[!]
+[/!]width:[math]([facility]/628700)*80[/math]%;">[format .0f][math]([facility]/628700)*100[/math][/format]%</div>
+</div>
+
+</td></tr>
+
+
+<tr><td>Ministries</td><td align=right>149,000.00</td><td align=right>
+[format thousands .2f][ministry][/format]</td><td>
+<div style="background: rgb(192,192,192);width:80%; border-radius:15px;">
+<div style="background-color: red;color:#fff;border-radius:15px;text-align:right;padding:2px 5px;font-size:10px;[!]
+[/!]width:[math]([ministry]/149000)*80[/math]%;">[format .0f][math]([ministry]/149000)*100[/math][/format]%</div>
+</div></td></tr>
+
+
+<tr><td class="top bottom">Total</td><td align=right class="top bottom">1,600,000.00</td><td align=right class="top bottom">
+[format thousands .2f][math][remuneration]+[facility]+[ministry][/math][/format]
+</td><td class="top bottom">
+
+<a href="#inkscape_area" name="inkscape_area" id="inkscape_area"></a> 
+
+<div style="background: rgb(192,192,192);width:80%; border-radius:15px;">
+<div style="background-color: #ef6c00;color:#fff;border-radius:15px;text-align:right;padding:2px 5px;font-size:10px;[!]
+[/!]width:[math](([remuneration]+[facility]+[ministry])/1600000)*80[/math]%;">
+[format .0f][math](([remuneration]+[facility]+[ministry])/1600000)*100[/math][/format]%</div>
+</div>
+
+</td></tr>
+
+<tr><td class="thick">Balance</td><td align=right class="thick">100,000.00</td><td align=right class="thick">
+
+[format thousands .2f][math][tithes]-([remuneration]+[facility]+[ministry])[/math][/format]
+
+</td><td class="thick">
+[!]===
+<span style="border-radius:15px;padding:1px 6px;" class="top right bottom left">
+[format .0f][math](([tithes]-([remuneration]+[facility]+[ministry]))/[tithes])*100[/math][/format]%
+</span>
+===[/!]
+</td></tr>
+</table>
+
+<p>
+
+[hideif "[show2022inskcape]"="yes"]
+<a href="[thispage]?[security]&display=[display]&theyear=[theyear]&themonth=[themonth]&show2022inskcape=yes#inkscape_area">
+<img src=[fldr]/client/[theclient]/[theyear]/cover.png></a>
+[/hideif]
+
+[showif "[show2022inskcape]"="yes"]
+
+<table style="width:460px;" cellpadding=0 cellspacing=0 border=0>
+<tr><td align=right><a href="[thispage]?[security]&display=[display]&theyear=[theyear]&themonth=[themonth]#inkscape_area" class="printable">Close</a></td></tr>
+<tr><td align=center>
+<div style="width:400px; height:300px;background:#000;padding:10px;text-align:center;border-radius:5px 5px 0px 0px;">
+<iframe src="[fldr]/client/[theclient]/2022/present.htm" style="width:100%;border:none;height:100%" /></iframe>
+</div>
+</td></tr>
+<tr><td>
+<div style="padding-top:2px;"></div>
+<div style="padding:5px;background:#000;border-radius:2px;"></div></td></tr>
+</table>
+[/showif]
+
+
+
+
+
+<div>&nbsp;</div>
+
+
+
+
+
+
+<div id="close_budget">
+<a href="javascript:ReverseContentDisplay('close_budget'); ReverseContentDisplay('open_budget');" class="printable" style="text-decoration:none;">
+2023 Budget <i class="fa">&#xf078;</i> (show)</a></div>
+<div id="open_budget" style="display:none;">
+<a href="javascript:ReverseContentDisplay('close_budget'); ReverseContentDisplay('open_budget');" class="printable" style="text-decoration:none;">
+2023 Budget <i class="fa">&#xf077;</i> (hide)</a> 
+<br><br>
+
+[!]==============2023 budget================[/!]
+
+[table name=2023budget&fields=line,acct_id,tag,amount,hide_stat]
+[search db=[fldr]/client/[theclient]/acct_chart.db&nelinedata=[blank]&linesort=1&linetype=num][founditems][!]
+[/!][line]	[acct_id]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][founditems][tag]	[amount][/founditems][!]
+[/!][/search]	[search db=[fldr]/client/[theclient]/[theyear]/hide.db&eqhidedata=[acct_id]][numfound][/search]
+[/founditems][/search]
+[/table]
+
+
+[search table=2023budget&netagdata=[blank]&linesort=1&linetype=num]
+<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;">
+[founditems]
+<tr><td>[index]</td><td>
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]
+[founditems]
+[acct_title][hideif [countchars][sub_ledger][/countchars]=0], [sub_ledger][/hideif]
+[/founditems]
+[/search]
+
+</td><td align=right>[format thousands .2f][amount][/format]</td></tr>
+[/founditems]
+<tr><td>&nbsp;</td><td>TOTAL</td><td align=right>
+[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+</td></tr>
+
+</table>
+[/search]
+
+[!]==============2023 budget================[/!]
+
+
+</div>
+
+
+
+
+
+
+
+[!]===========
+<div>
+minsitry
+[search table=2023budget&neamountdatarq=[blank]&eqtagdatarq=ministry&linesort=1&linetype=num]
+<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;">
+[founditems]
+<tr><td>[index] - [tag]</td><td>
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]
+[founditems]
+[acct_title][hideif [countchars][sub_ledger][/countchars]=0], [sub_ledger][/hideif]
+[/founditems]
+[/search]
+
+</td><td align=right>[format thousands .2f][amount][/format]</td></tr>
+[/founditems]
+<tr><td>&nbsp;</td><td>TOTAL</td><td align=right>
+[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+</td></tr>
+
+</table>
+[/search]
+</div>
+=========[/!]
+
+
+
+

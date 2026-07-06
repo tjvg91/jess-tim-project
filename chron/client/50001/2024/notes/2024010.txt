@@ -1,0 +1,77 @@
+[text]total_100040=[math][search db=[fldr]/client/[theclient]/2024/journal_entry.db&eqacct_iddatarq=100040&eqsidedatarq=dr]
+[math][founditems]+[amount][/founditems][/math][/search]-[!]
+[/!][search db=[fldr]/client/[theclient]/2024/journal_entry.db&eqacct_iddatarq=100040&eqsidedatarq=cr]
+[math][founditems]+[amount][/founditems][/math][/search][/math][/text]
+
+This account is composed of the following:
+<p>
+
+
+[table name=cleaning_exp&fields=item_1,item_2,amount]		
+[url]Detergents[/url]		1150.9
+[url]Cleaning Tools[/url]	[url] (broom, mop etc)[/url]	5160.5
+[url]Garbage disposal bags[/url]		2939.79
+[url]Sanitation & Disinfectant[/url]	[url] (freshener, lysol)[/url]	771.5
+[url]Dishwashing essentials[/url]	[url]<br>(dishwashing liquid supplied freely by Piezas family)[/url]	392.75
+[url]Insecticide / Repellents[/url]		1790
+[url]403 rolls - Tissue paper, 2-3-ply<br>(average cost of 13.74 per roll)[/url]		5535.25
+[/table]		
+
+
+
+
+
+
+
+
+
+
+
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" class="content" width=100% border=0>
+<tr><td>
+
+	<table cellpadding=7 cellspacing=0 width=100% border=0>
+
+
+
+[search table=cleaning_exp&neitem_1data=[blank]&deamountsort=1&amounttype=number]
+[founditems]
+<tr><td>[unurl][item_1][item_2][/unurl]</td><td align=right valign=top>[format thousands .2f][amount][/format]</td><td valign=top>
+
+[format .2f][math]([amount]/[search table=cleaning_exp&neamountdata=[blank]][math][founditems]+[amount][/founditems][/math][/search])*100[/math][/format]%
+
+
+</td></tr>
+[/founditems]
+[/search]
+
+<tr><td class="top thick"><b>
+	[if "[notes_to_fs]"="edit"][then]<a href="acctg_ledger.tpl?[security]&theyear=2024&acct_id=100040" class="printable">TOTAL CLEANING SUPPLIES</a>[/then]
+	[else]TOTAL CLEANING SUPPLIES[/else][/if]</td>
+<td align=right valign=top class="top thick">
+[format thousands .2f][!]
+[/!][search table=cleaning_exp&neamountdata=[blank]][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!][/format]
+
+</td><td valign=top>[showif [total_100040]=[search table=cleaning_exp&neamountdata=[blank]][math][founditems]+[amount][/founditems][/math][/search]]&nbsp; &nbsp; <span style="border-radius: 15px; padding: 1px 4px; white-space: nowrap;" class="top right bottom left"><i class="fa">&#xf00c;</i> autoconfirmed</span>[/showif]</td></tr>
+
+	</table>
+
+</td><td>
+
+[showif [total_100040]=7422.14]&nbsp; &nbsp; <span style="border-radius: 15px; padding: 1px 4px; white-space: nowrap;" class="top right bottom left"><i class="fa">&#xf00c;</i> autoconfirmed</span>[/showif]
+
+</td></tr>
+<tr><td colspan=2>
+
+<div id="chartContainer3" style="height: 350px; width: 100%; margin: 0px auto;"></div>
+
+</td></tr>
+</table>
+
+
+
+
+
+
+

@@ -1,0 +1,37 @@
+[table name=class_info&fields=auth_id]
+10000
+10004
+10005
+10006
+10010
+[/table]
+
+[text]hidden=******[/text]
+
+
+
+
+
+
+The Redeemer's Covenant Baptist Church of Cebu, Inc. was incorporated on January 22, 2019 in Cebu City, Philippines, 
+as a religious non-stock corporation, duly registered under the Securities & Exchange Commission with Certificate No. CN201961116.
+<p>
+Furthermore, the church organization is an independent, non-denominational local church, and has no affiliated entities: religious or otherwise.
+<p>
+It's principal place of business is at &nbsp;<span class="fa">&#xf041;</span>&nbsp; No. 53 Pablo U. Abella Street, Labangon, Cebu City, Cebu, Philippines, 6000.
+
+	[!]---
+	The Financial Statements for the period ended December 31, 2020 and 2019 were not yet audited, much less submitted to the 
+	Bureau of Internal Revenue (BIR).
+	---authorized for issue by the Board of Trustees on ______________.
+	
+	Net Assets Classification:
+	
+	aDMINISTRATION & running costs xxx
+	Less non-cash depre (xx)
+	ADD: capex
+	total cash required xxxx
+	funded by this yrs collection xxxx
+	surplus/deficit
+	
+	---[/!]

@@ -1,0 +1,3 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949254094	08/29/2024	15:01:34	T5 82			walk-in												
+2	73949254094	08/29/2024	15:01:59							Bintana Roast Beef, with mash 	10060	1	220						

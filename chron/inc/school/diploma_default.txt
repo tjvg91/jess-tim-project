@@ -1,0 +1,470 @@
+<table width=100% border=0 cellpadding=0 cellspacing=0 class="noprint">
+<tr><td valign=top style="padding:10px;">
+
+
+
+
+
+	SY [latestsy]-[math][latestsy]+1[/math] : 
+		[search table=diploma&nediploma_gradedata=[blank]]
+		[founditems]
+			[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[diploma_grade]]
+
+			[if [diploma_grade]=[latestlevel]][then]
+				[founditems][k12][/founditems]
+			[/then][else]
+				[founditems]
+				<a href="school_list.tpl?[security]&listing=all&what_sy=[latestsy]&what_grade=[diploma_grade]" class="printable">[k12]</a>
+				[/founditems]
+			[/else][/if]
+
+			[/search]
+		[/founditems]
+		[/search]
+
+
+<p>
+
+	
+	<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=diploma&get_all_diplomas=yes" >
+	<button class="b3d grey" style="border-radius: 30px;">Print all [numfound] graduate diplomas</button></a>
+	<p>
+	
+	<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;">
+
+	[search table=graduating&neseqdata=[blank]&desexsort=1&lastnamesort=2]
+	[founditems]
+	[if [get_diploma_id]=[idno]][then]
+	<tr><td>[index]</td><td>[idno]</td><td bgcolor=red>
+	[lastname], [firstname] [mdlname] [extn]
+	
+	([countchars][firstname] [mdlname] [lastname] [extn][/countchars] = 
+	[countchars][firstname] x. [lastname] [extn][/countchars])
+	</td><td>[uppercase][sex][/uppercase]</td><td>
+	
+	<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=diploma&get_loyalty_id=[idno]" class="printable">Loyalty</a>
+	
+		[if "[loyalty]"="yes"][then]<span class="fa">&#xf08a;</span>  
+		<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=diploma&get_loyalty_id=[idno]" class="printable">Loyalty</a>
+		[/then][else]&nbsp;[/else][/if]
+		
+		
+	</td></tr>
+		
+	[/then][else]
+	<tr><td>[index]</td><td>[idno]</td><td>
+	<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=diploma&get_diploma_id=[idno]" [!]
+	[/!]class="printable">[lastname], [firstname] [mdlname] [extn]</a>
+	
+	([countchars][firstname] [mdlname] [lastname] [extn][/countchars]=[countchars][firstname] x. [lastname] [extn][/countchars]
+	)
+	</td><td>[uppercase][sex][/uppercase]</td>
+	<td[showif [get_loyalty_id]=[idno]] bgcolor=red[/showif]>
+	
+		[if "[loyalty]"="yes"][then]<span class="fa">&#xf08a;</span>  
+		<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=diploma&get_loyalty_id=[idno]" class="printable">Loyalty</a>
+		[/then][else]&nbsp;[/else][/if]
+	</td></tr>
+	[/else][/if]
+
+	[/founditems]
+	[/search]
+
+	<tr><td colspan=5>
+		<table>
+		<tr><td>Diplomas:</td><td>
+		[search table=graduating&neseqdata=[blank]&desexsort=1&lastnamesort=2]
+		[numfound][/search]</td><td>
+		<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=diploma&get_all_diplomas=yes"><button>Print All</button></a>
+		</td></tr>
+		
+		<tr><td>Loaylty Award:</td>
+		[search table=graduating&eqloyaltydata=yes&desexsort=1&lastnamesort=2]
+		<td>[numfound]</td>
+		</td><td>
+		[if [numfound]=0][then]x[/then][else]
+		<a href="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=diploma&get_all_loyalty=yes"><button>Print All</button></a>
+		[/else][/if]
+		</td>
+		[/search]
+		</tr>
+		</table>
+
+
+	</td></tr>
+	</table>
+
+
+
+</td><td valign=top align=center style="padding:25px;">
+
+
+[!]
+DIPLOAM
+get_diploma_id=[get_diploma_id]
+
+diploma_grade
+
+&what_sy=[latestsy]&what_grade=[latestlevel]
+
+diploma=[get_diploma_id]
+loyalty=[get_loyalty_id]
+[/!]
+
+
+[showif "[get_all_diplomas]"="yes"]
+
+<h1>hello</h1>	
+	<div style="padding:10px;"></div>
+	
+	
+	
+	
+	<div style="border-radius: 15px; max-width: 600px; min-height: 200px; padding:12px;" class="top right bottom left">
+	
+	[search table=graduating&neseqdata=[blank]&desexsort=1&lastnamesort=2]
+	[founditems]
+		<span class='remarks'><span style="line-height: 300%;padding: 7px; [!]
+		[/!]border-radius: 20px;" class="top right bottom left">([index]) [lastname], [firstname]</span> &nbsp;</span>
+	[/founditems]
+	[/search]</div>
+[/showif]
+
+
+[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]]
+
+[founditems]
+
+
+
+
+
+[hideif "[get_diploma_id]"="[raw][get_diploma_id][/raw]"]
+<div style="width:600px;height:424px;position: relative; background: url([fldr]/client/[theclient]/files/diploma/[!]
+[/!][search table=diploma&eqdiploma_gradedata=[latestlevel]][!]
+[/!][founditems][canva_cert][/founditems][/search]);[!]
+[/!]background-repeat: no-repeat;background-size: contain;" class="top right bottom left">
+<div style="position: absolute;width: 600px;top: 90px;text-align: center;color: #254118;">
+	<table border=0 cellpadding=0 cellspacing=0 width=100%><tr><td align=center>[!] ethena glassantiqua remora pax
+		[/!]<table cellpadding=0 cellspacing=0 style="font-family: ethena;font-size: 48px;font-weight: 100;width:380px;text-align:center;"><tr><td>[!]
+		[/!][firstname]
+		[!]
+		[/!][hideif "[mdlname]"="n/a"] [!]
+		[/!][if [countchars][firstname] [mdlname] [lastname] [extn][/countchars]>29][then]
+		[getchars start=1&end=1][mdlname][/getchars].
+		[/then][else][mdlname][/else][/if] [/hideif][!]
+		[/!] [lastname][hideif [countchars][extn][/countchars]=0] [extn][/hideif][!]
+		[/!]</td></tr></table>[!]
+	[/!]</td></tr>[!]
+	[/!]<tr><td align=center>[!]
+		[/!]<table border=0 cellpadding=0 cellspacing=0 style="font-family: glassantiqua; font-size: 18px;line-height: 115%;"><tr><td align=center>[!]
+		[/!](Learner's Reference Number: [lrn])<br>
+		has attended and has satisfactorily completed<br>
+		[uppercase][search table=diploma&eqdiploma_gradedata=[latestlevel]][founditems][papel][/founditems][/search][/uppercase]
+		<br>
+		during the
+		<br>
+		School Year [latestsy]-[math][latestsy]+1[/math]
+		<br>
+		and is therefore awarded this Certificate of Promotion to 
+		[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[math][latestlevel]+1[/math]]
+		[founditems][k12][/founditems][/search]
+		<br>
+		Signed in the City of Cebu, Philippines this [graduation_day].
+		</td></tr></table>[!]
+	[/!]</td></tr>[!]
+	[/!]</table>
+</div>
+</div>
+[/hideif]
+
+
+[hideif "[get_loyalty_id]"="[raw][get_loyalty_id][/raw]"]
+<div style="width:600px;height:424px;position: relative; background: url([fldr]/client/[theclient]/files/diploma/loyalty.png);[!]
+[/!]background-repeat: no-repeat;background-size: contain;" class="top right bottom left">
+<div style="position: absolute;width: 600px;top: 120px;text-align: center;color: #254118;">
+	<table border=0 cellpadding=0 cellspacing=0 width=100%><tr><td align=center>[!]
+		[/!]<table cellpadding=0 cellspacing=0 style="font-family: remora;font-size: 28px;font-weight: 100;width:400px;text-align:center;"><tr><td>[!]
+		[/!][firstname] [!]
+		[/!][hideif "[mdlname]"="n/a"] [!]
+		[/!][if [countchars][firstname] [mdlname] [lastname] [extn][/countchars]>29][then]
+		[getchars start=1&end=1][mdlname][/getchars].
+		[/then][else][mdlname][/else][/if] [/hideif][!]
+		[/!] [lastname][hideif [countchars][extn][/countchars]=0] [extn][/hideif][!]
+		[/!]</td></tr></table>[!]
+	[/!]</td></tr>[!]
+	[/!]<tr><td align=center><div style="padding:35px;"></div>[!]
+		[/!]<table border=0 cellpadding=0 cellspacing=0 style="font-family: glassantiqua;font-size: 14px;font-weight: 400;">
+		<tr><td align=center>[!]
+		[/!]This award is given to the student who has attended our school from 
+		[showif [latestlevel]=114]Grade 3 to Grade 10.[/showif]
+		[showif [latestlevel]=110]Kinder 1 to Grade 6.[/showif]
+		<br>
+		Signed in the City of Cebu, Philippines this [graduation_day].
+		</td></tr></table>[!]
+	[/!]</td></tr>[!]
+	[/!]</table>
+
+</div>
+</div>
+[/hideif]
+
+
+
+[/founditems][/search]
+<div style=padding:12px;"></div>
+
+<div class="top right bottom left" style="border-radius:15px; padding:25px;text-align:left;">
+
+<table cellpadding=7 cellspacing=0 border=0>
+<tr><td colspan=3 style="font-size:18px;"><i class="fa">&#xf02f;</i> <u>Recommended Printer Settings</u>:</td></tr>
+<tr><td>Paper Size</td><td>:</td><td>8.5 x 11 (short)</td></tr>
+<tr><td>Margin</td><td>:</td><td>Top=0.28" (inch), Bottom=0, Left=0 & Right=0</td></tr>
+<tr><td>Print Background</td><td>:</td><td>Yes</td></tr>
+<tr><td>Paper Orientation</td><td>:</td><td>Landscape</td></tr>
+</table>
+
+</div>
+</td></tr>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[!]=============printable start==========[/!]
+
+
+
+		
+		
+
+<div class="printthis" style="overflow: hidden;">
+
+<center>
+
+[showif "[get_all_loyalty]"="yes"]
+
+[search table=graduating&eqloyaltydata=yes&desexsort=1&lastnamesort=2]
+[founditems]
+
+<div>
+	<div style="width:1030px;height:750px;position: relative; background: url([fldr]/client/[theclient]/files/diploma/loyalty.png);[!]
+	[/!]background-repeat: no-repeat;background-size: contain;">
+
+	<div style="position: absolute;width: 1020px;top: 200px;text-align: center;color: #254118;">
+	<table border=0 cellpadding=0 cellspacing=0 width=100%><tr><td align=center>
+		<div style="max-height: 140px;">[!]
+		[/!]<table cellpadding=0 cellspacing=0 style="font-family: remora;font-size: 60px[!]
+		[/!];font-weight: 100;width:810px;text-align:center;">
+		<tr><td contenteditable="true">[!]
+		[/!][firstname] 
+		[!]
+		[/!][hideif "[mdlname]"="n/a"][!]
+		
+		[/!][hideif [countchars][firstname]	[!]
+		[/!][hideif '[mdlname]'='n/a'][!]
+		[/!][if [countchars][firstname] [mdlname] [lastname] [extn][/countchars]>29][then][!]
+		[/!][getchars start=1&end=1][mdlname][/getchars].[!]
+		[/!][/then][else][mdlname][/else][/if][/hideif][!]
+		[/!] [lastname] [extn][/countchars]>26][!]
+			[/!][if [countchars][firstname] [mdlname] [lastname] [extn][/countchars]>29][then]
+			[getchars start=1&end=1][mdlname][/getchars].
+			[/then][else][mdlname][/else][/if][!]
+		[/!] [/hideif][!]
+		
+		 [/!][/hideif][!]
+		[/!] [lastname] [extn][!]
+		[/!]</td></tr></table>
+		</div>
+		[!]
+	[/!]</td></tr>[!]
+	[/!]<tr><td align=center><div style="padding:50px;"></div>[!]
+		[/!]<table border=0 cellpadding=0 cellspacing=0 style="font-family: glassantiqua; font-size: 24px;"><tr><td align=center>[!]
+		[/!]This award is given to the student who has attended our school from 
+		[showif [latestlevel]=114]Grade 3 to Grade 10.[/showif]
+		[showif [latestlevel]=110]Kinder 1 to Grade 6.[/showif]<br>
+		Signed in the City of Cebu, Philippines this [graduation_day].
+		</td></tr></table>[!]
+	[/!]</td></tr>[!]
+	[/!]</table>
+	</div>
+</div>
+<div style="page-break-after: always;"></div>
+[/founditems]
+[/search]
+
+[/showif]
+
+[showif "[get_all_diplomas]"="yes"]
+
+[search table=graduating&neseqdata=[blank]&desexsort=1&lastnamesort=2]
+
+
+[founditems]
+<div>
+	<div style="width:1030px;height:750px;position: relative; background: url([fldr]/client/[theclient]/files/diploma/[!]
+	[/!][search table=diploma&eqdiploma_gradedata=[latestlevel]][!]
+	[/!][founditems][canva_cert][/founditems][/search]);[!]
+	[/!]background-repeat: no-repeat;background-size: contain;">
+	
+	<div style="position: absolute;width: 1020px;top: 160px;text-align: center;color: #254118;">
+	<table border=0 cellpadding=0 cellspacing=0 width=100%><tr><td align=center>
+
+<table cellpadding=0 cellspacing=0 style="font-family: remora;font-size: 60px;font-weight: 100;width:800px;text-align:center;">
+<tr><td>
+
+
+
+	[!]
+		[/!]<table cellpadding=0 cellspacing=0 style="font-family: ethena;font-size: 96px;font-weight: 100;width:800px;text-align:center;"><tr><td>[!]
+		[/!][firstname]
+		[!]
+		[/!][hideif "[mdlname]"="n/a"] [!]
+		[/!][if [countchars][firstname] [mdlname] [lastname] [extn][/countchars]>29][then]
+		[getchars start=1&end=1][mdlname][/getchars].
+		[/then][else][mdlname][/else][/if] [/hideif][!]
+		[/!] [lastname] [extn][!]
+		[/!]</td></tr></table>[!]
+	[/!]
+
+		
+		</td></tr></table>
+	
+[!]===================	
+Yoanna Alexandra C. Escober
+	[!]
+		[/!]<table bgcolor=red cellpadding=0 cellspacing=0 style="font-family: ethena;font-size: 96px;font-weight: 100;width:800px;text-align:center;"><tr><td>[!]
+		[/!][firstname]
+		[!]
+		[/!][hideif "[mdlname]"="n/a"] [!]
+		[/!][if [countchars][firstname] [mdlname] [lastname] [extn][/countchars]>29][then]
+		[getchars start=1&end=1][mdlname][/getchars].
+		[/then][else][mdlname][/else][/if] [/hideif][!]
+		[/!] [lastname] [extn][!]
+		[/!]</td></tr></table>[!]
+	[/!]
+===========[/!]
+	
+	</td></tr>[!]
+	[/!]<tr><td align=center>[!]
+		[/!]<table border=0 cellpadding=0 cellspacing=0 style="font-family: glassantiqua; font-size: 28px;line-height: 115%;">
+		<tr><td align=center>[!]
+		[/!](Learner's Reference Number: [lrn])<br>
+		has attended and has satisfactorily completed<br>
+		[uppercase][search table=diploma&eqdiploma_gradedata=[latestlevel]][founditems][papel][/founditems][/search][/uppercase]
+		<br>
+		during the
+		<br>
+		School Year [latestsy]-[math][latestsy]+1[/math]
+		<br>
+		and is therefore awarded this Certificate of Promotion to 
+		[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[math][latestlevel]+1[/math]]
+		[founditems][k12][/founditems][/search]
+		<br>
+		Signed in the City of Cebu, Philippines this [graduation_day].
+		</td></tr></table>[!]
+	[/!]</td></tr>[!]
+	[/!]</table>
+	</div>
+</div>
+<div style="page-break-after: always;"></div>
+[/founditems]
+[/search]
+[/showif]
+
+
+[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]][founditems]
+
+
+[hideif "[get_diploma_id]"="[raw][get_diploma_id][/raw]"]
+	<div style="width:1030px;height:750px;position: relative; background: url([fldr]/client/[theclient]/files/diploma/[!]
+	[/!][search table=diploma&eqdiploma_gradedata=[latestlevel]][!]
+	[/!][founditems][canva_cert][/founditems][/search]);[!]
+	[/!]background-repeat: no-repeat;background-size: contain;">
+	
+	<div style="position: absolute;width: 1020px;top: 160px;text-align: center;color: #254118;">
+	<table border=0 cellpadding=0 cellspacing=0 width=100%><tr><td align=center>[!]
+		[/!]<table cellpadding=0 cellspacing=0 style="font-family: ethena;font-size: 96px;font-weight: 100;width:800px;text-align:center;"><tr><td>[!]
+		[/!][firstname]
+		[!]
+		[/!][hideif "[mdlname]"="n/a"] [!]
+		[/!][if [countchars][firstname] [mdlname] [lastname] [extn][/countchars]>29][then]
+		[getchars start=1&end=1][mdlname][/getchars].
+		[/then][else][mdlname][/else][/if] [/hideif][!]
+		[/!] [lastname] [extn][!]
+		[/!]</td></tr></table>[!]
+	[/!]</td></tr>[!]
+	[/!]<tr><td align=center>[!]
+		[/!]<table border=0 cellpadding=0 cellspacing=0 style="font-family: glassantiqua; font-size: 28px;line-height: 115%;">
+		<tr><td align=center>[!]
+		[/!](Learner's Reference Number: [lrn])<br>
+		has attended and has satisfactorily completed<br>
+		[uppercase][search table=diploma&eqdiploma_gradedata=[latestlevel]][founditems][papel][/founditems][/search][/uppercase]
+		<br>
+		during the
+		<br>
+		School Year [latestsy]-[math][latestsy]+1[/math]
+		<br>
+		and is therefore awarded this Certificate of Promotion to 
+		[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[math][latestlevel]+1[/math]]
+		[founditems][k12][/founditems][/search]
+		<br>
+		Signed in the City of Cebu, Philippines this [graduation_day].
+		</td></tr></table>[!]
+	[/!]</td></tr>[!]
+	[/!]</table>
+	</div>
+[/hideif]
+	
+[hideif "[get_loyalty_id]"="[raw][get_loyalty_id][/raw]"]
+
+	<div style="width:1030px;height:750px;position: relative; background: url([fldr]/client/[theclient]/files/diploma/loyalty.png);[!]
+	[/!]background-repeat: no-repeat;background-size: contain;">
+
+	<div style="position: absolute;width: 1020px;top: 200px;text-align: center;color: #254118;">
+	<table border=0 cellpadding=0 cellspacing=0 width=100%><tr><td align=center>[!]==changed font-size: from 60px 56px; during test of rexzel===
+		[/!]<table cellpadding=0 cellspacing=0 style="font-family: remora;font-size: 56px;font-weight: 100;width:800px;text-align:center;"><tr><td>[!]
+		[/!][firstname][!]
+		[/!][hideif "[mdlname]"="n/a"] [!]
+		[/!][if [countchars][firstname] [mdlname] [lastname] [extn][/countchars]>29][then]
+		[getchars start=1&end=1][mdlname][/getchars].
+		[/then][else][mdlname][/else][/if] [/hideif][!]
+		[/!] [lastname] [extn][!]
+		[/!]</td></tr></table>[!]
+	[/!]</td></tr>[!]
+	[/!]<tr><td align=center><div style="padding:60px;"></div>[!]
+		[/!]<table border=0 cellpadding=0 cellspacing=0 style="font-family: glassantiqua; font-size: 24px;"><tr><td align=center>[!]
+		[/!]This award is given to the student who has attended our school from 
+		[showif [latestlevel]=114]Grade 3 to Grade 10.[/showif]
+		[showif [latestlevel]=110]Kinder 1 to Grade 6.[/showif]<br>
+		Signed in the City of Cebu, Philippines this [graduation_day].
+		</td></tr></table>[!]
+	[/!]</td></tr>[!]
+	[/!]</table>
+	</div>
+[/hideif]
+
+</div>
+[/founditems][/search]
+
+</center>
+</div>
+
+[!]=============printable end==========[/!]

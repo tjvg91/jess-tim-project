@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958264040	11/27/2024	17:47:20	T6			walk-in												
+2	73958264040	11/27/2024	17:47:57							Kare-kare Bowl	10063	1	320						
+3	73958264040	11/27/2024	17:48:05							Pork Sinigang	10054	1	290						
+4	73958264040	11/27/2024	17:48:13							Canned Soda	10029	1	80						
+5	73958264040	11/27/2024	17:48:41							Iced Calamansi	10019	1	120						
+6	73958264040	11/27/2024	18:53:37							Brownie ala Mode	10031	1	120						
+7	73958264040	11/27/2024	18:53:47							Banana Cue ala Mode	10032	1	120						

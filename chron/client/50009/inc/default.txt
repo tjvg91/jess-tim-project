@@ -1,0 +1,472 @@
+<div style="width:100%;min-height:530px;">
+[!]====background remove transfered to 
+container footer bottm-fix div
+@ main.tpl
+[!]
+[/!]background-image: url([fldr]/client/[theclient]/files/bg/venturi.jpg);[!]
+[/!]background-repeat: no-repeat;background-size: cover;background-attachment: fixed;
+===========[/!]
+<div style="padding:100px;"></div>
+
+
+
+
+
+<center>
+
+[!]
+<pre style="color:#000;">
+[listfields db=[fldr]/client/[theclient]/db/profile.db][!]
+[/!][fieldname][hideif [index]=15]	[/hideif][/listfields][!]
+[/!][search db=[fldr]/client/[theclient]/db/profile.db&neref_iddata=[blank]&ref_idsort=1&ref_idtype=number&max=4][founditems]
+[listfields db=[fldr]/client/[theclient]/db/profile.db][!]
+[/!][interpret][[fieldname]][/interpret][hideif [index]=15]	[/hideif][/listfields][/founditems][/search]</pre>
+[/!]
+
+
+
+[!]==get landing page mssd===corrective 1/2==[/!]
+[showif "[role]"="custom"]
+	[hideif [findstring source=[referrer]&find=index.htm]=0]
+		[search db=[fldr]/client/[theclient]/local_right.db&equiddata=[myuid]]
+		[founditems]
+		[showif "[small_meter]"="y"]
+		<a href="mssd_tracker.tpl?[security]">Continue..</a>
+		[redirect url=[url]mssd_tracker.tpl?[security][/url]]
+		[/showif]
+		[/founditems]
+		[/search]
+	[/hideif]
+[/showif]
+
+
+
+<table><tr><td>
+
+	<table cellpadding="2" cellspacing="0" border="0">
+	
+	<tr class="nav_tab">
+	<form method="post" action="mssd.tpl?[security]">
+	<td style="width:100%;">
+
+[!]====autosugggest====[/!]
+<script type="text/javascript" src="[fldr]/client/[theclient]/lib/autosuggest.js"></script>
+
+<script>
+function RemoteStateSuggestions() {
+    if (typeof XMLHttpRequest != "undefined") {
+        this.http = new XMLHttpRequest();
+    } else if (typeof ActiveXObject != "undefined") {
+        this.http = new ActiveXObject("MSXML2.XmlHttp");
+    } else {
+        alert("No XMLHttpRequest object available. This functionality will not work.");
+    }
+}
+
+RemoteStateSuggestions.prototype.requestSuggestions = function (oAutoSuggestControl /*:AutoSuggestControl*/,
+                                                          bTypeAhead /*:boolean*/) {
+
+    var oHttp = this.http;
+                                                             
+    //if there is already a live request, cancel it
+    if (oHttp.readyState != 0) {
+        oHttp.abort();
+    }                 
+    
+    //build the URL
+    var sURL = "[fldr]/client/[theclient]/lib/suggestions.dna?userInput=" + encodeURIComponent(oAutoSuggestControl.textbox.value);
+    
+    //open connection to states.txt file
+    oHttp.open("get", sURL , true);
+    oHttp.onreadystatechange = function () {
+        if (oHttp.readyState == 4) {
+            //evaluate the returned text JavaScript (an array)
+            var aSuggestions = eval(oHttp.responseText);
+        
+            //provide suggestions to the control
+            oAutoSuggestControl.autosuggest(aSuggestions, bTypeAhead);        
+        }    
+    };
+    oHttp.send(null);
+    
+
+};
+</script>
+<link rel="stylesheet" type="text/css" href="[fldr]/client/[theclient]/lib/autosuggest.css" /> 
+
+
+       
+<script type="text/javascript">
+window.onload = function () {
+var oTextbox = new AutoSuggestControl(document.getElementById("mcwd_accts"), new RemoteStateSuggestions());        
+}
+</script>
+
+<style>
+div.suggestions {
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    position: absolute;   
+    background-color: #ffffff;
+    width: 480px; /* Matches your input width perfectly */
+    z-index: 9999;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+}
+
+div.suggestions div {
+    cursor: default;
+    padding: 8px 14px; /* Matches your text padding rhythm */
+    font-size: 18px;
+    color: #333333;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* Hover / Arrow-key active state */
+div.suggestions div.current {
+    background-color: red; 
+    color: white;          
+}
+</style>
+<input id="mcwd_accts" type="text" name="q" autocomplete=off placeholder="Serial No, Concode, JO #, Account Name Search" [!]
+	[/!]style="padding:14px;font-size:18px;width:450px;[showif "[t]"="d"]background-color:#eee;[/showif]" class="top right bottom left">
+[!]====autosuggest=====[/!]
+	
+[!]===
+	<input list="query" type="text" name="q" autocomplete=on placeholder="Serial No, Concode, JO #, Account Name Search" [!]
+	[/!]style="padding:14px;font-size:18px;border:1px solid #ddd;width:440px;background-color:#eee;" value="">[!]
+	[/!]<datalist id="query">[!]
+	[/!][search db=[fldr]/client/[theclient]/db/profile.db&neconcodedata=[blank]][!]
+	[/!][founditems][!]
+	[/!]<option>[concode]</option>[!]
+	[/!][/founditems][!]
+	[/!][/search][!]
+	[/!][search db=[fldr]/client/[theclient]/db/replace.db&nesndata=[blank]&snsumm=t][!]
+	[/!][founditems][!]
+	[/!]<option>[sn]</option>[!]
+	[/!][/founditems][!]
+	[/!][/search][!]
+	[/!]</datalist>
+====[/!]
+	</td><td><button class="b3d blue" style="padding:13px;">Find</button></td>
+	</form></tr>
+	
+	<tr class="nav_mobile">
+	<form method="post" action="mssd.tpl?[security]">
+	<td style="width:100%;">
+	<input type="text" name="q" value="" style="width:90%;padding:14px;font-size:18px;border:1px solid #ddd;background-color:#eee;" placeholder="Search...">
+	</td><td><button class="b3d blue" style="padding:13px;">Find</button></td>
+	</form></tr>	
+	
+
+	<tr><td style="font-weight:bold;" colspan=2 align=center>
+[!]====
+	<span class='remarks'><span class='remarks_p' style="background:#ccc;">
+	<a href="meter_accomp.tpl?[security]" style="text-decoration:none;color:#000;"><i class="fa">&#xf024;</i> &nbsp;Accomplishment</a> 
+	</span></span> 
+	&nbsp;	
+	<span class='remarks'><span class='remarks_p'  style="background:#ccc;">
+	<a href="meter_sched.tpl?[security]&sched=sched_size" style="text-decoration:none;color:#000;"><i class="fa">&#xf02b;</i> &nbsp;Meter Sizes</a> 
+	</span></span> 	
+	&nbsp;
+====[/!]
+	
+
+
+	<div style="cursor:pointer;" class="optiondown">
+		<span class='remarks'><span class='remarks_p'  style="background-color:#eee;color:#000;">[!]
+		[/!] <i class="fa">	&#xf0e4;</i> &nbsp; Small Meters <i class="fa">&#xf078;</i></span></span> &nbsp;
+		<div class="optiondown-content" style="font-family:arial;background-color: #f9f9f9; border:1px solid gray; text-align:left;right: 0;min-width: 150px;">
+		[if "[confidential]"="yes"][then]
+		<a href="" class="printable un_link"><i class="fa">&#xf002;</i> &nbsp; JO SN Tracker</a>
+		<a href="" class="printable un_link"><i class="fa">&#xf041;</i> &nbsp; GPS</a>
+		<a href="" class="printable un_link"><i class="fa">&#xf0f6;</i> &nbsp;Testing Sheet</a>
+		[/then][else]
+		<a href="mssd_tracker.tpl?[security]" style="text-decoration:none;color:#000;"><i class="fa">&#xf002;</i> &nbsp; JO SN Tracker</a>
+		<a href="meter_coord.tpl?[security]" class="printable"><i class="fa">&#xf041;</i> &nbsp; GPS</a> 
+		<a href="mssd_test.tpl?[security]" class="printable"><i class="fa">&#xf0f6;</i> &nbsp;Testing Sheet</a>
+		[/else][/if]
+		</div> 
+	</div>
+		
+
+
+
+	<div style="cursor:pointer;" class="optiondown">
+		<span class='remarks'><span class='remarks_p'  style="background-color:#eee;color:#000;">[!]
+		[/!] <i class="fa">&#xf0c0;</i> Employees <i class="fa">&#xf078;</i></span></span> &nbsp;
+		<div class="optiondown-content" style="font-family:arial;background-color: #f9f9f9; border:1px solid gray; text-align:left;right: 0;min-width: 150px;">
+		
+		[if "[confidential]"="yes"][then]
+		<a href="" class="printable un_link"><i class="fa">&#xf0c0;</i> &nbsp; Employees</a>
+		<a href="" class="printable un_link"><i class="fa">&#xf0c0;</i> &nbsp; Work Leaves</a> 
+		<a href="" class="printable un_link">&nbsp;<i class="fa">&#xf017;</i> &nbsp; Overtime</a> 
+		<a href="" class="printable un_link"><i class="fa">&#xf274;</i> &nbsp; Attendance</a> 
+		
+		[/then][else]
+		<a href="mssd_emp.tpl?[security]" class="printable"><i class="fa">&#xf0c0;</i> &nbsp; Employees</a>
+		<a href="mssd_leave.tpl?[security]" class="printable"><i class="fa">&#xf0c0;</i> &nbsp; Work Leaves</a> 
+		<a href="mssd_over.tpl?[security]" class="printable">&nbsp;<i class="fa">&#xf017;</i> &nbsp; Overtime</a> 
+		<a href="attendance.tpl?[security]" class="printable"><i class="fa">&#xf274;</i> &nbsp; Attendance</a> 
+		[showif "[role]"="author"]
+		<a href="portal.tpl?[security]" class="printable">&nbsp;<i class="fa">&#xf126;</i> &nbsp; Portal</a> 
+		[/showif]
+		[/else][/if]
+		
+		</div> 
+	</div>	
+
+	<span class='remarks'><span class='remarks_p'  style="background-color:#eee;">[!]
+	[/!]
+	
+	[if "[confidential]"="yes"][then]
+	<a href="" style="text-decoration:none;color:#000;" class="un_link"><i class="fa">&#xf201;</i> &nbsp;Statistics</a>
+	[/then][else]
+	<a href="meter_dashboard.tpl?[security]" style="text-decoration:none;color:#000;"><i class="fa">&#xf201;</i> &nbsp;Statistics</a>
+	[/else][/if]
+	[!]
+	[/!]</span></span>
+
+
+[!]====hide===		
+	<span class='remarks'><span class='remarks_p'  style="background-color:#eee;">[!]
+	[/!]<a href="meter_add.tpl?[security]" style="text-decoration:none;color:#000;"><i class="fa">&#xf067;</i> &nbsp;Add Meter</a>[!]
+	[/!]</span></span>
+=====[/!]
+
+[if "[ipaddress]"="127.000.000.001"][then]
+
+
+	<span class='remarks'><span class='remarks_p' style="background-color:#eee;">[!]
+	[/!]<a href="meter_dup.tpl?[security]" style="text-decoration:none;color:#000;"><i class="fa">&#xf0c5;</i> &nbsp; Duplicate SN</a> [!]
+	[/!]</span></span>
+
+
+[/then][else]
+
+
+
+
+[table name=all_active_meter&fields=ref_id,concode,group,ins_date,sn,size,brand,status][!]
+[/!][search db=[fldr]/client/[theclient]/db/profile.db&eqstatusdatarq=[blank]][founditems]
+[ref_id]	[concode]	[group]	[!]
+		[/!][search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&nesndatarq=[blank]&deins_datesort=1&ins_datetype=date&max=1][!]
+		[/!][founditems][!]
+		[/!][ins_date]	[sn]	[size]	[brand][!]
+		[/!][/founditems][!]
+		[/!][/search]	[status][!]
+[/!][/founditems][/search]
+[/table]
+[table name=detect_duplicate&fields=ref_id,concode,group,brand,size,sn,concode_count][!]
+[/!][search table=all_active_meter&nesndatarq=[blank]][founditems]
+[ref_id]	[concode]	[group]	[brand]	[size]	[sn]	[!]
+[/!][search table=all_active_meter&eqsndata=[sn]][numfound][/search][!]
+[/!][/founditems][/search]
+[/table]
+[search table=detect_duplicate&grconcode_countdatarq=1&eqgroupdatarq=comm&snsumm=t][!]
+	[/!]
+	[if "[confidential]"="yes"][then]
+	<span class='remarks un_link'><span class='remarks_p'  style="background-color:#eee;"[hideif [numfound]=0] id="error"[/hideif]>[!]
+	[/!] <i class="fa">&#xf0f6;</i> &nbsp; Duplicate SN[showif [numfound]>1]'s[/showif] [!]
+	[/!]</span></span>
+	[/then][else]
+	<a href="meter_dup.tpl?[security]" style="text-decoration:none;color:#000;">[!]
+	[/!]<span class='remarks'><span class='remarks_p'  style="background-color:#eee;"[hideif [numfound]=0] id="error"[/hideif]>[!]
+	[/!] <i class="fa">&#xf0f6;</i> &nbsp; Duplicate SN[showif [numfound]>1]'s[/showif] [!]
+	[/!]</span></span></a>
+	[/else][/if]
+[/search]
+
+[/else][/if]
+
+
+&nbsp; 
+	<div style="cursor:pointer;" class="optiondown">
+		<span class='remarks'><span class='remarks_p'  style="background-color:#eee;color:#000;">[!]
+		[/!] &nbsp;More <i class="fa">&#xf078;</i></span></span> &nbsp;
+		<div class="optiondown-content" style="font-family:arial;background-color: #f9f9f9; border:1px solid gray; text-align:left;right: 0;min-width: 150px;">
+		[if "[confidential]"="yes"][then]
+		<a href="" class="printable un_link"><i class="fa">	&#xf0e4;</i> &nbsp; All Meter Listing</a>
+		<a href="" class="printable un_link"><i class="fa">&#xf024;</i> &nbsp;Accomplishment</a>
+		<a href="" class="printable un_link"><i class="fa">&#xf24d;</i> &nbsp;Pending JO's</a>
+		[/then][else]
+		<a href="meter.tpl?[security]" class="printable"><i class="fa">	&#xf0e4;</i> &nbsp; All Meter Listing</a>
+		<a href="meter_accomp.tpl?[security]" class="printable"><i class="fa">&#xf024;</i> &nbsp;Accomplishment</a>
+		<a href="meter_jobs.tpl?[security]" class="printable"><i class="fa">&#xf24d;</i> &nbsp;Pending JO's</a>
+		
+		<a href="mssd_mgr.tpl?[security]" class="printable"><i class="fa">&#xf24d;</i> &nbsp;Manager</a>
+
+		<a href="meter_small.tpl?[security]" class="printable"><i class="fa">&#xf042;</i> &nbsp;Small Meters</a>
+		
+		<a href="small_prev.tpl?[security]" class="printable"><i class="fa">&#xf042;</i> &nbsp;Small Preventive</a>
+		<a href="[thispage]?[security]&faqs=show" class="printable"><i class="fa">&#xf27b;</i> &nbsp;FAQs</a>
+		[/else][/if]
+		</div> 
+	</div>		
+
+
+	</td></tr></table>
+
+
+
+</td></tr>
+
+
+
+
+[table name=unaccomplished_jo&fields=sku,ref_id,concode,group,status,job,jo_no]
+[search db=[fldr]/client/[theclient]/db/replace.db&nejo_nodatarq=[blank]&eqins_datedatarq=[blank]][founditems]
+[sku]	[ref_id]	[concode]	[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]][founditems][group]	[status][/founditems][/search]	[lowercase][job][/lowercase]	[jo_no]
+[/founditems][/search]
+[/table]
+
+
+[!]====stats begins===[/!]
+<tr class="nav_laptop"><td align=center style="padding:3px;">
+
+			<table cellpadding=4 cellspacing=0 border=0 style="color:#111;">
+			<tr><td align=center style="background-color:#eee;padding:14px;box-shadow: #000 0px 2px 14px;width:120px;">
+				[if "[role]"="author"][then][!]
+				[/!][if "[downloadprofile]"="yes"][then][!]
+				[/!]<a href="[fldr]/temp/profile.xls" style="text-decoration:none;color:#000;"><i class="fa">&#xf063;</i></a>[!]
+				[/!][/then][else][!]
+				[/!]<a href="[thispage]?[security]&pulldown=profile" style="text-decoration:none;color:#000;" title="Download"><i class="fa">&#xf19c;</i></a>[!]
+				[/!][/else][/if][!]
+				[/!][/then][else]<i class="fa">&#xf19c;</i>[/else][/if]&nbsp; [!]
+				[/!][!]
+			[/!][showif "[pulldown]"="profile"][!]
+			[/!][writefile [fldr]/temp/profile.xls][listfields db=[fldr]/client/[theclient]/db/profile.db][!]
+			[/!][fieldname][hideif [index]=15]	[/hideif][/listfields][!]
+			[/!][search db=[fldr]/client/[theclient]/db/profile.db&neref_iddata=[blank]&ref_idsort=1&ref_idtype=number][founditems]
+			[listfields db=[fldr]/client/[theclient]/db/profile.db][!]
+			[/!][interpret][[fieldname]][/interpret][hideif [index]=15]	[/hideif][/listfields][/founditems][/search][/writefile][!]
+			[/!][redirect url=[url][thispage]?[security]&downloadprofile=yes[/url]][!]
+			[/!][/showif][!]
+				[/!]<span style="position: relative;display:inline-block;">[!]
+				[/!][if "[confidential]"="yes"][then]Account Listing[/then][else]
+					<a href="meter.tpl?[security]" style="text-decoration:none;color:#000;">Account Listing</a>
+					[search db=[fldr]/client/[theclient]/db/profile.db&eqaccount_namedata=[blank]]
+					[hideif [numfound]=0]
+					<a href="meter_new.tpl?[security]" style="text-decoration:none;" [!]
+					[/!]class="printable" style="text-decoration:none;">
+					<span style="position:absolute;right:-13px;[!]
+					[/!]top:-5px;padding:1px 4px;border-radius:5px;[!]
+					[/!]background-color:#ff5b5b;color: white;font-size:9px;border:1px solid #fff;">[!]
+					[/!][numfound]</span></a>
+					[/hideif]
+					[/search]
+					[/else][/if]
+				</span>
+			[!]
+			
+			#673ab7 blue
+			#ff5b5b red
+			[/!]
+				<div style="font-size:48px;">
+				[search db=[fldr]/client/[theclient]/db/profile.db&neref_iddata=[blank]]
+				[!]======[format thousands .0f][numfound][/format]====[/!]
+				<span data-purecounter-duration="3.5" data-purecounter-end="[numfound]" [!]
+				[/!]data-purecounter-once="true" data-purecounter-separator="," class="purecounter">0</span>
+				[/search]
+				</div>
+				
+			</td><td>&nbsp;</td>
+			<td align=center style="background-color:#eee;padding:14px;box-shadow: #000 0px 2px 14px;">
+				[if "[confidential]"="yes"][then]Unaccomplished[/then][else]
+				<a href="meter_jobs.tpl?[security]" style="text-decoration:none;color:#000;">Unaccomplished</a>
+				[/else][/if]
+				<table cellpadding=0 cellspacing=0 border=0><tr><td style="font-size:48px;">
+				[search table=unaccomplished_jo&neskudata=[blank]&dejo_nosort=1&jo_notype=number]
+				<span data-purecounter-duration="2.5" data-purecounter-end="[numfound]" [!]
+				[/!]data-purecounter-once="true" data-purecounter-separator="," class="purecounter">0</span>
+				[/search]</td><td>&nbsp;</td>
+				<td style="font-size:12px;">JO's</td></tr></table>
+			</td><td>&nbsp;</td><td align=center style="background-color:#eee;padding:14px;box-shadow: #000 0px 2px 14px;">
+				[if "[confidential]"="yes"][then]<i class="fa">&#xf0ad;</i>&nbsp; Rehab[/then][else]
+				<a href="meter_pending.tpl?[security]" style="text-decoration:none;color:#000;"><i class="fa">&#xf0ad;</i>&nbsp; Rehab</a>
+				[/else][/if]
+				<div style="font-size:48px;">[search db=[fldr]/client/[theclient]/db/pending.db&nerefdata=[blank]]
+					<span data-purecounter-duration="1.5" data-purecounter-end="[numfound]" [!]
+				[/!]data-purecounter-once="true" data-purecounter-separator="," class="purecounter">0</span>
+				[/search]</div>
+			</td><td>&nbsp;</td>
+			<td align=center style="background-color:#eee;padding:14px;box-shadow: #000 0px 2px 14px;">
+				[if "[confidential]"="yes"][then]<i class="fa">&#xf201;</i>&nbsp; JO Processed[/then][else]
+				<a href="meter_dashboard.tpl?[security]" style="text-decoration:none;color:#000;">[!]
+				[/!]<i class="fa">&#xf201;</i>&nbsp; JO Processed</a>[/else][/if]
+				<div style="font-size:48px;">
+				[search db=[fldr]/client/[theclient]/db/replace.db&neskudata=[blank]]
+				<span data-purecounter-duration="4.0" data-purecounter-end="[numfound]" [!]
+				[/!]data-purecounter-once="true" data-purecounter-separator="," class="purecounter">0</span>
+				[/search]
+				</div>
+			</td>
+			</tr>
+			
+			</table>
+
+</td></tr>
+[!]====stats end===[/!]
+
+
+</table>
+
+
+<script src="[fldr]/lib/purecounter_vanilla.js"></script>
+<script>
+// Initialize PureCounter by Default. It also can be stored on variable
+   new PureCounter();
+// Initialize PureCounter using custom selector and custom default configuration.
+// It also can be stored on variable
+   new PureCounter({
+    filesizing: true,
+    selector: ".filesizecount",
+    pulse: 2,
+   });
+</script>
+
+<div style="padding:4px;"></div>
+
+<div style="border-radius:30px;;padding:4px;display: inline-block;border:1px solid #333;background-color:#ddd;">
+[include [fldr]/id_photo/id_pic_dir.txt]
+[!]===[search table=uid_online&eqall_uidsdata=[uid]][numfound][/search]=[uid]===[/!]
+
+
+<span  style="position: relative;display: inline-block;">
+<img style="width:40px;border-radius:50%;border:1px solid #888;"src="[fldr]/id_photo/[!]
+[/!][search table=id_pic&bwfilenamedata=10000][founditems][filename][/founditems][!]
+[/!][/search]" [!]
+[/!]title="[search db=[fldr]/data/uid.db&equiddata=10000][founditems][capitalize][first_name][/capitalize][/founditems][/search]">
+[hideif [search table=uid_online&eqall_uidsdata=[uid]][numfound][/search]=0]
+<span style="position: absolute;bottom: 2px;right: 2px;border-radius: 50%;border:1px solid #fff;background-color:#e41e3f;width:12px;height:12px;"></span>
+[/hideif]</span>
+
+
+[search db=[fldr]/data/client_u.db&eqclient_iddata=[theclient]]
+
+
+
+[founditems]
+<span  style="position: relative;display: inline-block;">
+<img style="width:40px;border-radius:50%;border:1px solid #888;"src="[fldr]/id_photo/[!]
+[/!][search table=id_pic&bwfilenamedata=[uid]][!]
+[/!][if [numfound]=0][then][!]
+[/!][if [search db="[fldr]/data/uid.db&equiddata=[uid]][founditems][sex][/founditems][/search]=][!]
+[/!][then]noavatar.jpg[/then][else][!]
+[/!][if "[search db="[fldr]/data/uid.db&equiddata=[uid]][founditems][sex][/founditems][/search]"="f"][then][!]
+	[/!]female.png[/then][else]male.png[/else][/if][!]
+	[/!][/else][/if][!]
+[/!][/then][else][!]
+[/!][founditems][filename][/founditems][/else][/if][!]
+[/!][/search]" [!]
+[/!]title="[search db=[fldr]/data/uid.db&equiddata=[uid]][founditems][capitalize][first_name][/capitalize][/founditems][/search]">
+[hideif [search table=uid_online&eqall_uidsdata=[uid]][numfound][/search]=0]
+<span style="position: absolute;bottom: 2px;right: 2px;border-radius: 50%;border:1px solid #fff;background-color:#e41e3f;width:12px;height:12px;"></span>
+[/hideif]</span>
+[/founditems]
+[/search]
+</div>
+
+
+</center>
+

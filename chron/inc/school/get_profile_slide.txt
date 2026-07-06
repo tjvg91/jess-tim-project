@@ -1,0 +1,201 @@
+
+<style>
+* {box-sizing: border-box}
+body {font-family: Verdana, sans-serif; margin:0}
+.this_stud_slide {display: none}
+img {vertical-align: middle;}
+
+/* Slideshow container */
+.stud_files_slide {
+  max-width: 1000px;
+  position: relative;
+  margin: auto;
+}
+
+/* Next & previous buttons */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  padding: 16px;
+  margin-top: -22px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6s ease;
+  user-select: none;
+  z-index: 10; /* Ensures buttons stay on top of the images */
+}
+
+/* Position the "prev button" to the left */
+.prev {
+  left: 0;
+  border-radius: 0 3px 3px 0;
+}
+
+/* Position the "next button" to the right */
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+/* On hover, add a black background color with a little bit see-through */
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+/* Caption text */
+.text {
+  color: #f2f2f2;
+  font-size: 15px;
+  padding: 8px 12px;
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Number text (1/3 etc) */
+.numbertext {
+  color: #f2f2f2;
+  font-size: 12px;
+  padding: 8px 12px;
+  position: absolute;
+  top: 0;
+}
+
+/* The slide_dots/bullets/indicators */
+.slide_dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
+}
+
+.active, .slide_dot:hover {
+  background-color: #717171;
+}
+
+/* Fading animation */
+.slide_fade {
+  animation-name: slide_fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes slide_fade {
+  from {opacity: .4} 
+  to {opacity: 1}
+}
+
+/* On smaller screens, decrease text size */
+@media only screen and (max-width: 300px) {
+  .prev, .next,.text {font-size: 11px}
+}
+</style>
+
+
+<div class="stud_files_slide">
+
+[table name=scanned_files&fields=seq,filename][listfiles path=[fldr]/client/[theclient]/files/stud_files/[idno]/]
+[index]	[filename]
+[/listfiles][/table]
+
+<a class="prev" onclick="plusSlides(-1)">&#9668;</a>
+[search table=scanned_files&nefilenamedata=[blank]&seqsort=1&seqtype=number]
+
+[founditems]
+<div class="this_stud_slide slide_fade">
+	<div class="numbertext">[seq]/[numfound]</div>
+	<a href="[fldr]/client/[theclient]/files/stud_files/[idno]/[filename]" target="image">
+	<img src="[fldr]/client/[theclient]/files/stud_files/[idno]/[filename]" style="height:350px;"></a>
+	<div class="text">
+
+	<form method="post" action="[thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=[school_action]&scanned_file_slider=yes&rename_this_scanned_file=yes">
+	<input type="hidden" name="this_seq" value="[seq]">
+	
+	<input type="hidden" name="theorigfilename" value="[filename]">
+	
+	
+	<input type="text" name="the_new_filename" value="[filename]" style="text-align:center; width:200px; border:1px solid #000;" title="no space please">
+	
+	</form>
+[!]====removing the ext JPG======
+	<div class="filename-container">
+	seq=[seq]&
+      <input type="text" class="filename-input" value="[filename]" id="input_[seq]">
+      <span class="filename-extension">.jpg</span>
+    </div>
+    
+    <script>
+      (function() {
+        let inputEl = document.getElementById("input_[seq]");
+        if(inputEl.value.toLowerCase().endsWith('.jpg')) {
+          inputEl.value = inputEl.value.substring(0, inputEl.value.length - 4);
+        }
+      })();
+    </script>
+=============[/!]  
+    
+	
+	</div>
+</div>
+[/founditems]
+
+<a class="next" onclick="plusSlides(1)">&#9658;</a>
+[/search]
+
+
+
+
+
+</div>
+<br>
+
+[search table=scanned_files&nefilenamedata=[blank]&seqsort=1&seqtype=number]
+
+<div style="text-align:center">
+[founditems]
+  <span class="slide_dot" onclick="currentSlide([seq])"></span> 
+
+[/founditems]
+</div>
+[/search]
+
+<script>
+let slideIndex = 1;
+showSlides(slideIndex);
+
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let i;
+  let slides = document.getElementsByClassName("this_stud_slide");
+  let slide_dots = document.getElementsByClassName("slide_dot");
+  if (n > slides.length) {slideIndex = 1}    
+  if (n < 1) {slideIndex = slides.length}
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";  
+  }
+  for (i = 0; i < slide_dots.length; i++) {
+    slide_dots[i].className = slide_dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";  
+  slide_dots[slideIndex-1].className += " active";
+}
+</script>
+
+[showif "[rename_this_scanned_file]"="yes"]
+[renamefile from=[fldr]/client/[theclient]/files/stud_files/[idno]/[theorigfilename]&to=[fldr]/client/[theclient]/files/stud_files/[idno]/[the_new_filename]]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile&scanned_file_slider=yes[/url]]
+[/showif]

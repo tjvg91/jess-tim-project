@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950455065	09/10/2024	15:17:45	Food panda			walk-in												
+2	73950455065	09/10/2024	15:18:04							Kare-kare Bowl	10063	1	320						
+3	73950455065	09/10/2024	17:42:24							Spicy Beef Caldereta	10062	1	230						
+4	73950455065														137.5				

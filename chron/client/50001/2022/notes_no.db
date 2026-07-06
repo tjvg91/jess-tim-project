@@ -1,0 +1,28 @@
+note_seq	file_id	header_note	acct_id	sub_acct	page_break	custom_title
+1	2023001	custom				Corporate Legal Information
+2	2023002	custom		yes		Board of Trustees
+3	2023003	custom		yes	yes	US Dollar Account
+4	2023004	custom				Accounts Receivable, Loans & Advances
+5	2023005	custom				Prepayments
+6	2023006	custom		yes	yes	Typhoon Odette/Rai
+7	2023007	custom			yes	Liquidation status of Reimbursable Supplies Inventory, Covid Test Kits
+8	2023008	custom				Property and Equipment
+9	2023009	custom				Contributed Assets or Services
+10	2023010	custom				Accruals
+12	2023011	custom			yes	Tithes & Offerings
+11	2023012	custom			yes	Restricted Fund Donation
+13	2023013	custom				Book expense Fund
+14	2023014	custom			yes	Power / Electricity
+15	2023015	custom				Repairs & Maintenance
+17	2023016	custom				Church Supplies
+18	2023017	custom			yes	Officers' Retreat
+19	2023018	custom				Honorariums / Tokens
+20	2023019	custom				Travels
+21	2023020	custom			yes	Benevolence
+22	2023021	custom				Camps, sportfest
+23	2023022	custom				Tax, Permits & Licenses
+24	2023023	custom			yes	Expendable Operating Reserve
+25	2023024	custom				 Budget Performance (2022)
+26	2023025	custom				Budget Setting (2023)
+16	2023026	custom				Occupancy Expense (see Repairs & Maintenance)
+27	2023027	custom				Presesntation

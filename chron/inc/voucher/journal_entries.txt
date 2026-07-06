@@ -1,0 +1,204 @@
+
+[!]===============SAMPLE============
+<table border=1>
+<tr>
+<td rowspan=3>rowspan=3</td>
+<td>1</td><td>4</td><td>7</td>
+<td rowspan=3>rowspan=3</td>
+</tr>
+<tr><td>2</td><td>5</td><td>8</td></tr>
+<tr><td>3</td><td>6</td><td>9</td></tr>
+</table>
+===========================[/!]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[text]parameter=[!]
+[/!][if "[thismonth]"="[raw][thismonth][/raw]"][then]nedoc_nodata=[blank][!]
+[/!][/then][else][search table=calendar&eqbuwandata=[thismonth]][founditems][!]
+[/!]rnentry_datedata=[cal_start] [cal_end][/founditems][/search][!]
+[/!][/else][/if][!]
+[/!][/text]
+
+
+
+<table border=0 cellpadding=4 cellspacing=0 class="top right" width=100% style="font-family:sans-serif;font-size:12px;">
+<thead><th colspan=6 class="left bottom" style="font-size:28px;">Journal Entries</th></tr>
+<tr><th class="left bottom">#</th><th class="bottom">Date</th><th class="left bottom">Particulars</th>
+<th class="left bottom">Debit</th><th class="left bottom">Credit</th><th class="bottom">&nbsp;</th></tr>
+
+<tr><td colspan=2 name="#spacer" class="left">&nbsp;</td>
+<td class="left">&nbsp;</td><td class="left">&nbsp;</td><td colspan=2 class="left">&nbsp;</td></thead>
+
+
+[!]===================================
+[table name=jseq&fields=seq,form]
+1	JV
+2	RV
+3	DV
+[/table]
+====================================[/!]
+
+
+
+
+[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&[parameter]&entry_datesort=1&entry_datetype=date&dedocsort=2&doc_nosort=3&doc_notype=number]
+
+[founditems]
+
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]]
+[text]entries=[numfound][/text]
+[/search]
+
+[!]====remove if no entry found========[/!]
+[hideif [entries]=0]
+	<tr>
+	<td rowspan=[entries] valign=top class="left">[index]</td>
+	<td rowspan=[entries] valign=top>
+	[!]rowspan=[entries][/!]
+	[format days_to_date %m/%d/%Y][math]{[entry_date]}[/math][/Format] 
+	<br>
+	<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" class="printable">[uppercase][doc][/uppercase]-[doc_no]</a>
+	</td>
+
+	[!]===========first line entry===============[/!]
+	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]&desidesort=1&entrysort=2&entrytype=number&max=1]
+	[founditems]
+	[showif [index]=1]
+	<td class="left">
+	[!]===1 [side]-[acct_id]-[amount]===[/!]
+	[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems]
+	
+
+	<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">
+	[acct_title][showif [countchars][sub_ledger][/countchars]>0] - [sub_ledger][/showif]</a>
+	[/founditems][/search]
+	</td>
+	<td name="#debit" align=right class="left" style="padding-left:10px;padding-right:15px;">
+	
+	[showif "[side]"="dr"][format thousands .2f][amount][/format][/showif]</td>
+	<td name="#credit" align=right class="left">[showif "[side]"="cr"][format thousands .2f][amount][/format][/showif]</td>[/showif]
+	[/founditems]
+	[/search]
+
+	<td rowspan=[entries]>
+	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]&desidesort=1&entrysort=2&entrytype=number]
+	[!]==[founditems][index]-[side]-[acct_id]-[amount]<br>[/founditems]===[/!]
+	[!]==[doc_no]DR=[math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][/math]<br>===[/!]
+	[!]==[doc_no]CR=[math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math]===[/!]
+	
+	[text][doc_no]dr=[math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][/math][/text]
+	[text][doc_no]cr=[math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math][/text]
+	
+	[/search]
+	
+	[!]<p>rowspan=[entries]<br>[/!]
+	
+	[hideif [interpret][[doc_no]dr][/interpret]=[interpret][[doc_no]cr][/interpret]]<span class="fa" style="color:red;">&#xf00d;</span>[/hideif]
+	</td>
+	</tr>
+
+	[!]===========suceeding line entries===============[/!]
+	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]&desidesort=1&entrysort=2&entrytype=number]
+	[founditems]
+	[showif [index]>1]
+	<tr><td[showif "[side]"="cr"] style="padding-left:20px;"[/showif] class="left">
+	[!]===[index]-[side]-[acct_id]-[amount]==[/!]
+	[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems]
+	<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">
+	[Acct_Title][showif [countchars][Sub_Ledger][/countchars]>0] - [sub_ledger][/showif]</a>
+	[/founditems][/search]
+	</td>
+	<td name="#debit" align=right class="left" style="padding-left:10px;padding-right:15px;">
+	[showif "[side]"="dr"][format thousands .2f][amount][/format][/showif]</td>
+	<td name="#credit" align=right class="left">[showif "[side]"="cr"][format thousands .2f][amount][/format][/showif]</td></tr>
+	[/showif]
+	[/founditems]
+	[/search]
+
+
+<tr><td class="left">&nbsp;</td><td>&nbsp;</td><td class="left"><b>#</b> &nbsp; 
+[desc][showif "[doc]"="dv"], Check # [check_no][/showif]
+
+
+</td>
+<td class="left" name=#debit">&nbsp;</td>
+<td colspan=2 class="left">&nbsp;</td></tr>
+
+
+<tr><td colspan=2 name="#spacer" class="left">&nbsp;</td>
+<td class="left">&nbsp;</td>
+<td class="left">&nbsp;</td>
+<td colspan=2 class="left">&nbsp;</td></tr>
+
+<tr><td colspan=2 name="#spacer" class="left top">&nbsp;</td>
+<td class="left top">&nbsp;</td>
+<td class="left top">&nbsp;</td>
+<td colspan=2 class="left top">&nbsp;</td></tr>
+
+[/hideif]
+[!]====remove if no entry found========[/!]
+[/founditems]
+
+
+
+[text]alert=[!]
+[/!][hideif [math][founditems][hideif [search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]][!]
+[/!][numfound][/search]=0]+[interpret][[doc_no]dr][/interpret][/hideif][/founditems][/math]=[!]
+[/!][math][founditems][hideif [search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]][!]
+[/!][numfound][/search]=0]+[interpret][[doc_no]cr][/interpret][/hideif][/founditems][/math]] id=error[/hideif][!]
+[/!][/text]
+
+<tr[alert]><td class="left">&nbsp;</td><td>&nbsp;</td>
+<td class="left">T O T A L</td>
+<td name="#debit" align=right class="left">
+[format thousands .2f]
+[math][founditems][hideif [search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]][!]
+[/!][numfound][/search]=0]+[interpret][[doc_no]dr][/interpret][/hideif][/founditems][/math]
+[/format]
+</td><td name="#credit" align=right class="left">
+
+[!]====
+[founditems]+[interpret][[doc_no]cr][/interpret]<br>[/founditems]
+====[/!]
+
+[format thousands .2f]
+[math][founditems][hideif [search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]][!]
+[/!][numfound][/search]=0]+[interpret][[doc_no]cr][/interpret][/hideif][/founditems][/math]
+[/format]
+
+</td><td>
+
+
+<span class="fa">
+[IF [math][founditems][hideif [search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]][!]
+[/!][numfound][/search]=0]+[interpret][[doc_no]dr][/interpret][/hideif][/founditems][/math]=[!]
+[/!][math][founditems][hideif [search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]][!]
+[/!][numfound][/search]=0]+[interpret][[doc_no]cr][/interpret][/hideif][/founditems][/math]][then]
+&#xf00c;[/then][else]&#xf00d;[/else][/if]
+</span>
+
+</td></tr>
+
+<tr>
+<td colspan=2 style="border-bottom:3px double #000;" class="left">&nbsp;</td>
+<td style="border-bottom:3px double #000;" class="left">&nbsp;</td>
+<td style="border-bottom:3px double #000;" class="left">&nbsp;</td>
+<td colspan=2 style="border-bottom:3px double #000;" class="left">&nbsp;</td>
+</tr>
+[/search]
+
+</table>
+
+

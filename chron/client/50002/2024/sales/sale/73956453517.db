@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956453517	11/09/2024	14:51:57	T1			walk-in												
+2	73956453517	11/09/2024	14:52:23							The Negra	10051	1	200						
+3	73956453517	11/09/2024	14:52:37							Kare-kare Bowl	10063	1	320						
+4	73956453517	11/09/2024	14:52:56							Bintana Roast Beef, with rice or mash	10058	1	200						
+5	73956453517	11/09/2024	14:53:13							Four Seasons Pitcher	10015	1	160						
+6	73956453517	11/09/2024	14:53:32							Cold Brew - Puti	10003	1	120						

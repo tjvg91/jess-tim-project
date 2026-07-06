@@ -1,0 +1,3 @@
+[text]fldr=chron[/text]
+[text]remote=../xector/[/text]
+[text]sitebrand=Church Vouchers[/text]

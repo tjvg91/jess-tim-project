@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957870521	11/23/2024	19:35:21	G3			walk-in												
+2	73957870521	11/23/2024	19:35:34							Thick Fries	10069	1	120						
+3	73957870521	11/23/2024	19:35:44							Iced Mocha	10001	1	100						
+4	73957870521	11/23/2024	19:35:54							Sagada Beans via V60	10007	1	120						

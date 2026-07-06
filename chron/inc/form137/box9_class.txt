@@ -1,0 +1,235 @@
+[showif "[class]"="none"]
+
+	<div class="noprint">
+	<table width=[widths] cellpadding=0 cellspacing=0 border=0 style="border: 1px solid #000; height: 240px;">
+	<tr><td style="border-bottom: 1px solid #000; height: 12px; padding-left: 2px;" colspan=2 class="smallfont">
+	School : Child Learning Foundation, Inc.</td></tr>
+	<tr><td style="border-bottom: 1px solid #000;height: 12px; padding-left: 2px;" class="smallfont">
+	[search db=[fldr]/client/[theclient]/school_levels.db&eqgradedata=[grade]][founditems]
+	[interpret][[framework]][/interpret]
+	[/founditems][/search]
+	</td></tr>
+	<tr><td valign=center align=center>
+	<div>NO DATA</div>
+	</td></tr>
+	</table>
+	</div>	
+	
+	<div class="printthis">
+	<table width=[widths] cellpadding=0 cellspacing=0 border=0 style="border: 1px solid #000; height: 220px;">
+	<tr><td style="border-bottom: 1px solid #000; height: 12px; padding-left: 2px;" colspan=2 class="smallfont">
+	School : Child Learning Foundation, Inc.</td></tr>
+	<tr><td style="border-bottom: 1px solid #000;height: 12px; padding-left: 2px;" class="smallfont">
+	[search db=[fldr]/client/[theclient]/school_levels.db&eqgradedata=[grade]][founditems]
+	[interpret][[framework]][/interpret]
+	[/founditems][/search]
+	</td></tr>
+	<tr><td valign=center align=center>
+	<div>NO DATA</div>
+	</td></tr>
+	</table>
+	</div>
+
+
+
+
+
+
+[!]
+<div style="height: 100%; width: [widths]px; border: 1px solid red;">NO DTA</div>
+<div style="padding-top: 100px; padding-bottom: 80px; text-align: center;">NO DATA</div>
+[/!]
+[/showif]
+
+
+[table name=allcards&fields=filename]
+[listfiles path=[fldr]/client/[theclient]/files/card/]
+[filename]
+[/listfiles]
+[/table]
+
+[search table=allcards&eqfilenamedata=[class].db]
+[text]foundcard=[numfound][/text]
+[/search]
+
+
+
+
+[showif "[class]"!"none"]
+[showif [foundcard]=0]
+
+	<div style="height: 240px; border: 1px solid #000;" class="noprint">
+	<div style=padding-top:100px;">
+	<span style="paading:2px;border:1px solid #000;">&nbsp;School Year [syear]-[math][syear]+1[/math]&nbsp;</span><br><br>
+
+
+<a href="[thispage]?[security]&idno=[idno]&class=[class]&school_action=form137&school_subaction=edit_card&level=[level]" class="printnolink">Card No. [class]</a>
+
+	<br>is not available yet.<p>
+	</div>
+	</div>	
+	
+	<div style="height: 220px; border: 1px solid #000;" class="printthis">
+	<div style=padding-top:100px;">
+	<span style="paading:2px;border:1px solid #000;">&nbsp; ENROLLED &nbsp;</span><br><br>
+	Card No. [class]<br>is not available yet.<p>
+	</div>
+	</div>
+[/showif]
+
+
+
+[hideif [foundcard]=0]
+
+[search db=[fldr]/client/[theclient]/school_enroll.db&eqclassdatarq=[class]&eqsyeardatarq=accr]
+[text]accelerated=[numfound][/text]
+[/search]
+
+	[Showif [accelerated]=1]
+	<table width=[widths] cellpadding=0 cellspacing=0 border=0 style="border: 1px solid #000;height: 100%;">
+	<tr><td style="border-bottom: 1px solid #000; height: 12px; padding-left: 2px;" class="smallfont">
+	School : Child Learning Foundation, Inc.</td></tr>
+	<tr><td style="border-bottom: 1px solid #000; height: 12px; padding-left: 2px;" class="smallfont">
+	[search db=[fldr]/client/[theclient]/school_levels.db&eqgradedata=[grade]][founditems]
+
+	[interpret][[framework]][/interpret]
+	[/founditems][/search]
+	</td></tr>
+	<tr><td valign=center align=center>
+	
+	
+	<div style="padding-top: 40%; padding-bottom: 45%;" class="noprint">ACCELERATED</div>
+	<div style="padding-top: 40%; padding-bottom: 36%;" class="printthis">ACCELERATED</div>
+	
+	</td></tr>
+	</table>
+	
+	
+	[/showif]
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	[Showif [accelerated]=0]
+
+	
+	[search db=[fldr]/client/[theclient]/files/card/[class].db&wnseriesdata=22,23&seriessort=1]
+	
+	<table width="[widths]" cellpadding=0 cellspacing=0 border=0 style="border-right: 1px solid #000; border-top: 1px solid #000;">
+	<tr><td colspan=7 class="school smallfont" style="padding-left: 2px;">
+	[search db=[fldr]/client/[theclient]/school_enroll.db&eqClassData=[class]][founditems]
+	School : 
+	[if "[school]"="CLF"][then]Child Learning Foundation, Inc.[/then][else]
+	[school][/else][/if]
+	[/founditems][/search]
+	</td></tr>
+	
+	<tr><td [Showif "[grade]"!"PG"]colspan=3 [/Showif]class="school smallfont" style="padding-left: 2px;">
+		<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td>
+		[search db=[fldr]/client/[theclient]/school_levels.db&eqGradeData=[grade]][founditems]
+		[interpret][[framework]][/interpret] ([e_level])
+		[/founditems][/search]
+		</td><td align=right>
+		[search table=covidmode&eqsyeardata=[syear]]
+		[hideif [numfound]=0]<small>([capitalize][founditems][modality][/founditems][/capitalize])</small>&nbsp;[/hideif]
+		[/search]
+		</td></tr></table>
+	</td><td colspan=4 class="school smallfont" style="text-align: right; padding-right: 2px;">
+	SY: [syear]-[math][syear]+1[/math]
+	</td></tr>
+	
+	<tr><td class="header smallfont" style="width: 109px;">SUBJECTS</td><td class="header smallfont">1</td>
+	<td class="header left bottom smallfont">2</td>
+	
+	
+	[Hideif "[grade]"="PG"]
+	<td class="header smallfont">3</td><td class="header smallfont">4</td>
+	[/Hideif]
+	
+	<td class="header smallfont">FG</td>
+	<td class="header" style="font-size: 6px;">Units<br>Earned</td></tr>
+	[founditems]
+	<tr><td class="smallfont" style="border-left: 1px solid #000; border-bottom: 1px solid #000;">
+	[showif [seq]=[seq]]&nbsp;[/showif]
+	
+
+	
+	[subject]</td><td class="grade smallfont">[Q1]</td><td class="grade smallfont">[Q2]</td>
+	
+	
+	[Hideif "[grade]"="PG"]
+	<td class="grade smallfont">[Q3]</td><td class="grade smallfont">[Q4]</td>
+	[/Hideif]
+	
+	
+	<td class="grade smallfont">[FG]</td><td class="grade smallfont">[credits]</td></tr>
+	[/founditems]</table>[/search]
+	
+	
+	<div style="padding:2px;"></div>
+[search db=[fldr]/client/[theclient]/school_enroll.db&eqclassdata=[class]]
+[founditems]	
+	<table width=[widths] border=0 cellpadding=0 cellspacing=0 style="border: 1px solid #000">
+	<tr>
+	
+	[if "[school]"="CLF"][then]
+	<td colspan=3 style="font-size: 7px; border-bottom: 1px solid #000; border-right: 1px solid #000; padding-left: 2px;">Grading plan used</td>
+	<td colspan=2 style="font-size: 7px; border-bottom: 1px solid #000; border-right: 1px solid #000; padding-left: 2px;">
+	Averaging with highest grade of [if [syear]>2017][then]100%[/then][else]95%[/else][/if]
+	</td>
+	[/then][else]
+	<td colspan=5 style="font-size: 7px; border-bottom: 1px solid #000; border-right: 1px solid #000; padding-left: 2px;">
+		[if [countchars][remarks][/countchars]=0][then]&nbsp;[/then][else][!]
+		[/!]<div style="background:#000;color:#fff;padding-left:5px;text-transform:uppercase;">[remarks]</div>[/else][/if]
+	</td>
+	
+	[/else][/if]
+	
+	<td style="text-align: center; font-size: 7px;">Average</td>
+	</tr><tr>
+	<td colspan=2 style="border-bottom: 1px solid #000; border-right: 1px solid #000; font-size: 7px; padding-left: 2px;">School Days</td>
+	<td style="border-bottom: 1px solid #000; border-right: 1px solid #000; font-size: 7px; text-align:center;">
+	[if "[school]"="CLF"][then]
+	[search db=[fldr]/client/[theclient]/calendar.db&eqSyearsdata=[syear]][founditems][sdays][/founditems][/search]
+	[/then][else][sdays][/else][/if]</td>
+	<td style="border-right: 1px solid #000; font-size: 7px; padding-right: 4px;" align=right>Awards</td>
+	<td rowspan=3 valign=top style="border-right: 1px solid #000; width: 65px; font-size: 7px; padding-left: 2px;">
+	[search db=[fldr]/client/[theclient]/awards.db&eqclassdata=[class]][showif [numfound]=0]&nbsp;[/showif][founditems]
+	[search db=[fldr]/client/[theclient]/award_title.db&eqaward_codedata=[award_code]][founditems][award_label][/founditems][/search][!]
+	[/!][hideif [index]=[numfound]], [/hideif]
+	[/founditems][/search]
+	</td>
+	<td style="text-align: center; font-size: 7px;">Character</td>
+	</tr><tr>
+	<td colspan=2 style="border-bottom: 1px solid #000; border-right: 1px solid #000; font-size: 7px; padding-left: 2px;">Days Present</td>
+	<td style="border-bottom: 1px solid #000; border-right: 1px solid #000; font-size: 7px; text-align: center;">
+	[showif [present]=]&nbsp; &nbsp; &nbsp; [/showif]
+	[hideif [present]=][present][/hideif]
+	
+	</td>
+	<td style="border-right: 1px solid #000; border-bottom: 1px solid #000; font-size: 7px; padding-right: 4px;" align=right>Received</td>
+	<td style="text-align: center; font-size: 7px;">Grade</td>
+	</tr><tr>
+	<td style="border-right: 1px solid #000; font-size: 7px; padding-left: 2px;">Adviser</td>
+	<td colspan=3 style="border-right: 1px solid #000; font-size: 7px; text-align: center;">
+		[if "[school]"="CLF"][then]
+	[search db=[fldr]/client/[theclient]/adviser.db&eqyeardata=[syear]]
+	[founditems]
+		[if [interpret][[level]][/interpret]=0][then]xxx[/then][else]
+		[search db=[fldr]/client/[theclient]/homeroom.db&eqroom_iddata=[interpret][[level]][/interpret]][founditems][advisername][/founditems][/search]
+		[/else][/if]
+	[/founditems][/search]
+	[/then][else]
+	[adviser][/else][/if]</td>
+	<td style="border-top: 1px solid #000; font-size: 7px; text-align: center;">[charac]</td>
+	</tr></table>
+[/founditems]
+[/search]	
+	[/Showif]
+[/hideif]
+[/Showif]

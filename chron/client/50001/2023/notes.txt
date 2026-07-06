@@ -1,0 +1,3 @@
+
+<br>xxxx
+[include [fldr]/inc/fs/note_insert.txt]

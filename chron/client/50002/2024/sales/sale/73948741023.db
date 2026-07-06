@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948741023	08/24/2024	11:23:43	Jeff			walk-in												
+2									y	Shampoo soap		1	175						
+3									y	Virgin cocon		1	600						
+4									y	Lola pouch		1	100						

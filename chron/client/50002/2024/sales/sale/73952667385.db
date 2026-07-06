@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952667385	10/02/2024	18:43:05	T.0			walk-in												
+2									y	Lola P.		1	100						
+3									y	S. Sardines 		1	170						
+4									y	Sardines 		1	160						
+5	73952667385	10/02/2024	18:45:22							Bottled Water	10028	1	50						

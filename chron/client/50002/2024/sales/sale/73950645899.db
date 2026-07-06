@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950645899	09/12/2024	12:44:59	T2 192			walk-in												
+2	73950645899	09/12/2024	12:45:22							Binagoongang Pork	10052	1	210						
+3	73950645899	09/12/2024	12:45:34							Bintana Roast Beef, with mash 	10060	1	220						
+4	73950645899	09/12/2024	12:45:48							Sagada Beans via V60	10007	1	120						

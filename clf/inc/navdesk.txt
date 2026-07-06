@@ -1,0 +1,148 @@
+[!]<button onclick="document.getElementById('timer1').style.display='block'">Open Modal</button>[/!]
+
+
+
+<table cellspacing="0" cellpadding="0" border="0" width=100% style="font-family:sans-serif; [!]
+[/!]background-color: [if "[t]"="d"][then]#121212[/then][else]#333[/else][/if];">
+<tbody><tr><td>
+
+	<table cellpadding=0 cellspacing=0 border=0><tbody><tr>
+	<td><div style="padding-left:10px;"></div></td>
+	<td>
+	<a href="main.tpl?[security]" style="text-decoration:none;color:#fff;">
+	<span style="font-weight:bold;color:#fff;font-size:24px; border:1px solid #fff; [!]
+	[/!]border-radius: 4px;padding-left:6px;padding-right:6px;padding-top:2px; padding-bottom:2px;">CLF</span></a></td>
+	<td>&nbsp;</td>
+
+
+[hideif "[thispage]"="toc.tpl"]	
+
+		<td class="dropdown" style="float:left;">
+		
+		
+		
+		<a href="main.tpl?[security]"><button class="dropbtn">Dashboard &nbsp; &nbsp;<img src="[fldr]/img/droparrow.png" height="8" border="0" width="8"></button></a> 
+		<div class="dropdown-content" style="left:0;">
+		
+		<a href="" class="disallow">Chart of Accounts</a>
+		<a href="" class="disallow">Journal</a>
+		<a href="" class="disallow">Corporate</a>
+		
+
+
+		
+		
+
+		</div></td>
+	
+	
+	<td>&nbsp;</td>
+	
+	
+		<td class="dropdown" style="float:left;">
+		<a href=""><button class="dropbtn" style="cursor:not-allowed;">Voucher</button></a>
+		
+		
+		</td>
+		<td>&nbsp;</td>	
+		<td class="dropdown" style="float:left;">
+		<a href=""><button class="dropbtn" style="cursor:not-allowed;">Financial Statements</button></a>
+		
+		</td>
+	
+	
+	<td>&nbsp;</td>
+	<td class="dropdown" style="float:left;">
+	<a href=""><button class="dropbtn">Modules &nbsp; &nbsp;[!]
+	[/!]<img src="[fldr]/img/droparrow.png" height="8" border="0" width="8"></button></a>
+	<div class="dropdown-content" style="left:0;">
+
+	<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];">Payroll</a>
+	<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];">Calendar</a>
+	<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];">Enrollment</a>
+
+
+
+	<a href="../hymn">Hymnal</a>
+	</div>
+	</td>
+	
+	<td>&nbsp;</td>
+	<td class="dropdown" style="float:left;">
+	<a href=""><button class="dropbtn">Tools &nbsp; &nbsp;[!]
+	[/!]<img src="[fldr]/img/droparrow.png" height="8" border="0" width="8"></button></a>
+	<div class="dropdown-content" style="left:0;">
+	
+	<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];">Check Writer</a>
+	
+	<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];">Share Folder</a>
+
+
+
+	<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];">Whiteboard</a>
+
+	<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];">Invoice</a>
+
+	<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];">Presentation</a>
+
+	
+	</div>
+	</td>
+[/hideif]
+
+	</tr></tbody></table>
+
+</td><td>
+
+
+	
+[showif "[role]"="author"]
+	<div class="nav_desktop" style="color:#eee;" onclick="document.getElementById('timer1').style.display='block'">[freememory] -[themonth] [theyear]</div>
+[/showif]
+</td><td align=right>
+
+
+	<span class="nav_laptop">
+
+
+[table name=ranknumber&fields=no,suffix]
+01	st
+02	nd
+03	rd
+21	st
+22	nd
+23	rd
+31	st
+[/table]
+
+[text]daterank=[date format=%d][/text]
+
+
+
+<div class="calendar dropdown">
+	<button class="dropbtn">[format .0d][daterank][/format][!]
+	[/!][search table=ranknumber&eqnodata=[daterank]][!]
+	[/!][if [numfound]=0][then]th[/then][else][founditems][suffix][/founditems][/else][/if][/search][!]
+	[/!] day of  [date format=%B],  [date format=%Y][!]
+	[/!]</button>
+	</span>
+	<div class="dropdown-content" style="padding:4px;border:1px solid #333;background-color:gray;">
+<script type="text/javascript" src="[fldr]/lib/basiccalendar.js">
+/***********************************************
+* Basic Calendar-By Brian Gosselin at http://scriptasylum.com/bgaudiodr/
+* This notice must stay intact for use
+***********************************************/
+</script> 
+<script type="text/javascript">
+var todaydate=new Date()
+var curmonth=todaydate.getMonth()+1 //get current month (1-12)
+var curyear=todaydate.getFullYear() //get current year
+document.write(buildCal(curmonth ,curyear, "calmain", "calmonth", "caldaysofweek", "caldays", 1));
+</script>
+	</div>
+</div>
+</td><td width=150 align=right> 
+<a href="index.htm"><button class="dropbtn">Login</button></a>
+
+
+</td></tr></tbody></table>

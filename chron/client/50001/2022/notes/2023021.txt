@@ -1,0 +1,7 @@
+This account consist of:<p>
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" width=350 class="content">
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Church picnic. Barili</td><td align=right>5,000.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Sportsfest, UC campus</td><td align=right>5,004.11</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Sibunga reservation, written-off</td><td align=right>5,000.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top thick">Total</td><td align=right class="top thick">15,004.11</td></tr>
+</table>

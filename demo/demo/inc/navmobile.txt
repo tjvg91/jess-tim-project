@@ -1,0 +1,188 @@
+<div class="topnav">
+
+
+<table border=0 width=90% cellpadding=0 cellspacing=0><tr><td>
+	<div style="overflow-x:auto;">
+	<a href="main.tpl?[security]" style="text-decoration:none;color:#fff;">[!]
+	[/!]<span style="font-weight:bold;color:#fff;font-size:24px; border:1px solid #fff; border-radius: 4px;padding:6px;">[!]
+	[/!]DEMO</span></a></div>
+</td><td align=center>
+
+<div id="secondTrigger" style="overflow-x:auto;width:120px;">[format days_to_date %d %B, %Y][math]{[date]}[/math][/format]</div>
+
+	
+</td><td align=right style="width:173px;">[!]
+[/!]<div class="nav_mobile_icon nav_tab">[!]
+[/!]<img src="[fldr]/id_photo/[if [search table=id_photo&neseqdata=[blank]][numfound][/search]=0][then][!]
+	[/!][search db=[fldr]/data/uid.db&equiddata=[uid]][founditems][!]
+	[/!][if [countchars][sex][/countchars]=0][then]noavatar.jpg[/then][else][!]
+	[/!][if "[sex]"="f"][then]female.png[/then][else]male.png[/else][/if][/else][/if][!]
+	[/!][/founditems][/search][!]
+[/!][/then][else][!]
+[/!][search table=id_photo&neseqdata=[blank]&max=1][founditems][photo][/founditems][/search][!]
+[/!][/else][/if]" width=38 height=38 border=0 style="vertical-align: middle;border-radius:50%;">[!]
+[/!]</div>[!]
+[/!]</td></tr></table>
+	  <div id="myLinks">
+
+	[!]<a href="main.tpl?[security]" class="active topnava">Home</a>[/!]
+	
+	  <button class="dropdown-btn"><i class="fa">&#xf015;</i> Home <i class="fa fa-caret-down"></i>[!]
+	[/!] </button>
+		  <div class="dropdown-container">
+		  <a href="about.tpl?[security]" class="topnava">About Us</a>
+		  <a href="main.tpl?[security]" class="topnava">Dashboard</a>
+		  	[if [search table=myyearfolder&neyr_folderdata=[blank]][numfound][/search]=0][then]
+	<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];" class="topnava">Chart of Accounts</a>
+	[/then][else]
+		[showif "[coa]"!"no"]<a href="coa.tpl?[security]&theyear=[theyear]" class="topnava">Chart of Accounts</a>[/showif]
+	[/else][/if]
+			[showif "[acctg_link]"="view"]
+			<a href="acctg_journal.tpl?[security]&theyear=[theyear]" class="topnava">Journal</a>
+			[/showif]
+		  </div>
+	[showif "[acctg_link]"="view"]	
+	  <button class="dropdown-btn"><i class="fa">&#xf24e;</i> Voucher
+	   <i class="fa fa-caret-down"></i>
+	  </button>
+		  <div class="dropdown-container">
+			<a href="voucher.tpl?[security]&theyear=[theyear]&doc=dv" class="topnava">Disbursement Voucher</a>
+			<a href="voucher.tpl?[security]&theyear=[theyear]&doc=rv" class="topnava">Receipts Voucher</a>
+			<a href="voucher.tpl?[security]&theyear=[theyear]&doc=jv" class="topnava">Journal Voucher</a>
+		  </div>
+	[/showif]
+	[showif "[acctg_link]"="view"]
+			<button class="dropdown-btn"><i class="fa">&#xf0f6;</i> Financial Statements &nbsp; <i class="fa fa-caret-down"></i></button>
+			<div class="dropdown-container">
+			<a href="acctg_report.tpl?[security]&theyear=[theyear]&display=pbs&themonth=[themonth]" class="topnava">Balance Sheet</a>
+			<a href="acctg_report.tpl?[security]&theyear=[theyear]&display=pis&themonth=[themonth]" class="topnava">Statement of Activities</a>
+			<a href="acctg_report.tpl?[security]&theyear=[theyear]&display=pcf&themonth=[themonth]" class="topnava">Cash Flow Statement</a>
+			<a href="acctg_report.tpl?[security]&theyear=[theyear]&display=notes&themonth=[themonth]" class="topnava">Notes to Financial Statement</a>
+			[!]<a href="#" class="topnava">Link 2</a>[/!]
+			
+		  </div>
+	[/showif]
+
+	  <button class="dropdown-btn">Module
+	   <i class="fa fa-caret-down"></i>
+	  </button>
+		  <div class="dropdown-container">
+		  
+			<a href="">Payroll</a>
+			<a href="hymn.tpl?[security]">Hymnal</a>
+			<a href="po.tpl?[security]">Purchase Order</a>
+
+[!]====	hide this====
+		  	[if "[role]"="author"][then]<a href="member.tpl?[security]">Church Membership</a>[/then][else]
+				[if [search table=client_databases&eqclient_dbsdata=members.db][numfound][/search]=0]
+				[then]<a href="" style="color:gray;">Church Membership</a>[/then][else]
+						<a href="member.tpl?[security]" class="topnava">Church Membership</a>
+				[/else][/if]
+			[/else][/if]
+====[/!]
+
+			[showif "[industry]"="meter"]<hr>
+			<a href="mssd_leave.tpl?[security]">Work Leaves</a>
+			<a href="mssd_over.tpl?[security]">Overtime</a>
+			<a href="meter_coord.tpl?[security]">Sketch Map</a>
+			<a href="mssd_test.tpl?[security]">Meter Test</a>
+			
+			<a href="mssd_tracker.tpl?[security]">JO/SN Tracker</a>
+			
+			[/showif]
+			
+			[showif "[industry]"="school"]<hr>
+			<a href="school_movie.tpl?[security]&listing=req_letter">Filipino Movies</a>
+			[/showif]
+			
+			
+		  </div>
+		  
+
+		
+	  <button class="dropdown-btn"><i class="fa">&#xf24e;</i> Tools
+	   <i class="fa fa-caret-down"></i>
+	  </button>
+		  <div class="dropdown-container">
+				
+			<a href="checkwrite.tpl?[security][hideif [raw][c][/raw]=[c]]&c=[c][/hideif]" class="topnava">Check Writer</a>
+			
+			<a href="counter.tpl?[security]&money_counter=yes[hideif [raw][c][/raw]=[c]]&c=[c][/hideif]" class="topnava">Money Counter</a>
+			
+			<a href="whiteboard.tpl?[security]">Whiteboard</a>
+			
+			<a href="#" class="topnava">Invoice</a>
+
+		  </div>
+
+
+
+		
+		
+		
+		
+	
+		<a href="message.tpl?[security][hideif [raw][c][/raw]=[c]]&c=[c][/hideif]" class="topnava"><i class="fa">&#xf086;</i>&nbsp; Messaging</a>
+		<a href="[thispage]?[security][hideif [raw][c][/raw]=[c]]&c=[c][/hideif]" class="topnava"><i class="fa">&#xf021;</i>&nbsp; Reload</a>
+
+		[hideif "[thispage]"="toc.tpl"][!]
+		[/!][if [search db=[fldr]/data/client_u.db&equiddata=[uid]][numfound][/search]>1][then][!]
+		[/!]<a href="toc.tpl?keyid=[keyid]&session=[session]" class="topnava"><span class="fa">&#xf0c9;</span>&nbsp; Clients</a>[!]
+		[/!][/then][else][!]
+		[/!]
+		
+		[hideif [countchars][search db=[fldr]/data/role.db&eqsectiondata=client_mgt][!]
+		[/!][founditems][interpret][[role]][/interpret][/founditems][/search][/countchars]=0][!]
+		[/!]<a href="toc.tpl?keyid=[keyid]&session=[session]" style="font-size:14px;"><span class="fa">&#xf0c9;</span>&nbsp; Clients</a>[!]
+		[/!][/hideif]
+		
+		[!]
+		[/!][/else][/if][!]
+	[/!][/hideif]
+
+	<a href="[thispage]?[security]&theme=toggle[hideif "[thispage]"="toc.tpl"]&c=[c][/hideif]" class="topnava">[!]
+	[/!]<span class="fa">&#xf042;</span>&nbsp; Dark Mode [if "[t]"="d"][then]Off[/then][else]On[/else][/if]</a>
+	<a href="index.html" target="_blank" class="topnava"><span class="fa">&#xf234;</span>&nbsp; Add user</a>
+	<hr>
+
+	<a href="logout.tpl?[security]" class="topnava"><span class="fa">&#xf08b;</span>&nbsp; Logout</a>
+	
+  </div>
+
+  <a href="javascript:void(0);" class="icon" onclick="myFunction1()">
+	<div>
+	<div style="width: 32px; height: 5px; background-color: #fff; margin: 0px 0;"></div>
+	<div style="width: 32px; height: 5px; background-color: #fff; margin: 7px 0;"></div>
+	<div style="width: 32fpx; height: 5px; background-color: #fff; margin: 0px 0;"></div>
+	</div>
+  </a>
+</div>
+
+<script>
+function myFunction1() {
+  var x = document.getElementById("myLinks");
+  if (x.style.display === "block") {
+    x.style.display = "none";
+  } else {
+    x.style.display = "block";
+  }
+}
+</script>
+
+<script>
+/* Loop through all dropdown buttons to toggle between hiding and showing its dropdown content - This allows the user to have multiple dropdowns without any conflict */
+var dropdown = document.getElementsByClassName("dropdown-btn");
+var i;
+
+for (i = 0; i < dropdown.length; i++) {
+  dropdown[i].addEventListener("click", function() {
+  this.classList.toggle("active");
+  var dropdownContent = this.nextElementSibling;
+  if (dropdownContent.style.display === "block") {
+  dropdownContent.style.display = "none";
+  } else {
+  dropdownContent.style.display = "block";
+  }
+  });
+}
+</script>

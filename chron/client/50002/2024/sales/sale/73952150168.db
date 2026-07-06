@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952150168	09/27/2024	13:56:08	Grabfood			walk-in												
+2	73952150168	09/27/2024	13:56:28							Kare-kare Bowl	10063	1	320						
+3	73952150168	09/27/2024	13:56:36							Tuna Omelette	10064	1	150						
+4	73952150168	09/27/2024	13:56:49							Plain Rice	10041	1	25						
+5	73952150168														123.75				

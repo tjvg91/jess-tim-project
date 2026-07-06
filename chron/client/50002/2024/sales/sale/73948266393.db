@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948266393	08/19/2024	18:26:33	T5 149	cash		walk-in												
+2	73948266393	08/19/2024	18:27:15							Hot Calamasi	10018	1	120						
+3	73948266393	08/19/2024	18:27:32							Thick Bestek	10050	1	190						

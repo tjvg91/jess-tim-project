@@ -1,0 +1,59 @@
+<div class="noprint scrollbar top right bottom left">
+
+
+<pre>
+writefile emp_id.DB
+test_date	pahina	file_name	vol1	vol2	vol3	vol4	batch_description
+</pre>
+
+
+	<h1>Testing Sheet</h1>
+
+	<i class="fa" style="font-size:18px;">
+	[if "[showqn]"="yes"][then]
+	<a href="[thispage]?[security]" style="text-decoration:none;" class="printable">&#xf205;</a>
+	[/then][else]
+	<a href="[thispage]?[security]&showqn=yes" style="text-decoration:none;" class="printable">&#xf204;</a>
+	[/else][/if]
+	</i> Show Qn 
+	[showif "[showqn]"="yes"]<i class="fa">&#xf00c;</i>[/showif]
+	
+	<a href="test_testsheet.tpl?[security]">Test</a>
+	Create
+	testsheets/ doc_no emp_id-year-mon-day-page
+	append emp_id.DB doc_no emp_id-vol1,2,34
+	<br>
+
+	Admin:
+	<a href="[thispage]?[security]&new_test_sheet=yes"><button>Create</button></a> 
+
+
+[showif "[new_test_sheet]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				Create Batch Test</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+XXX
+				[include [fldr]/inc/mssd/test_new.txt]
+				
+				</td></tr></table>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]
+
+
+
+
+
+</div>

@@ -1,0 +1,23 @@
+
+<table border=0 cellpadding=4 cellspacing=0 style="font-size:12px;" width=100%>
+<tr><td class="top bottom">&nbsp;</td><td align=right width=110 class="top bottom">Unrestricted<br>Fund</td>
+<td align=right width=110 class="top bottom">Annual<br>Projections</td><td align=right width=110 class="top bottom">Balance<br>to Date</td></tr>
+
+<tr><td>Total Receipts</td><td align=right>[format thousands .2f][receipts][/format]</td>
+<td align=right>[format thousands .2f][receipts_budget][/format]</td><td align=right>
+[format thousands .2f][receipt_budgetbal][/format]
+</td></tr>
+
+
+<tr><td class="bottom">Less: Total Disbursements</td><td align=right class="bottom">[format thousands .2f][disbursements][/format]</td>
+<td align=right class="bottom">
+[format thousands .2f][disbursements_budget][/format]
+</td><td align=right class="bottom">0.00</td></tr>
+
+<tr><td class="thick">Excess of Receipts over Disbursements</td><td align=right class="thick">
+[format thousands .2f][math][receipts]-[disbursements][/math][/format]</td>
+<td align=right class="thick">
+[format thousands .2f][math][receipts_budget]-[disbursements_budget][/math][/format]</td>
+</td><td align=right class="thick">0.00</td></tr>
+
+</table>

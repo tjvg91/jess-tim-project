@@ -1,0 +1,6 @@
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" width=350 class="content" border=0>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Unrestricted Fund Balance</td><td align=right>4,983,327.13</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Restricted Fund Balance</td><td align=right>803,340.89</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top thick">Net Current Asset</td><td align=right class="top thick">5,786,668.02 </td></tr>
+</table>

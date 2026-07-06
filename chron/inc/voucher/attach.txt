@@ -1,0 +1,205 @@
+
+
+<style>
+
+/* Next & previous buttons */
+.prev, .next {
+  cursor: pointer;
+  width: 50px;
+  padding: 4px;
+  font-weight: bold;
+  font-size:32px;
+  transition: 0.6s ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+
+}
+
+
+</style>
+
+
+[!]===========moved to acct_form.tpl left menu=========
+[table name=sub&fields=seq,attach,size]
+[listfiles path=[fldr]/client/[theclient]/[theyear]/sub/&name=[doc_no]&exact=f] 
+[index]	[filename]	[size]
+[/listfiles][/table]
+
+[search table=sub&bwattachdata=[doc_no]]
+[text]attach_qty=[numfound][/text]
+[text]attach_size=[math][founditems]+[size][/founditems][/math][/text]
+[/search]
+[attach_size] bytes=
+[format thousands .0f][math][attach_size]/1024[/math][/format]kb
+====================================[/!]
+
+
+
+  
+<table width=100% border=0 cellpadding=0 cellspacing=0 style="" class="left top right bottom">
+
+
+<tr><td>
+
+[hideif [attach_qty]<2]
+
+
+
+
+[!]<a class="prev" onclick="plusSlides(-1)" style="font-family:arial;">&#10094;</a>[/!]
+
+<div style="padding-left:5px;"><a class="prev" onclick="plusSlides(-1)">
+<i class="attach_arrow" style="border-width: 0 3px 3px 0; display: inline-block; padding: 7px; transform: rotate(135deg);
+  -webkit-transform: rotate(135deg);"></i></a></div>
+[/hideif]
+
+</td><td style="position: relative;" align=center>
+
+[showif [attach_qty]!0]
+<div style="position: absolute;bottom:5px;left:10px;border:1px solid gray; [!]
+[/!]background:#[if "[t]"="d"][then]fff[/then][else]ddd[/else][/if];opacity: 0.75;border-radius:7px;padding:5px;font-size:10px;color:#000;">
+[attach_qty] attachment[showif [attach_qty]>1]s[/showif] / [format thousands .0f][math][attach_size]/1024[/math][/format]
+kb</div>
+[/showif]
+
+[!]==background-color: #ccc; opacity: 0.6;===[/!]
+
+
+
+[!]
+<div style="overflow-y: scroll; width: 620px; height: [if "[pagesize]"="letter"][then]250[/then][else]300[/else][/if]px; margin: 0 auto; text-align:center; padding:7px;">
+[/!]
+
+[search table=sub&bwattachdata=[doc_no]&seqsort=1&seqtype=number]
+
+
+<div style="position: absolute;bottom: 5px; right: [if [numfound]<2][then]20[/then][else]0[/else][/if]px; [!]
+[/!]border:1px solid #[if "[t]"="d"][then]ccc[/then][else]000[/else][/if]; padding: 7px;font-size:12px; border-radius:15px;[!]
+[/!]background-color: #[if "[t]"="d"][then]fff[/then][else]ddd[/else][/if]; opacity: 0.6;color:#000;">
+<i class='fa'>&#xf132;</i>[showif [search table=sub&bwattachdata=[doc_no]][numfound][/search]=0] No[/showif] Proof of transaction</div>
+
+
+<div[hideif [numfound]=0] class="scrollbox1"[/hideif] style="text-align:center;height:[!]
+[/!][showif "[doc]"="rv"]380[/showif][showif "[doc]"="dv"]340[/showif][showif "[doc]"="jv"]300[/showif]px;">
+[showif "[doc]"="rv"]&nbsp;<br>[/showif]
+
+
+
+[if [numfound]=0][then]
+	<div style="height:300px;">
+	<div style="padding-top:20%;font-size:12px;align:center;">
+
+
+[if "[record_entry]"="yes"][then]
+	<span onclick="document.getElementById('id_upload').style.display='block'" style=";cursor:pointer;" class="printable">
+	[if "[cancel]"="yes"][then]
+	<span id="error" style="font-size:24px;position:relative;top:5px;z-index:5;">Pls. upload scanned image of<br> Cancelled Check # [check_no]</span>
+	[/then][else]
+	<span class="fa">&#xf093;</span>&nbsp; Upload an attachment</span>
+	[/else][/if]
+[/then][else]<span><span class="fa disallow">&#xf093;</span>&nbsp; Upload an attachment</span>[/else][/if]
+	
+	[!]
+	<center>
+	<table border=0><tr><td align=left>
+	No attachment found.<p>
+	Instructions:<p>
+	Attach image file with names starting:<br>
+	- [doc_no].xxx,<br>
+	- [voucher_no]_1.xxx,<br>
+	- [voucher_no]_2.xxx,<br>
+	- etc.
+	</td><tr></table>
+	</center>
+	[/!]
+	</div>
+	</div>
+[/then][else]
+	[founditems]
+	
+	<div class="mySlides scrollbox1-content">
+	
+
+	[!]====
+	[search db=[fldr]/client/[theclient]/[theyear]/images.db&eqpicturedata=[attach]]
+	[founditems]
+	[picture]
+	[/founditems]
+	[/search]
+	===[/!]
+	
+	[if "[pagemode]"="lite"][then]
+	images blocked in lite mode
+	[/then][else]
+	
+
+
+
+		<a href="[fldr]/client/[theclient]/[theyear]/sub/[attach]" target=_blank>
+		<img src="[fldr]/client/[theclient]/[theyear]/sub/[attach]" border=0 style="padding-top:7px;[!]
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/images.db&eqpicturedata=[attach]][!]
+		[/!][if [numfound]=0][then]max-width: 600px;height: auto;[/then][else][founditems][dimension][/founditems][/else][/if][/search][!]
+		[/!]" alt="[attach]" title="[attach]"></a>
+	[/else][/if]
+	
+	</div>
+	[/founditems]
+
+[/else][/if]
+
+
+[!]
+fit H, small	max-width: auto;height: 300px;
+fit W, Large	max-width: 600px;height: auto;
+
+[/!]
+
+</div>
+
+[/search]
+
+
+<div style="padding:4px;"></div>
+
+</td><td>
+[hideif [attach_qty]<2]
+[!]
+<a class="next" onclick="plusSlides(1)">&#10095;</a>
+[/!]
+<div style="padding-right:5px;"><a class="next" onclick="plusSlides(1)">
+<i class="attach_arrow" style="border-width: 0 3px 3px 0; display: inline-block; padding: 7px; transform: rotate(-455deg);
+  -webkit-transform: rotate(-45deg);"></i></a></div>
+  
+[/hideif]
+<script>
+var slideIndex = 1;
+showSlides(slideIndex);
+
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  var i;
+  var slides = document.getElementsByClassName("mySlides");
+  var dots = document.getElementsByClassName("dot");
+  if (n > slides.length) {slideIndex = 1}    
+  if (n < 1) {slideIndex = slides.length}
+  for (i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";  
+  }
+  for (i = 0; i < dots.length; i++) {
+      dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";  
+  dots[slideIndex-1].className += " active";
+}
+</script>
+
+
+</td></tr></table>
+

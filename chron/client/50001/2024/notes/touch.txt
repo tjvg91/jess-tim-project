@@ -1,0 +1,84 @@
+
+<style type="text/css">
+
+
+.photo_touch {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    width: 600px;
+    max-width: 100%;
+    margin: 40px auto;
+    padding: 10px;
+    border: 1px solid #aaa;
+    text-align: center;
+    font-size: 0;
+}
+.button_touch {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    margin: 40px auto;
+    padding: 10px 14px;
+    border: 1px solid #aaa;
+    background: #fff;
+    color: #121212;
+    text-align: center;
+    font-size: 20px;
+    cursor: pointer;
+}
+.button_touch:hover {
+    border: 1px solid #777;
+}
+
+.magnifier_touch {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-block;
+    vertical-align: middle;
+    width: calc(50% - 8px);
+    margin: 4px;
+}
+.magnifier_touch img {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    height: auto;
+}
+</style>
+<link rel="stylesheet" href="[fldr]/lib/touch/touchTouch.css">
+
+
+
+
+
+<div id="gallery1" class="photo_touch">
+    <a class="magnifier_touch" href="[fldr]/client/[theclient]/[theyear]/notes/2024012/1.jpg" title="1st"><img src="[fldr]/client/[theclient]/[theyear]/notes/2024012/thumbs/1.jpg" /></a>
+    <a class="magnifier_touch" href="[fldr]/client/[theclient]/[theyear]/notes/2024012/2.jpg" title="2nd"><img src="[fldr]/client/[theclient]/[theyear]/notes/2024012/thumbs/2.jpg" /></a>
+    <a class="magnifier_touch" href="[fldr]/client/[theclient]/[theyear]/notes/2024012/3.jpg"><img src="[fldr]/client/[theclient]/[theyear]/notes/2024012/thumbs/3.jpg" /></a>
+    <a class="magnifier_touch" href="[fldr]/client/[theclient]/[theyear]/notes/2024012/4.jpg"><img src="[fldr]/client/[theclient]/[theyear]/notes/2024012/thumbs/4.jpg" /></a>
+    <a class="magnifier_touch" href="[fldr]/client/[theclient]/[theyear]/notes/2024012/5.jpg"><img src="[fldr]/client/[theclient]/[theyear]/notes/2024012/thumbs/5.jpg" /></a>
+    <a class="magnifier_touch" href="[fldr]/client/[theclient]/[theyear]/notes/2024012/6.jpg"><img src="[fldr]/client/[theclient]/[theyear]/notes/2024012/thumbs/6.jpg" /></a>
+</div>
+
+<hr />
+
+<div id="gallery2" class="photo_touch">
+    <a class="magnifier_touch" href="[fldr]/client/[theclient]/[theyear]/notes/2024012/1.jpg"><img src="[fldr]/client/[theclient]/[theyear]/notes/2024012/thumbs/1.jpg" /></a>
+    <a class="magnifier_touch" href="[fldr]/client/[theclient]/[theyear]/notes/2024012/2.jpg"><img src="[fldr]/client/[theclient]/[theyear]/notes/2024012/thumbs/2.jpg" /></a>
+    <a class="magnifier_touch" href="[fldr]/client/[theclient]/[theyear]/notes/2024012/4.jpg"><img src="[fldr]/client/[theclient]/[theyear]/notes/2024012/thumbs/4.jpg" /></a>
+    <a class="magnifier_touch" href="[fldr]/client/[theclient]/[theyear]/notes/2024012/3.jpg"><img src="[fldr]/client/[theclient]/[theyear]/notes/2024012/thumbs/3.jpg" /></a>
+</div>
+
+<hr />
+
+<button id="gallery3" class="button_touch">Show Gallery Programmatically</button>
+
+<script src="[fldr]/lib/touch/touchTouch.js"></script>
+<script>
+// multiple instances
+touchTouch(document.getElementById('gallery1').querySelectorAll('.magnifier_touch'), {showCaption:true,customCaption:true});
+touchTouch(document.getElementById('gallery2').querySelectorAll('.magnifier_touch'), {fit:0.7});
+const t = touchTouch([{href:"[fldr]/client/[theclient]/[theyear]/notes/2024012/1.jpg"},{href:"[fldr]/client/[theclient]/[theyear]/notes/2024012/2.jpg"},{href:"[fldr]/client/[theclient]/[theyear]/notes/2024012/4.jpg"},{href:"[fldr]/client/[theclient]/[theyear]/notes/2024012/3.jpg"}], {auto:true,fit:0.8,fitsize:600});
+document.getElementById('gallery3').addEventListener('click', () => t.showGallery(), false);
+</script>

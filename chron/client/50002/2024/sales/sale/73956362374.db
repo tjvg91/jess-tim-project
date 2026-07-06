@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956362374	11/08/2024	17:19:34	T4			walk-in												
+2									y	Korikohi		3	190						
+3	73956362374	11/08/2024	17:23:04							Iced Chocolate	10027	1	120						
+4	73956362374	11/08/2024	17:23:12							Brownie ala Mode	10031	1	120						
+5	73956362374	11/08/2024	17:23:25							Nutella Cheesecake	10034	1	140						
+6	73956362374	11/08/2024	17:23:52							Grilled Cheese Sandwich, with Tomato	10071	1	90						
+7	73956362374	11/08/2024	17:24:07							Thick Fries	10069	1	120						

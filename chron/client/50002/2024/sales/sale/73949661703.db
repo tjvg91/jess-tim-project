@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949661703	09/02/2024	17:08:23	T1 120			walk-in												
+2	73949661703	09/02/2024	17:09:15							Thick Bestek	10050	1	190						
+3	73949661703	09/02/2024	17:09:28							Binagoongang Pork	10052	1	210						
+4	73949661703	09/02/2024	17:09:38							Mango Shake	10022	1	120						

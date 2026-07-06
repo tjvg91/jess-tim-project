@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957560473	11/20/2024	16:47:53	T4			walk-in												
+2	73957560473	11/20/2024	16:48:09							Spicy Chicken	10056	1	190						
+3	73957560473	11/20/2024	16:48:17							Burger Steak	10048	1	180						
+4	73957560473	11/20/2024	16:48:29							Plain Rice	10041	1	25						
+5	73957560473	11/20/2024	16:48:48							Iced Tea Pitcher	10014	1	160						

@@ -1,0 +1,99 @@
+[!]========modal add account===========[/!]
+
+<div id="add_acct_id" class="w3-modal">
+<div class="w3-modal-content" style="max-width:800px;padding:7px;">
+<div class="w3-container boxshadow" style="color:#000;padding-left:20px;padding-right:20px;background-color:#fff;">
+<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:18px;">
+Add Account Title
+</td><td align=right>
+<span onclick="document.getElementById('add_acct_id').style.display='none'" style="font-size:48px;cursor:pointer;">&times;</span>
+</td></tr></table>
+<hr>
+
+
+
+
+<table>
+	
+<form method="post" action="[thispage]?[security]&theyear=[theyear]&coa_action=add_newacctid">
+
+<tr><td>Account ID</td><td>
+
+<input type="hidden" name="newline" value="[if [numfound]=0][then]1[/then][else][math][max field=line]+1[/math][/else][/if]">
+
+<input type="hidden" name="newacct_id" value="[if [numfound]=0][then]10001[/then][else][math][max field=acct_id]+1[/math][/else][/if]">
+
+[if [numfound]=0][then]10001[/then][else][math][max field=acct_id]+1[/math][/else][/if]
+
+</td></tr>
+
+
+
+<tr><td>Account Titles</td><td><input size=40 type="text" name="acct_title" list="accounts3" autocomplete=off required>
+		<datalist id="accounts3">
+		[search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]&acct_titlesumm=t]
+		[founditems]
+		<option>[acct_title]</option>
+		[/founditems]
+		[/search]
+		</datalist>
+		</td></tr>
+
+
+
+<tr><td>Sub Ledger</td><td><input type="text" name="sub_ledger" value="" placeholder="Sub Ledger"></td></tr>
+<tr><td>Default Balance</td><td>
+		<select name="default_bal" required>
+		<option></option>
+		<option value="dr">Debit</option>
+		<option value="cr">Credit</option>
+		</select></td></tr>
+<tr><td>TAG</td><td><input size=5 type="text" name="tag" value="" placeholder="eg. BS" list="acct_tag" required>
+	<datalist id="acct_tag">
+		[search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]&tagsumm=t&tagsort=1]
+		[founditems]
+		<option>[tag]</option>
+		[/founditems]
+		[/search]
+	</td></tr>
+<tr><td>Classification</td><td>
+	<select name="classification" required>
+	<option></option>
+	<option value="Current Asset"[showif "[classification]"="Current Asset"] selected[/showif]>Current Asset</option>
+	<option value="Non-Current Asset"[showif "[classification]"="Non-Current Asset"] selected[/showif]>Non-Current Asset</option>
+	<option value="Liability"[showif "[classification]"="Liability"] selected[/showif]>Liability</option>
+	<option value="Net Asset"[showif "[classification]"="Net Asset"] selected[/showif]>Net Asset</option>
+	<option value="Receipt"[showif "[classification]"="Receipt"] selected[/showif]>Receipt</option>
+	<option value="Disbursement"[showif "[classification]"="Disbursement"] selected[/showif]>Disbursement</option>
+	</select>
+	</td></tr>
+<tr><td><button>Creates</button>
+	</td></form>
+	<td>
+	<a href="[thispage]?[security]&theyear=[theyear]"><button>Cancel</button></a>
+	</td></tr>
+</table>
+
+
+
+
+<br><br>
+
+      </div>
+    </div>
+  </div>
+[!]========modal add account===========[/!]
+
+
+
+
+[showif "[coa_action]"="add_newacctid"]
+[search db=[fldr]/client/[theclient]/acct_chart.db&nelinedatarq=[blank]]
+[append db=[fldr]/client/[theclient]/acct_chart.db][!]
+[/!]line=[if [numfound]=0][then]1[/then][else][math][max field=line]+1[/math][/else][/if][!]
+[/!]&acct_id=[if [numfound]=0][then]10001[/then][else][math][max field=acct_id]+1[/math][/else][/if][!]
+[/!]&acct_title=[acct_title]&sub_ledger=[sub_ledger]&default_bal=[default_bal]&tag=[tag]&classification=[classification][!]
+[/!][/append]
+[/search]
+[redirect url=[url][thispage]?[security]&theyear=[theyear][/url]]
+[/showif]

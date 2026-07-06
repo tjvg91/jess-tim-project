@@ -1,0 +1,121 @@
+<div style="width: 180px;padding:7px;"><center>
+
+
+
+<pre>
+Bintana Coffee House
+181K Elizabeth Pond St.
+Cebu City, Cebu, Phils.
+Tel. No. 324-0004
+[showif "[reprint]"="yes"]Reprint[/showif]
+Ref No. [sales_order]
+[search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&eqseqdata=1][founditems][!]
+[/!][order_date] [order_time][/founditems][/search]
+[loop start=1&end=23]-[/loop][search table=invoice_order&neskudata=[blank]][founditems]
+[getchars start=1&end=18][prod_name][/getchars][showif [countchars][prod_name][/countchars]>18]...[/showif][!]
+[/!][loop start=1&end=[math]23[showif [countchars][prod_name][/countchars]>18]-3[/showif]-[countchars][getchars start=1&end=18][prod_name][/getchars][/countchars][/math]] [/loop]
+ [qty] @ [format thousands .2f][price][/format][!]
+[/!][loop start=1&end=[math]3+([math]10-[countchars][qty] @ [format thousands .2f][price][/format][/countchars][/math]+[!]
+[/!][math]9-[countchars][format thousands .2f][math][qty]*[price][/math][/format][/countchars][/math])[/math]] [/loop][!]
+[/!][format thousands .2f][math][qty]*[price][/math][/format][/founditems][/search]
+[search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&necustomdata=[blank]&customsumm=1][founditems][!]
+
+[/!][getchars start=1&end=18][prod_name][/getchars][!]
+[/!][!]
+[/!][!]
+				[/!][if [math][hideif [countchars][qty][/countchars]=0]+1[/hideif][hideif [countchars][price][/countchars]=0]+1[/hideif][/math]=2][!]
+				[/!][then][!]
+				[/!][loop start=1&end=[math]23-[countchars][prod_name][/countchars][/math]] [/loop][!]
+				[/!][/then][else][!]
+				[/!][loop start=1&end=[math]23-([countchars][prod_name][/countchars]+[countchars][format thousands .2f][!]
+				[/!][if [math][hideif [countchars][qty][/countchars]=0]+1[/hideif][hideif [countchars][price][/countchars]=0]+1[/hideif][/math]=2][!]
+				[/!][then][math][qty]*[price][/math][/then][else][cust_amt][/else][/if][!]
+				[/!][/format][/countchars])[/math]] [/loop][!]
+				[/!][format thousands .2f][cust_amt][/format][/else][/if][!]
+				[/!][!]
+[/!][showif [math][hideif [countchars][qty][/countchars]=0]+1[/hideif][hideif [countchars][price][/countchars]=0]+1[/hideif][/math]=2]
+ [qty] x [format thousands .2f][price][/format][!]
+[/!][loop start=1&end=[math]23-1-[countchars][format thousands .2f][math][qty]*[price][/math][/format][/countchars]-[!]
+[/!][countchars][qty] x [format thousands .2f][price][/format][/countchars][/math]] [/loop][!]
+				[/!][if [math][hideif [countchars][qty][/countchars]=0]+1[/hideif][hideif [countchars][price][/countchars]=0]+1[/hideif][/math]=2][!]
+				[/!][then][format thousands .2f][math][qty]*[price][/math][/format][/then][else][cust_amt][/else][/if][!]
+				[/!][!]
+[/!][/showif]
+[/founditems][/search][!]
+[/!][loop start=1&end=23]-[/loop]
+[text]sub_total=[format thousands .2f][math][!]
+				[/!][search table=invoice_order&neskudata=[blank]][!]
+				[/!][founditems][!]
+				[/!][search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]][founditems][!]
+				[/!]+[math][qty]*[price][/math][/founditems][/search][!]
+				[/!][/founditems][!]
+				[/!][/search][!]
+				[/!][!]
+				[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&necustomdata=[blank]&customsumm=1][!]
+				[/!][hideif [numfound]=0]+([!]
+				[/!][founditems][!]
+				[/!][if [math][hideif [countchars][qty][/countchars]=0]+1[/hideif][hideif [countchars][price][/countchars]=0]+1[/hideif][/math]=2][!]
+				[/!][then]+[math][qty]*[price][/math][/then][else]+[cust_amt][/else][/if][!]
+				[/!][/founditems])[/hideif][!]
+				[/!][/search][!]
+				[/!][/math][/format][/text][!]
+[/!]Sub-total[loop start=1&end=[math]23-9-[countchars][sub_total][/countchars][/math]] [/loop][sub_total][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&netipdata=[blank]][!]
+[/!][hideif [numfound]=0]
+Tip[loop start=1&end=[math]23-3-[countchars][format .2f][math][founditems]+[tip][/founditems][/math][/format][/countchars][/math]] [/loop][!]
+[/!][format .2f][math][founditems]+[tip][/founditems][/math][/format][/hideif][!]
+[/!][/search][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&netaxdata=[blank]][!]
+[/!][hideif [numfound]=0]
+Tax[loop start=1&end=[math]23-3-[countchars][format .2f][math][founditems]+[tax][/founditems][/math][/format][/countchars][/math]] [/loop][!]
+[/!][format .2f][math][founditems]+[tax][/founditems][/math][/format][!]
+[/!][/hideif][!]
+[/!][/search][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&nediscountdata=[blank]][!]
+[/!][hideif [numfound]=0]
+Discount[loop start=1&end=[math]23-8-[countchars]-[format .2f][math][founditems]+[discount][/founditems][/math][/format][/countchars][/math]] [/loop][!]
+[/!]-[format .2f][math][founditems]+[discount][/founditems][/math][/format][!]
+[/!][/hideif][!]
+[/!][/search]
+[loop start=1&end=23]-[/loop]
+[text]total=[format thousands .2f][math][!]
+				[/!][search table=invoice_order&neskudata=[blank]][!]
+				[/!][founditems][!]
+				[/!][search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]][founditems][!]
+				[/!]+[math][qty]*[price][/math][/founditems][/search][!]
+				[/!][/founditems][!]
+				[/!][/search][!]
+				[/!][!]
+				[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&necustomdata=[blank]&customsumm=1][!]
+				[/!][hideif [numfound]=0]+([!]
+				[/!][founditems][!]
+				[/!][if [math][hideif [countchars][qty][/countchars]=0]+1[/hideif][hideif [countchars][price][/countchars]=0]+1[/hideif][/math]=2][!]
+				[/!][then]+[math][qty]*[price][/math][/then][else]+[cust_amt][/else][/if][!]
+				[/!][/founditems])[/hideif][!]
+				[/!][/search][!]
+				[/!][!]
+				[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&netipdata=[blank]][!]
+				[/!][hideif [numfound]=0]+[math][founditems]+[tip][/founditems][/math][/hideif][/search][!]
+				[/!][!]
+				[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&netaxdata=[blank]][!]
+				[/!][hideif [numfound]=0]+[math][founditems]+[tax][/founditems][/math][/hideif][/search][!]
+				[/!][!]
+				[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/[invoice_folder]/[sales_order].db&nediscountdata=[blank]][!]
+				[/!][hideif [numfound]=0]-[math][founditems]+[discount][/founditems][/math][/hideif][/search][!]
+				[/!][/math][/format][/text][!]
+[/!]Total[loop start=1&end=[math]18-[countchars][total][/countchars][/math]] [/loop][total]
+[loop start=1&end=23]=[/loop]
+-Thank you-
+ 
+</pre>
+
+
+
+
+
+
+
+
+
+
+

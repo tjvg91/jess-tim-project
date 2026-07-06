@@ -1,0 +1,417 @@
+<center>
+<div class="main-wrapper">
+    <style>
+        :root {
+            /* Define variables for easy ratio adjustment */
+            --container-width: 100%; 
+            --max-container-width: 700px; 
+            --card-width: 210px;
+            --card-height: 250px; /* Fixed height for image card */
+            --gap-size: 35px; /* Spacing between cards */
+            
+            /* Calculate full card width + gap for scrolling */
+            --snap-distance: calc(var(--card-width) + var(--gap-size));
+        }
+
+        /* --- CAROUSEL STYLES --- */
+        .main-wrapper {
+            /* CHANGED: Use the max-width variable for the limit */
+            width: var(--container-width); 
+            max-width: var(--max-container-width);
+            position: relative; /* Needed for positioning the arrows */
+            z-index: 10;
+        }
+
+        .carousel-container {
+            /* Now acting as the scrollable viewport */
+            overflow-x: scroll;
+            overflow-y: hidden;
+            
+            /* Scrollbar hiding technique (cross-browser compatibility): */
+            padding: 30px 0 0 0; 
+            padding-bottom: 0 !important; 
+            margin-bottom: -20px; 
+            
+            /* Enable scroll-snap for a clean card-by-card experience */
+            scroll-snap-type: x mandatory;
+            
+            /* Allow dragging/swiping (pannable) on touch devices */
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; /* Hide scrollbar for Firefox */
+            -ms-overflow-style: none;  /* Hide scrollbar for IE and Edge */
+        }
+        
+        /* Hide scrollbar for Webkit browsers (Chrome, Safari) */
+        .carousel-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card-track {
+            display: flex;
+            width: fit-content; /* Allows track to grow based on content */
+            transition: transform 0.3s ease-out; /* Smooth transition for arrow clicks */
+        }
+        
+        /* --- CARD STYLING --- */
+        .team-card {
+            width: var(--card-width); 
+            height: var(--card-height);
+            flex-shrink: 0;
+            margin-right: var(--gap-size);
+            /* Important for scroll-snap: define the snap point */
+            scroll-snap-align: start; 
+            
+            background-color: transparent; 
+            border-radius: 0; 
+            padding: 0; 
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: none; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none; 
+            cursor: pointer; 
+            overflow: hidden;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            /* Retaining the hover shadow for visual feedback */
+            box-shadow: 0 15px 25px rgba(52, 152, 219, 0.3); 
+        }
+
+        /* Image Styling */
+        .card-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 0; 
+            object-fit: cover;
+            display: block;
+            transition: border-color 0.3s;
+            border: none; 
+        }
+        
+        /* --- ARROW STYLES --- */
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 20;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: background-color 0.2s, color 0.2s;
+            user-select: none; 
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .carousel-arrow:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            color: #3498db;
+        }
+        
+        .arrow-left {
+            left: -50px; 
+        }
+        
+        .arrow-right {
+            right: -50px;
+        }
+        
+        /* Adjust arrow position for smaller screens and the main responsive fix */
+        @media (max-width: 768px) {
+             /* Move arrows closer to the container edges */
+             .arrow-left { left: 5px; } 
+             .arrow-right { right: 5px; }
+
+             /* NEW: Set card size to be responsive on smaller screens */
+             /* We'll make the cards about 30% of the viewport width */
+             :root {
+                --card-width: 30vw; /* Responsive card width */
+                --card-height: 40vw; /* Keeping the aspect ratio roughly */
+                --gap-size: 5vw; /* Responsive gap size */
+             }
+        }
+
+        /* Further adjustment for very small screens (e.g., small phones) */
+        @media (max-width: 480px) {
+            :root {
+                --card-width: 45vw; /* Show fewer cards on tiny screens */
+                --card-height: 55vw; 
+                --gap-size: 3vw; 
+            }
+        }
+        
+        /* --- MODAL STYLES (Unchanged) --- */
+.modal-fullscreen {
+            display: none; 
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            transition: opacity 0.3s;
+        }
+
+.modal-content-wrapper {
+            margin: auto;
+            display: block;
+            width: 90%;
+            height: 88%; 
+            position: absolute;
+            top: 54%; 
+            left: 50%;
+            transform: translate(-50%, -50%); 
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+
+        .modal-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            z-index: 1001;
+            user-select: none;
+        }
+
+        .modal-close:hover,
+        .modal-close:focus {
+            color: #bbb;
+        }
+    </style>
+
+    
+
+    <button class="carousel-arrow arrow-left" onclick="scrollCarousel(-1)">&#10094;</button>
+
+    <div class="carousel-container" id="carouselContainer">
+        
+        <div class="card-track" id="cardTrack">
+
+            <div class="team-card" 
+                onclick="openModal('sample/joborder.jpg')">
+                <img src="sample/joborder.jpg" 
+                    alt="User Image Thumbnail 1" 
+                    class="card-image">
+            </div>
+
+            <div class="team-card"
+                onclick="openModal('sample/voucher.jpg')">
+                <img src="sample/voucher.jpg" 
+                    alt="User Image Thumbnail 2" 
+                    class="card-image">
+            </div>
+
+<div class="team-card" onclick="openModal('sample/mssd.jpg')"><img src="sample/mssd.jpg" alt="MSSD" class="card-image"></div>
+<div class="team-card" onclick="openModal('sample/bintana_sales.jpg')"><img src="sample/bintana_sales.jpg" alt="Sales" class="card-image"></div>
+<div class="team-card" onclick="openModal('sample/enroll.jpg')"><img src="sample/enroll.jpg" alt="Enroll" class="card-image"></div>
+
+
+
+            <div class="team-card"
+                onclick="openModal('sample/calendar.jpg')">
+                <img src="sample/calendar.jpg" 
+                    alt="User Image Thumbnail 3" 
+                    class="card-image">
+            </div>
+
+<div class="team-card" onclick="openModal('sample/stud_list.jpg')"><img src="sample/stud_list.jpg" alt="Student List" class="card-image"></div>
+
+
+            <div class="team-card"
+                onclick="openModal('sample/bs.jpg')">
+                <img src="sample/bs.jpg" 
+                    alt="User Image Thumbnail 4" 
+                    class="card-image">
+            </div>
+
+            <div class="team-card"
+                onclick="openModal('sample/joborder2.jpg')">
+                <img src="sample/joborder2.jpg" 
+                    alt="User Image Thumbnail 5" 
+                    class="card-image">
+            </div>
+
+
+            <div class="team-card"
+                onclick="openModal('sample/form137.jpg')">
+                <img src="sample/form137.jpg" 
+                    alt="User Image Thumbnail 6" 
+                    class="card-image">
+            </div>
+
+            <div class="team-card"
+                onclick="openModal('sample/letter.jpg')">
+                <img src="sample/letter.jpg" 
+                    alt="User Image Thumbnail 7" 
+                    class="card-image">
+            </div>
+            
+            </div>
+    </div>
+
+    <button class="carousel-arrow arrow-right" onclick="scrollCarousel(1)">&#10095;</button>
+
+    <div id="imageModal" class="modal-fullscreen" onclick="closeModal()">
+        <span class="modal-close" title="Close" onclick="closeModal(event)">&times;</span>
+        <div class="modal-content-wrapper">
+            <img id="modalImage" class="modal-image" src="" alt="Full Screen Display">
+        </div>
+    </div>
+
+    <script>
+        // Global variables for modal access (no change)
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+
+        /**
+         * Modal Functions (No significant change)
+         */
+        function openModal(imgSrc) {
+            modal.style.display = "block";
+            modalImage.src = imgSrc;
+        }
+
+        function closeModal(event) {
+            if (event) {
+                event.stopPropagation();
+            }
+            modal.style.display = "none";
+            modalImage.src = ""; 
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.style.display === 'block') {
+                closeModal();
+            }
+        });
+
+
+        // --- CAROUSEL LOOPING & ARROW LOGIC ---
+
+        const container = document.getElementById('carouselContainer');
+        const track = document.getElementById('cardTrack');
+        
+        // This is where the magic happens: get the dynamic card width from the browser.
+        // The script must recalculate the card width because it's now responsive (vw units).
+        let totalOriginalCards = 0;
+        let isTransitioning = false; 
+
+        /**
+         * Clones card content to create the seamless, looping visual effect.
+         */
+        function setupLoop() {
+            const originalCards = track.querySelectorAll('.team-card');
+            totalOriginalCards = originalCards.length;
+
+            if (totalOriginalCards === 0) {
+                console.error("No cards found in the track.");
+                return;
+            }
+
+            // Clone the original set of cards twice
+            for (let i = 0; i < 2; i++) {
+                 originalCards.forEach(card => {
+                    const clone = card.cloneNode(true);
+                    track.appendChild(clone);
+                });
+            }
+            
+            // Start the carousel scrolled to the first *original* card set
+            // The scroll position needs to be calculated dynamically in real-time
+            const cardWidth = originalCards[0].offsetWidth + parseInt(window.getComputedStyle(originalCards[0]).marginRight);
+            container.scrollLeft = totalOriginalCards * cardWidth;
+        }
+
+        /**
+         * Handles the click event for the left/right arrows.
+         * @param {number} direction - 1 for right, -1 for left.
+         */
+        function scrollCarousel(direction) {
+            if (isTransitioning) return; 
+            isTransitioning = true;
+
+            // NEW: Recalculate the card width + gap dynamically before scrolling
+            const firstCard = track.querySelector('.team-card');
+            if (!firstCard) {
+                isTransitioning = false;
+                return;
+            }
+            const cardWidth = firstCard.offsetWidth + parseInt(window.getComputedStyle(firstCard).marginRight);
+
+            const currentScroll = container.scrollLeft;
+            const newScroll = currentScroll + (direction * cardWidth);
+            
+            // Scroll to the new position
+            container.scrollTo({
+                left: newScroll,
+                behavior: 'smooth'
+            });
+
+            setTimeout(() => {
+                isTransitioning = false;
+            }, 350); 
+        }
+
+        /**
+         * Implements the seamless loop by resetting the scroll position when it reaches the beginning or end of the *visual* track.
+         */
+        function handleLooping() {
+             // NEW: Recalculate the card width + gap dynamically
+            const firstCard = track.querySelector('.team-card');
+            if (!firstCard) return;
+            const cardWidth = firstCard.offsetWidth + parseInt(window.getComputedStyle(firstCard).marginRight);
+
+            // total scroll width of one set of cards
+            const scrollDistance = totalOriginalCards * cardWidth;
+            
+            // Check if we have scrolled past the end
+            if (container.scrollLeft >= 2 * scrollDistance - (cardWidth * 0.5)) { 
+                container.scrollLeft = scrollDistance;
+            } 
+            
+            // Check if we have scrolled past the start
+            else if (container.scrollLeft <= scrollDistance - (cardWidth * 0.5)) {
+                container.scrollLeft = 2 * scrollDistance; 
+            }
+        }
+
+        // Initialize the carousel
+        document.addEventListener('DOMContentLoaded', () => {
+            setupLoop();
+            
+            // Add event listener to the container for scrolling (panning/dragging)
+            container.addEventListener('scroll', handleLooping);
+            
+            // IMPORTANT: Add a resize listener to re-run setupLoop on screen size changes
+            // This is crucial for fixing the scroll position when the cardWidth changes.
+            window.addEventListener('resize', setupLoop);
+        });
+    </script>
+</div>
+</center>

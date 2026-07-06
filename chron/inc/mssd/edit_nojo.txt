@@ -1,0 +1,131 @@
+	<div style="z-index:3;display:block;padding-top:60px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:100%;">
+	<div style="max-width:800px;padding-left:20px;padding-right:20px;" class="modal_bg">
+	<div style="overflow-x:auto;">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Edit:
+		[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]]
+		[founditems]JO# [jo_no] - Concode - [concode]
+		[/founditems][/search]
+
+		</td><td align=right><span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]" [!]
+		[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+		</td></tr>
+		<tr><td colspan=2 style="padding:10px;" class="top">
+
+[!]=====section starts=============[/!]
+
+<table><tr><td>
+	<form method="post" action="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&save_nojo=yes">
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]]
+	[founditems]
+	<li> Installation Date <input type=text name="ins_date" value="[ins_date]" id="datepicker">**
+	<li> Brand: 
+	<select name="brand">
+	<option value=""></option>
+	[text]thisbrand=[brand][/text]
+	
+	[search db=[fldr]/client/[theclient]/db/brands.db&nerefdata=[blank]&brandsort=1]
+	[founditems]
+	<option value="[brand]"[showif "[brand]"="[thisbrand]"] selected[/showif]>[brand_name]</option>
+	[/founditems]
+	[/search]
+	</select>
+
+	<li> Size 
+
+	<select name="size">
+	<option value=""></option>
+	[text]thesize=[size][/text]
+	[search db=[fldr]/client/[theclient]/db/sizes.db&nesizedata=[blank]&sizesort=1&sizetype=number]
+	[founditems]
+	<option value="[size]"[showif "[size]"="[thesize]"] selected[/showif]>[sign]"</option>
+	[/founditems][/search]
+	</select>
+
+	<li> Serial No. 
+
+	<input type=text list="sn" name="sn" value="[sn]" class="select">
+	<datalist id="sn">
+	[search db=[fldr]/client/[theclient]/db/replace.db&neskudata=[blank]&snsumm=t&snsort=1]
+	[founditems]
+	<option>[sn]</option>
+	[/founditems]
+	[/search]
+	</datalist>
+	
+	<select name="mtr_cond">
+	<option></option>
+	<option value="rec"[showif "[mtr_cond]"="rec"] selected[/showif]>Recon</option>
+	<option value="new"[showif "[mtr_cond]"="new"] selected[/showif]>Brand New</option>
+	</select>
+	[mtr_cond]
+	[/founditems]
+	[/search]
+
+
+<table border=1><tr><td valign=top>
+<div style="height:200px;overflow:scroll;padding:5px;overflow-x: hidden;">
+[!]=========remarks selection starts===========[/!]
+[search db=[fldr]/client/[theclient]/db/label.db&neRefData=[blank]&RefSort=1&RefType=number]
+<script type="text/javascript">
+function add_sub(el)
+{
+   if (el.checked)
+   {
+	var total = el;
+	total.form.elements['theremarks'].value+=el.value;
+    }
+else
+{
+var re=new RegExp('(.*)'+el.value+'(.*)$');
+	el.form.elements['remarks'].value=el.form.elements['type'].value.replace(re,'$1$2');
+		}
+}
+</script>
+	[founditems]
+	<li style="list-style-type: none;">
+	<a href="#" style="text-decoration:none;" class="printable">
+	<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>[fa_icon]</i> [label]</span></span> " onclick="add_sub(this);">
+	<i class='fa'>[fa_icon]</i> &nbsp; [label]
+	</a></li>
+	[/founditems]
+[/search]
+[!]=========remarks selection ends=============[/!]
+</div>
+</td><td valign=top>
+	<li> Remarks :<br> 
+	[search db=[fldr]/client/[theclient]/db/remarks.db&eqskudata=[sku]]
+	[founditems]
+	<textarea name="theremarks" rows=4 cols=50>[remarks]</textarea>
+	[/founditems]<br>
+	[/search]
+</td</tr></table>
+	<button style="cursor:pointer;">Save</button>
+	
+	
+	</form>
+</td><td valign=top>
+<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&edit_nojo=yes&delete_this_sku=yes" class="printable">delete this sku = [sku]</a>
+
+[showif "[delete_this_sku]"="yes"]
+
+deleting sku =[sku]
+
+*delete db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]&eqskudata=[sku]*
+
+[/showif]
+
+</td></tr></table>
+
+
+
+[!]=====section ends===============[/!]
+		</td></tr></table>
+	</div>
+	</div>
+	</div>
+	</center>
+	</div>

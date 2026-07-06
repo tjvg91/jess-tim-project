@@ -1,0 +1,192 @@
+
+[text]resulta=[math](([qmax_caleb])+([if [countchars][qt_caleb][/countchars]=0][then][qn_caleb][/then][else][qt_caleb][/else][/if]))/2[/math][/text]
+
+<table width=[inner_width] border=0 cellpadding=0 cellspacing=0 style="border-right: 2px solid #000;border-bottom: 2px solid #000;border-left: 2px solid #000;">
+<tr><td style="border-right:2px solid #000;padding-left:2px;" colspan=2>Test Result</td>
+
+[hideif [countchars][test_date][/countchars]=0]
+<td style="border-right:2px solid #000;" width=110>&nbsp; Accuracy Rate</td>
+<td style="border-right:2px solid #000;">&nbsp; Test Remarks</td>
+[/hideif]
+<td style="border-right:2px solid #000;" width=130>&nbsp; Tested by:</td><td align=center width=90>Testing Date</td></tr>
+
+<tr>
+<td><img src=[fldr]/img/indent.gif border=0 height=55 width=1></td>
+<td valign=[!]
+[/!][if [countchars][test_calib][/countchars]=0][then]top[/then][else]center[/else][/if] style="border-right:2px solid #000;">
+
+[showif [countchars][test_calib][/countchars]=0]
+	<div style="font-size:18px;padding-left:40px;">
+		<table border=0 style="border-right:1px solid #000;"><tr><td style="font-size:18px;width:230px;">
+		[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[this_sku]]
+		[founditems]
+			[hideif [countchars][jo_no][/countchars]=0]
+				<small>([showif "[job]"="corr"]Corrective Maintenance[/showif][!]
+				[/!][showif "[job]"="prev"]Preventive Maintenance[/showif])</small>
+			[/hideif]
+		[/founditems][/search]<br>
+		[ &nbsp; ] PASSED &nbsp; &nbsp;  [ &nbsp; ] FAILED   
+		</td></tr></table>
+	</div>
+[/showif]
+
+
+
+
+	
+
+[!]=======FORCED TEST RESULT DUE TO INCOMPLETE sn===[/!]
+	[hideif "[test_calib]"="n/a"]
+	<div style="padding-left:10px;">
+
+		[showif [countchars][test_date][/countchars]!0]
+			[if ([math]([resulta])[/math]>0.9799) & ([math]([resulta])[/math]<1.0201)][then]
+			<i class="fa" style="font-size:14px;">&#xf00c;</i> Within Acceptable Range<div style="font-size:10px;padding-left:18px;">[98% - 102%]</div>[/then]
+			[else]
+ 
+			[showif [resulta]=0]<i class="fa" style="font-size:14px;">&#xf056;</i> STUCK UP[/showif]
+			[showif [resulta]!0]<i class="fa" style="font-size:14px;">&#xf00d;</i> Outside Acceptable Range<div style="font-size:10px;padding-left:18px;">
+			[98% - 102%]</div>[/showif]
+			[/else][/if]
+		[/showif]
+	</div>
+	[/hideif]
+[!]=======FORCED TEST RESULT DUE TO INCOMPLETE sn===[/!]	
+
+
+
+
+
+</td>
+
+
+
+[hideif [countchars][test_calib][/countchars]=0]
+
+<td style="border-right:2px solid #000;" align=center valign=center>
+
+
+[showif [countchars][test_calib][/countchars]=0]
+&nbsp;
+[/showif]
+
+
+[!]=======FORCED TEST RESULT DUE TO INCOMPLETE sn===[/!]
+
+[hideif "[test_calib]"="n/a"]<div style="font-size:24px;">[format .2f][math][resulta]*100[/math][/format]%</div>[/hideif]
+[!]=======FORCED TEST RESULT DUE TO INCOMPLETE sn===[/!]
+
+
+
+</td><td style="border-right:2px solid #000;" valign=center>
+[!]===
+qmax_caleb=[format .2f][math][qmax_caleb][/math][/format]
+<br>
+qn_caleb=[format .2f][math][qn_caleb][/math][/format]
+<br>
+qt_caleb=[format .2f][math][qt_caleb][/math][/format]
+<br>
+qmin_caleb=[format .2f][math][qmin_caleb][/math][/format]
+<br>
+
+[if [format .2f][math][qmax_caleb][/math][/format]>1.02][then]over[/then][else]
+	[if [format .2f][math][qmax_caleb][/math][/format]<.98][then]under[/then][else]passed[/else][/if]
+[/else][/if]<br>
+[if [format .2f][math][qn_caleb][/math][/format]>1.02][then]over[/then][else]
+	[if [format .2f][math][qn_caleb][/math][/format]<.98][then]under[/then][else]passed[/else][/if]
+[/else][/if]<br>
+[if [format .2f][math][qt_caleb][/math][/format]>1.02][then]over[/then][else]
+	[if [format .2f][math][qt_caleb][/math][/format]<.98][then]under[/then][else]passed[/else][/if]
+[/else][/if]<br>
+[if [format .2f][math][qmin_caleb][/math][/format]>1.05][then]over[/then][else]
+	[if [format .2f][math][qmin_caleb][/math][/format]<.95][then]under[/then][else]passed[/else][/if]
+[/else][/if]<br>
+
+===[/!]
+
+<center>
+[if [math]+[if [format .2f][math][qmax_caleb][/math][/format]>1.02][then]1[/then][else][!]
+	[/!][if [format .2f][math][qmax_caleb][/math][/format]<.98][then]1[/then][else]0[/else][/if][!]
+[/!][/else][/if][!]
+[/!][hideif [countchars][qn_caleb][/countchars]=0][!]
+[/!]+[if [format .2f][math][qn_caleb][/math][/format]>1.02][then]1[/then][else][!]
+	[/!][if [format .2f][math][qn_caleb][/math][/format]<.98][then]1[/then][else]0[/else][/if][!]
+[/!][/else][/if][!]
+[/!][/hideif][!]
+[/!]+[if [format .2f][math][qt_caleb][/math][/format]>1.02][then]1[/then][else][!]
+	[/!][if [format .2f][math][qt_caleb][/math][/format]<.98][then]1[/then][else]0[/else][/if][!]
+[/!][/else][/if][!]
+[/!]+[if [format .2f][math][qmin_caleb][/math][/format]>1.05][then]1[/then][else][!]
+	[/!][if [format .2f][math][qmin_caleb][/math][/format]<.95][then]1[/then][else]0[/else][/if][!]
+[/!][/else][/if][/math]=0][then]
+PASSED[/then][else]FAILED[/else][/if]
+</center>
+
+
+
+
+</td>
+[/hideif]
+
+
+<td align=center valign=bottom style="border-right:2px solid #000;[!]
+[/!][showif "[tester]"="rcom"]background-image: url([fldr]/client/[theclient]/files/rcom_sig.png); background-repeat:no-repeat; width: 167px; height: 30px;[/showif]">
+
+[if [countchars][test_date][/countchars]=0]
+[then]
+	[if [size_1]>2.9][then]
+	R. Comendador
+	<br><small>P/I Repair Servs. Chief</small>
+	[/then][else]
+	
+		[search db=[fldr]/client/[theclient]/db/settings.db&eqcatdata=tester]
+		[founditems]
+			[search db=[fldr]/client/[theclient]/db/tester.db&eqtesterdata=[entry]][founditems]
+			<a href="meter_tester.tpl?[security]" class="printnolink">[fullname]</a>[/founditems][/search]
+		[/founditems]
+		[/search]
+	<br><small>Instrument Technician</small>
+	[/else][/if]
+	
+[/then]
+[else]
+
+	[if "[tester]"="rcom"][then]
+	<span style="font-size:12px;">R. Comendador</span>
+	
+	[/then][else]
+		[search db=[fldr]/client/[theclient]/db/tester.db&eqtesterdata=[tester]]
+		[founditems]
+		[fullname]
+		[hideif [countchars][death][/countchars]=0]&dagger;[/hideif]
+		[/founditems]
+		[/search]
+		<br><small>Instrument Technician</small>
+	[/else][/if]
+	
+
+[/else][/if]
+
+[!]==================
+[showif [countchars][test_date][/countchars]!0]
+	[showif "[Tester]"="WINSTON"]Winston Mier[/showif]
+	[showif "[Tester]"="GLENN"]Glenn Castillon[/showif]
+	[showif "[Tester]"="EDMUND"]C. Comendador[/showif]
+[/showif]
+[showif [countchars][test_date][/countchars]=0]
+[if [size_1]>2.9][then]
+C. Comendador
+[/then][else]
+	[search db=[fldr]/client/[theclient]/db/settings.db&eqcatdata=tester]
+	[founditems]
+		[search db=[fldr]/client/[theclient]/db/tester.db&eqtesterdata=[entry]][founditems]
+		<a href="testers.tpl" class="printnolink">[fullname]</a>[/founditems][/search]
+	[/founditems]
+	[/search]
+[/else][/if]
+[/showif]
+===============[/!]
+
+</td><td align=center valign=center>[test_calib]</td></tr>
+</table>
+

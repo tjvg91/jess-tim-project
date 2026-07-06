@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958450039	11/29/2024	13:53:59	T6			walk-in												
+2	73958450039	11/29/2024	13:54:15							Bintana Burger	10046	2	130						
+3	73958450039	11/29/2024	13:54:23							Vietnamese	10005	1	150						

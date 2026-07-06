@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949357256	08/30/2024	15:54:16	T10 95			walk-in												
+2	73949357256	08/30/2024	15:54:57							Grilled Cheese Sandwich, Original	10070	1	80						
+3	73949357256	08/30/2024	15:55:09							Thick Fries	10069	1	120						
+4	73949357256	08/30/2024	15:55:17							Cheese Sticks	10068	1	80						
+5	73949357256	08/30/2024	15:55:31							Vietnamese	10005	1	150						
+6	73949357256														24				

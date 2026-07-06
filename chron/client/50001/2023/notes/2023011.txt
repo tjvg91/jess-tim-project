@@ -1,0 +1,13 @@
+<table border=0 cellpadding=7 cellspacing=0 width=300>
+
+<tr><td><a href="acct_ledger.tpl?[security]&theyear=[theyear]&acct_id=100074" class="printable">2020 ITR</a></td><td align=right>13,695.55</td></tr>
+<tr><td><a href="acct_ledger.tpl?[security]&theyear=[theyear]&acct_id=100074" class="printable">2022 ITR</a></td><td align=right>2,335.00</td></tr>
+<tr><td><a href="acct_ledger.tpl?[security]&theyear=[theyear]&acct_id=100074" class="printable">2022 Realty Tax</a></td><td align=right>4,113.31</td></tr>
+<tr><td><a href="acct_ledger.tpl?[security]&theyear=[theyear]&acct_id=100075" class="printable">2020 AFS</a></td><td align=right>30,000.00</td></tr>
+<tr><td><a href="acct_ledger.tpl?[security]&theyear=[theyear]&acct_id=100075" class="printable">2022 AFS</a></td><td align=right>30,000.00</td></tr>
+<tr><td><a href="acct_ledger.tpl?[security]&theyear=[theyear]&acct_id=100075" class="printable">Nicole, legal consultation (land)</a></td><td align=right>500.00</td></tr>
+<tr><td><a href="acct_ledger.tpl?[security]&theyear=[theyear]&acct_id=100075" class="printable">2023 GIS Notarial</a></td><td align=right>200.00</td></tr>
+<tr><td>Land transfer</td><td align=right>21,000.00</td></tr>
+<tr><td class="top thick">TOTAL</td><td class="top thick" align=right>101,843.86</td></tr>
+
+</table>

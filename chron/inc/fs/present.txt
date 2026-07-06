@@ -1,0 +1,11 @@
+<a href="[include [fldr]/client/[theclient]/[theyear]/presentation.txt]" target=_blank class="printable">Canva Presentation</a> <i class="fa">&#xf08e</i>
+<p>
+[showif "[role]"="author"]
+<a href="present.tpl?[security]&theyear=[theyear]&themonth=[themonth]" target=_blank class="printable">Presentation</a> <i class="fa">&#xf08e</i>
+[/showif]
+
+<p>
+[listfiles path=[fldr]/client/[theclient]/[theyear]/&name=poster&exact=f]
+<img src=[fldr]/client/[theclient]/[theyear]/[filename] width=715>
+
+[/listfiles]

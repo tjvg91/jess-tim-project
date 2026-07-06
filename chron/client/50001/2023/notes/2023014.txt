@@ -1,0 +1,6 @@
+This consist of a chanelled amount intended for Siargao Covenant Baptist Church.
+( <a href="acctg_form.tpl?[security]&theyear=2023&doc=jv&doc_no=2023300013" class="printable">Link</a> )
+<p>
+
+
+<img src=[fldr]/client/[theclient]/2023/sub/2023300013_000.jpg width=600>

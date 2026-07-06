@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73947966471	08/16/2024	18:27:51	Shang	others		walk-in												
+2	73947966471	08/16/2024	23:17:42							Plain Rice	10041	11	25						
+3	73947966471	08/16/2024	23:18:22							Iced Tea Pitcher	10014	1	160						
+4	73947966471	08/16/2024	23:19:07							Iced Mocha	10001	5	100						
+5	73947966471	08/16/2024	23:19:28							Watermelon Shake	10021	1	120						
+6									y	Flat white		1	160						

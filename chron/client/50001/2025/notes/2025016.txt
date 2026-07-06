@@ -1,0 +1,57 @@
+[table name=repairs_only&fields=tran_date,doc,doc_no,side,tag,amount][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100041][founditems]
+[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]][founditems][entry_date][/founditems][/search]	[!]
+[/!][doc]	[doc_no]	[side]	[tag]	[amount][/founditems]
+[/search][/table]
+
+This account consists of the following:<p>
+
+[search table=repairs_only&netran_datedata=[blank]&tran_datesort=1&tran_datetype=date&doc_nosort=2&doc_notype=number]
+
+<table border=0 cellpadding=7 cellspacing=0 width=600>
+<tr><th class="top bottom">Date</th><th class="top bottom">Folio</th><th class="top bottom">Particulars</th><th class="top bottom" align=right>Amount</th></tr>
+[founditems]
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>[tran_date]</td><td>
+<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" class="printable">[uppercase][doc][/uppercase]-[doc_no]</a>
+
+</td><td>
+[search db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&eqseqdata=[tag]]
+
+[if [numfound]=0][then][No Tag, unclassifed][/then][else]
+[founditems][particulars][/founditems][/else][/if]
+
+[/search]
+</td><td align=right[hideif [math][showif "[side]"="dr"]([amount])[/showif][!]
+[/!][showif "[side]"="cr"]-([amount])[/showif][/math]<0] style="padding-right:10px;"[/hideif]>
+
+[if [math][showif "[side]"="dr"]([amount])[/showif][!]
+[/!][showif "[side]"="cr"]-([amount])[/showif][/math]<0][then]
+<q class="neg">[format thousands .2f][math][showif "[side]"="dr"]([amount])[/showif][!]
+[/!][showif "[side]"="cr"]-([amount])[/showif]*-1[/math][/format]</q>
+[/then][else]
+[format thousands .2f][math][showif "[side]"="dr"]([amount])[/showif][!]
+[/!][showif "[side]"="cr"]-([amount])[/showif][/math][/format]
+[/else][/if]
+
+
+
+
+
+</td></tr>
+
+[/founditems]
+<tr><td colspan=2 class="top thick">TOTAL</td>
+<td align=right class="top thick">
+
+<i class="fa" style="color:#4caf50;font-size:14px;" title="real-time update">&#xf00c;</i>
+
+</td><td align=right class="top thick" style="padding-right:10px;">
+[format thousands .2f][!]
+[/!][math][founditems]+[math][showif "[side]"="dr"]([amount])[/showif][!]
+[/!][showif "[side]"="cr"]-([amount])[/showif][/math][/founditems][/math][!]
+[/!][/format]
+</td></tr>
+</table>
+[/search]
+
+

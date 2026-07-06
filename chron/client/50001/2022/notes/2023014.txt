@@ -1,0 +1,41 @@
+Total electricity expenses exceeded the budget by 22%.<p>
+
+<table border=0 cellpadding=7 cellspacing=0 style="padding-left:25px;" class="content">
+<tr><th class="top bottom"> </th><th class="top bottom">2022 Budget</th><th class="top bottom">2022 Actual</th><th class="top bottom"> </th></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Church building</td><td align=right>8,752.69</td><td align=right>4,648.68</td><td align=center>-47%</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Parsonage</td><td align=right>78,240.80</td><td align=right>74,495.16</td><td align=center>-5%</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>School/CLF</td><td align=right>142,749.77</td><td align=right>186,808.33</td><td align=center>42%</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>  Additional cost</td><td align=center>—</td><td align=right>15,209.53</td><td align=center> </td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top thick">Total</td><td align=right class="top thick">229,743.26
+</td><td align=right class="top thick">281,161.70</td><td align=center class="top thick">22%</td></tr>
+</table>
+<p>
+
+
+Further observation:
+<ol type 1>
+<li> The derived power unit cost, of the school's (CLF) electricity (VECO) account have increased by up to 17.5%. 
+While other accounts (eg. in the church building) only have 14% increase in its unit cost.
+<p>
+<li> An 8% (15,209.53) portion of the school's (CLF) Veco bill was related to occasions when an air conditioner was left open.
+
+<p>
+<li> The church's (RCBCC) computed share of electricity cost will comprise 47% of the school's total power bill.
+This is within the same range experienced during the Covid lockdown.
+
+
+
+
+[!]The same 47% may also represent to mean that the church & school, shares a 50:50 in terms of activity in power consumption.[/!]
+
+</ol>
+
+[!]====
+<p>Overstatement:<p>
+A further review, unvieled that the total payment to CLF of 219,627.81 was overstated.
+<p>This was due to a faulty rate being used in its computation.
+<p>The actual payment for CLF in 2022 should have been only, PHP 151,649.00.
+<p>The resulting overpayment of 67,978.81 can later be adjusted / reflected in the 2023 electricity consumption billings.
+<p>
+<img src="webdna/client/50001/2022/vecoclf.jpg" alt="Veco" style="width:500px;">
+===[/!]

@@ -1,0 +1,273 @@
+
+
+<div style="padding-left:50px;padding-right:50px;padding-bottom:50px;" class="noprint">
+
+<h1><i class="fa">&#xf0e4;</i> 
+[if "[display_samples]"="yes"][then]Experimental (sample) Water Meters[/then][else]Water Meter Serial Number: [/else][/if]
+
+
+[hideif "[sn]"="[raw][sn][/raw]"]<a href="[thispage]?[security]&sn=[sn]" class="printable">[sn]</a> &nbsp; [/hideif]
+[hideif "[this_sn]"="[raw][this_sn][/raw]"]<a href="[thispage]?[security]&sn=[this_sn]" class="printable">[this_sn]</a>[/hideif]
+
+
+[showif "[action]"="testing"] / Test Sheet[/showif]
+
+
+[showif "[show_cert]"="yes"] / Calibration Certificate 
+
+(<a href="https://www.google.com/search?q=arad+calibration+certificate" class="printable" target=_blank>arad sample</a>)
+[/showif]
+
+[hideif "[display_samples]"="yes"]
+<a href="[thispage]?[security]&display_samples=yes" class="printable"><button>View Experimental Sample Meters</button></a>
+[/hideif]
+
+</h1>
+
+[search db=[fldr]/client/[theclient]/db/replace.db&eqsndata=[sn]&snsumm=t]
+
+[founditems]
+
+			[showif [numfound]=0][hideif [sn]=[raw][sn][/raw]]Sorry SN <b>[sn]</b> cannot be found.[/hideif][/showif]
+		
+			[showif [numfound]>0]
+			
+			<b>Tracking History:</b> [brand] - <a href="meters.tpl?thissize=[size]">[search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[size]][!]
+			[/!][founditems][sign]"[/founditems][/search]</a> 
+			SN
+			
+				[hideif "[action]"="edit"]
+				[sn]
+				<a href="[thispage]?[security]&sn=[sn]&sku=[sku]&sn_edit=yes" class="printable"><i style='font-size:15px; text-decoration:none;' class='fa'>&#xf040;</i></a>
+				[/hideif]
+				[showif "[sn_edit]"="yes"]
+				<form method="post" action="[thispage]?[security]&sn=[sn]&save_sn_edit=yes">
+				<input name="thesn" value="[sn]" size=10><button>Save</button>
+				<a href="[thispage]?[security]&sn=[sn]" style="text-decoration:none;color:#000;"><button>Cancel</button></a>
+				</form> 
+				[/showif]
+				
+			[/showif]
+
+
+[/founditems]
+[/search]
+
+[showif "[save_sn_edit]"="yes"]
+[replace db=[fldr]/client/[theclient]/db/replace.db&eqskudatarq=[sku]]sn=[uppercase][thesn][/uppercase][/replace]
+[redirect url=[url][thispage]?[security]&sn=[thesn][/url]]
+[/showif]
+	
+
+
+
+[include [fldr]/inc/mssd/meter_cond_table.txt]
+
+[text]this_sn=[sn][/text]
+
+
+[hideif "[action]"="testing"]
+
+
+[search db=[fldr]/client/[theclient]/db/replace.db&eqsndata=[sn]&snsumm=t]
+[founditems]
+
+	
+
+
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqsndata=[sn]&deins_datesort=1&ins_datetype=date]
+		<table border=0 cellpadding=7 cellspacing=0>
+		
+		<tr><th class="top bottom">&nbsp;</th><th class="top bottom">Installation<br>Date</th>
+		<th class="top bottom">Concode</th><th class="top bottom">JO #</th>
+		<th class="top bottom">Size</th>
+		<th class="top bottom">Initial<br>Reading</th>
+		<th class="top bottom" align=center>Meter Cond<br><small>(rec/new)</small></th>
+		<th class="top bottom">Post-Test<br>Result</th>
+		<th class="top bottom">Name</th>
+		<th class="top bottom">Calibration<br>Certificate</th><th class="top bottom">Current<br>Installation</th></tr>
+		
+	[founditems]
+		<tr><td valign=top class="bottom">[index]</td>
+		<td valign=top class="bottom">[ins_date]</td>
+		<td valign=top class="bottom"[showif [search db=[fldr]/client/[theclient]/db/replace.db&ref_iddata=[ref_id]&deins_datesort=1&ins_datetype=date&max=1][!]
+		[/!][founditems][sn][/founditems][/search]=[this_sn]] id="error"[/showif]>
+		<a href="mssd.tpl?[security]&ref_id=[ref_id]" class="printable">[concode]</a>
+		
+		<small>[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]][founditems][status][/founditems][/search]</small>
+		</td>
+		<td valign=top class="bottom">
+			[if [countchars][jo_no][/countchars]=0][then]No JO[/then][else]
+			<a href="mssd.tpl?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]" class="printable">JO# [jo_no]</a>
+			[/else][/if]
+		</td><td valign=top class="bottom">[brand]-[size]"</td><td valign=top class="bottom" align=center>
+			[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]][founditems][init_rdg][/founditems][/search]
+		</td><td valign=top class="bottom" align=center>
+			
+			[if [countchars][mtr_cond][/countchars]=0][then]
+				<form method="post" action="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&sn=[sn]&save_sn_cond=yes">
+				<input type="text" name="mtr_cond" value="" size=2 style="background-color:pink;" title="SAM, REC or NEW">
+				<button style="display:none;">Save</button></form>
+			[/then][else]
+				[search table=meter_cond&eqmtr_conddata=[mtr_cond]][founditems][cond_display][/founditems][/search]
+			[/else][/if]
+			
+			
+		</td><td valign=top class="bottom" align=center>
+	
+			[search db=[fldr]/client/[theclient]/db/tested.db&eqref_iddatarq=[ref_id]&geins_datedatarq=[!]
+			[/!][search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&eqsndatarq=[sn]][founditems][ins_date][/founditems][/search][!]
+			[/!]&ins_datesort=1&ins_datetype=date]
+				[founditems][showif [index]=1]
+				[!]==[test_date]
+				<a href="mssd.tpl?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]" class="printable">JO [jo_no]</a>
+				==[/!]
+				<a href="mssd.tpl?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]" class="printable">[!]
+				[/!][showif "[test_stat]"="p"]Passed[/showif][showif "[test_stat]"="f"]Failed[/showif][showif "[test_stat]"="su"]Stuck-up[/showif]</a>
+				[/showif]
+				[/founditems]
+			[/search]
+			
+		</td><td class="bottom">
+			[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]]
+			[founditems]
+			[account_name]<br>
+			[address]
+			[/founditems]
+			[/search]
+		</td><td class="bottom" align=center>
+		
+	
+[if [search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[sku]][!]
+[/!][founditems][countchars][test_calib][/countchars][/founditems][/search]=0][then]
+<a href="[thispage]?[security]&action=testing&sku=[sku]&sn=[sn]" class="printable">Pre-Test Result</a>
+[/then][else]
+<span>
+<a href="[thispage]?[security]&action=testing&sku=[sku]&sn=[sn]" class="printable">Pre-Test Result</a> 
+<i class="fa">&#xf0f6;</i></span>
+[/else][/if]
+
+
+		[hideif [!]
+		[/!][format .2f][math][!]
+		[/!]([!]
+		[/!]([!]
+		[/!](([qmax_last]-[qmax_init])/([qmax_vol]/1000))[!]
+		[/!]+[!]
+		[/!](([qt_last]-[qt_init])/([qt_vol]/1000))[!]
+		[/!])[!]
+		[/!]/2[!]
+		[/!])*100[!]
+		[/!][/math][/format]=0]<i class="fa">&#xf058;</i>[/hideif]
+	
+	
+		</td><td class="bottom" align=center>
+		[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&nesndatarq=[blank]&deins_datesort=1&ins_datetype=date]
+		[founditems]
+			[showif [index]=1]
+				[showif "[sn]"="[thesn]"]
+				[!]<span style="border:1px solid #000;padding:2px;color:#fff;background-color:#000;"> Default </span>[/!]
+				<a href="calib_cert.tpl?sku=[sku]"><img src=img/cert.png width=32 height=32 border=0></a>
+				[!]
+				<span style='font-size:20px;color:000;' class='fa'>&#xf15c;</span>
+				&#xf14a;
+				[/!]
+				[/showif]
+			[/showif]
+		[/founditems]
+		[/search]
+	
+			
+		</td></tr>
+	
+	[/founditems]
+
+		</table>
+	[/search]
+
+
+[/founditems][/search]
+
+xxx[/hideif]
+
+
+
+
+
+
+[showif "[save_sn_cond]"="yes"]
+[replace db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]]mtr_cond=[lowercase][mtr_cond][/lowercase][/replace]
+<a href="[thispage]?[security]&sn=[sn]" class="printable">Loading</a>
+[redirect url=[url][thispage]?[security]&sn=[sn][/url]]
+[/showif]
+
+
+
+[showif "[action]"="testing"]
+
+[include [fldr]/inc/mssd/serial_test.txt]
+
+
+[/showif]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+[showif "[display_samples]"="yes"]
+
+[include [fldr]/inc/mssd/all_meter_table.txt]
+
+
+[search table=all_meter&eqconddata=sam]
+
+<center>
+<table border=1 style="border-collapse:collapse;" cellpadding=7 cellspacing=0 width=728>
+<tr><td align=center>Concode</td><td align=center>Account Name</td><td align=center>Install Date</td>
+<td align=center>Brand - Size</td><td align=center>Serial Number</td></tr>
+[founditems]
+<tr>
+
+[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]]
+[founditems]
+<td align=center>
+
+<a href="mssd.tpl?[security]&ref_id=[ref_id]" class="printable">[concode]</a></td><td>[account_name]</td>
+[/founditems]
+[/search]
+
+<td align=center>[ins_date]</td><td>[brand]-[size]</td><td align=center>
+<a href="[thispage]?[security]&sn=[sn]" class="printable">[sn]</a></td></tr>
+[/founditems]
+</table>
+
+[/search]
+[/showif]
+
+[showif "[show_cert]"="yes"]
+<center>
+[include [fldr]/inc/mssd/serial_calib.txt]
+</center>
+
+[/showif]

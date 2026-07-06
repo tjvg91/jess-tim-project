@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73955442275	10/30/2024	11:44:35	T5			walk-in												
+2	73955442275	10/30/2024	11:44:49							Spaghetti Filipina	10047	1	140						
+3	73955442275	10/30/2024	11:44:58							Cold Brew - Puti	10003	1	120						
+4	73955442275														24				

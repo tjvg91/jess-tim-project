@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948553639	08/22/2024	14:53:59	T5164			walk-in												
+2	73948553639	08/22/2024	14:55:00							Thick Fries	10069	1	120						
+3	73948553639	08/22/2024	14:55:12							Saba	10039	5	20						
+4	73948553639	08/22/2024	14:55:22							Sagada Beans via V60	10007	1	120						
+5									y	Kori kohi		1	190						

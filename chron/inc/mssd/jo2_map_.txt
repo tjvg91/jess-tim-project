@@ -1,0 +1,101 @@
+
+[showif "[map_loc]"="int"]
+
+[listfiles path=[fldr]/client/[theclient]/files/maps/&name=[ref_id]&exact=f]
+[text]mapfile=[filename][/text]
+[/listfiles]
+
+	[if "[mapfile]"="[ref_id].png"][then]
+		<div style="height:[map_height]px;width: 727px;background-size:cover;background-position: center;[!]
+		[/!]background-image: url('[fldr]/client/[theclient]/files/maps/[ref_id].png');position:relative;">
+		
+
+		<div style="position:absolute;top:10px;right:10px;padding:5px 15px;border:1px solid #000;[!]
+	[/!]z-index:30;opacity:0.6;background:#fff;border-radius:5px;" class="effect2">
+			<i class="fa" style="font-size:28px;">&#xf062;</i><br>SCAN HERE<br>
+			<small>(to access map)</small></div>
+			
+			<div style="position:absolute;bottom:1px;left:1px;padding:0px 5px;z-index:401;opacity:0.6;background:#fff;">
+	http://157.230.9.81/mssd &nbsp; 
+	<a href="[fldr]/client/[theclient]/files/maps/[ref_id].png" target=_blank style="text-decoration:none;color:#000;"><small>PRINT</small></a>
+	</div>
+			
+					
+		</div>
+	[/then][else]
+		<table cellpadding=0 cellspacing=0 border=0 width=100% style="border:2px solid #000;">	
+		<tr><td><img src=img/indent.gif width=1 height=382 border=0></td>
+		
+		
+			[if [math][showif [countchars][lat][/countchars]>0]1[/showif][!]
+			[/!][showif [countchars][long][/countchars]>0]+1[/showif][/math]=2][then]
+			<td valign=center align=center style="line-height: 1.6;position:relative;">
+			<div style="position:absolute;top:10px;right:10px;padding:5px 15px;border:1px solid #000;">
+			<i class="fa" style="font-size:28px;">&#xf062;</i><br>SCAN HERE<br>
+			(for sketch)</div>
+		
+				<i class="fa">&#xf127;</i> Map Server Offline
+				[!]<a href="http://157.230.9.81/mssd/mapcapture.tpl?ref_id=[ref_id]&concode=[concode]&lat=[lat]&long=[long]" class="fa">&#xf14c;</a>[/!]
+				<br>
+				[showif [math][showif [countchars][lat][/countchars]>0]1[/showif][!]
+				[/!][showif [countchars][long][/countchars]>0]+1[/showif][/math]=2]([lat],[long])[/showif]
+			
+			<br><i class="fa">&#xf245;</i> <b style="font-family:courier;">http://157.230.9.81/mssd/</b>
+			
+			</td>
+			[/then][else]
+			<td valign=top style="padding:10px;">
+			
+
+				Please draw sketch here, or enter decimal coordinates. Thank you.
+
+			
+			</td>
+			[/else][/if]
+				
+			[!]============
+
+			(Area Code = 
+			<a href="unaccomp_zone.tpl?thezone=[GetChars start=1&end=[math][FindString source=[Acct_No]&find=-]-1[/math]][Acct_No][/getchars]">[acct_no]</a>)
+			<p>
+			<code>http://157.230.9.81/mssd/</code>
+
+			===========[/!]
+		</tr></table>
+	[/else][/if]
+
+
+[/showif]
+
+[showif "[map_loc]"="ext"]
+	
+	[if [math][showif [countchars][lat][/countchars]>0]1[/showif][!]
+	[/!][showif [countchars][long][/countchars]>0]+1[/showif][/math]=2][then]
+
+		[if "[render_map]"="open_street"][then]
+		<iframe width="723" height="380" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" [!]
+		[/!]src="https://www.openstreetmap.org/export/embed.html?bbox=[!]===[long]%2C[lat]%2C===[/!][long]%2C[lat]&amp;[!]
+		[/!]layer=mapnik&amp;marker=[lat]%2C[long]" style="border: 1px solid black" name="[ref_id]" title="[ref_id]" id="[ref_id]" alt="[ref_id]"></iframe>
+		[/then][else]
+		[include [fldr]/client/[theclient]/inc/leaflet.txt]
+		[/else][/if]
+		
+	[/then][else]
+
+			<div style="position:relative;">
+				<div id="no_gis" style="position:absolute;top:10px;right:10px;padding:5px 15px;border:1px solid #777;[!]
+				[/!]z-index:50;opacity:0.6;background:#fff;border-radius:5px; width: 300px; text-align: left;" class="effect2">
+				<i class="fa">&#xf071;</i>&nbsp; No GIS data available. <span style="float: right;">
+				<a href="javascript:ReverseContentDisplay('no_gis'); ReverseContentDisplay('hide_this');">[!]
+				[/!]<i class="fa" style="color:# 000;">&#xf00d;</i></a></span>
+				</div>
+				<iframe width="723" height="380" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"  [!]
+				[/!]style="border: 1px solid #999;" [!]
+				[/!]src="https://maps.google.com/maps?width=723&amp;height=400&amp;hl=en&amp;q=%20Cebu%20City+(cebu)&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=B&amp;output=embed">[!]
+				[/!]</iframe>
+			</div>
+
+			
+	[/else][/if]
+	
+[/showif]

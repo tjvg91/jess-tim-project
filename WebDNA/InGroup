@@ -1,0 +1,1 @@
+[search db=Users.db&groupsword=ww&wogroupsdatarq=[uppercase][groups][/uppercase]&equserdatarq=[uppercase][username][/uppercase]&eqpassdatarq=[url][encrypt][uppercase][password][/uppercase][/encrypt][/url]][showif [numFound]=0]F[/showif][hideif [numFound]=0]T[/hideif][/search]

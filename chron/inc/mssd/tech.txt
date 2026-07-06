@@ -1,0 +1,22 @@
+[table name=android_test&fields=seq,apk,app_name,developer,comment]
+seq	Apk	Name	Developer	Comment
+1	www.cnfujun.com/d/38	Android Bluetooth Vozy POS Printer	Vozy	Driver is obsolete.. Not working in Android 10
+2	https://play.google.com/store/apps/details?id=me.shadura.escposprint.plus&hl=en	Receipt Printer Driver	Andrej Shadura	
+3	https://play.google.com/store/apps/details?id=com.loopedlabs.escposprintservice&hl=en	ESCPOS Bluetooth Print Service	Looped Labs Pvt. Ltd.	26 prints limit, else upgrade (PHP 430.00) - but not sure if this is one-time fee. Equipment also available (<a href="https://www.imachine-tech.com/" target=_blank class="printable">https://www.imachine-tech.com/</a>)
+[/table]
+
+<ul>
+<table border=1 cellpadding=14 cellspacing=0 style="border-collapse:collapse;">
+<tr><td colspan=3 style="font-size: 28px;"><i class="fa">&#xf17b;</i> Android APK Tests for 
+<a href="https://www.vozyprinter.com/pages/downloads" target=_blank class="printable">Vozy P50</a> Bluetooth Thermal Printer </td></tr>
+[search table=android_test&neseqdata=[blank]&seqsort=1&seqtype=number]
+[founditems]
+<tr><td>[index]</td><td><a href="[apk]" target=_blank class="printable">[app_name]</a><br>
+Developer: [developer]</td><td valign=top>[comment]</td></tr>
+[/founditems]
+[/search]
+</table>
+</ul>
+
+
+

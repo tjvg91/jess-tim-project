@@ -1,0 +1,17 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951948522	09/25/2024	13:28:42	Grabfood			walk-in												
+2	73951948522	09/25/2024	13:29:21							Pork Sinigang	10054	1	290						
+3	73951948522	09/25/2024	13:29:33							Cheese Sticks	10068	1	80						
+4	73951948522	09/25/2024	13:29:57							Binagoongang Pork	10052	1	210						
+5	73951948522	09/25/2024	13:30:11							Spicy Beef Caldereta	10062	1	230						
+6	73951948522	09/25/2024	13:30:28							Bintana Roast Beef, with mash 	10059	1	210						
+7	73951948522	09/25/2024	13:54:48							Pork Sinigang	10054	1	290						
+8	73951948522	09/25/2024	13:55:00							Plain Rice	10041	1	25						
+9	73951948522	09/25/2024	16:53:16							The Basic Porkchop	10049	1	190						
+10	73951948522	09/25/2024	16:53:26							Spaghetti Filipina	10047	1	140						
+11	73951948522	09/25/2024	16:53:36							Corn 	10040	1	20						
+12	73951948522	09/25/2024	17:13:08							Pork Sinigang	10054	1	290						
+13	73951948522	09/25/2024	19:29:35							Grilled Cheese Sandwich, Original	10070	1	80						
+14	73951948522	09/25/2024	19:29:42							Cheese Sticks	10068	1	80						
+15	73951948522	09/25/2024	19:29:50							Mango-Banana Shake	10024	1	120						
+16	73951948522														563.75				

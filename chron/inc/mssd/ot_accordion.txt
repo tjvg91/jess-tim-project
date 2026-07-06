@@ -1,0 +1,336 @@
+
+
+
+
+[text]pilaotdate=20[/text]
+[table name=overtime_trans&fields=tran_no,team_no,ot_date,start_hr,end_hr][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/overtime.db&netran_nodata=****&deot_datesort=1&tran_nosumm=t&ot_datetype=date][founditems]
+[tran_no]	[team_no]	[ot_date]	[start_hr]	[end_hr][/founditems][/search][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqtran_nodata=****][founditems]
+[tran_no]	[team_no]	[ot_date]	[start_hr]	[end_hr][/founditems][/search]
+[/table]
+
+[!]===========HIDE===========
+	First ([pilaotdate]) days:<br>
+	[search table=overtime_trans&netran_nodata=[blank]&ot_datesumm=t&deot_datesort=1&ot_datetype=date&max=[pilaotdate]]
+	[numfound]<br>[founditems]
+	[index]. [ot_date]	[search table=overtime_trans&eqot_datedata=[ot_date]][numfound][/search] tran #s<br>
+	[/founditems][/search]<br>
+	
+	Tran # for the First ([pilaotdate]) days:<br>
+	[search table=overtime_trans&netran_nodata=[blank]&ot_datesumm=t&deot_datesort=1&ot_datetype=date&max=[pilaotdate]][founditems]
+	[search table=overtime_trans&eqot_datedata=[ot_date]]
+	[founditems][ot_date] - [tran_no]<br>[/founditems][/search]
+	[/founditems][/search]<br>
+============================[/!]
+
+[table name=recent_overtime&fields=ot_date,tran_no,team_no,start_hr,end_hr]
+[search table=overtime_trans&neot_datedata=[blank]&ot_datesumm=t&deot_datesort=1&ot_datetype=date&max=[pilaotdate]][founditems][!]
+[/!][search table=overtime_trans&eqot_datedata=[ot_date]][founditems][ot_date]	[tran_no]	[team_no]	[start_hr]	[end_hr]
+[/founditems][/search][/founditems][/search]
+[/table]
+
+[!]===========HIDE===========
+<pre>[search table=overtime_trans&netran_nodata=[blank]&ot_datesumm=t&deot_datesort=1&ot_datetype=date&max=[pilaotdate]][founditems][!]
+[/!][search table=overtime_trans&eqot_datedata=[ot_date]][founditems][ot_date]	[tran_no]	[team_no]	[start_hr]	[end_hr]
+[/founditems][/search][/founditems][/search]</pre>
+
+[search table=recent_overtime&neot_datedata=[blank]&deot_datesort=1&ot_datetype=date]
+[numfound] trans<br>
+[founditems][index]. [ot_date] - [tran_no]<br>
+[/founditems][/search]
+===========================[/!]
+
+<style>
+
+@media screen {
+	.accordion {
+	
+	  background-color: #eee;
+	  color: #444;
+	  cursor: pointer;
+	  padding: 18px;
+	  width: 100%;
+	border-bottom: 1px solid #000;
+	border-top:1px solid #000;
+	border-left:none;
+	border-right:none;
+	  text-align: left;
+	  outline: none;
+	  font-size: 15px;
+	  transition: 0.4s;
+	}
+	.active, .accordion:hover {
+	  background-color: #ccc;
+	
+	}
+}
+
+@media print {
+	.accordion {
+	  background-color: #fff;
+	  color: #444;
+	  cursor: pointer;
+	  padding: 18px;
+	  width: 100%;
+	border-bottom: 1px solid #000;
+	border-top:1px solid #000;
+	border-left:none;
+	border-right:none;
+	  text-align: left;
+	  outline: none;
+	  font-size: 15px;
+	  transition: 0.4s;
+	}
+	.active, .accordion:hover {
+	  background-color: #fff;
+	
+	}
+}
+
+
+
+
+
+
+
+
+.accordion:after {
+  content: '\002B';
+  font-weight: bold;
+  float: right;
+  margin-left: 5px;
+}
+
+.active:after {
+  content: "\2212";
+    
+}
+
+.panel {
+  padding: 0 18px;
+  background-color: white;
+  color:#000;
+  max-height: 0;
+  overflow: hidden;
+
+  transition: max-height 0.2s ease-out;
+}
+</style>
+
+
+
+
+<h1><i class="fa">&#xf017;</i> 
+
+
+
+
+
+<select onChange="location=this.options[this.selectedIndex].value" class="noprint">
+
+[search table=myyearfolder&neyr_folderdata=[blank]&deyr_foldersort=1&yr_foldertype=number]
+[founditems]
+<option value="[thispage]?[security]&theyear=[yr_folder]"[showif [yr_folder]=[theyear]] selected[/showif]>[yr_folder]</option>
+
+
+[/founditems]
+[/search]
+
+
+
+
+
+</select>
+      
+<span class="printthis">[theyear]</span>
+
+[!][currentyear][/!] MSSD Overtime Tracker</h1>
+
+	[search table=recent_overtime&neot_datedata=[blank]&deot_datesort=1&ot_datetype=date&detran_nosort=2&tran_notype=number]
+	[founditems]
+
+		<button class="accordion[showif "[print_only]"="yes"][hideif [thistran_no]=[tran_no]] noprint[/hideif][/showif]">[ot_date] 
+		([format days_to_date %a][math]{[ot_date]}[/math][/format])
+		Tran. # [tran_no]
+		
+		[if "[tran_no]"="****"][then]<i class="fa" style="color:red;">&#xf071;</i>[/then][else]
+		[search db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqtran_nodata=[tran_no]]([numfound])[/search][/else][/if]
+		
+		
+		
+		[hideif [countchars][search db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqtran_nodata=[tran_no]&remarksumm=t][!]
+				[/!][founditems][remark][/founditems][/search][/countchars]=0] <i class="fa">&#xf0a2;</i>[/hideif]
+		[showif "[print_only]"="yes"][showif [thistran_no]=[tran_no]]<i class="fa noprint">&#xf02f;</i>[/showif][/showif]
+		
+		
+
+		
+ 
+ 
+				
+		<span style="border-radius:25px; padding:2px 10px;border:1px solid #ddd;text-align:center;[showif "[tran_selected]"="[tran_no]"]background-color:yellow;[/showif]">
+		[loop start=1&end=[search db=[fldr]/client/[theclient]/db/ot_stat.db&eqtran_nodata=[tran_no]][math][founditems]((floor([stat]*1))/1)[/founditems][/math][/search]]
+		<i class="fa">&#xf005;</i>[/loop]
+		
+		[hideif [search db=[fldr]/client/[theclient]/db/ot_stat.db&eqtran_nodata=[tran_no]][math][founditems][stat]-((floor([stat]*1))/1)[/founditems][/math][/search]=0]
+		<i class="fa">&#xf123;</i>[/hideif]
+		
+		
+		
+		
+		[loop start=1&end=[math]5-[search db=[fldr]/client/[theclient]/db/ot_stat.db&eqtran_nodata=[tran_no]][math][founditems]((floor([stat]*1))/1)[/founditems][/math][/search][!]
+		[/!][hideif [search db=[fldr]/client/[theclient]/db/ot_stat.db&eqtran_nodata=[tran_no]][math][founditems][stat]-((floor([stat]*1))/1)[/founditems][/math][/search]=0][!]
+		[/!]-1[/hideif][/math]]<i class="fa">&#xf006;</i> [/loop]
+		</span>
+		
+		&nbsp; 
+		
+		<span style="border-radius:25px; padding:2px 10px;border:1px solid #ddd;text-align:center;">
+		[search db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqtran_nodatarq=[tran_no]&eqot_datedatarq=[ot_date]]
+		[founditems]
+		
+		
+		<img src=[!]
+					[/!][if [countchars][listfiles path=[fldr]/client/[theclient]/files/emp/&name=[emp_id]&exact=f][filename][/listfiles][/countchars]=0][then][!]
+					[/!][fldr]/img/male.png[/then][else][!]
+					[/!][fldr]/client/[theclient]/files/emp/[listfiles path=[fldr]/client/[theclient]/files/emp/&name=[emp_id]&exact=f][filename][/listfiles][/else][/if] [!]
+					[/!]width="15" style="border-radius: 50%;" alt="[!]
+					[/!][search db=[fldr]/client/[theclient]/db/employees.db&eqemp_iddata=[emp_id]][founditems][first_name][/founditems][/search]">
+		
+		[/founditems]
+		[/search]
+		</span>
+		
+		</button>
+		
+		
+		<div class="panel[showif "[print_only]"="yes"][hideif [thistran_no]=[tran_no]] noprint[/hideif][/showif]" [!]
+		[/!]style="position:relative;">
+			<div class="noprint">
+
+	
+			[if [search db=[fldr]/client/[theclient]/[theyear]/overtime.db&&eqtran_nodatarq=[tran_no]&eqot_datedatarq=[ot_date]][numfound][/search]<3][then]
+			<div  style="position:absolute;top:4px;right:15px;border-radius:25px; padding:2px 10px;border:1px solid #000;text-align:center;font-size:18px;">
+			
+			
+			<a href="[thispage]?[security]&ot_rem=yes&tran_no=[tran_no]"><i class="fa" style="color:#333;">&#xf0f3;</i></a> &nbsp; 
+			
+			<a href="[thispage]?[security]&ot_stat=yes&tran_no=[tran_no]&tran_selected=[tran_no]"><i class="fa" style="color:#333;">&#xf005;</i></a> &nbsp; 
+			
+			<a href="[thispage]?[security]&edit_ot_tran=yes&tran_no=[tran_no]"><i class="fa" style="color:#333;">&#xf234;</i></a> 
+			
+			 
+				
+				
+			</div>
+			[/then][else]
+			<div style="position:absolute;top:[!]
+			[/!][if [search db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqtran_nodatarq=[tran_no]&eqot_datedatarq=[ot_date]][numfound][/search]>3][then]20[/then][!]
+			[/!][else]5[/else][/if][!]
+			[/!]px;right:15px;width:20px;border-radius:20px; padding:10px;border:1px solid #000;text-align:center;font-size:18px;">
+			
+			<a href="[thispage]?[security]&ot_stat=yes&tran_no=[tran_no]&tran_selected=[tran_no]"><i class="fa" style="color:#333;">&#xf005;</i></a>[!]
+			[/!]<a href="[thispage]?[security]&ot_rem=yes&tran_no=[tran_no]" title="Status"><i class="fa" style="color:#333;">&#xf0f3;</i></a>[!]
+			[/!]<a href="[thispage]?[security]&edit_ot_tran=yes&tran_no=[tran_no]" title="Employee"><i class="fa" style="color:#333;">&#xf234;</i></a>[!]
+			[/!]<a href="[thispage]?[security]&thistran_no=[tran_no]&print_only=yes" title="Print"><i class="fa" style="color:#333;">&#xf02f;</i></a>
+			</div>
+			[/else][/if]
+			</div>
+
+			<table border=0 cellpadding=7 cellspacing=0 style="margin-top:5px;margin-bottom:5px;">
+			[search db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqtran_nodatarq=[tran_no]&eqot_datedatarq=[ot_date]&max=1]
+			[founditems]
+				<tr><td>[index].)</td><td align=center>
+				<a href="[thispage]?[security]&emp_id=[emp_id]&get_myovertime=yes" style="color:#000;text-decoration:none;">[emp_id]</a></td><td>
+					[search db=[fldr]/client/[theclient]/db/employees.db&eqemp_iddata=[emp_id]][founditems]
+					<a href="[thispage]?[security]&emp_id=[emp_id]&get_myovertime=yes" style="color:#000;text-decoration:none;">[first_name] [surname]</a>
+					[/founditems][/search]
+				[showif [numfound]=1]
+					<span style="padding:2px 6px;border-radius:15px;border:1px solid #333;color:#333;">[!]
+					[/!]<i class="fa">&#xf017;</i> [if [start_hr]>12][then][format .2d][math][start_hr]-12[/math][/format]pm[!]
+					[/!][/then][else][format .2d][start_hr][/format]am[/else][/if][!]
+					[/!]-[!]
+					[/!][if [end_hr]>12][then][format .2d][math][end_hr]-12[/math][/format]pm[!]
+					[/!][/then][else][format .2d][end_hr][/format]am[/else][/if]</span>
+				[/showif]		
+				[hideif [numfound]=1]
+
+				</td><td rowspan=[numfound] style="border-top:1px solid #000;border-right:1px solid #000;border-bottom:1px solid #000;">&nbsp;
+
+				[/hideif]
+
+				</td><td rowspan=[numfound]>
+					<div class="nav_laptop">
+					[hideif [numfound]=1]<span style="padding:2px 6px;border-radius:15px;border:1px solid #333;color:#333;">[!]
+					[/!]<i class="fa">&#xf0c0;</i> Team #	[team_no]</span><p>
+					
+					<span style="padding:2px 6px;border-radius:15px;border:1px solid #333;color:#333;">[!]
+					[/!]<i class="fa">&#xf017;</i> [if [start_hr]>12][then][format .2d][math][start_hr]-12[/math][/format]pm[!]
+					[/!][/then][else][format .2d][start_hr][/format]am[/else][/if][!]
+					[/!]-[!]
+					[/!][if [end_hr]>12][then][format .2d][math][end_hr]-12[/math][/format]pm[!]
+					[/!][/then][else][format .2d][end_hr][/format]am[/else][/if]</span><p>
+					
+					[/hideif]
+					[search db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqtran_nodata=[tran_no]&remarksumm=t]
+					[founditems][remark][/founditems]
+					[/search]
+					</div>
+				</td></tr>
+			[/founditems]
+			[/search]
+			
+			[search db=[fldr]/client/[theclient]/[theyear]/overtime.db&eqtran_nodatarq=[tran_no]&eqot_datedatarq=[ot_date]&startat=2]
+			[founditems]
+				  <tr><td>[index].)</td><td align=center>
+				  <a href="[thispage]?[security]&emp_id=[emp_id]&get_myovertime=yes" style="color:#000;text-decoration:none;">[emp_id]</a></td><td>
+					  [search db=[fldr]/client/[theclient]/db/employees.db&eqemp_iddata=[emp_id]][founditems]
+					  <a href="[thispage]?[security]&emp_id=[emp_id]&get_myovertime=yes" style="color:#000;text-decoration:none;">[first_name] [surname]</a>
+					  [/founditems][/search]
+				  </td></tr>
+			[/founditems]
+			[/search]
+			</table>
+		[!]==dimension=[/!]
+		<div class="noprint">
+		<div class="nav_desktop"><div style="width:800px;"></div></div>
+		<div class="nav_laptop"><div style="width:600px;"></div></div>
+		</div>
+		<div class="printthis" style="width:600px;"></div>
+		</div>
+
+	[/founditems]
+	[/search]
+[!]===	
+<button class="accordion">Section 2</button>
+<div class="panel">
+	<div class="nav_desktop">
+	<div style="width:800px;">width</div>
+	</div>
+		<div class="nav_laptop">
+	<div style="width:600px;">width</div>
+	</div>
+
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
+  Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+
+</div>
+ ===[/!]
+
+<script>
+var acc = document.getElementsByClassName("accordion");
+var i;
+
+for (i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var panel = this.nextElementSibling;
+    if (panel.style.maxHeight) {
+      panel.style.maxHeight = null;
+    } else {
+      panel.style.maxHeight = panel.scrollHeight + "px";
+    } 
+  });
+}
+</script>

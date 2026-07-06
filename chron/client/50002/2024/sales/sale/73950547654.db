@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950547654	09/11/2024	13:14:14	T2 286			walk-in												
+2	73950547654	09/11/2024	13:14:50							Tuna Omelette	10064	1	150						
+3									y	Bangus Large		2	230						
+4	73950547654	09/11/2024	13:18:34							Atchara	10035	1	20						
+5	73950547654	09/11/2024	13:18:42							Plain Rice	10041	1	25						
+6									y	Scented cand		1 	139						

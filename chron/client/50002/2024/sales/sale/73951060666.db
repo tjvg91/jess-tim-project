@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951060666	09/16/2024	16:51:06	T10 220			walk-in												
+2									y	Americano 		2	150						
+3	73951060666	09/16/2024	16:51:44							Spaghetti Filipina	10047	1	140						

@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951354605	09/19/2024	15:10:05	T7 209			walk-in												
+2	73951354605	09/19/2024	15:10:27							Thick Bestek	10050	1	190						
+3	73951354605	09/19/2024	15:10:34							Kare-kare Bowl	10063	1	320						
+4	73951354605	09/19/2024	15:10:41							Mango Shake	10022	1	120						
+5	73951354605	09/19/2024	15:10:49							Bulletproof - Senorita	10010	1	140						

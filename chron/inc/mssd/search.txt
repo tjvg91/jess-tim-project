@@ -1,0 +1,282 @@
+[!]======
+<div style="overflow-x:hidden;"></div>
+<div class="nav_tab">nav_tab</div>
+class="scrollbar"
+=====[/!]
+
+
+
+
+
+
+
+
+<div class="nav_mobile">
+<table width=100%><tr>
+<form method="post" action="mssd.tpl?[security]">
+<td><input name="q" style="padding:12px;font-size:12px;width:90%;background:#f1f1f1;" class="top right bottom left" placeholder="Search Large Meter"></td><td>
+<button class="b3d blue" style="padding:8px;">Find</button></td></tr>
+</form></table>
+</div>
+
+
+
+
+<div class="nav_tab">
+<table width=100%><tr><td>
+
+
+
+[!]====autosuggest jquery starts
+<script type="text/javascript" src="[fldr]/lib/autosuggest.js"></script>
+<script type="text/javascript" src="[fldr]/client/[theclient]/lib/autosuggest.js"></script>
+xxxx
+
+====[/!]
+
+<script type="text/javascript" src="[fldr]/client/[theclient]/lib/autosuggest.js"></script>
+
+
+<script>
+
+/**
+ * Provides suggestions for state names (USA).
+ * @class
+ * @scope public
+ */
+function RemoteStateSuggestions() {
+
+    if (typeof XMLHttpRequest != "undefined") {
+        this.http = new XMLHttpRequest();
+    } else if (typeof ActiveXObject != "undefined") {
+        this.http = new ActiveXObject("MSXML2.XmlHttp");
+    } else {
+        alert("No XMLHttpRequest object available. This functionality will not work.");
+    }
+
+}
+
+/**
+ * Request suggestions for the given autosuggest control. 
+ * @scope protected
+ * @param oAutoSuggestControl The autosuggest control to provide suggestions for.
+ */
+RemoteStateSuggestions.prototype.requestSuggestions = function (oAutoSuggestControl /*:AutoSuggestControl*/,
+                                                          bTypeAhead /*:boolean*/) {
+
+    var oHttp = this.http;
+                                                             
+    //if there is already a live request, cancel it
+    if (oHttp.readyState != 0) {
+        oHttp.abort();
+    }                 
+    
+    //build the URL
+    var sURL = "[fldr]/client/[theclient]/lib/suggestions.dna?userInput=" + encodeURIComponent(oAutoSuggestControl.textbox.value);
+    
+    //open connection to states.txt file
+    oHttp.open("get", sURL , true);
+    oHttp.onreadystatechange = function () {
+        if (oHttp.readyState == 4) {
+            //evaluate the returned text JavaScript (an array)
+            var aSuggestions = eval(oHttp.responseText);
+        
+            //provide suggestions to the control
+            oAutoSuggestControl.autosuggest(aSuggestions, bTypeAhead);        
+        }    
+    };
+    oHttp.send(null);
+    
+
+};
+</script>
+
+
+
+<link rel="stylesheet" type="text/css" href="[fldr]/client/[theclient]/lib/autosuggest.css" />        
+<script type="text/javascript">
+window.onload = function () {
+var oTextbox = new AutoSuggestControl(document.getElementById("mcwd_accts"), new RemoteStateSuggestions());        
+}
+</script>
+<style>
+div.suggestions {
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    position: absolute;   
+    background-color: #ffffff;
+    width: 480px; /* Matches your input width perfectly */
+    z-index: 9999;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+}
+
+div.suggestions div {
+    cursor: default;
+    padding: 8px 14px; /* Matches your text padding rhythm */
+    font-size: 18px;
+    color: #333333;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* Hover / Arrow-key active state */
+div.suggestions div.current {
+    background-color: red; 
+    color: white;          
+}
+</style>
+
+	<table cellpadding="2" cellspacing="0" border="0" class="suggestions"><tr>
+	<form method="post" action="mssd.tpl?[security]&search_more=yes">
+	<td>
+	<input id="mcwd_accts" type="text" name="q"[showif "[search_more]"="yes"] autofocus [/showif]autocomplete="off" placeholder="Serial No, Concode, JO #, Account Name Search" [!]
+	[/!]style="padding:14px;font-size:18px;width:450px;[showif "[t]"="d"]background-color:#eee;[/showif]" class="top right bottom left">
+	</td><td><button class="b3d blue" style="padding:13px;">Find</button></td>
+	</form></tr></table>
+[!]====autosuggest jquery ends====[/!]
+
+
+
+</td><td align=right>
+
+
+
+
+
+	<table cellpadding=0 cellspacing=0 border=0>
+	<tr><td style="padding-right:5px;">
+	
+	<div class="top right bottom left" style="border-radius:50%;padding:10px 12px;cursor:pointer;" onclick="window.print()">[!]
+	[/!]<i class="fa" style="font-size:28px;">&#xf02f;</i></div>
+
+	
+	</td><td>
+	<div class="optiondown top right bottom left" style="border-radius:50%;padding:10px 12px;cursor:pointer;">
+	
+	<i class="fa" style="font-size:28px;">&#xf0b1;</i>
+	<div class="optiondown-content" style="text-align:left;right:0;min-width:200px;margin-top:5px;border:1px solid #ccc;z-index:200;">
+	
+		
+
+		
+		<a href="log.tpl?[security]" class="printable"><i class="fa">&#xf084;</i> &nbsp; Log</a> 
+			
+		<a href="https://www.mcwd.gov.ph" class="printable" target=_blank><i class="fa">&#xf015;</i> &nbsp; Metro Cebu Water District</a> 
+		<a href="https://gis.mcwater.services/arcgis/home/" class="printable" target=_blank><i class="fa">&#xf0ac;</i> &nbsp; MCWD Asset Viewer &nbsp; <i class="fa">&#xf14c;</i></a> 
+		
+		<a href="https://bit.ly/mcwdassets" class="printable" target=_blank><i class="fa">&#xf0ac;</i> &nbsp; MCWD ArcGIS &nbsp; <i class="fa">&#xf14c;</i></a> 
+		
+		
+		
+		<a href="https://zoom.earth" class="printable" target=_blank><i class="fa">&#xf2b0;</i> &nbsp; Zoom Earth &nbsp; <i class="fa">&#xf14c;</i></a> 
+		<a href="https://pay.mcwater.services/myaccess.php" target=_blank><i class="fa">&#xf073;</i> Leave/Overtime Portal <i class="fa">&#xf14c;</i></a>
+			
+		<a href="http://pay.mcwater.services:8088/loginpage2.php" class="printable" target=_blank><i class="fa">&#xf09d;</i> &nbsp;Billing Statement &nbsp; <i class="fa">&#xf14c;</i></a> 
+		
+		<a href="https://bit.ly/mcwdportal" target=_blank><i class="fa">&#xf0e8;</i> &nbsp;MCWD Portal &nbsp; <i class="fa">&#xf14c;</i></a>
+		
+		<a href="https://bit.ly/mcwdireport" target=_blank><i class="fa">&#xf043;</i> &nbsp; Leak Report &nbsp; <i class="fa">&#xf14c;</i></a>
+		
+		
+		<a href="https://apex.mcwater.services/" target=_blank><i class="fa">&#xf233;</i> &nbsp;Oracle APEX &nbsp; <i class="fa">&#xf14c;</i></a>
+		<a href="https://apex.mcwater.services/ords/production/r/dms/home" target=_blank><i class="fa">&#xf02d;</i> &nbsp;DMS &nbsp; <i class="fa">&#xf14c;</i></a>
+		
+		<a href="http://172.168.100.206:8443/ords/production/r/menu" target=_blank><i class="fa">&#xf233;</i> &nbsp;MCWD One Login</a>
+		
+		
+	</div></div>
+		
+	<div class="optiondown top right bottom left" style="border-radius:50%;padding:10px 12px;cursor:pointer;">
+	
+	<i class="fa" style="font-size:28px;">&#xf0c9;</i>
+		<div class="optiondown-content" style="text-align:left;right:0;min-width:200px;margin-top:5px;border:1px solid #ccc;z-index:200;">
+
+		<a href="meter_coord.tpl?[security]" class="printable"><i class="fa">&#xf278;</i> &nbsp;MCWD GIS</a> 
+		
+		<a href="meter_map.tpl?[security]" class="printable"><i class="fa">&#xf1e5;</i> &nbsp;Sketch Mapping</a> 
+		
+		
+		
+		<a href="mssd_emp.tpl?[security]" class="printable"><i class="fa">&#xf0c0;</i> &nbsp; Employees</a> 
+		<a href="mssd_emp_list.tpl?[security]" class="printable"><i class="fa">&#xf0c0;</i> &nbsp; Master List</a> 
+		<a href="mssd_leave.tpl?[security]" class="printable"><i class="fa">&#xf03e;</i> &nbsp; Work Leaves</a> 
+		<a href="mssd_over.tpl?[security]" class="printable"><i class="fa">&#xf017;</i> &nbsp; Overtime</a> 
+		<a href="attendance.tpl?[security]" class="printable"><i class="fa">&#xf274;</i> &nbsp; Attendance</a> 
+		
+		<a href="mssd_emp.tpl?[security]" class="printable"><i class="fa">&#xf073;</i> &nbsp; Leave/OT Portal</a> 
+		
+		<a href="mssd_test.tpl?[security]" class="printable"><i class="fa">&#xf0f6;</i> &nbsp; Meter Testing Sheet</a> 
+		
+		
+		<a href="mssd_mgr.tpl?[security]" class="printable"><i class="fa">&#xf02b;</i> &nbsp; Manager</a> 
+		
+
+		
+		
+		
+		</div>
+	</div>
+	</td><td>&nbsp;</td><td>
+
+	<div class="optiondown top right bottom left" style="border-radius:50%;padding:10px 12px;cursor:pointer;">
+	<i class="fa" style="font-size:28px;">&#xf013;</i>
+		<div class="optiondown-content" style="text-align:left;right:0;min-width:200px;margin-top:5px;border:1px solid #ccc;z-index:200;">
+		[search db=[fldr]/client/[theclient]/db/profile.db&eqaccount_namedata=[blank]]
+		[hideif [numfound]=0]
+		<a href="meter_new.tpl?[security]" style="text-decoration:none;" class="printable"><i class="fa">&#xf006;</i> &nbsp; Unlisted (new) &nbsp; 
+		<span style="border-radius:50%;padding:2px 5px;border:1px solid #000;font-size:10px;">[numfound]</span></a>
+		[/hideif]
+		[/search] 
+		<a href="meter_recent.tpl?[security]"><i class="fa">&#xf073;</i> &nbsp; Recently Added</a>
+
+		<a href="meter_dashboard.tpl?[security]" class="printable"><i class="fa">&#xf201;</i> &nbsp;Statistics</a> 
+		<a href="meter_test.tpl?[security]" class="printable"><i class="fa">&#xf0e4;</i> &nbsp;Meter Test</a> 
+
+		<a href="meter_dup.tpl?[security]" class="printable"><i class="fa">&#xf0c5;</i> &nbsp;Duplicate SN</a> 
+		
+		<a href="meter_sn.tpl?[security]" class="printable"><i class="fa">&#xf0c5;</i> &nbsp;Inactive SN</a>
+		
+		<a href="meter_add.tpl?[security]" class="printable"><i class="fa">&#xf067;</i> &nbsp;Add Meter</a> 
+		<a href="meter_label.tpl?[security]" class="printable"><i class="fa">&#xf02b;</i> &nbsp;Comment Label</a> 
+		<a href="meter_sched.tpl?[security]&sched=sched_size" class="printable"><i class="fa">&#xf02b;</i> &nbsp;Meter Sizes</a> 
+		
+		
+		</div> 
+	</div>
+	
+	</td><td>&nbsp;</td><td>
+
+	<div class="optiondown top right bottom left" style="border-radius:50%;padding:10px 12px;cursor:pointer;">
+	<i class="fa" style="font-size:28px;">&#xf1de;</i>
+		<div class="optiondown-content" style="text-align:left;right:0;min-width:200px;margin-top:5px;border:1px solid #ccc;z-index:200;">
+
+		<a href="meter.tpl?[security]" class="printable"><i class="fa">	&#xf0e4;</i> &nbsp; All Meter Listing</a> 
+		[showif "[role]"="author"]
+		<a href="meter2.tpl?[security]" class="printable"><i class="fa"> &#xf0e4;</i> &nbsp; All Meter Listing 2</a> 
+		[/showif]
+		<a href="meter_gis.tpl?[security]" class="printable">&nbsp;<i class="fa">&#xf041;</i> &nbsp; No GIS Data</a> 
+
+		<a href="meter_pending.tpl?[security]" class="printable"><i class="fa">&#xf0ad;</i> &nbsp; Rehab Work</a> 
+		
+		<a href="meter_jobs.tpl?[security]" class="printable"><i class="fa">&#xf24d;</i> &nbsp;Pending Job Orders</a> 
+		<a href="meter_prev.tpl?[security]" class="printable"><i class="fa">&#xf24d;</i> &nbsp;Due for Preventive</a> 
+
+		<a href="meter_accomp.tpl?[security]" class="printable"><i class="fa">&#xf024;</i> &nbsp;Accomplishment</a> 
+
+		<a href="mssd_tracker.tpl?[security]" class="printable"><i class="fa">&#xf002;</i> &nbsp; JO-SN Tracker</a> 
+		
+		<a href="small_prev.tpl?[security]" class="printable"><i class="fa">&#xf042;</i> &nbsp; Small Mtr Prev Maint</a> 
+
+
+		<a href="meter_sn.tpl?[security]&display_samples=yes" class="printable"><i class="fa">&#xf0c3;</i> &nbsp; Experimental Meters</a> 
+
+
+		</div> 
+	</div>
+
+	</td></tr></table>
+
+</td></tr></table>
+
+</div>
+

@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957871040	11/23/2024	19:44:00	T4			walk-in												
+2	73957871040	11/23/2024	19:44:14							Banana Cue ala Mode	10032	1	120						
+3	73957871040	11/23/2024	19:44:21							Vietnamese	10005	1	150						
+4	73957871040														20				

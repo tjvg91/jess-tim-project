@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73955043446	10/26/2024	12:04:06	G2			walk-in												
+2	73955043446	10/26/2024	12:04:36							The Basic Porkchop	10049	3	190						
+3	73955043446	10/26/2024	12:04:48							Bintana Roast Beef, with mash 	10060	1	220						
+4	73955043446	10/26/2024	12:15:05							Bottled Water	10028	1	50						

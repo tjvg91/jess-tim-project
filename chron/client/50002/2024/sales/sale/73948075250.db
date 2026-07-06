@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948075250	08/17/2024	20:54:10	Fp mzd3	foodpanda		walk-in												
+2	73948075250	08/17/2024	20:55:07							Spicy Beef Caldereta	10062	1	230						
+3	73948075250	08/17/2024	20:55:20							Thick Bestek	10050	1	190						
+4	73948075250	08/17/2024	20:56:01							The Negra	10051	1	200						
+5	73948075250														155				

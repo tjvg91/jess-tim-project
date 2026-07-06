@@ -1,0 +1,62 @@
+
+
+[text]renum=[search table=trial_balance&eqexp_monitdata=renum][math][founditems]+[amount][/founditems][/math][/search][/text]
+[text]facil=[search table=trial_balance&eqexp_monitdata=facil][math][founditems]+[amount][/founditems][/math][/search][/text]
+[text]minis=[search table=trial_balance&eqexp_monitdata=minis][math][founditems]+[amount][/founditems][/math][/search][/text]
+
+[tithes], [rec]
+
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" class="content" border=0>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><th colspan=2 class="top">&nbsp;</th><th align=center class="top">Budget</th><th class="top">&nbsp;</th><th align=center class="top">Actual</th></tr>
+
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top bottom">Tithes & Offerings</td>
+<td class="top bottom" style="font-size:10px;" align=right>100%</td><td align=right class="top bottom">1,800,000.00</td>
+<td class="top bottom" style="font-size:10px;" align=right>100%</td><td align=right class="top bottom">1,850,252.26</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td colspan=5>Operating Expenses:</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Remuneration</td>
+<td style="font-size:10px;" align=right>48%</td><td align=right>865,405.60</td><td style="font-size:10px;" align=right>42%</td>
+<td align=right>[renum]</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Facilities</td>
+<td style="font-size:10px;" align=right>36%</td><td align=right>649,095.38</td>
+<td style="font-size:10px;" align=right>38%</td><td align=right>[facil]</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Ministries</td>
+<td style="font-size:10px;" align=right>20%</td><td align=right>367,840.00</td>
+<td style="font-size:10px;" align=right>
+[format .0f][math]([minis]/1850252.26)*100[/math][/format]%
+</td><td align=right>[format thousands .2f][minis][/format]</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top bottom">Total Operating Expenses</td>
+<td style="font-size:10px;" class="top bottom" align=right>105%</td><td align=right class="top bottom">1,882,340.98</td>
+<td style="font-size:10px;" class="top bottom" align=right>86%</td><td align=right class="top bottom">
+[format thousands .2f][math][renum]+[facil]+[minis][/math][/format]
+</td></tr>
+
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Excess (deficit) after Operating Expenses</td><td style="font-size:10px;" align=right>-5%</td><td align=right>(82,340.98)</td><td style="font-size:10px;" align=right>14%</td><td align=right>268,190.21</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td colspan=5>Less:</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Capital Expenses</td><td>&nbsp;</td><td align=right>500,000.00</td><td>&nbsp;</td><td align=right>&nbsp;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top thick">Balance</td><td class="top thick">&nbsp;</td>
+<td align=right class="top thick">(582,340.98)</td><td class="top thick">&nbsp;</td><td align=right class="top thick">268,190.21</td></tr>
+
+</table>
+<p>
+
+<table>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td valign=top>Tithes & Offerings</td><td>&nbsp;</td><td valign=top>
+was inline with its projection of 1.8M.</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td colspan=3>&nbsp;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td valign=top>Remunerations</td><td>&nbsp;</td><td valign=top>
+xxx</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td colspan=3>&nbsp;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td valign=top>Facilities</td><td>&nbsp;</td><td valign=top>
+xxx</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td colspan=3>&nbsp;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td valign=top>Ministries</td><td>&nbsp;</td><td valign=top>
+xxx</td></tr>
+
+
+</table>

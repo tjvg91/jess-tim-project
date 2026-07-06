@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950657877	09/12/2024	16:04:37	Food panda			walk-in												
+2	73950657877	09/12/2024	16:04:55							Bintana Roast Beef, with mash 	10059	1	210						
+3	73950657877	09/12/2024	16:05:18							Spaghetti Filipina	10047	1	140						
+4	73950657877														90				

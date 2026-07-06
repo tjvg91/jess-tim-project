@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948758835	08/24/2024	16:20:35	Grabfood 			walk-in												
+2	73948758835	08/24/2024	16:20:55							Spicy Beef Caldereta	10062	2	230						
+3	73948758835														115				

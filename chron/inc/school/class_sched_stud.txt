@@ -1,0 +1,129 @@
+
+[showif "[raw][g_level][/raw]"="[g_level]"]
+[text]g_level=102[/text]
+[/showif]
+
+
+
+
+
+<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;">
+<tr><td colspan=6 style="font-size:24px;">
+[search table=onlygrade&eqseqdata=[g_level]][founditems]
+[grade][/founditems][/search] Class Schedule
+</td></tr>
+<tr><td align=center>Time</td>
+	[search table=fiveschoolday&ned_seqdata=[blank]&d_seqsort=1&d_seqtype=number]
+	[founditems]
+	<td align=center width=100>
+	<a href="[thispage]?[security]&display_set=[display_set]&the_d_ref=[d_seq]" [!]
+	[/!]class="printable">[uppercase][mga_adlaw][/uppercase]</a>
+	</td>
+	[/founditems]
+	[/search]
+</tr>
+
+[search table=clftime&nerefdata=[blank]&alltimesort=1&alltimetype=time]
+[founditems]
+
+[if [g_level]<111][then]
+[hideif [countchars][break_e][/countchars]=0]
+<tr class="printthis"><td>[format seconds_to_time %I:%M %p][math]{[alltime]}[/math][/format]</td><td>&nbsp;</td>
+<td colspan=4 align=center>[uppercase][break_e][/uppercase]<br>[time_e]</td></tr>
+[/hideif]
+[/then][else]
+[hideif [countchars][break_h][/countchars]=0]
+<tr class="printthis"><td>[format seconds_to_time %I:%M %p][math]{[alltime]}[/math][/format]</td><td>&nbsp;</td>
+<td colspan=4 align=center>[uppercase][break_h][/uppercase]<br>[time_h]</td></tr>
+[/hideif]
+[/else][/if]
+
+<tr[showif [search table=all_schedule&eqg_refdatarq=[g_level]&eqt_refdatarq=t[ref]][numfound][/search]=0] class="noprint"[/showif]>
+
+<td>[format seconds_to_time %I:%M %p][math]{[alltime]}[/math][/format]</td>
+	[search table=fiveschoolday&ned_seqdata=[blank]&d_seqsort=1&d_seqtype=number]
+	
+	[founditems]
+		<td class="sched_cont">
+		
+		
+		
+			[search table=all_schedule&eqg_refdatarq=[g_level]&eqd_refdatarq=[mga_adlaw]&eqt_refdatarq=t[ref]]
+			
+			[showif [numfound]=0]&nbsp;[/showif]
+			
+			[if [numfound]=1][then]
+				[founditems]
+					<div style="padding:2px;" title="Sched [sched_id]">
+					<div class="sched_item top right bottom left">
+					[search table=staff_photo&bwpicsdata=[staffid]][if [numfound]=0][then]t.
+						[search db=[fldr]/client/[theclient]/staff.db&eqstaffiddata=[staffid]][founditems]
+						[if [countchars][alias][/countchars]=0][then]T. [first_name][/then][else][alias][/else][/if][/founditems]
+						[/search]
+					[/then][else]
+					<img border=0 src="[fldr]/client/[theclient]/files/staff/[founditems][pics][/founditems]" [!]
+					[/!]style="width:32px;height:32px;border-radius:50%;" class="top right bottom left">[/else][/if]
+					[/search]
+					<div class="remarks">
+					[search db=[fldr]/client/[theclient]/staff.db&eqstaffiddata=[staffid]][founditems]
+					<a href="[thispage]?[security]&display_set=[display_set]&sched_display=teacher_sched&this_staffid=[staffid]" [!]
+					[/!]class="printable">[!]
+					[/!][capitalize][if [countchars][alias][/countchars]=0][then]T. [first_name][/then][else][alias][/else][/if][/capitalize]</a>
+					[/founditems][/search]
+					</div>
+					<div class="remarks">[subject]</div>
+					<small>
+					[if [g_level]<111][then]
+						[hideif [countchars][time_e][/countchars]=0][time_e][/hideif]
+					[/then][else]
+						[hideif [countchars][time_h][/countchars]=0][time_h][/hideif]
+					[/else][/if]
+					</small>
+					
+					<div style="width:100px;"></div>
+					</div></div>
+				[/founditems]
+			[/then][else]
+				[founditems]
+					<div style="padding:2px;" id="[sched_id]" draggable="true" ondragstart="dragStart(event)" title="[!]
+					[/!][search table=onlygrade&eqseqdata=[g_ref]][founditems][grade][/founditems][/search]">
+					<div class="sched_item top right bottom left">
+					<table border=0 cellapdding=0 cellspacing=0 width=100%><tr>
+					<td style="width:25px;padding: 2px;">
+
+						[search table=staff_photo&bwpicsdata=[staffid]][if [numfound]=0][then]t.
+							[search db=[fldr]/client/[theclient]/staff.db&eqstaffiddata=[staffid]][founditems]
+							[if [countchars][alias][/countchars]=0][then]T. [first_name][/then][else][alias][/else][/if][/founditems]
+							[/search]
+						[/then][else]
+						<img border=0 src="[fldr]/client/[theclient]/files/staff/[founditems][pics][/founditems]" [!]
+						[/!]style="width:24px;height:24px;border-radius:50%;" class="top right bottom left">[/else][/if]
+						[/search]
+						
+					</td><td style="padding-left:4px;">
+						<div class="remarks">
+						[search db=[fldr]/client/[theclient]/staff.db&eqstaffiddata=[staffid]][founditems]
+						<a href="[thispage]?[security]&display_set=[display_set]&sched_display=teacher_sched&this_staffid=[staffid]" [!]
+						[/!]style="color:[if "[t]"="d"][then]#ccc[/then][else]#000[/else][/if]">[!]
+						[/!][capitalize][if [countchars][alias][/countchars]=0][then]T. [first_name][/then][else][alias][/else][/if][/capitalize]</a>
+						[/founditems][/search]
+						</div>
+					<div class="remarks">[subject]</div>
+					</td></tr></table>
+					</div></div>
+				[/founditems]
+			[/else][/if]
+			[/search]
+		</td>
+	[/founditems]
+	[/search]
+</tr>
+
+
+[/founditems]
+[/search]
+
+
+
+
+</table>

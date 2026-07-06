@@ -1,0 +1,10 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956345832	11/08/2024	12:43:52	T5			walk-in												
+2	73956345832	11/08/2024	12:44:21							Sagada Beans via V60	10007	1	120						
+3	73956345832	11/08/2024	13:58:42							Pork Sinigang	10054	1	290						
+4	73956345832	11/08/2024	13:58:52							Iced Calamansi	10019	1	120						
+5	73956345832	11/08/2024	13:59:18							Thick Bestek	10050	1	190						
+6	73956345832	11/08/2024	13:59:32							Iced Tea Glass	10012	1	60						
+7									y	Korikohi 		1	190						
+8	73956345832	11/08/2024	16:02:53							Thick Fries	10069	1	120						
+9	73956345832	11/08/2024	17:19:16							Bottled Water	10028	1	50						

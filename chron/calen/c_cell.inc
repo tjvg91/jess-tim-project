@@ -1,0 +1,1 @@
+[the_month]/[the_day]/[the_year]

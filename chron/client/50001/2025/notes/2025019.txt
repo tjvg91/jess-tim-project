@@ -1,0 +1,101 @@
+[table name=c_events&fields=seq,the_event,acct_id,doc,doc_no,amount]
+1	Sinulog Track Distribution&comma; tracks printing	100056	dv	2025100003	12058
+2	Annual Business Meeting (Feb 15 & 22)&comma; snacks	100182	dv	2025100009	1000
+3	Quarterly evangelistic meetings (Mar 16)&comma; snacks	100080	dv	2025100013	700
+4	Quarterly evangelistic meetings (May 18)&comma; snacks	100080	dv	2025100029	500
+5	Token&comma; Ptr Timmy	100048	dv	2025100051	5000
+6	Meals&comma; for bacolod visitors	100170	dv	2025100028	425.75
+7	Annual Pastors' Conference (since 1997) (June 17&comma;18&comma;19)	100050			[!]
+[/!][math][search db=[fldr]/client/[theclient]/2025/journal_entry.db&eqacct_iddata=100050][!]					
+[/!][founditems][!]					
+[/!][showif "[side]"="dr"]+[amount][/showif][!]					
+[/!][showif "[side]"="cr"]-[amount][/showif][!]					
+[/!][/founditems][!]					
+[/!][/search][/math]					
+8	Marky <i class='fa'>&#xf08a;</i> Sheryl wedding <a href='https://www.facebook.com/story.php?story_fbid=1366624502137726&id=100063705681945&rdid=zpDlci7rQZUrx3dA#' target=_blank class='printable'><i class='fa'>&#xf030;</i></a> Aug 23				0
+9	Church Picnic&comma; <a href='https://www.facebook.com/SandrasLushGarden' class='printable' target=_blank>Casandra Sudlon 2</a> (Aug 25)				0
+10	Sportfest&comma; Baptist Theological Seminary&comma; 10/31 rental			2025100061	5000
+
+[/table]
+
+
+
+2025 Church Events & Activities:
+<p>
+<div style="padding: 10px 25px;">
+
+
+[search table=c_events&neseqdata=0&seqsort=1&seqtype=number]
+
+<table cellpadding=7 cellspacing=0 border=0 width=500 class="top bottom">
+[founditems]
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]>
+<td>[seq].)</td><td>
+
+[if [amount]>0][then]
+	[if [countchars][doc_no][/countchars]=0][then]
+	<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[the_event]</a> 
+	[/then][else]
+	<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=dv&doc_no=[doc_no]" class="printable">[the_event]</a> &nbsp; <i class="fa">&#xf0f6;</i>
+	[/else][/if]
+
+[/then][else]
+[the_event]
+[/else][/if]
+
+</td><td align=right>[format thousands .2f][amount][/format]</td></tr>
+
+[/founditems]
+<tr><td  class="top">&nbsp;</td><td  class="top">Total</td><td align=right class="top">
+[format thousands .2f][math][founditems]+[amount][/founditems][/math][/format]
+</td></tr>
+</table>
+
+
+[/search]
+
+
+
+</div>
+
+<p>
+
+<div style="padding: 10px 25px;">
+
+<a href="http://rcbcc.net/idolatry/cebus-sinulog-festival-for-gods-glory/" target=_blank>[!]
+[/!]<img src=[fldr]/client/[theclient]/2025/notes/sinulog1.jpg width=150></a>
+
+<img src=[fldr]/client/[theclient]/2025/sub/2025100013_002.jpg width=100>
+<img src=[fldr]/client/[theclient]/2025/notes/evang2.jpg width=100>
+<img src=[fldr]/client/[theclient]/2025/notes/evang3.jpg width=100>
+<img src=[fldr]/client/[theclient]/2025/notes/evang4.jpg width=100>
+[!]<img src=[fldr]/client/[theclient]/2025/notes/marky.jpg width=100>[/!]
+
+
+</div>
+<p>
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+
+The following fellowship study groups are self-sustaining and do not have allocated budgets:
+
+<ul>
+<li> Singles' Gathering. Scheduled every last Friday of each month.</li>
+
+<li> Couples' Fellowship. Usually  held near the singles' gathering date, but often adjusted to availability of schedules.</li>
+
+<li> Smaller informal study groups and Bible studies are also conducted throughout the weekdays.</li>
+
+
+</ul>
+
+
+
+
+
+
+
+
+</div>
+
+

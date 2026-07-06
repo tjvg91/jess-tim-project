@@ -1,0 +1,72 @@
+[!]============inner text section starts==================[/!]
+
+<table border=0 cellpadding=0 cellspacing=0 width=728 border=0 align=center><tr><td align=center>
+
+<img src=[fldr]/client/[theclient]/files/mcwd_header.png width=400 border=0>
+
+<h3>Notice of Water Meter Testing and Replacement</h3>
+
+</td></tr>
+<tr><td>
+	<table width=100% cellpadding=0 cellspacing=0>
+	<tr><td>
+		<table>
+		[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]]
+		[founditems]
+		<tr><td>To</td><td>:</td><td>[account_name]</td></tr>
+		<tr><td>Account Code</td><td>:</td><td>[concode]</td></tr>
+		[/founditems][/search]
+		
+		</table>
+		
+	</td><td valign=top align=right>Job Order # [search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]]
+		[founditems][jo_no][/founditems][/search]
+	</td></tr>
+	</table>
+
+</td></tr>
+<tr><td>&nbsp;</td></tr>
+<tr><td align=justify style="line-height:1.6;" contenteditable="true">
+[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&nesndata=[blank]&deins_datesort=1&ins_datetype=date&max=1]
+[founditems]
+In response to your request for testing of the water meter installed in your service line, 
+the Meter Maintenance Division of MCWD is now pulling out and replacing the meter under complaint for accuracy testing. 
+The details of the meter are as follows:
+<p>
+<center>
+<table cellspacing=0 cellpadding=0 contenteditable="false">
+<tr>
+<td align=center style="width:100px;border-bottom:solid 1px #000;">[search db=[fldr]/client/[theclient]/db/brands.db&eqbranddata=[brand]][founditems]
+[brand_name][/founditems][/search]</td>
+<td style="padding:0 7px;">&nbsp;</td>
+<td align=center style="width:100px;border-bottom:solid 1px #000;">[sn]</td>
+<td style="padding:0 7px;">&nbsp;</td>
+<td style="width:150px;border-bottom:solid 1px #000;">&nbsp;</td></tr>
+<tr><td align=center valign=top style="padding:0px;">Brand</td><td>&nbsp;</td><td align=center>Serial No.</td><td>&nbsp;</td><td align=center>Reading</td></tr>
+</table>
+</center>
+
+<p>
+The accuracy testing of your old meter will be conducted at MCWD's water meter testing facility located at Nasipit, 
+Talamban, Cebu City (MCWD D' Family Park) on ___________ / ___________ / [theyear] between 8:30 AM and 10:30 AM.
+<p>
+You are welcome to observe the testing of the meter at our facility on the scheduled date. 
+Should you be unable to attend, please call us to request a reschedule on or before the scheduled date. 
+If you fail to attend the test on the scheduled date without prior rescheduling, 
+we will proceed with the test, and your right to observe will be considered waived. 
+The test results will then be forwarded to MCWD's Billing Department at the 4th floor of the main office.
+<p>
+The meter used to replace your old one is a pre-calibrated meter and will now serve as your permanent meter.
+<p>
+Should you have any questions, please feel free to call Jess Villamor at 254-8434 (local 816).
+<p>
+Thank you.
+<p>
+[/founditems]
+[/search]
+</td></tr>
+</table>
+
+[!]==========++==inner text section ends==================[/!]
+
+

@@ -1,0 +1,12 @@
+<script src="https://coinmill.com/frame.js"></script>
+<script>
+var currency_round=true;
+var currency_decimalSeparator='.';
+var currency_thousandsSeparator=',';
+var currency_thousandsSeparatorMin=3;
+</script>
+
+The US Dollar currency is recorded in pesos based on the in-house rate of Forty (40.00) Pesos per US Dollar:
+<p>
+Todate, Metrobank still continues to freeze their payment of interests on their Corporate Dollar Savings Deposit Accounts.
+<p>

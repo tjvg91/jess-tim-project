@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954959361	10/25/2024	16:29:21	T4			walk-in												
+2	73954959361	10/25/2024	16:29:36							Bintana Burger	10046	1	130						
+3	73954959361	10/25/2024	16:29:44							Cheese Sticks	10068	1	80						
+4	73954959361	10/25/2024	16:29:58							Four Seasons Glass	10013	1	60						

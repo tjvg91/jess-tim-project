@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954651315	10/22/2024	14:15:15	G1			walk-in												
+2	73954651315	10/22/2024	14:16:26							Vietnamese	10005	2	150						
+3	73954651315	10/22/2024	14:16:39							Brownie ala Mode	10031	1	120						
+4	73954651315	10/22/2024	14:16:53							Hot Chocolate	10026	1	120						
+5									y	Photo booth 		2	100						

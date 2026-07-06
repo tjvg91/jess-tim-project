@@ -1,0 +1,15 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954951272	10/25/2024	14:14:32	Grabfood			walk-in												
+2	73954951272	10/25/2024	14:14:44							Pork Sinigang	10054	1	290						
+3	73954951272	10/25/2024	14:15:01							Cheese Sticks	10068	1	80						
+4	73954951272	10/25/2024	16:05:22							Pork Sinigang	10054	1	290						
+5	73954951272	10/25/2024	16:05:30							Thick Bestek	10050	1	190						
+6	73954951272	10/25/2024	16:05:50							Plain Rice	10041	4	25						
+7	73954951272	10/25/2024	20:15:57							Binagoongang Pork	10052	1	210						
+8	73954951272	10/25/2024	20:16:05							Pork Sinigang	10054	1	290						
+9	73954951272	10/25/2024	20:16:15							Paksiw na Liempo	10053	1	210						
+10	73954951272	10/25/2024	20:16:25							Plain Rice	10041	2	25						
+11	73954951272	10/25/2024	20:16:34							Saba	10039	1	20						
+12	73954951272	10/25/2024	20:16:44							Corn 	10040	1	20						
+13	73954951272	10/25/2024	20:16:53							Grilled Cheese Sandwich, Original	10070	1	80						
+14	73954951272														457.50				

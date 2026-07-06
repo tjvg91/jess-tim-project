@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949363866	08/30/2024	17:44:26	G1 97			walk-in												
+2									y	Americano 		1	150						
+3									y	Cappucino 		1	150						
+4	73949363866	08/30/2024	17:45:56							Cheese Sticks	10068	1	80						

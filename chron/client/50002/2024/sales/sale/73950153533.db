@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950153533	09/07/2024	14:52:13	T3 168			walk-in												
+2	73950153533	09/07/2024	14:52:34							Paksiw na Liempo	10053	1	210						
+3	73950153533	09/07/2024	14:52:45							Iced Tea Pitcher	10014	1	160						
+4	73950153533	09/07/2024	14:52:59							Egg	10043	1	25						

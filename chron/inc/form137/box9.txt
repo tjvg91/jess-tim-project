@@ -1,0 +1,50 @@
+
+
+
+[text]numItemsPerTR=3[/text]
+
+[!]---this will fill out the last <tr> 
+with the right number of these: "<td align=center> &nbsp; </td>" ...as was requested.---[/!]
+<table border="0" cellpadding="3" cellspacing="0" style="border:1px solid #000;">
+[search table=ReLayout&geLevelData=0&LevelSort=1&syearSort=2&startat=[url][startat][/url]]
+[text]totalItems=[numfound][/text]
+[FoundItems]
+
+[showif [index]=1]
+<tr>
+[text]TRstatus=open[/text]
+[text]TDsThisTR=0[/text]
+[/showif]
+
+[text]TDsThisTR=[math][TDsThisTR]+1[/math][/text]
+
+
+<td align=center valign=center>
+[!][grade]<br>[card]<br>[syear][/!]
+
+[include [fldr]/inc/form137/box9_class.txt]
+</td>
+[showif [index]\[numItemsPerTR]]</tr>
+[text]TRstatus=closed[/text]
+	[hideif [index]=[totalItems]]<tr>
+	[text]TRstatus=open[/text]
+	[text]TDsThisTR=0[/text]
+	[/hideif]
+[/showif]
+[/FoundItems]
+
+[if ("[TRstatus]"="open")]
+[then]
+[!]---here we fill in any empty TD slots with blanks, and close the TR---[/!]
+[text]numBlanksTDsNeeded=[math][numItemsPerTR]-[TDsThisTR][/math][/text]
+[loop start=1&end=[numBlanksTDsNeeded]&advance=1]
+<td> &nbsp; </td>
+[/loop]
+</tr>
+[/then]
+[/if]
+
+[/Search]
+</table>
+
+<!--- dynamic table ends --->

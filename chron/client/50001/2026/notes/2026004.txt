@@ -1,0 +1,151 @@
+[!]===remove?
+[include [fldr]/inc/members_table.txt]
+====[/!]
+
+
+
+[!]==lunch fellowship schedule===[/!]
+[table name=lunch_group&fields=seq,group_id,leader]
+1	g_1	10004
+2	g_2	10046
+3	g_3	10035
+4	g_4	10127
+[/table]
+
+[text]start_lunch=12/21/2025[/text]
+
+
+[table name=lunch_sched&fields=g_1,g_2,g_3,g_4]
+[loop start=0&end=[math]7*3[/math]&advance=7][math date]{[start_lunch]}+{00/[index]/0000}[/math][hideif [index]=[math]7*3[/math]]	[/hideif][/loop]
+[loop start=[math]7*4[/math]&end=[math]7*7[/math]&advance=7][math date]{[start_lunch]}+{00/[index]/0000}[/math][hideif [index]=[math]7*7[/math]]	[/hideif][/loop]
+[loop start=[math]7*8[/math]&end=[math]7*11[/math]&advance=7][math date]{[start_lunch]}+{00/[index]/0000}[/math][hideif [index]=[math]7*11[/math]]	[/hideif][/loop]
+[loop start=[math]7*12[/math]&end=[math]7*15[/math]&advance=7][math date]{[start_lunch]}+{00/[index]/0000}[/math][hideif [index]=[math]7*15[/math]]	[/hideif][/loop]
+[loop start=[math]7*16[/math]&end=[math]7*19[/math]&advance=7][math date]{[start_lunch]}+{00/[index]/0000}[/math][hideif [index]=[math]7*19[/math]]	[/hideif][/loop]
+[loop start=[math]7*20[/math]&end=[math]7*23[/math]&advance=7][math date]{[start_lunch]}+{00/[index]/0000}[/math][hideif [index]=[math]7*23[/math]]	[/hideif][/loop]
+[loop start=[math]7*24[/math]&end=[math]7*27[/math]&advance=7][math date]{[start_lunch]}+{00/[index]/0000}[/math][hideif [index]=[math]7*27[/math]]	[/hideif][/loop]
+[loop start=[math]7*28[/math]&end=[math]7*31[/math]&advance=7][math date]{[start_lunch]}+{00/[index]/0000}[/math][hideif [index]=[math]7*31[/math]]	[/hideif][/loop]
+[loop start=[math]7*32[/math]&end=[math]7*35[/math]&advance=7][math date]{[start_lunch]}+{00/[index]/0000}[/math][hideif [index]=[math]7*35[/math]]	[/hideif][/loop]
+[loop start=[math]7*36[/math]&end=[math]7*39[/math]&advance=7][math date]{[start_lunch]}+{00/[index]/0000}[/math][hideif [index]=[math]7*39[/math]]	[/hideif][/loop]
+[loop start=[math]7*40[/math]&end=[math]7*43[/math]&advance=7][math date]{[start_lunch]}+{00/[index]/0000}[/math][hideif [index]=[math]7*43[/math]]	[/hideif][/loop]
+[loop start=[math]7*44[/math]&end=[math]7*47[/math]&advance=7][math date]{[start_lunch]}+{00/[index]/0000}[/math][hideif [index]=[math]7*47[/math]]	[/hideif][/loop]
+[loop start=[math]7*48[/math]&end=[math]7*51[/math]&advance=7][math date]{[start_lunch]}+{00/[index]/0000}[/math][hideif [index]=[math]7*51[/math]]	[/hideif][/loop]
+[loop start=[math]7*52[/math]&end=[math]7*55[/math]&advance=7][math date]{[start_lunch]}+{00/[index]/0000}[/math][hideif [index]=[math]7*55[/math]]	[/hideif][/loop]
+[loop start=[math]7*56[/math]&end=[math]7*59[/math]&advance=7][math date]{[start_lunch]}+{00/[index]/0000}[/math][hideif [index]=[math]7*59[/math]]	[/hideif][/loop]
+[loop start=[math]7*60[/math]&end=[math]7*63[/math]&advance=7][math date]{[start_lunch]}+{00/[index]/0000}[/math][hideif [index]=[math]7*63[/math]]	[/hideif][/loop]
+[/table]
+
+[table name=lunch_memb&fields=g_1,g_2,g_3,g_4]
+10004	10009	10005	10053
+10095	10046	10035	10063
+10109	10047	10051	10075
+10117	10074	10069	10078
+10118	10084	10088	10086
+10123	10093	10098	10096
+10131	10103	10110	10107
+10136	10104	10115	10127
+10137	10114	10116	10129
+10139	10126	10121	10130
+10140	10134	10125	10142
+10155	10141	10146	10151
+10156	10149	10147	10162
+10159	10153	10158	10163
+10164	10157	10160	10168
+10169	10165	10166	10170
+10161		10167	10154
+[/table]
+
+[table name=strike_id&fields=lunch_id]
+10161
+10154
+[/table]
+
+<div>
+<center>
+[search table=lunch_group&neseqdata=[blank]&seqsort=1&seqtype=number]
+
+<table cellpadding=5 cellspacing=0 border=0 class="top right">
+<tr><td colspan=3 class="left bottom">
+	<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td align=left>
+	[theyear] Sunday Lunch Fellowship Preparation Calendar &nbsp; 
+	([if [theyear]<[format days_to_date %Y][math]{[date]}[/math][/format]][then][!]
+	[/!]12/31/[theyear][/then][else][date][/else][/if])	
+	</td><td align=right>
+	[math][founditems]+[search table=lunch_memb&ne[group_id]data=[blank]][numfound][/search][/founditems][/math] 
+	participants</td></tr></table>
+
+</td></tr>
+[founditems]
+<tr><td align=center class="left bottom"><div style="font-size:24px;">[seq]</div>
+
+<small>[search table=lunch_memb&ne[group_id]data=[blank]][numfound][/search] pax</small>
+
+</td><td width=150 align=center class="left bottom" style="font-size:10px;">
+
+<b>[search table=allmembers&eqentryiddata=[leader]][!]
+[/!][founditems][if [countchars][nick][/countchars]=0][then][firstname][/then][else][nick][/else][/if][!]
+[/!][/founditems][/search]</b>,
+	
+[search table=lunch_memb&ne[group_id]data=[blank]&[group_id]sort=1&[group_id]type=number]
+[founditems]
+[hideif [interpret][[group_id]][/interpret]=[leader]][!]
+[/!]<span style="white-space: nowrap;">[search table=allmembers&eqentryiddata=[interpret][[group_id]][/interpret]][!]
+	[/!][founditems][!]
+	
+	[/!][hideif [search table=strike_id&eqlunch_iddata=[interpret][[group_id]][/interpret]][numfound][/search]=0]<strike>[/hideif][!]
+	[/!][if [countchars][nick][/countchars]=0][then][firstname][/then][else][nick][/else][/if][!]
+	[/!][/founditems][/search][!]
+	[/!][hideif [search table=strike_id&eqlunch_iddata=[interpret][[group_id]][/interpret]][numfound][/search]=0]</strike>[/hideif][!]
+	
+	[/!][!]
+	[/!][hideif [index]=[numfound]], [/hideif]</span>[!]
+[/!][/hideif]
+[/founditems]
+[/search]
+
+</td><td class="left bottom">
+<div style="display: flex;">
+	[search table=lunch_sched&ne[group_id]data=[blank]&[group_id]sort=1&[group_id]type=date&max=9&startat=1]
+	
+	[founditems]
+	<div class="top right bottom left" style="margin:5px;padding:5px;text-align:center;[!]
+	[/!][if [math]{[interpret][[group_id]][/interpret]}[/math]<[math]{[date]}[/math]][then]color:#888;[/then][else]
+		
+		[if [math]{[interpret][[group_id]][/interpret]}[/math]=[math]{[date]}[/math]][then]background-color: #017cff;[/then]
+		[else]background-color:#7e0100;[/else][/if]color:#fff;
+		
+		
+		[/else][/if]">
+	
+	<div style="border-bottom:solid 1px [!]
+	[/!][if [math]{[interpret][[group_id]][/interpret]}[/math]<[math]{[date]}[/math]][then]#888[/then][else]#fff[/else][/if];">
+	[uppercase][format days_to_date %b][math]{[interpret][[group_id]][/interpret]}[/math][/format][/uppercase]</div>
+	
+	<span style="font-size:18px;">[format days_to_date %d][math]{[interpret][[group_id]][/interpret]}[/math][/format]</span>
+	</div>
+	[/founditems]
+	[/search]
+</div>
+</td></tr>
+[/founditems]
+
+</table>
+[/search]
+</center>
+</div>
+<p>
+
+<table cellpadding=7 cellspacing=0 border=0>
+
+<tr><td>Beginning Balance</td><td align=right>10,036.35</td></tr>
+<tr><td>Add: Members' Contrib</td><td align=right>57,700.00</td></tr>
+<tr><td>Add: Visitors' Contribution</td><td align=right>4,200.00</td></tr>
+<tr><td class="top">Total Contribution</td><td align=right class="top">61,900.00</td></tr>
+<tr><td>LESS: Disbursements</td><td align=right>41,000.00</td></tr>
+<tr><td class="top thick">Ending Balance</td><td align=right class="top thick">20,900.00</td></tr>
+</table>
+<p>
+
+<span style="border-radius:10px;padding:2px 8px;" class="top right bottom left">Soure: <i class="fa">&#xf1c3;</i> [!]
+[/!]<a href="https://docs.google.com/spreadsheets/d/1yr3nbwTq8-oXkAF5WEIPK_ixzecGirGEcxdmzsjC8WQ/edit?gid=539183768#gid=539183768" target=_blank class="printable">Google Spreadsheet</a></span>
+
+

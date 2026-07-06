@@ -1,0 +1,12 @@
+seq	action_id	change	action	memb_stat
+1	1	1	acceptance regular	mem_regular
+2	11	1	acceptance assoc	mem_associate
+3	2		association	mem_associate
+4	9		suspension	
+5	8	2	excommunication	dismember
+6	3		marriage	
+7	4	2	resignation	dismember
+8	6	2	death	dismember
+9	7	2	transfer	dismember
+10	5		restoration regular	mem_regular
+11	10		restoration assoc	mem_associate

@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954553898	10/21/2024	14:58:18	Shang			walk-in												
+2	73954553898	10/21/2024	14:58:44							Wings 	10057	1	280						
+3	73954553898	10/21/2024	14:58:51							Spaghetti Filipina	10047	1	140						
+4									y	Lola P.		2	100						
+5	73954553898	10/21/2024	19:14:01							Sagada Beans via V60	10007	1	120						

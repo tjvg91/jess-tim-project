@@ -1,0 +1,11 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949049212	08/27/2024	13:40:12	T4 67			walk-in												
+2	73949049212	08/27/2024	13:44:32							Chicken Curry	10055	1	190						
+3	73949049212	08/27/2024	13:44:41							Wings 	10057	1	280						
+4	73949049212	08/27/2024	13:44:51							Bintana Roast Beef, with mash 	10059	2	210						
+5	73949049212	08/27/2024	13:45:00							Bintana Burger	10046	1	130						
+6	73949049212	08/27/2024	13:45:08							Thick Fries	10069	1	120						
+7	73949049212	08/27/2024	13:45:41							Iced Tea Glass	10012	1	60						
+8	73949049212	08/27/2024	13:45:53							Iced Mocha	10001	1	100						
+9	73949049212	08/27/2024	13:46:01							Iced Coffee	10002	1	100						
+10	73949049212	08/27/2024	13:47:29							Bottled Water	10028	3	50						

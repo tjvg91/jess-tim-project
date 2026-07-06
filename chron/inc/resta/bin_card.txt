@@ -1,0 +1,414 @@
+
+
+[table name=sku_sold&fields=file_name,order_date,qty,sku,bin_no][listfiles path=[fldr]/client/[theclient]/[theyear]/sales/sale/][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/sale/[filename]&neprod_namedata=[blank]][founditems]
+[filename]	[search db=[fldr]/client/[theclient]/[theyear]/sales/sale/[filename]&eqseqdata=1][founditems][!]
+[/!][math]{[order_date]}[/math][/founditems][/search]	[!]
+[/!][qty]	[sku]	[!]
+[/!][search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]][founditems][cat3][/founditems][/search][/founditems][/search][!]
+[/!][/listfiles]
+[/table]
+
+
+[!]======================
+	table name=in_out<br>
+	<table border=1>
+	[search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodata=[this_bin]&supp_datesort=1&supp_datetype=number&deqtysort=2&qtytype=number]
+	[founditems]
+	<tr><td>IN</td><td>[seq]</td><td>[math date][supp_date][/math]</td><td>x</td><td>[qty]</td></tr>
+	<tr><td>OUT</td><td>*</td><td>[math date][supp_date][/math]</td><td>
+	
+	[search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodatarq=[this_bin]&gesupp_datedatarq=[supp_date]&supp_datesumm=t[!]
+	[/!]&supp_datesort=1&supp_datetype=number&deqtysort=2&qtytype=number&max=2][!]
+	[/!][founditems][showif [index]=2][math date][supp_date]-1[/math][/showif][/founditems][!]
+	[/!][/search]
+	
+	</td><td>
+	
+	[search table=sku_sold&eqbin_nodatarq=[this_bin]&rnorder_datedatarq=[supp_date] [!]
+	[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodatarq=[this_bin]&gesupp_datedatarq=[supp_date]&supp_datesumm=t[!]
+	[/!]&supp_datesort=1&supp_datetype=number&deqtysort=2&qtytype=number&max=2][!]
+	[/!][founditems][showif [index]=2][math][supp_date]-1[/math][/showif][/founditems][!]
+	[/!][/search]]-[math][founditems]+[qty][/founditems][/math][/search]
+	
+	</td></tr>
+	
+	[/founditems]
+	[/search]
+	</table>
+======================[/!]
+
+[!]======================
+table name=in_out&fields=flow,ref,start_date,end_date,qty
+<pre>[search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodata=[this_bin]&supp_datesort=1&supp_datetype=number&deqtysort=2&qtytype=number][!]
+[/!][founditems]
+in	[seq]	[supp_date]		[qty]
+out		[supp_date]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodatarq=[this_bin]&gesupp_datedatarq=[supp_date]&supp_datesumm=t[!]
+[/!]&supp_datesort=1&supp_datetype=number&deqtysort=2&qtytype=number&max=2][!]
+[/!][founditems][showif [index]=2][math][supp_date]-1[/math][/showif][/founditems][!]
+[/!][/search]	[!]
+[/!][search table=sku_sold&eqbin_nodatarq=[this_bin]&rnorder_datedatarq=[supp_date] [!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodatarq=[this_bin]&gesupp_datedatarq=[supp_date]&supp_datesumm=t[!]
+[/!]&supp_datesort=1&supp_datetype=number&deqtysort=2&qtytype=number&max=2][!]
+[/!][founditems][showif [index]=2][math][supp_date]-1[/math][/showif][/founditems][!]
+[/!][/search]]-[math][founditems]+[qty][/founditems][/math][/search][/founditems][/search]</pre>
+======================[/!]
+
+
+[table name=in_out&fields=flow,ref,start_date,end_date,qty][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodata=[this_bin]&supp_datesort=1&supp_datetype=number&deqtysort=2&qtytype=number][!]
+[/!][founditems]
+in	[seq]	[supp_date]		[qty]
+out		[supp_date]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodatarq=[this_bin]&gesupp_datedatarq=[supp_date]&supp_datesumm=t[!]
+[/!]&supp_datesort=1&supp_datetype=number&deqtysort=2&qtytype=number&max=2][!]
+[/!][founditems][showif [index]=2][math][supp_date]-1[/math][/showif][/founditems][!]
+[/!][/search]	[!]
+[/!][search table=sku_sold&eqbin_nodatarq=[this_bin]&rnorder_datedatarq=[supp_date] [!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodatarq=[this_bin]&gesupp_datedatarq=[supp_date]&supp_datesumm=t[!]
+[/!]&supp_datesort=1&supp_datetype=number&deqtysort=2&qtytype=number&max=2][!]
+[/!][founditems][showif [index]=2][math][supp_date]-1[/math][/showif][/founditems][!]
+[/!][/search]]-[math][founditems]+[qty][/founditems][/math][/search][/founditems][/search]
+[/table]
+
+
+
+[!]======================
+filter dupicate sold out
+<table border=1>
+[search table=in_out&eqflowdata=in&start_datesort=1&start_datetype=number]
+[founditems]
+<tr><td>[flow]</td><td>[ref]</td><td>[start_date]</td><td>[end_date]</td><td>[qty]</td></tr>
+[/founditems]
+[/search]
+
+[search table=in_out&eqflowdata=out&start_datesort=1&start_datetype=number&end_datesumm=t]
+[founditems]
+<tr><td>[flow]</td><td>&nbsp;</td><td>[start_date]</td><td>[end_date]</td><td>[qty]</td></tr>
+[/founditems]
+[/search]
+</table>
+======================[/!]
+
+[!]======================
+table name=in_filtered_out&fields=flow,ref,start_date,end_date,qty
+<pre>[search table=in_out&eqflowdata=in&start_datesort=1&start_datetype=number][founditems]
+[flow]	[ref]	[start_date]	[end_date]	[qty][/founditems][/search][!]
+[/!][search table=in_out&eqflowdata=out&start_datesort=1&start_datetype=number&end_datesumm=t][founditems]
+[flow]		[start_date]	[end_date]	[qty][/founditems][/search]
+</pre>
+======================[/!]
+
+[table name=in_filtered_out&fields=flow,ref,start_date,end_date,qty]
+[search table=in_out&eqflowdata=in&start_datesort=1&start_datetype=number][founditems]
+[flow]	[ref]	[start_date]	[end_date]	[qty][/founditems][/search][!]
+[/!][search table=in_out&eqflowdata=out&start_datesort=1&start_datetype=number&end_datesumm=t][founditems]
+[flow]		[start_date]	[end_date]	[qty][/founditems][/search]
+[/table]
+
+
+[!]==========invty balance=========<br>
+table name=invty_balance&fields=seq,flow,ref,start_date,end_date,qty
+[search table=in_filtered_out&neflowdata=[blank]&start_datesort=1&start_datetype=number&flowsort=2&deqtysort=3&qtytype=number]
+<table boder=1>
+[founditems]
+<tr><td>[index]</td><td>[flow]</td><td>[ref]</td><td>[start_date]</td><td>[end_date]</td><td>[qty]</td></tr>
+[/founditems]
+</table>
+[/search]<p>
+================================[/!]
+
+[table name=invty_balance&fields=seq,flow,ref,start_date,end_date,qty]
+[search table=in_filtered_out&neqtydata=0&start_datesort=1&start_datetype=number&flowsort=2&deqtysort=3&qtytype=number][founditems]
+[index]	[flow]	[ref]	[start_date]	[end_date]	[qty][/founditems][/search]
+[/table]
+
+
+[!]============FINAL==============
+[search table=invty_balance&neseqdata=[blank]&seqsort=1&seqtype=number]
+<table border=1>
+[founditems]
+<tr><td>[seq]</td><td>[ref]</td><td>[start_date] [math date][start_date][/math]</td>
+<td>
+[hideif [countchars][end_date][/countchars]=0]
+[end_date] [math date][end_date][/math]
+[/hideif]
+</td><td>[qty]</td><td>
+[search table=invty_balance&neseqdata=[blank]&seqsort=1&seqtype=number&max=[seq]]
+[math][founditems]+([qty])[/founditems][/math]
+[/search]
+</td></tr>
+[/founditems]
+</table>
+[/search]
+================================[/!]
+
+
+
+
+
+<table><tr><td valign=top>
+
+
+	[search db=[fldr]/client/[theclient]/files/bin_card.db&nebin_nodata=0&bin_nosort=1&bin_notype=number]
+	
+		<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;">
+		<tr><td>&nbsp;</td><td align=center colspan=2>Base Item
+		
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&prod_group=[prod_group]&this_bin=[bin_no]&add_perpetual_inventory_item=yes" [!]
+		[/!]class="printable" title="Add a base item"><button>Add</button></a>[!]===modal in products.txt===[/!]
+		
+		</td><td align=center colspan=2>IN</td><td align=center>OUT</td><td align=center>Balance</td></tr>
+
+		[founditems]
+		<tr class="[if "[bin_no]"="[this_bin]"][then]selected_bg[/then][!]
+	[/!][else][if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if][!]
+	[/!][/else][/if]"><td>[index]</td><td>
+		
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&prod_group=[prod_group]&this_bin=[bin_no]&edit_perpetual_inventory_item=yes" [!]
+		[/!]class="printable" title="Edit Item Description"><i class="fa">&#xf040;</i></a>
+		[!]===modal @ prodcuts.txt===[/!]
+		
+		
+		</td><td>
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&prod_group=[prod_group]&this_bin=[bin_no]" class="printable">[description]</a>
+		
+		</td><td>
+		
+		[if [search db=[fldr]/client/[theclient]/files/products.db&eqcat3data=[bin_no]][numfound][/search]=0][then]
+		+
+		[/then][else]
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&prod_group=[prod_group]&this_bin=[bin_no]&inventory_in=yes" [!]
+		[/!]class="printable" title="Manage Quantity">[!]
+		[/!]<i class="fa">&#xf0ce; </i></a> [/else][/if]
+		
+		</td><td align=center>
+		
+		[search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodata=[bin_no]]
+		[hideif [numfound]=0][math][founditems]+[qty][/founditems][/math][/hideif]
+		[/search]
+		
+		</td><td align=center>
+		
+		[hideif [search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodata=[bin_no]][!]
+		[/!][numfound][/search]=0]
+		
+		[search table=sku_sold&eqbin_nodatarq=[bin_no][!]
+		[/!]&rnorder_datedatarq=[search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodata=[bin_no]][min field=supp_date] [/search][!]
+		=max=[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodata=[bin_no]][!]
+		[/!][if [numfound]=1][then][math]{[date]}[/math][/then][else][max field=supp_date][/else][/if][/search]][!]
+		[/!][math]([founditems]+[qty][/founditems])[/math][!]
+		[/!][/search]
+		
+		[/hideif]
+
+
+
+
+		</td><td align=center>
+
+		[hideif [search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodata=[bin_no]][!]
+		[/!][numfound][/search]=0]
+		
+			[math][search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodata=[bin_no]][!]
+			[/!][math][founditems]+[qty][/founditems][/math][/search][!]
+			[/!][!]
+			[/!][search table=sku_sold&eqbin_nodatarq=[bin_no][!]
+			[/!]&rnorder_datedatarq=[search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodata=[bin_no]][min field=supp_date] [/search][!]
+			=max=[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodata=[bin_no]][!]
+			[/!][if [numfound]=1][then][math]{[date]}[/math][/then][else][max field=supp_date][/else][/if][/search]][!]
+			[/!][math]([founditems]+[qty][/founditems])*-1[/math][!]
+			[/!][/search][/math]
+		[/hideif]
+	
+		</td></tr>
+		[/founditems]
+		</table>
+	[/search]
+	
+	
+</td><td valign=top>
+
+[!]===????=== still used?
+[table name=material_in&fields=ref,supp_date,qty][search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodata=[this_bin]&supp_datesort=1&supp_datetype=number][founditems]
+[index]	[supp_date]	[qty][/founditems][/search]
+[/table]
+====[/!]
+
+
+
+	[hideif "[raw][this_bin][/raw]"="[this_bin]"]
+	<div class="top right bottom left" style="padding: 7px;">
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&prod_group=[prod_group]&this_bin=[this_bin]&inventory_in=yes" class="printable">[!]
+		[/!]<button>Manage Qty.</button></a>
+		[search db=[fldr]/client/[theclient]/files/bin_card.db&eqbin_nodata=[this_bin]][founditems]
+		[description][/founditems][/search] 
+		[hideif [search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodata=[this_bin]][numfound][/search]=0]
+			[math][search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodata=[this_bin]][!]
+			[/!][math][founditems]+[qty][/founditems][/math][/search][!]
+			[/!][!]
+			[/!][search table=sku_sold&eqbin_nodatarq=[this_bin][!]
+			[/!]&rnorder_datedatarq=[search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodata=[this_bin]][min field=supp_date] [/search][!]
+			=max=[/!][search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqbin_nodata=[this_bin]][!]
+			[/!][if [numfound]=1][then][math]{[date]}[/math][/then][else][max field=supp_date][/else][/if][/search]][!]
+			[/!][math]([founditems]+[qty][/founditems])*-1[/math][!]
+			[/!][/search][/math] pcs.
+		[/hideif]
+	</div><div style="padding:2px;"></div>
+	[/hideif]
+
+
+	
+		<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;">
+		<tr><td align=center>&nbsp;</td><td align=center>Transaction Date</td>
+		<td align=center>Quantity</td><td align=center>Balance</td><td align=center>Action</td></tr>
+
+	[search table=invty_balance&neseqdata=[blank]&seqsort=1&seqtype=number]
+
+	
+		[hideif [numfound]=0]		
+		[founditems]
+		[hideif [qty]=0]
+				<tr><td><i class="fa">[if [qty]<0][then]&#xf068;[/then][else]&#xf067;[/else][/if]</i>
+				</td><td>[math date][start_date][/math]
+				
+				
+				
+				[if [countchars][end_date][/countchars]=0][then]
+					[hideif "[flow]"="in"] 
+						[hideif [start_date]=[search table=sku_sold&eqbin_nodata=[this_bin]][max field=order_date][/search]]
+						- [math date][search table=sku_sold&eqbin_nodata=[this_bin]][max field=order_date][/search][/math]
+						[/hideif]
+					[/hideif]
+				[/then][else]
+				
+					[hideif [start_date]=[end_date]]
+					- [math date][end_date][/math]
+					[/hideif]
+				[/else][/if]
+				
+				[showif "[flow]"="in"]
+				[showif [qty]<0](deductions)[/showif]
+				[/showif]
+				
+				</td><td align=center>[qty]</td><td align=center>
+				
+				[search table=invty_balance&neseqdata=[blank]&seqsort=1&seqtype=number&max=[seq]]
+				[math][founditems]+([qty])[/founditems][/math]
+				[/search]
+				</td><td align=center>
+				[showif "[flow]"="in"]
+					
+					<table border=0 cellpadding=0 cellspacing=0 width=100%><tr><td align=center><i class="fa">	&#xf040;</i></td>
+					<td>&nbsp;</td><td align=center>					
+					<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&del_this_ref=[ref]&prod_group=[prod_group][!]
+					[/!]&this_bin=[this_bin]&delete_this_invty=yes"[!]
+					[/!] class="printable"><i class="fa" style="color:red;">&#xf00d;</i></a>
+					</td></tr></table>
+
+					
+				[/showif]
+				</td></tr>
+		[/hideif]
+		[/founditems]
+		[/hideif]
+
+		[hideif "[raw][this_bin][/raw]"="[this_bin]"]
+		[showif [search db=[fldr]/client/[theclient]/files/products.db&eqcat3data=[this_bin]][numfound][/search]=0]
+		<tr><td colspan=5><i class="fa">&#xf071;</i>&nbsp; No assigned product to monitor for this item.</td></tr>
+		[/showif]
+		[/hideif]
+		
+		</table>
+
+
+
+
+
+	[/search]
+
+
+
+
+	
+</td></tr>
+</table>
+
+
+
+[showif "[delete_this_invty]"="yes"]
+[delete db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&eqseqdata=[del_this_ref]]
+[redirect url=[url][thispage]?[security]&tab=[tab]&this_seq=[this_seq]&prod_group=[prod_group]&this_bin=[this_bin][/url]]
+
+[/showif]
+
+
+
+[showif "[inventory_in]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 	<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				Manage Quantity</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security][!]
+				[/!]&tab=[tab]&this_seq=[this_seq]&prod_group=[prod_group]&this_bin=[this_bin]" [!]
+				[/!]style="text-decoration:none;" class="printable" title="Close">&times;</a></span>
+				</td></tr></table>
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0>
+				<tr><td style="padding:10px;" class="top">
+
+<table border=0 cellpadding=2 cellspacing=0><tr><td valign=top>
+	<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;">
+	<tr><td><span title="A base item is the fundamental component or ingredient of a product. [!]
+	[/!]It's the core element that remains constant, even when there are variations in the final product.">Base Item</span>
+	
+	
+	</td><td>[search db=[fldr]/client/[theclient]/files/bin_card.db&eqbin_nodata=[this_bin]][founditems]
+	[description][/founditems][/search]</td></tr>
+	<form method="post" action="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&prod_group=[prod_group]&this_bin=[this_bin]&save_inventory_in=yes">
+	<tr><td>Entry Date</td><td><input type="text" name="the_supp_date" value="[date]" id="datepicker1" style=max-width:300px;"></td></tr>
+	<tr><td>Quantity</td><td>
+	<select name="operandi">
+	<option value="">Add</option>
+	<option value="-">Minus</option>
+	</select>
+	<input type="number" name="the_qty" value="" min="0" style="width:70px;"></td></tr>
+	<tr><td colspan=2 align=right><button>Save</button></td></tr>
+	</form>
+	</table>
+</td><td valign=top>
+	<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;">
+	
+	[search db=[fldr]/client/[theclient]/files/products.db&eqcat3data=[this_bin]]
+	<tr><td><span title="A product variant is a specific version or variation of a product. [!]
+	[/!]It shares the same base item but has unique characteristics or features that differentiate it from other versions.">[!]
+	[/!]Product Variant[showif [numfound]>1]s[/showif]</span></td></tr>
+	<tr><td>
+	[founditems]
+	[index]. [product_item]<br>
+	[/founditems][/search]
+	</td></tr>
+	</table>
+</td></tr></table>
+
+				</td></tr></table>
+				<div style="padding: 13px;"></div>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]
+
+[showif "[save_inventory_in]"="yes"]
+[append db=[fldr]/client/[theclient]/[theyear]/sales/invty.db][!]
+[/!]seq=[search db=[fldr]/client/[theclient]/[theyear]/sales/invty.db&neseqdata=[blank]][!]
+[/!][if [numfound]=0][then]1[/then][else][math][max field=seq]+1[/math][/else][/if][!]
+[/!][/search]&supp_date=[math]{[the_supp_date]}[/math]&bin_no=[this_bin]&qty=[operandi][the_qty][!]
+[/!][/append]
+[redirect url=[url][thispage]?[security]&tab=[tab]&this_seq=[this_seq]&prod_group=[prod_group]&this_bin=[this_bin][/url]]
+[/showif]

@@ -1,0 +1,84 @@
+
+
+
+<script>// SHOW  / HIDE CONTENT FUNCTION
+function HideContent(d) {document.getElementById(d).style.display ="none";}
+function ShowContent(d) {document.getElementById(d).style.display ="";}
+function ReverseContentDisplay(d)
+{if(document.getElementById(d).style.display == "none") {
+document.getElementById(d).style.display = "";
+}else { document.getElementById(d).style.display = "none"; }}
+</script>
+
+
+
+
+
+
+
+<div id="activities" style="text-align:left; padding:4px;">
+Budget Performance : 
+<span style="padding:4px; border:1px solid #000;border-radius:7px;">Statement of Activities</span> 
+<a href="javascript:ReverseContentDisplay('activities'); ReverseContentDisplay('cashflow');">Cash Flow Statement (indirect method)</a><br>
+<hr> 
+<div style="background-color:#000;color:#fff;padding:10px;">Statement of Activities</div>
+[include [fldr]/inc/fs/budget_is.txt]
+
+<br>
+<div style="background-color:#ddd;padding:10px;padding:4px;">
+<a href="javascript:ReverseContentDisplay('activities'); ReverseContentDisplay('cashflow');" style="text-decoration:none;color:#000;">Cash Flow Statement</a>
+
+</div>
+
+</div>
+
+<div id="cashflow" style="text-align:left;display:none;">
+Budget Performance : 
+<a href="javascript:ReverseContentDisplay('activities'); ReverseContentDisplay('cashflow');">Statement of Activities</a> 
+<span style="padding:4px; border:1px solid #000;border-radius:7px;">Cash Flow Statement (indirect method)</span><br>
+<hr> 
+<div style="background-color:#000;color:#fff;padding:10px;">
+<a href="javascript:ReverseContentDisplay('activities'); ReverseContentDisplay('cashflow');" style="text-decoration:none;color:#fff;">Statement of Activities</a>
+?
+</div>
+[include [fldr]/inc/fs/budget_cf_1.txt]
+<div style="padding:2px;"></div>
+<div style="background-color:#000;color:#fff;padding:10px;">Cash Flow Statement ?</div>
+
+
+</div>
+
+
+
+[!]triggered from [fldr]/inc/fs/budget_is.txt[/!]
+[showif "[budget_action]"="modal_budget_edit"]
+
+
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	 <div style="width:400px;;padding:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0>
+        <tr><td style="padding:10px;">
+        <div style="overflow:auto;height:200px;">
+<h1>Saving...</h1>
+
+
+[replace db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=[acct_id]]amount=[amount][/replace] 
+
+<a href="[thispage]?[security]&theyear=[theyear]&display=[display]&themonth=[themonth]">ok</a>
+
+		</div>
+        </td></tr>
+        </table>
+        <br><br>
+	</div>
+	</center>
+	</div>
+
+
+[/showif]
+
+
+
+

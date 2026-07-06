@@ -1,0 +1,11 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951153278	09/17/2024	14:47:58	Food panda			walk-in												
+2	73951153278	09/17/2024	14:48:45							Spicy Beef Caldereta	10062	1	230						
+3	73951153278	09/17/2024	14:48:55							Cold Brew - Puti	10003	1	120						
+4	73951153278	09/17/2024	14:49:05							Cheese Sticks	10068	1	80						
+5	73951153278	09/17/2024	17:26:17							Chicken Curry	10055	1	190						
+6	73951153278	09/17/2024	17:26:30							Thick Bestek	10050	1	190						
+7	73951153278	09/17/2024	18:19:44							Pork Sinigang	10054	1	290						
+8	73951153278	09/17/2024	18:19:56							Spaghetti Filipina	10047	1	140						
+9	73951153278	09/17/2024	18:20:15							Grilled Cheese Sandwich, Original	10070	1	80						
+10	73951153278														330				

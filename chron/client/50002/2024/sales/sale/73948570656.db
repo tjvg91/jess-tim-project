@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948570656	08/22/2024	19:37:36	G2 171			walk-in												
+2	73948570656	08/22/2024	19:38:02							Chicken Curry	10055	1	190						
+3	73948570656	08/22/2024	19:38:24							Burger Steak	10048	1	180						
+4	73948570656	08/22/2024	19:39:50							Thick Fries	10069	1	120						
+5	73948570656	08/22/2024	19:40:04							Bottled Water	10028	1	50						

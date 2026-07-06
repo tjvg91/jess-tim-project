@@ -1,0 +1,5 @@
+[table name=theaward&fields=min,max,ribbon]
+96.1	100	gold
+93.1	96	silver
+90		93	bronze
+[/table]

@@ -1,0 +1,18 @@
+note_seq	file_id	header_note	acct_id	sub_acct	page_break	custom_title
+1	2023001	custom				Corporate Info
+4	2023002	custom	100180	yes		Receivables
+8	2023003	custom		yes	yes	Tithes & Offerings<a href=
+9	2023004	custom			yes	Budget
+11	2023005	custom				Electricity (Veco) Expense Monitor
+13	2023006	custom				Repair & Maintenance is composed of the following:
+16	2023007	custom				Benevolence
+10	2023008	custom				Books Expense
+2	2023009	custom		yes	yes	Board of Trustees
+14	2023010	custom				Church Supplies
+17	2023011	custom				Permits, Taxes & Licenses
+15	2023012	custom			yes	Travels (Ministry Budget = 149k)
+12	2023013	custom			yes	Water
+6	2023014	custom		no		Payable
+7	2023015	custom		yes	yes	Working Reserve (non-GAAP)
+3	2023016	custom		yes		Cash in Bank / Cash Flow
+5	2023017	custom		no	yes	Property & Equipment

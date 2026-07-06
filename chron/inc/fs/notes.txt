@@ -1,0 +1,53 @@
+[!]================
+<div align=left>
+
+[table name=acct_summ&fields&seq,line,acct_phrase][!]
+[/!][search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]&acct_titlesumm=t&linesort=1&linetype=number][founditems]
+[index]	[line]	[url][acct_title][/url]
+[/founditems][/search][/table]
+
+Test_Match<br>
+[search table=acct_summ&neseqdata=[blank]&seqsort=1&seqtype=number]
+[numfound]items
+<table border=1>
+[founditems]
+<tr><td>[seq]</td><td>[unurl][acct_phrase][/unurl]</td><td>
+[if "[acct_phrase]"="[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/notes.db&eqseqdata=[seq]][founditems][!]
+[/!][acct_phrase][/founditems][/search]"][then]ok[/then][else]wrong[/else][/if]
+</td>
+</tr>
+[/founditems]
+</table>
+[/search]
+
+
+<br>
+<a href="[thispage]?[security]&theyear=[theyear]&display=notes&themonth=[themonth]&note_action=note_index">Index</a>
+
+[showif "[note_action]"="note_index"]
+indexing...
+[writefile [fldr]/client/[theclient]/[theyear]/notes.db]seq	line	fs_note	acct_phrase[!]
+[/!][search table=acct_summ&neseqdata=[blank]&seqsort=1&seqtype=number][founditems]
+[seq]	[line]		[acct_phrase][!]
+[/!][/founditems][/search]
+[/writefile]
+[flushcache]
+[flushdatabases]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&display=notes&themonth=[themonth][/url]]
+
+[/showif]
+
+
+[search db=[fldr]/client/[theclient]/[theyear]/notes.db&neseqdata=[blank]]
+[numfound]
+
+[/search]
+
+</div>
+
+<hr>
+============[/!]
+
+
+[include [fldr]/client/[theclient]/[theyear]/notes.txt]

@@ -1,0 +1,726 @@
+<div style="padding:2px;" class="dontdisplay"></div>
+
+<div style="padding:8px;"></div>
+
+
+
+
+
+[showif "[assign_note]"="yes"]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:90%;">
+	 <div style="max-width:800px;padding-left:20px;padding-right:20px;" class="modal_bg">
+		 <div style="overflow-x:auto;">
+			<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+			Notes Cross Reference</td><td align=right>
+			<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]&display=[display]" [!]
+			[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+			</td></tr>
+			<tr><td colspan=2 style="padding:10px;" class="top">
+
+			<div style="height:350px;overflow-y:auto;">
+
+[!]=========Notes management start
+TABLE=FOOTNOTE @ INC/FS/TABLE_TRIAL_BALANCE.TXT
+======[/!]
+[search table=footnote&eqfs_tagdata=bs&fs_linesort=1&fs_linetype=number]
+
+<table border=1>
+[founditems]
+<tr><td>[fs_line]</td><td>[acct_title]</td><td>
+
+	[search table=footnoted&eqfs_linedata=[fs_line]&note_seqsort=1&note_seqtype=number][founditems]
+		[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[file_id]][founditems]
+		<span title="[custom_title]"]>[note_seq]-[file_id]</span>
+		[/founditems][/search]
+
+		
+		
+	(<a href="[thispage]?[security]&theyear=[theyear]&delete_tag[fs_line]=yes&display=[display]&del_ref=[ref]&assign_note=yes" [!]
+	[/!]style="color:red;" title="Quick Delete">x [NUMFOUND]</a>)
+	[hideif [index]=[numfound]]<br>[/hideif]
+	[/founditems][/search]
+	
+	[showif "[interpret][delete_tag[fs_line]][/interpret]"="yes"]
+
+	[delete db=[fldr]/client/[theclient]/[theyear]/footnote.db&eqrefdata=[del_ref]]
+	[redirect url=[url][thispage]?[security]&theyear=[theyear]&display=[display][/url]]
+	[/showif]
+</td><td>[fs_tag]</td><td>
+	<form method="post" action="[thispage]?[security]&theyear=[theyear]&tag_this[index]=yes&display=[display]&assign_note=yes">
+	<select name="file_id" required>
+		<option>Tag</option>
+		[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&nenote_seqdata=[blank]&note_seqsort=1&note_seqtype=number]
+		[founditems]
+		<option value="[file_id]"[!]
+		[/!][hideif [search db=[fldr]/client/[theclient]/[theyear]/footnote.db&eqfs_linedatarq=[fs_line]&eqfile_iddatarq=[file_id]][numfound][/search]=0][!]
+		[/!] disabled style="color:red;"[/hideif][!]
+		[/!]>[note_seq] 
+		[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[file_id]][founditems]
+		[getchars start=1&end=20][custom_title][/getchars] 
+		[/founditems][/search]
+		</option>
+		[/founditems]
+		[/search]
+	</select>
+	<button>Save</button>
+	</form>
+	[showif "[interpret][tag_this[index]][/interpret]"="yes"]
+		[append db=[fldr]/client/[theclient]/[theyear]/footnote.db][!]
+		[/!]ref=[search db=[fldr]/client/[theclient]/[theyear]/footnote.db&nerefdata=[blank]][!]
+		[/!][if [numfound]=0][then]1[/then][else][math][max field=ref]+1[/math][/else][/if][!]
+		[/!][/search]&fs_line=[fs_line]&file_id=[file_id][!]
+		[/!][/append]
+		[redirect url=[url][thispage]?[security]&theyear=[theyear]&display=[display]&assign_note=yes[/url]]
+	[/showif]
+</td></tr>
+[/founditems]
+</table>
+[/search]
+[!]=========Notes management ends======[/!]
+			</div>
+			</td></tr></table>
+		 </div>
+	 </div>
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+
+<table border=0 width=90% cellpadding=7 cellspacing=0>
+<tr><td colspan=4 class="top" style="font-size:16px;">
+<p>
+[uppercase][search db=[fldr]/data/client.db&eqpublic_iddata=[c]][!]
+[/!][founditems][title][/founditems][/search][/uppercase]
+<br>
+(A Non-stock, Non-profit Organization)<br>
+<b>STATEMENT OF FINANCIAL POSITION (In-house)</b><br>
+As of 
+
+[if [theyear]<[format days_to_date %Y][math]{[date]}[/math][/format]][then]
+	[format days_to_date %B %d, %Y][math]{[lastdate]}[/math][/format]
+[/then][else]
+	[if [themonth]=[format days_to_date %m][math]{[date]}[/math][/format]][then]
+	[format days_to_date %B %d, %Y][math]{[last_entry_date]}[/math][/format]
+	[/then][else][format days_to_date %B %d, %Y][math]{[lastdate]}[/math][/format]
+	[/else][/if]
+[/else][/if]
+
+<br>
+(Amounts expressed in Philippine Pesos)
+<p>
+</td></tr>
+<tr><td class="top bottom">&nbsp;</td><td class="top bottom" align=right valign=bottom>
+<a href="[thispage]?[security]&theyear=[theyear]&display=[display]&assign_note=yes" class="printable"><b>Notes</b></a>
+</td><td class="top bottom" align=right><b>
+[if [themonth]=12][then][theyear][/then][else]YTD[/else][/if]</b>&nbsp;</td>
+<td class="top bottom" align=right>[math][theyear]-1[/math]&nbsp;</td></tr>
+
+
+
+
+
+<tr><td colspan=4><b>ASSETS</b></td></tr>
+
+
+[!]===================CURRENT ASSETS================[/!]
+<tr><td colspan=4><b>Current Assets</b></td></tr>
+
+[search table=proformabs&eqclassificationdata=[url]current asset[/url]&linesort=1&linetype=number&acct_titlesumm=t]
+[founditems]
+[text]current=[!]
+[/!][search table=proformabs&eqacct_titledata=[url][acct_title][/url]][!]
+[/!][math][founditems]+([showif "[default_bal]"="dr"][amount][/showif])[/founditems][/math][!]
+[/!][/search][!]
+[/!][/text]
+
+[hideif [math][current]+[!] ==== hideline if value for both restricted &  unrestricted is zero ======
+[/!][search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neutbdatarq=0&linesort=1&linetype=number][!]
+[/!][math][founditems]+([utb])[/founditems][/math][!]
+[/!][/search][/math]=0]
+
+
+
+
+
+<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td style="padding-left:25px;">
+
+[showif [current]<0]Less: [/showif]
+
+[if [search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neamountdatarq=0&linesort=1&linetype=number][numfound][/search]<2]
+[then]
+	[!]<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[unurl][acct_title][/unurl]</a>[/!]
+
+	[search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neamountdatarq=0]
+
+	[founditems]
+	<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[unurl][acct_title][/unurl]</a>
+	[/founditems]
+	[showif [numfound]=0]
+		[search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neutbdatarq=0&linesort=1&linetype=number]
+		[if [numfound]=1][then]
+			[founditems]
+			<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[unurl][acct_title][/unurl]</a>
+			[/founditems]
+		[/then][else]
+			[search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neutbdatarq=0&linesort=1&linetype=number&acct_titlesumm=t]
+			[founditems]
+			<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[unurl][acct_title][/unurl]</a>
+			[/founditems]
+			[/search]
+			
+		[/else][/if]
+		[/search]
+	[/showif]
+	[/search]
+
+
+[/then]
+[else][unurl][acct_title][/unurl][/else][/if]
+</td><td align=right>
+
+
+	[search table=footnote&eqacct_titledata=[acct_title]]
+	[founditems]
+		[search table=footnoted&eqfs_linedata=[fs_line]&note_seqsort=1&note_seqtype=number][founditems]
+			[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[file_id]][founditems]
+			<span title="[custom_title]"]>[note_seq]</span>
+			[/founditems][/search]
+		[!]<a href="[thispage]?[security]&theyear=[theyear]&delete_tag[fs_line]=yes&display=[display]&del_ref=[ref]">x</a>[/!]
+		[hideif [index]=[numfound]], [/hideif]
+		[/founditems][/search]
+	[/founditems]
+	[/search]
+
+</td><td align=right>
+<div[search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neamountdatarq=0][showif [numfound]>1] class="tooltip"[/showif][/search]>
+
+
+
+[if [search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neamountdatarq=0][numfound][/search]=1][then]
+
+[search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neamountdatarq=0]
+[founditems]
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable"><b>[format thousands .2f][current][/format]&nbsp; </b></a>
+[/founditems]
+[/search]
+[/then][else]
+<b>[format thousands .2f][current][/format]&nbsp; </b>
+[/else][/if]
+
+	[hideif [numfound]<2]
+	[search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neamountdatarq=0&linesort=1&linetype=number]
+
+	<div class="tooltiptext">
+	[showif [numfound]>1]
+	<table border=0 cellpadding=2 cellspacing=0 style="text-align:left;border-top:1px solid #ccc;" width=250>
+	[founditems]
+
+	<tr><td align=left style="border-bottom:1px solid #ccc;">
+	[if [countchars][sub_ledger][/countchars]=0][then]
+	[unurl][acct_title][/unurl]
+	[/then][else]
+		[if "[acctg_ledger.tpl]"=""][then][unurl][sub_ledger][/unurl]
+		[/then][else]
+		<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" style="text-decoration:none;color:white;">
+		[unurl][sub_ledger][/unurl]</a>
+		[/else][/if]
+	
+	[/else][/if]
+	</td><td align=right  style="border-bottom:1px solid #ccc;">[showif "[default_bal]"="dr"][format thousands .2f][amount][/format][/showif]</td></tr>
+
+	[/founditems]
+	</table>
+	[/showif]
+	</div>
+	[/search]
+	[/hideif]
+</div></td><td align=right>
+	[search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neutbdatarq=0&linesort=1&linetype=number]
+	<div[hideif [numfound]<2] class="tooltip"[/hideif]>
+	
+
+	
+	[format thousands .2f][math][founditems]+([utb])[/founditems][/math][/format]&nbsp; 
+	<div class="tooltiptext">
+	[showif [numfound]>1]
+	<table border=0 cellpadding=2 cellspacing=0 style="text-align:left;border-top:1px solid #ccc;" width=250>
+	[founditems]
+	<tr><td align=left style="border-bottom:1px solid #ccc;">
+	
+	[if [countchars][sub_ledger][/countchars]=0][then]
+	[unurl][acct_title][/unurl]
+	[/then][else]
+		[if "[acctg_ledger.tpl]"=""][then][unurl][sub_ledger][/unurl]
+		[/then][else]
+		<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" style="text-decoration:none;color:white;">
+		[unurl][sub_ledger][/unurl]</a>
+		[/else][/if]
+	[/else][/if]	
+	</td><td align=right  style="border-bottom:1px solid #ccc;">
+	[format thousands .2f][utb][/format]</td></tr>
+	[/founditems]
+	</table>
+	[/showif]
+	</div>
+	</div>
+	[/search]
+</td></tr>
+[!]========to hide line for zero values====[/!][/hideif]
+[/founditems]
+[/search]
+[!]===================CURRENT ASSETS================[/!]
+
+
+[!]===================NON-CURRENT ASSETS================[/!]
+<tr><td colspan=4><b>Non Current Assets</b></td></tr>
+[search table=proformabs&eqclassificationdata=[url]non-current asset[/url]&linesort=1&linetype=number&acct_titlesumm=t]
+[founditems]
+
+[text]non_current=[!]
+[/!][search table=proformabs&eqacct_titledata=[url][acct_title][/url]][!]
+[/!][math][founditems]+([showif "[default_bal]"="dr"][amount][/showif])[/founditems][/math][!]
+[/!][math][founditems]+([showif "[default_bal]"="cr"][amount][/showif])[/founditems]*-1[/math][!]
+[/!][/search][!]
+[/!][/text]
+
+
+[!]============hide this line if value is zero start=======[/!]
+[hideif [math][if [non_current]<0][then][math][non_current]*-1[/math][/then][else][non_current][/else][/if]+[!]
+[/!][search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neutbdatarq=0&linesort=1&linetype=number][!]
+[/!][math][founditems]+([utb])[/founditems][/math][!]
+[/!][/search][/math]=0]
+
+<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td style="padding-left:25px;">
+
+[showif [non_current]<0]Less: [/showif][unurl][acct_title][/unurl]
+</td><td align=right>
+
+	[search table=footnote&eqacct_titledata=[acct_title]]
+	[founditems]
+		[search table=footnoted&eqfs_linedata=[fs_line]&note_seqsort=1&note_seqtype=number][founditems]
+			[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[file_id]][founditems]
+			<span title="[custom_title]"]>[note_seq]</span>
+			[/founditems][/search]
+		[!]<a href="[thispage]?[security]&theyear=[theyear]&delete_tag[fs_line]=yes&display=[display]&del_ref=[ref]">x</a>[/!]
+		[hideif [index]=[numfound]], [/hideif]
+		[/founditems][/search]
+	[/founditems]
+	[/search]
+
+
+</td><td align=right>
+<div[search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neamountdatarq=0][showif [numfound]>1] class="tooltip"[/showif][/search]>
+<b>
+
+[if [non_current]<0][then]
+<q class="neg">[format thousands .2f][math][non_current]*-1[/math][/format]</q>
+[/then][else]
+[format thousands .2f][non_current][/format]&nbsp;[/else][/if]
+</b>
+	[hideif [numfound]<2]
+	[search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neamountdatarq=0&linesort=1&linetype=number]
+	<div class="tooltiptext">
+	[showif [numfound]>1]
+	<table border=0 cellpadding=2 cellspacing=0 style="text-align:left;border-top:1px solid #ccc;" width=250>
+	[founditems]
+	<tr><td align=left style="border-bottom:1px solid #ccc;">
+	[if [countchars][sub_ledger][/countchars]=0][then]
+	[unurl][acct_title][/unurl]
+	[/then][else]
+		[if "[acctg_ledger.tpl]"=""][then][unurl][sub_ledger][/unurl]
+		[/then][else]
+		<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" style="text-decoration:none;color:white;">
+		[unurl][sub_ledger][/unurl]</a>
+		[/else][/if]
+	[/else][/if]
+	</td><td align=right  style="border-bottom:1px solid #ccc;">[showif "[default_bal]"="dr"][format thousands .2f][amount][/format][/showif]</td></tr>
+	[/founditems]
+	</table>
+	[/showif]
+	</div>
+	[/search]
+	[/hideif]
+</div></td><td align=right>
+
+
+[text]non_current_utb=[!]
+[/!][search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neutbdatarq=0&linesort=1&linetype=number][!]
+[/!][math][founditems][showif "[default_bal]"="dr"]+[utb][/showif][!]
+[/!][showif "[default_bal]"="cr"]-[utb][/showif][!]
+[/!][/founditems][/math][!]
+[/!][/search][/text]
+
+
+[if [non_current_utb]<0][then]
+<q class="neg">[format thousands .2f][math][non_current_utb]*-1[/math][/format]</q>
+[/then][else]
+[format thousands .2f][non_current_utb][/format]&nbsp;[/else][/if]
+
+[!]========problem in accumulated dep'n=====
+	[search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neutbdatarq=0&linesort=1&linetype=number]
+	<div[hideif [numfound]<2] class="tooltip"[/hideif]>
+
+	[if [math][founditems]+([utb])[/founditems][/math]<0][then]
+	<q class="neg">[format thousands .2f][math]([founditems]+([utb])[/founditems])*-1[/math][/format]</q>
+	[/then][else]
+	[format thousands .2f][math][founditems]+([utb])[/founditems][/math][/format]&nbsp; 
+	[/else][/if]
+
+	<div class="tooltiptext">
+	[showif [numfound]>1]
+	<table border=0 cellpadding=2 cellspacing=0 style="text-align:left;border-top:1px solid #ccc;" width=250>
+	[founditems]
+	<tr><td align=left style="border-bottom:1px solid #ccc;">
+	[if [countchars][sub_ledger][/countchars]=0][then]
+	[unurl][acct_title][/unurl]
+	[/then][else]
+	[unurl][sub_ledger][/unurl][/else][/if]	
+	</td><td align=right  style="border-bottom:1px solid #ccc;">[utb]</td></tr>
+	[/founditems]
+	</table>
+	[/showif]
+	</div>
+	</div>
+	[/search]
+[/!]
+</td></tr>
+
+[/hideif][!]============hide this line if value is zero end=======[/!]
+
+[/founditems]
+[/search]
+[!]===================NON-CURRENT ASSETS================[/!]
+
+
+<tr><td class="top thick"><b>TOTAL ASSETS</b></td><td class="top thick" align=center>
+
+&nbsp;
+
+</td><td align=right class="top thick">
+
+	<b>[format thousands .2f][math][!]
+	[/!][search table=proformabs&eqclassificationdata=[url]current asset[/url]&linesort=1&linetype=number&acct_titlesumm=t][!]
+	[/!][founditems][!]
+	[/!]+[search table=proformabs&eqacct_titledata=[url][acct_title][/url]][!]
+	[/!][math][founditems]+([showif "[default_bal]"="dr"][amount][/showif])[/founditems][/math][!]
+	[/!][/search][!]
+	[/!][/founditems][!]
+	[/!][/search][!]
+	[/!]+[!]
+	[/!][search table=proformabs&eqclassificationdata=[url]non-current asset[/url]&linesort=1&linetype=number&acct_titlesumm=t][showif [numfound]=0]0[/showif][!]
+	[/!][founditems][!]
+	[/!]+[search table=proformabs&eqacct_titledata=[url][acct_title][/url]][!]
+	[/!][math][founditems][if "[default_bal]"="dr"][then]+[/then][else]-[/else][/if][amount][/founditems][/math][!]
+	[/!][/search][!]
+	[/!][/founditems][!]
+	[/!][/search][!]
+	[/!][/math][/format]</b>&nbsp; 
+	
+</td><td align=right class="top thick">
+
+
+
+	 
+
+	[format thousands .2f][math][!]
+	[/!][search table=proformabs&eqclassificationdata=[url]current asset[/url]&linesort=1&linetype=number&acct_titlesumm=t]
+	[founditems][!]
+	[/!][search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neutbdatarq=0&linesort=1&linetype=number][!]
+	[/!][founditems]+([utb])[/founditems][/search][!]
+	[/!][/founditems][!]
+	[/!][/search][!]
+	[/!]+[!]
+	[/!][search table=proformabs&eqclassificationdata=[url]non-current asset[/url]&linesort=1&linetype=number&acct_titlesumm=t][showif [numfound]=0]0[/showif][!]
+	[/!][founditems][!]
+	[/!][search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neutbdatarq=0&linesort=1&linetype=number][!]
+	[/!][founditems][if "[default_bal]"="dr"][then]+[/then][else]-[/else][/if][utb][/founditems][/search][!]
+	[/!][/founditems][!]
+	[/!][/search][/math][/format]&nbsp;
+	
+</td></tr>
+
+[!]=========================================================================================
+[search table=proformabs&eqclassificationdata=asset&linesort=1&linetype=number&acct_titlesumm=t]
+[founditems]
+[text]this_asset=[!]
+[/!][search table=proformabs&eqacct_titledata=[url][acct_title][/url]][!]
+[/!][math][founditems]+([showif "[default_bal]"="dr"][amount][/showif])[/founditems][/math][!]
+[/!][/search][!]
+[/!][/text]
+<tr class="zebra"><td style="padding-left:20px;">
+[showif [this_asset]<0]Less: [/showif]
+[unurl][acct_title][/unurl]</td><td align=right>
+<div[search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neamountdatarq=0][showif [numfound]>1] class="tooltip"[/showif][/search]>
+<b>[showif [index]=1]p<span class="pesosymbol">=</span>[/showif] [format thousands .2f][this_asset][/format]</b>&nbsp;
+[hideif [numfound]<2]
+[search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neamountdatarq=0&linesort=1&linetype=number]
+<div class="tooltiptext">
+[showif [numfound]>1]
+<table border=0 cellpadding=2 cellspacing=0 style="text-align:left;border-top:1px solid #ccc;" width=250>
+[founditems]
+<tr><td align=left style="border-bottom:1px solid #ccc;">
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" style="text-decoration:none;color:#fff;">
+[if [countchars][sub_ledger][/countchars]=0][then][unurl][acct_title][/unurl]
+[/then][else][unurl][sub_ledger][/unurl][/else][/if]</a>
+</td><td align=right  style="border-bottom:1px solid #ccc;">[showif "[default_bal]"="dr"][format thousands .2f][amount][/format][/showif]</td></tr>
+[/founditems]
+</table>
+[/showif]
+</div>
+[/search]
+[/hideif]
+</div>
+</td><td align=right>
+[search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neutbdatarq=0&linesort=1&linetype=number]
+<div[hideif [numfound]<2] class="tooltip"[/hideif]>
+[showif [index]=1]p<span class="pesosymbol">=</span>[/showif] [format thousands .2f][math][founditems]+([utb])[/founditems][/math][/format]
+<div class="tooltiptext">
+[showif [numfound]>1]
+<table border=0 cellpadding=2 cellspacing=0 style="text-align:left;border-top:1px solid #ccc;" width=250>
+[founditems]<tr><td style="border-bottom:1px solid #ccc;">
+<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" style="text-decoration:none;color:#fff;">
+[if [countchars][sub_ledger][/countchars]=0][then][unurl][acct_title][/unurl][/then][else]
+[unurl][sub_ledger][/unurl][/else][/if]</a>
+</td><td <td style="border-bottom:1px solid #ccc;" align=right>[format thousands .2f][utb][/format]</td></tr>[/founditems]
+</table>
+[/showif]
+</div>
+</div>
+[/search]
+</td></tr>
+[/founditems]
+<tr><td class="bottom top"><b>total assets</b></td><td align=right class="top bottom">
+<b>[format thousands .2f][math][founditems][!]
+[/!]+[search table=proformabs&eqacct_titledata=[url][acct_title][/url]][!]
+[/!][math][founditems]+([showif "[default_bal]"="dr"][amount][/showif])[/founditems][/math][!]
+[/!][/search][!]
+[/!][/founditems][/math][/format]</b>
+</td><td align=right class="bottom top">
+[format thousands .2f]
+[math][founditems][!]
+[/!][search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neutbdatarq=0&linesort=1&linetype=number][!]
+[/!][founditems]+([utb])[/founditems][/search][!]
+[/!][/founditems][/math]
+[/format]
+</td></tr>
+[/search]
+====================================================================================[/!]
+
+
+
+
+
+[text]zero=<span style="padding-right:30px;">&#151;</span>[/text]
+
+<tr><td colspan=4>&nbsp;</td></tr>
+
+<tr><td colspan=4>&nbsp;</td></tr>
+<tr><td colspan=4><b>LIABILITIES</b></td></tr>
+
+
+[!]=============liabilities============[/!]
+[search table=proformabs&eqclassificationdata=liability&linesort=1&linetype=number&acct_titlesumm=t]
+[founditems]
+
+[hideif [math][search table=proformabs&eqacct_titledata=[url][acct_title][/url]]
+[math][founditems]+([showif "[default_bal]"="cr"][amount][/showif])[/founditems][/math]
+[/search]+[!]
+[/!][search table=proformabs&eqacct_titledata=[url][acct_title][/url]][!]
+[/!][math][founditems]+([showif "[default_bal]"="cr"][utb][/showif])[/founditems][/math][!]
+[/!][/search][/math]=0]
+
+<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]">
+<td style="padding-left:20px;">
+[if [search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neamountdatarq=0&linesort=1&linetype=number][numfound][/search]<2]
+[then]
+
+	[search table=proformabs&eqacct_titledatarq=[url][acct_title][/url]&neamountdatarq=0]
+	[if [numfound]=0][then][unurl][acct_title][/unurl][/then][else]
+	[founditems]
+	<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[unurl][acct_title][/unurl]</a>
+	[/founditems][/else][/if]
+	[/search]
+[/then]
+[else][unurl][acct_title][/unurl][/else][/if]
+
+
+
+
+</td><td align=right>
+
+	[search table=footnote&eqacct_titledata=[unurl][acct_title][/unurl]]
+	[founditems]
+		[search table=footnoted&eqfs_linedata=[fs_line]&note_seqsort=1&note_seqtype=number][founditems]
+			[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[file_id]][founditems]
+			<span title="[custom_title]"]>[note_seq]</span>
+			[/founditems][/search]
+		[!]<a href="[thispage]?[security]&theyear=[theyear]&delete_tag[fs_line]=yes&display=[display]&del_ref=[ref]">x</a>[/!]
+		[hideif [index]=[numfound]], [/hideif]
+		[/founditems][/search]
+	[/founditems]
+	[/search]
+</td><td align=right>
+<b>
+[if [search table=proformabs&eqacct_titledata=[url][acct_title][/url]]
+[math][founditems]+([showif "[default_bal]"="cr"][amount][/showif])[/founditems][/math]
+[/search]=0][then][zero][/then][else]
+[format thousands .2f]
+[search table=proformabs&eqacct_titledata=[url][acct_title][/url]]
+[math][founditems]+([showif "[default_bal]"="cr"][amount][/showif])[/founditems][/math]
+[/search][/format]</b>&nbsp; [/else][/if]
+
+
+</td><td align=right>
+[format thousands .2f]
+[search table=proformabs&eqacct_titledata=[url][acct_title][/url]]
+[math][founditems]+([showif "[default_bal]"="cr"][utb][/showif])[/founditems][/math]
+[/search]
+[/format]&nbsp; 
+</td></tr>
+[/hideif]
+[/founditems]
+[/search]
+
+[!]=============liabilities============[/!]
+
+
+<tr><td colspan=4><b>FUND BALANCES / NET ASSETS</b></td></tr>
+
+
+[search table=proformabs&eqclassificationdata=net asset&linesort=1&linetype=number&acct_titlesumm=t]
+[founditems]
+<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td style="padding-left:20px;">[unurl][acct_title][/unurl]
+
+</td><td align=center>&nbsp;</td><td align=right>
+
+<b>[format thousands .2f]
+[math][search table=proformabs&eqacct_titledata=[url][acct_title][/url]][!]
+[/!][math][founditems]+([showif "[default_bal]"="cr"][amount][/showif])[/founditems][/math][!]
+[/!][/search][!]
+[/!][showif "[acct_title]"="[url]unrestricted fund balance[/url]"]+[pl_gf][/showif][!]
+[/!][showif "[acct_title]"="[url]restricted fund balance[/url]"]+[pl_cf]+[pl_tf][/showif][!]
+[/!][/math][/format]</b>&nbsp; 
+
+</td><td align=right >
+[format thousands .2f]
+[search table=proformabs&eqacct_titledata=[url][acct_title][/url]][!]
+[/!][math][founditems]+([showif "[default_bal]"="cr"][utb][/showif])[/founditems][/math][!]
+[/!][/search]
+[/format]&nbsp; 
+</td></tr>
+[/founditems]
+
+[/search]
+<tr><td class="top thick"><b>TOTAL LIABILITIES & FUND BALANCES</b></td><td class="top thick" align=center>&nbsp;</td></td><td align=right class="top thick">
+
+
+
+
+
+[text]total_bs=[math][!]
+[/!][search table=proformabs&eqclassificationdata=liability&linesort=1&linetype=number&acct_titlesumm=t][!]
+[/!][founditems][!]
+[/!][search table=proformabs&eqacct_titledata=[url][acct_title][/url]][!]
+[/!][founditems][showif "[default_bal]"="cr"]+[amount][/showif][/founditems][!]
+[/!][/search][!]
+[/!][/founditems][!]
+[/!][/search][!]
+[/!][!]
+[/!][search table=proformabs&eqclassificationdata=net asset&linesort=1&linetype=number&acct_titlesumm=t][!]
+[/!][founditems][!]
+[/!][search table=proformabs&eqacct_titledata=[url][acct_title][/url]][!]
+[/!][founditems]+[showif "[default_bal]"="cr"][amount][/showif][/founditems][!]
+[/!][/search][!]
+[/!][/founditems][!]
+[/!][/search]+[!]
+[/!][pl_gf]+[pl_cf]+[pl_tf][!]
+[/!][/math][/text]
+
+<b>[format thousands .2f][total_bs][/format]</b>&nbsp; 
+
+</td><td class="thick top" align=right>
+[format thousands .2f]
+[math][search table=proformabs&eqclassificationdata=liability&linesort=1&linetype=number&acct_titlesumm=t][!]
+[/!][founditems][!]
+[/!][search table=proformabs&eqacct_titledata=[url][acct_title][/url]][!]
+[/!][founditems][showif "[default_bal]"="cr"]+[utb][/showif][/founditems][!]
+[/!][/search][!]
+[/!][/founditems][!]
+[/!][/search][!]
+[/!][search table=proformabs&eqclassificationdata=net asset&linesort=1&linetype=number&acct_titlesumm=t][!]
+[/!][founditems][!]
+[/!][search table=proformabs&eqacct_titledata=[url][acct_title][/url]][!]
+[/!][founditems]+[showif "[default_bal]"="cr"][utb][/showif][/founditems][!]
+[/!][/search][!]
+[/!][/founditems][!]
+[/!][/search][/math]
+[/format]&nbsp; 
+</td></tr>
+
+<tr><td colspan=4>&nbsp;</td></tr>
+
+
+[!]=============
+<tr><td colspan=3>
+[search db=acctg/data/[theyear]/pre_audit.db&neseqdata=[blank]]
+[text]next_auditseq=[if [numfound]=0][then]1[/then][else][math][max field=seq]+1[/math][/else][/if][/text]
+[/search]
+[search db=acctg/data/[theyear]/pre_audit.db&eqbuwandata=[themonth]]
+[if [numfound]=1][then]
+	[founditems]
+		[showif [math][!]
+		[/!][showif [bs_total]=[total_bs]]+1[/showif][!]
+		[/!][showif [countchars][audit_date][/countchars]>0]+1[/showif][!]
+		[/!][showif [countchars][auditor][/countchars]>0]+1[/showif][!]
+		[/!][/math]=3]
+		pre-audited on [audit_date] by the internal audit committee, as signified by [auditor] as per balance sheet total of [bs_total] /
+		[/showif]
+	[/founditems]
+[/then][else]
+As of [if [themonth]=[Format Days_To_Date %m][math]{[date]}[/math][/Format]]
+[then][format days_to_date %b %d, %y][math]{[last_entry_date]}[/math][/format]
+[/then][else][format days_to_date %b %d, %y][math]{[lastdate]}[/math][/format]
+[/else][/if]
+	<input type="hidden" name="seq" value="[next_auditseq]">
+	[themonth]
+	date = <input type="text" name="audit_date" value="[date]">
+	bs total = <input type="text" name="bs_total" value="[bs_total]">
+	<select>
+	[search db=acctg/data/audit.db&nerefdata=[blank]&refsort=1&reftype=number]
+	[founditems]
+	<option value="[entryid]">
+	[search db=data/members.db&eqentryiddata=[entryid]]
+	[founditems]
+	[firstname] [surname]
+	[/founditems]
+	[/search]
+	</option>
+	[/founditems]
+	[/search]
+	</select>
+[/else][/if]
+[/search]
+<a href="[thispage]?[security]">reload</a><br>
+lacking: if bs_total ne total_bs then replace
+</td></tr>
+<tr>
+<td colspan=3>pre-audited on ([buwan] [themonth]) as per</td></tr>
+<td>balance sheet totals</td>
+<td style="border-bottom:3px double #000;" align=right>xxx</td>
+<td>&nbsp;</td>
+</tr>
+<td colspan=3>by: (<a href="acctg_sched.tpl?[security]&display=openaudit">proposed internal audit commitee</a>)</td></tr>
+============[/!]
+
+</table>
+
+
+
+
+</div>
+

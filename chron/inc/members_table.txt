@@ -1,0 +1,101 @@
+[table name=picfile&fields=profilepic,filepic]
+[listfiles path=[fldr]/client/[theclient]/files/id_photo/]
+[getchars start=1&end=[math][findstring source=[filename]&find=.]-1[/math]][filename][/getchars]	[filename]
+[/listfiles][/table]
+
+[!]================================================
+<table border=1>
+[search db=[fldr]/client/[theclient]/members.db&neentryiddata=[blank]&entryidsort=1&entryidtype=number][founditems]
+
+<tr><td>[entryid] - [surname]	[firstname]	</td><td>
+	[search db=[fldr]/client/[theclient]/members_log.db&eqaction_iddatarq=1&eqentryiddatarq=[entryid]&deact_datesort=1&act_datetype=date]
+	[founditems]
+	[action_id] - [act_date]
+	=
+	
+	[if [format days_to_date %Y][math]{[date]}[/math][/format]=[!]
+	[/!][format days_to_date %Y][math]{[act_date]}[/math][/format]]
+	[then][!]
+		  [/!][if [math][format days_to_date %m][math]{[date]}[/math][/format]-[format days_to_date %m][math]{[act_date]}[/math][/format][/math]<1]
+		  [then]&nbsp;[/then][else]
+		  [math][format days_to_date %m][math]{[date]}[/math][/format]-[format days_to_date %m][math]{[act_date]}[/math][/format][/math] mons
+		  [/else][/if]
+	[/then][else]
+		[if [math][format days_to_date %Y][math]{[date]}[/math][/format]-[!]
+		[/!][format days_to_date %Y][math]{[act_date]}[/math][/format][/math]=1][then]
+			[math](12-[format days_to_date %m][math]{[act_date]}[/math][/format])+[!]
+			[/!][format days_to_date %m][math]{[date]}[/math][/format][/math] months
+		[/then][else]
+			[math][format days_to_date %Y][math]{[date]}[/math][/format]-[!]
+			[/!][format days_to_date %Y][math]{[act_date]}[/math][/format][/math] years
+		[/else][/if]
+	[/else][/if]
+	
+	
+	
+	
+	<br>
+	[/founditems]
+	[/search]
+</td></tr>
+
+
+[/founditems][/search]
+</table>
+===========================[/!]
+
+
+
+
+
+
+[table name=allmembers&fields=[!]
+[/!]entryid,seq,avatar,active,surname,ext,firstname,middle,nick,sex,citizen,address,group,econ,male,phy,keep,bmon,bday,byear,dob,age,doa,duration,d_age,status,end_date,facebook,mem_name]
+[search db=[fldr]/client/[theclient]/members.db&neentryiddata=[blank]&entryidsort=1&entryidtype=number][founditems][!]
+[/!][entryid]	[seq]	[search table=picfile&eqprofilepicdata=[entryid]][!]
+[/!][if [numfound]=1][then][founditems][!]
+[/!][filepic][/founditems][/then][else][!]
+[/!][showif "[sex]"="m"]male.png[/showif][!]
+[/!][showif "[sex]"="f"]female.png[/showif][!]
+[/!][/else][/if][/search]	[showif "[status]"="regular"]yes[/showif][!]
+[/!][showif "[status]"="suspended"]yes[/showif][!]
+[/!][showif "[status]"="associate"]yes[/showif]	[surname]	[ext]	[firstname]	[middle]	[nick]	[sex]	[citizen]	[url][address][/url]	[group]	[econ]	[male]	[phy]	[keep]	[!]
+[/!][bmon]	[bday]	[byear]	[!]
+[/!][hideif [countchars][byear][/countchars]<4][bmon]/[bday]/[byear][/hideif][!]
+[/!][showif [date %m]>[bmon]][math show=f]edad=[date %Y]-[byear][/math][/showif][!]
+[/!][showif [date %m]<[bmon]][math show=f]edad=([date %Y]-[byear])-1[/math][/showif][!]
+[/!][showif [date %m]=[bmon]][!]
+[/!][showif [date %d]=[bday]][math show=f]edad=[date %Y]-[byear][/math][/showif][!]
+[/!][showif [date %d]>[bday]][math show=f]edad=[date %Y]-[byear][/math][/showif][!]
+[/!][showif [date %d]<[bday]][math show=f]edad=([date %Y]-[byear])-1[/math][/showif][!]
+[/!][/showif][!]
+[/!]	[!]
+[/!][if "[status]"="deceased"][then][!]
+[/!][hideif [countchars][end_date][/countchars]=0][!]
+[/!][showif [date %m]>[bmon]][math show=f]life=[format days_to_date %Y][math]{[end_date]}[/math][/format]-[byear][/math][/showif][!]
+[/!][showif [date %m]<[bmon]][math show=f]life=([format days_to_date %Y][math]{[end_date]}[/math][/Format]-[byear])-1[/math][/showif][!]
+[/!][showif [date %m]=[bmon]][!]
+[/!][showif [date %d]=[bday]][math show=f]life=[format days_to_date %Y][math]{[end_date]}[/math][/Format]-[byear][/math][/showif][!]
+[/!][showif [date %d]>[bday]][math show=f]life=[format days_to_date %Y][math]{[end_date]}[/math][/Format]-[byear][/math][/showif][!]
+[/!][showif [date %d]<[bday]][math show=f]life=([format days_to_date %Y][math]{[end_date]}[/math][/Format]-[byear])-1[/math][/showif][!]
+[/!][/showif][life][/hideif][!]
+[/!][/then][else][hideif [countchars][byear][/countchars]<4][edad][/hideif][/else][/if]	[!]
+
+[/!][search db=[fldr]/client/[theclient]/members_log.db&eqaction_iddatarq=1&eqentryiddatarq=[entryid]&act_datesort=1&act_datetype=date][!]
+[/!][founditems][act_date][showif [numfound]>1]<br>[/showif][/founditems][/search]	[!]
+[/!][math show=f]acceptdatemonth=[getchars start=1&end=2][acceptance][/getchars][/math][!]
+[/!][math show=f]acceptdateday=[getchars start=4&end=5][acceptance][/getchars][/math][!]
+[/!][math show=f]acceptdateyear=[getchars start=7][acceptance][/getchars][/math][!]
+[/!][showif [date %m]>[acceptdateMonth]][math show=f]duration=[date %Y]-[acceptdateyear][/math][/showif][!]
+[/!][showif [date %m]<[acceptdateMonth]][math show=f]duration=([date %Y]-[acceptdateyear])-1[/math][/showif][!]
+[/!][showif [date %m]=[acceptdateMonth]][!]
+[/!][showif [date %d]=[acceptdateDay]][math show=f]duration=[date %Y]-[acceptdateyear][/math][/showif][!]
+[/!][showif [date %d]>[acceptdateDay]][math show=f]duration=[date %Y]-[acceptdateyear][/math][/showif][!]
+[/!][showif [date %d]<[acceptdateDay]][math show=f]duration=([date %Y]-[acceptdateyear])-1[/math][/showif][!]
+[/!][/showif][duration]	[!]
+[/!][math]{[date]}-{[bmon]/[bday]/[byear]}[/math]	[status]	[end_date]	[facebook]	[firstname] [nick] [middle] [surname]
+[/founditems][!]
+[/!][/search]
+[/table]
+
+

@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954245118	10/18/2024	12:31:58	G4			walk-in												
+2	73954245118	10/18/2024	12:32:22							Grilled Cheese Sandwich, with Tomato	10071	1	90						
+3	73954245118	10/18/2024	12:32:31							Canned Soda	10029	1	80						
+4	73954245118	10/18/2024	15:13:49							Spaghetti Filipina	10047	2	140						

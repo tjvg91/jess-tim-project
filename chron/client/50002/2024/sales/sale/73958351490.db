@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958351490	11/28/2024	14:18:10	T6			walk-in												
+2	73958351490	11/28/2024	14:18:52							Paksiw na Liempo	10053	1	210						
+3	73958351490	11/28/2024	14:19:01							Iced Calamansi	10019	1	120						

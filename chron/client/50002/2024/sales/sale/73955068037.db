@@ -1,0 +1,9 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73955068037	10/26/2024	18:53:57	Jewel 			walk-in												
+2	73955068037	10/26/2024	18:54:19							The Negra	10051	2	200						
+3	73955068037	10/26/2024	18:54:33							The Basic Porkchop	10049	1	190						
+4	73955068037	10/26/2024	18:54:58							Binagoongang Pork	10052	1	210						
+5	73955068037	10/26/2024	18:55:07							Hot Calamasi	10018	1	120						
+6	73955068037	10/26/2024	18:55:16							Iced Calamansi	10019	1	120						
+7	73955068037	10/26/2024	18:55:25							Cold Brew - Itom	10004	1	120						
+8	73955068037	10/26/2024	18:55:42							Bottled Water	10028	1	50						

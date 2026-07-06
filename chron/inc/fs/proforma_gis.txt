@@ -1,0 +1,37 @@
+
+
+
+
+
+
+
+
+
+
+
+<table border=0 width=90% cellpadding=7 cellspacing=0>
+<tr><td class="top">
+<p>
+REDEEMER'S COVENANT BAPTIST CHURCH OF CEBU INC.<br>
+<b>GENERAL INFORMATION SHEET</b> &nbsp; <span class="fa">&#xf1c1;</span> 
+<p>
+</td></tr>
+
+<tr><td>
+
+<embed src="[fldr]/client/[theclient]/files/doc/gis2019.pdf" type="application/pdf" style="height:880px;width:700px;">
+</td></tr>
+
+
+
+
+
+
+
+
+<tr><td style="border-top:2px solid #000;">&nbsp;</td></tr>
+</table>
+
+
+
+

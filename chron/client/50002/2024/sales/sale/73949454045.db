@@ -1,0 +1,12 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949454045	08/31/2024	15:00:45	Event			walk-in												
+2	73949454045	08/31/2024	15:02:12							Bintana Burger	10046	10	130						
+3	73949454045	08/31/2024	15:02:24							Thick Fries	10069	4	120						
+4	73949454045	08/31/2024	15:02:47							Four Seasons Pitcher	10015	2	160						
+5	73949454045	08/31/2024	15:19:43							Bintana Burger	10046	3	130						
+6	73949454045	08/31/2024	15:19:51							Avocado Shake	10025	1	120						
+7	73949454045	08/31/2024	15:34:59							Thick Fries	10069	1	120						
+9	73949454045	08/31/2024	16:01:51							Grilled Cheese Sandwich, with Tomato	10071	7	90						
+10	73949454045	08/31/2024	16:03:05							Four Seasons Pitcher	10015	2	160						
+11	73949454045	08/31/2024	16:04:55							Four Seasons Pitcher	10015	2	160						
+12									y	Rent		1	1000						

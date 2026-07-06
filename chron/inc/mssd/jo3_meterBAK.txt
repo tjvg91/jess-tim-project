@@ -1,0 +1,1517 @@
+
+
+<table width=[inner_width] border=0 cellpadding=0 cellspacing=0>
+<tr><td class="l2 b2 t2 space" width=136>
+Meter Replacement
+[!]=======
+[if "[group]"="comm"][then]Commercial Meter[/then]
+[else]
+	[if "[group]"="prod"][then]Production Meter[/then]
+	[else]
+	[group]
+	[/else][/if]
+[/else]
+[/if]
+=================[/!]
+
+
+
+
+</td><td align=center class="l2 t2 b2 space">OLD METER DATA</td>
+<td style="border-left:2px solid #000;"><img src="[fldr]/img/indent.gif" width=2 height=1 border=0></td>
+<td align=center class="l2 b2 t2 space">NEW METER DATA</td>
+
+
+<td align=center class="l2 t2 b2" rowspan=5 style="padding:0px;" valign=top width=140>
+	<table height=100% width=100% cellpadding=0 cellspacing=0 border=0>
+	<tr><td rowspan=2><img src=[fldr]/img/indent.gif width=1 height=113 border=0></td>
+	<td valign=top align=center style="font-size:9px;">Lead Plumber's Signature</td></tr>
+	<tr><td valign=bottom align=center>
+
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]
+
+	[showif "[team]"="gapo"]
+	<div style="padding:5px;"></div>
+	[/showif]
+	
+	[showif "[team]"="salcedo"]
+	<div style="padding:5px;"></div>
+	[!]<div style="font-size:12px; padding-top:55px;">F. Salcedo & Company</div>[/!]
+	[/showif]
+	
+	[showif "[team]"="duba"]
+	[!]<div style="font-size:12px; padding-top:55px;">C. Duba & Company</div>[/!]
+	[/showif]
+	
+	[showif "[team]"="rcom"]
+	[hideif [countchars][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][ins_date][/founditems][/search][/countchars]=0]
+	<div style="background-image: url([fldr]/client/[theclient]/files/rcom_sig.png); background-repeat:no-repeat; width: 173px; height: 81px;">
+	[/hideif]
+	[!]<div style="font-size:12px; padding-top:70px;">R. Comendador & Co.</div>[/!]
+	[/showif]
+	
+	[showif "[team]"="villamor"]
+	<div style="padding:5px;"></div>
+	
+	[hideif [countchars][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][ins_date][/founditems][/search][/countchars]=0]
+	<div style="background-image: url([fldr]/client/[theclient]/files/aniano_v2.png); background-repeat:no-repeat; width: 130px; height: 68px;">
+	[/hideif]
+	[!]<div style="font-size:12px; padding-top:55px;">A. VILLAMOR & CO.</div>[/!]
+	[/showif]
+	
+	[search db=[fldr]/client/[theclient]/db/team.db&eqteam_tagdata=[team]]
+	[founditems]
+	<div style="font-size:12px; padding-top:55px;">[team_name]</div>
+	[/founditems]
+	[/search]
+	
+[/founditems][/search]	
+	
+	</td></tr></table>
+	
+</td><td rowspan=5 class="t2 l2 r2 b2" align=center valign=top>
+	<table height=100% width=100% cellpadding=0 cellspacing=0 border=0>
+	<tr><td rowspan=2><img src=[fldr]/img/indent.gif width=1 height=115 border=0></td>
+	<td valign=top align=center><small>Name & Signature<br>of Concessionaire</small></td></tr>
+	<tr><td valign=bottom align=center>
+		
+		<div style="padding:25px;font-size:16px;">[showif "[group]"="HYD"]N/A[/showif]</div>
+		
+		
+	
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]]
+	[founditems]
+	
+	[if "[acknow]"="no"][then]
+		[if "[group]"="HYD"][then](in-house)[/then][else]
+		Unsigned[/else][/if]
+	[/then][else]
+
+	[showif [countchars][acknow][/countchars]=0]
+	&nbsp;
+	[/showif]
+	[showif [countchars][acknow][/countchars]>0]
+		<i class="fa" style="font-size:18px;vertical-align:text-bottom;">&#xf046;</i>
+		[if "[acknow]"="yes"][then]<span style="font-size:10px;vertical-align:text-top;">SIGNED IN ORIGINAL</span>[/then][else]
+		[signed]<br>[capitalize][acknow][/capitalize][/else][/if]
+	
+	[/showif]
+	[/else]
+	[/if]
+	
+	[/founditems]
+	[/search]
+	</td></tr>
+	</table>
+
+</td>
+
+
+
+</tr>
+
+[text]gap=padding-top:4px;padding-bottom:4px;[/text]
+<tr><td class="l2 b2 space" style="[gap]">Brand / Size</td><td align=center class="l2 b2">
+	<table width=100% border=0 cellpadding=0 cellspacing=0><tr>
+	<td width=22%>&nbsp;</td><td align=center width=56%>
+	
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[old_sku]][founditems]
+	[brand] - 
+	[if [size]=0.75][then]3/4[/then][!]
+	[/!][else][!]
+		[/!][if [size]=1.5][then]1-&#189;[/then][!]
+		[/!][else][size][!]
+		[/!][/else][/if][!]
+	[/!][/else][!]
+	[/!][/if]
+	" &#216;
+	[/founditems][/search]
+	
+	
+
+	
+
+	</td><td width=22%>
+	
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[old_sku]]
+	[founditems]
+	[showif "[mtr_cond]"="new"]<span style="background-color:red;color:white;font-size:8px;padding:2px;">&nbsp;NEW&nbsp;</span>[/showif]
+	[showif "[mtr_cond]"="rec"]<span style="border:1px solid #000;font-size:8px;padding:1px;">&nbsp;REC&nbsp;</span>[/showif]
+	[/founditems][/search]
+	
+	
+	</td></tr></table>
+	
+</td>
+<td class="l2"><img src=[fldr]/img/indent.gif width=2 height=1 border=0></td>
+<td align=center class="l2 b2 space">
+
+	<table width=100% border=0 cellpadding=0 cellspacing=0><tr>
+	<td width=22%>&nbsp;</td><td align=center width=56%>
+
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]
+	[brand]
+	
+	[hideif [countchars][sn][/countchars]=0]-
+		[hideif [countchars][size][/countchars]=0]
+		[if [size]=0.75][then]3/4[/then][!]
+		[/!][else][!]
+			[/!][if [size]=1.5][then]1-&#189;[/then][!]
+			[/!][else][size][!]
+			[/!][/else][/if][!]
+		[/!][/else][!]
+		[/!][/if][!]
+		[/!]" &#216;
+		[/hideif]
+	[/hideif]
+	[/founditems][/search]
+
+	</td><td width=22%>
+
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]]
+	[founditems]
+	[showif "[mtr_cond]"="new"]<span style="background-color:red;color:white;font-size:8px;padding:2px;">&nbsp;NEW&nbsp;</span>[/showif]
+	[showif "[mtr_cond]"="rec"]<span style="border:1px solid #000;font-size:8px;padding:1px;">&nbsp;REC&nbsp;</span>[/showif]
+	[/founditems][/search]
+	
+	
+	</td></tr></table>
+
+</td>
+
+
+
+</tr>
+
+<tr><td class="l2 b2 space" style="[gap]">Serial No.</td><td align=center class="l2 b2 space">
+
+
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[old_sku]][founditems]
+
+<table width=100% cellpadding=0 cellspacing=0 border=0><tr>
+<td width=15%>&nbsp;</td><td align=center width=70%>
+<a href="meter_sn.tpl?[security]&sn=[sn]" class="printnolink">[sn]</a>
+</td><td width=15%>
+[showif [countchars][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[old_sku]][founditems][test_calib][/founditems][/search][/countchars]>0]
+<a href="calib_cert.tpl?sku=[old_sku]" title="Calibration Certificate" class="printnolink"><i class="fa">&#xf058;</i></a>[/showif]
+</td></tr></table>
+[/founditems][/search]
+
+
+[!]===================delete?=============
+[hideif [sn]=[raw][sn][/raw]]
+<table width=100% cellpadding=0 cellspacing=0 border=0><tr>
+<td width=15%>&nbsp;</td><td align=center width=70%>
+<a href="serial.tpl?query=[sn]" class="printnolink">[sn]</a>
+</td><td width=15%>
+[showif [countchars][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[old_sku]][founditems][test_calib][/founditems][/search][/countchars]>0]
+<a href="calib_cert.tpl?sku=[old_sku]" title="Calibration Certificate" class="printnolink"><i class="fa">&#xf058;</i></a>[/showif]
+</td></tr></table>
+[/hideif]
+=====================================[/!]
+
+
+
+</td><td style="border-left:2px solid #000;"><img src=[fldr]/img/indent.gif width=2 height=1 border=0></td>
+<td align=center class="l2 b2 space">
+
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]
+[hideif [countchars][sn][/countchars]=0]
+<table width=100% cellpadding=0 cellspacing=0 border=0><tr><td width=15%>&nbsp;</td><td align=center width=70%>
+<a href="meter_sn.tpl?[security]&sn=[sn]" class="printnolink">[sn]</a>
+</td><td width=15%>
+[showif [countchars][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][test_calib][/founditems][/search][/countchars]>0]
+<a href="calib_cert.tpl?sku=[this_sku]" title="Calibration Certificate" class="printnolink"><i class="fa">&#xf058;</i></a>[/showif]
+</td></tr></table>
+[/hideif]
+[/founditems][/search]
+</td></tr>
+
+<tr><td class="l2 b2 space" style="[gap]">Date Installed</td><td align=center class="l2 b2 space">
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[old_sku]][founditems]
+[ins_date]
+
+[/founditems][/search]
+
+[hideif [install_1]=[raw][install_1][/raw]]
+<a href="masterlist.tpl?themonth=[format days_to_date %m][math]{[install_1]}[/math][/format]" class="printnolink">[install_1]</a>
+[/hideif]
+
+
+</td><td class="l2"><img src=[fldr]/img/indent.gif width=2 height=1 border=0></td><td align=center class="l2 b2 space">
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]
+	[if [countchars][ins_date][/countchars]=0][then]
+	_____/_____/ [format days_to_date %Y][math]{[date]}[/math][/format] *
+	[/then][else]
+	<a href="accomp.tpl?themonth=[format days_to_date %m][math]{[ins_date]}[/math][/format]" class="printnolink">[ins_date]</a> *
+	[/else][/if]
+	[/founditems][/search]
+</td></tr>
+<tr><td class="l2 space">Reading Todate *
+
+</td><td align=center class="l2">
+
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]
+[hideif [countchars][last_rdg][/countchars]=0][format thousands .0f][last_rdg][/format] m³[/hideif]
+[/founditems][/search]
+
+</td><td class="l2"><img src=[fldr]/img/indent.gif width=2 height=25 border=0></td><td align=center class="l2 b2">
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]
+[hideif [countchars][init_rdg][/countchars]=0][format thousands .0f][init_rdg][/format] m³[/hideif]
+[/founditems][/search]
+
+
+
+
+
+</td></tr>
+
+<tr>
+<td class="l2 b2"><div style="padding:2px;"></div></td>
+<td class="l2 b2"><div style="padding:2px;"></div></td>
+<td colspan=4 class="l2 b2"><div style="padding:2px;"></div></td></tr>
+
+[!]
+<tr>
+<td class="l2 b2"><img src=[fldr]/img/indent.gif width=1 height=5 border=0></td>
+<td class="l2 b2"><img src=[fldr]/img/indent.gif width=1 height=1 border=0></td>
+<td class="l2 b2"><img src=[fldr]/img/indent.gif width=2 height=1 border=0></td>
+<td class="t2 b2"><img src=[fldr]/img/indent.gif width=1 height=1 border=0></td>
+<td class="t2 b2"><img src=[fldr]/img/indent.gif width=1 height=1 border=0></td>
+<td class="t2 b2"><img src=[fldr]/img/indent.gif width=1 height=1 border=0></td></tr>
+[/!]
+
+<tr><td colspan=6 class="l2 r2 b2">
+
+
+
+
+[!]=================remarks section starts==========[/!]
+
+
+
+
+[if [countchars][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][ins_date][/founditems][/search][/countchars]=0][then]
+
+	<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td width=1><img src=[fldr]/img/indent.gif height=73 width=1 border=0></td>
+	<td valign=top class="space" width=60>Remarks:<br>
+	
+	
+	<div style="text-align:center;">
+	<div style=padding-top:4px;">
+	<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf2c7;</i> 27&deg;C</span></span></div>
+	</div>
+	</td>
+	<td valign=top>
+	
+[!]====
+[table name=prev_acknow&fields=seq,acknow_names][search db=[fldr]/client/[theclient]/db/jobs.db&eqref_iddatarq=[ref_id]&neacknowdatarq=[blank]&acknowsumm=t][founditems]
+[hideif "[acknow]"="no"][hideif "[acknow]"="yes"][index]	[acknow][/hideif][/hideif]
+[/founditems][/search]
+[/table]
+
+[search table=prev_acknow&neseqdata=[blank]&seqsort=1&seqtype=number]
+[text]prev_contacts=[capitalize][founditems][!]
+[/!][acknow_names][hideif [index]=[numfound]], [/hideif][showif [index]=7]xxx[/showif][!]
+[/!][/founditems][/capitalize][/text]
+[/search]
+====[/!]
+
+
+
+<table border=0><tr><td width=60>&nbsp;</td><td width=155>
+[showif [countchars][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[old_sku]][founditems][mtr_cond][/founditems][/search][/countchars]=0]
+[ &nbsp; ] Brand New  [ &nbsp; ] Recon[/showif]
+</td><td width=200 style="padding-left:20px;">[ &nbsp; ] Brand New  [ &nbsp; ] Recon</td></tr></table>
+
+
+
+
+	
+	<div style="overflow-y:auto; height:60px;">
+	
+	<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf073;</i>&nbsp; Printed : [date]</span></span> &nbsp; 
+
+
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqref_iddatarq=[ref_id]&nesndatarq=[blank]&deins_datesort=1&ins_datetype=date]
+[founditems]
+[showif [index]=1]
+[text]tuig=[format days_to_date %Y][math]{[ins_date]}[/math][/format][/text]
+[text]defaultsize=[size][/text]
+[/showif]
+[/founditems]
+[/search]
+
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]
+
+[showif "[job]"="corr"]
+
+	[showif [search db=[fldr]/client/[theclient]/db/jobs.db&eqref_iddatarq=[ref_id]&nesndata=[blank]&deins_datesort=1&ins_datetype=date&max=1][!]
+	[/!][founditems][math]([theyear]-[format days_to_date %Y][math]{[ins_date]}[/math][/format])-[!]
+	[/!][search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[size]][founditems][term][/founditems][/search][/math][!]
+	[/!][/founditems][/search]>-1]
+	<span class='remarks'><span style="background-color:#666;color:#fff;" class='remarks_p'>[!]
+	[/!]<i class='fa'>&#xf071;</i>&nbsp; Due for Preventive Maintenance</span></span> &nbsp;
+	[/showif]
+
+[/showif]
+
+[/founditems][/search]
+
+
+
+[showif [theyear]=[format days_to_date %Y][math]{[!]
+[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqref_iddatarq=[ref_id]&nesndata=[blank]&deins_datesort=1&ins_datetype=date&max=1][!]
+[/!][founditems][ins_date][/founditems][/search] }[/math][/format]][!]
+[/!]<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf0f3;</i> Newly replaced </span></span> &nbsp;[/showif]
+
+
+
+	[hideif [search table=prev_acknow&neseqdata=[blank]&seqsort=1&seqtype=number][numfound][/search]=0][!]
+	[/!]<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf0c0;</i> [!]
+[/!][search table=prev_acknow&neseqdata=[blank]&seqsort=1&seqtype=number&max=5][!]
+[/!][capitalize][founditems][!]
+[/!][acknow_names][hideif [index]=[if [numfound]<5][then][numfound][/then][else]5[/else][/if]], [/hideif][!]
+[/!][/founditems][/capitalize][!]
+[/!][/search] </span></span>&nbsp; [!]
+	[/!][/hideif]
+
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]
+	[remarks]
+	[/founditems][/search]
+	</div>
+	</td><td align=center width=60 style="padding-right:10px;">
+
+
+
+		<table cellpadding=2 cellspacing=0 border=0 style="border:1px solid #333;border-radius:4px;min-width:100px;">
+		<tr><td align=center style="background-color:#333;color:#fff;padding:4px;">[!]
+		[/!][if "[serial_1]"="[raw][serial_1][/raw]"][then]No Data[/then][else]
+		<a href="meter_sn.tpl?[security]&sn=[serial_1]" style="color:#fff;text-decoration:none;">SN-[serial_1]</a>
+		[/else][/if]</td></tr>
+		<tr><td align=center>
+		<i class="fa">&#xf087;</i> [search table=pila_pasar&eqt_resultdata=p][numfound][/search]
+		&nbsp; 
+		<i class="fa">&#xf088;</i> 
+		[math][search table=pila_pasar&eqt_resultdata=f][numfound][/search]+[!]
+		[/!][search table=pila_pasar&eqt_resultdata=su][numfound][/search][/math]
+		</td></tr>
+		<tr><td colspan=2 align=center style="border-top:1px solid #000;font-size:10px;"><i class="fa">&#xf00c;</i> <b>ISO 4064-1</b></td></tr>
+		</table>
+	
+	
+	</td></tr></table>
+
+[/then][else]
+
+	<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td width=1><img src=[fldr]/img/indent.gif height=73 width=1 border=0></td>
+	<td valign=top style="padding:2px;" width=60>Remarks:<br>
+		<div style="text-align:center;">
+		<div style=padding-top:4px;">
+		<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf2c7;</i> 27&deg;C</span></span></div>
+		</div>
+	</td><td valign="[if [math][countchars][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[old_sku]][founditems][mtr_cond][/founditems][/search][/countchars]+[!]
+[/!][countchars][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][mtr_cond][/founditems][/search][/countchars][/math]=0][then]center[/then][!]
+[/!][else]top[/else][/if]">
+
+
+[if [math][countchars][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[old_sku]][founditems][mtr_cond][/founditems][/search][/countchars]+[!]
+[/!][countchars][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][mtr_cond][/founditems][/search][/countchars][/math]=0]
+[then]
+
+	<table border=0><tr><td width=70>&nbsp;</td><td width=148>&nbsp; 
+	[showif [countchars][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[old_sku]][founditems][mtr_cond][/founditems][/search][/countchars]=0]
+	[ &nbsp; ] Brand New  [ &nbsp; ] Recon[/showif]
+	</td><td width=200 style="padding-left:20px;">
+	[showif [countchars][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][mtr_cond][/founditems][/search][/countchars]=0]
+	[ &nbsp; ] Brand New  [ &nbsp; ] Recon[/showif]</td></tr></table>
+
+[/then][else]
+	<div style="padding-left:26px;">
+	<table border=0 cellspadding= cellspacing=0><tr><td width=50>&nbsp;</td><td width=148>
+	[showif [countchars][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[old_sku]][founditems][mtr_cond][/founditems][/search][/countchars]=0]
+	[ &nbsp; ] Brand New  [ &nbsp; ] Recon[/showif]
+	</td><td width=200 style="padding-left:20px;">
+	[showif [countchars][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][mtr_cond][/founditems][/search][/countchars]=0]
+	[ &nbsp; ] Brand New  [ &nbsp; ] Recon[/showif]</td></tr></table>
+	</div>
+[/else][/if]
+
+
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]
+	[remarks]
+	[/founditems][/search]
+
+	</td><td align=center width=60 style="padding-right:10px;">
+	
+		<table cellpadding=2 cellspacing=0 border=0 style="border:1px solid #333;border-radius:4px;min-width:100px;">
+		<tr><td align=center style="background-color:#333;color:#fff;padding:4px;">&nbsp;[!]
+		[/!]<a href="meter_sn.tpl?[security]&sn=[serial_1]" style="color:#fff;text-decoration:none;">SN-[serial_1]</a>&nbsp;</td></tr>
+		<tr><td align=center>
+
+		<i class="fa">&#xf087;</i> [search table=pila_pasar&eqt_resultdata=p][numfound][/search]
+		&nbsp; 
+		<i class="fa">&#xf088;</i> 
+		[math][search table=pila_pasar&eqt_resultdata=f][numfound][/search]+[!]
+		[/!][search table=pila_pasar&eqt_resultdata=su][numfound][/search][/math]
+		</td></tr>
+		<tr><td colspan=2 align=center style="border-top:1px solid #000;font-size:10px;"><i class="fa">&#xf00c;</i> <b>ISO 4064-1</b></td></tr>
+		</table>
+
+	</td></tr></table>
+
+[/else][/if]
+
+</td></tr>
+</table>
+
+[!]=================remarks section ends==========[/!]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[!]====================test result==============[/!]
+
+
+
+
+
+
+
+<table width=[inner_width] border=0 cellpadding=0 cellspacing=0 style="border-bottom: 4px double #000;" class="r2">
+<tr><td class="l2 b2" width=136>
+<div style="padding-left:2px;">Meter Size: 
+
+
+[search db=[fldr]/client/[theclient]/db/sizes.db&eqSizeData=[size_1]][founditems][sign]" ([mm]mm)[/founditems][/search] &#216;
+
+</div>
+</td><td align=center class="l2 b2" width=132 style="font-family:serif;">Q<sub>max</sub> ±2%</td>
+<td align=center class="l2 b2" width=132 style="font-family:serif;">Q<sub>n</sub> ±2%</td>
+<td align=center class="l2 b2" width=132 style="font-family:serif;">Q<sub>t</sub> ±2%</td>
+<td align=center class="l2 b2" width=132 style="font-family:serif;">Q<sub>min</sub> ±5%</td></tr>
+
+
+[if [size_1]>2][then]
+	[search db=[fldr]/client/[theclient]/db/flow.db&eqSizedatarq=[size_1]&eqgroupdatarq=[group]]
+	<tr><td class="l2 b2 space">Flow Rate (<small>[numfound]</small>)</td>
+	[showif [numfound]=0]
+	<td align=center class="l2 b2">&nbsp;</td><td align=center class="l2 b2">&nbsp;</td>
+	<td align=center class="l2 b2">&nbsp;</td><td align=center class="l2 b2">&nbsp;</td>
+	[/showif]
+[showif [numfound]=1]
+	<td align=center class="l2 b2">[founditems]
+	[qmax][showif [numfound]>0] m³/hr.[/showif][showif [numfound]>1]<br>[/showif]
+	[/founditems]</td>
+	<td align=center class="l2 b2">[founditems]
+	[qn][showif [numfound]>0] m³/hr.[/showif][showif [numfound]>1]<br>[/showif]
+	[/founditems]</td>
+	<td align=center class="l2 b2">[founditems]
+	[qt][showif [numfound]>0] m³/hr.[/showif][showif [numfound]>1]<br>[/showif]
+	[/founditems]</td>
+	<td align=center class="l2 b2">[founditems]
+	[qmin][showif [numfound]>0] m³/hr.[/showif][showif [numfound]>1]<br>[/showif]
+	[/founditems]</td>
+[/showif]
+
+[showif [numfound]>1]
+	<td align=center class="l2 b2" style="padding:1px; font-size:11px;">[founditems]
+	[qmax] [showif [index]=1]or[/showif]
+	[/founditems][showif [numfound]>0] m³/hr.[/showif]</td>
+	<td align=center class="l2 b2" style="padding:1px; font-size:11px;">[founditems]
+	[qn] [showif [index]=1]or[/showif]
+	[/founditems][showif [numfound]>0] m³/hr.[/showif]</td>
+	<td align=center class="l2 b2" style="padding:1px; font-size:11px;">[founditems]
+	[qt] [showif [index]=1]or[/showif]
+	[/founditems][showif [numfound]>0] m³/hr.[/showif]</td>
+	<td align=center class="l2 b2" style="padding:1px; font-size:11px;">[founditems]
+	[qmin] [showif [index]=1]or[/showif]
+	[/founditems][showif [numfound]>0] m³/hr.[/showif]</td>	
+[/showif]
+	
+	</tr>
+	[/search]
+[/then][else]
+	[search db=[fldr]/client/[theclient]/db/flow.db&eqsizedatarq=[size_1]&eqgroupdatarq=[group]]
+	[founditems]
+	[text]fr_options=[numfound][/text]
+	[text]fmax=[qmax][/text]
+	[text]fn=[qn][/text]
+	[text]ft=[qt][/text]
+	[text]fmin=[qmin][/text]
+	[/founditems]
+	[/search]
+	<tr><td class="l2 b2 space">Flow Rate (<small>[fr_options]</small>)</td>
+	<td align=center class="l2 b2">[if [size_1]<3][then][format thousands .0f][fmax][/format] LPH[/then]
+	[else][format thousands .0f][Fmax][/format][/else][/if]</td>
+	<td align=center class="l2 b2">[if [size_1]<3][then]n/a[/then][else][format thousands .0f][fn][/format][/else][/if]</td>
+	<td align=center class="l2 b2">[if [size_1]<3][then][format thousands .0f][ft][/format] LPH[/then]
+	[else][format thousands .1f][ft][/format][/else][/if]</td>
+	<td align=center class="l2 b2">[if [size_1]<3][then][fmin] LPH[/then]
+	[else][format thousands .1f][Fmin][/format][/else][/if]
+	</td></tr>
+[/else][/if]
+
+
+	
+[search db=[fldr]/client/[theclient]/db/vol.db&eqsizedata=[size_1]]
+[founditems]
+[text]vmax=[qmax][/text]
+[text]vt=[qt][/text]
+[text]vmin=[qmin][/text]
+[/founditems]
+[/search]
+
+
+
+
+[!]======================
+<tr><td style="border-bottom:2px solid #000;">Tank Volume</td>
+<td align=center class="l2">[if [size_1]<3][then][Vmax] Liters[/then][else]&nbsp;[/else][/if]</td>
+<td align=center class="l2">[if [size_1]<3][then]n/a[/then][else]&nbsp;[/else][/if]</td>
+<td align=center class="l2">[if [size_1]<3][then][Vt] Liters[/then][else]&nbsp;[/else][/if]</td>
+<td align=center class="l2">[if [size_1]<3][then][Vmin] Liters[/then][else]&nbsp;[/else][/if]</td>
+</tr>
+==================[/!]
+
+[!]===========range guide starts================[/!]
+
+
+[search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]]
+[if [numfound]=0][then]
+<tr><td class="b2 l2 space">
+<a href="tank_vol.tpl?sku=[this_sku]" class="printnolink">Tank Volume</a><br><small>(Range / Limits)</small></td>
+<td align=center class="l2 b2">
+
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]]
+	[founditems]
+		[if [size_1]<3][then]
+		<small>[vmax] Liters<br>([math][vmax]*.98[/math]-[math][vmax]*1.02[/math] liters)</small>
+		[/then][else]
+		[hideif [countchars][test_date][/countchars]=0][format .2f][math][!]
+		[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqcatdatarq=[group]&eqsizedatarq=[size_1]][!]
+		[/!][founditems][qmax][/founditems][/search]/[!]
+		[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]([qmax])[/founditems][/search][!]
+		[/!][/math][/format] <small>CBM</small>[/hideif]
+		<br>&nbsp;[/else]
+		[/if]
+	[/founditems]
+	[/search]
+
+</td><td align=center class="l2 b2">
+
+	[if [size_1]<3][then]n/a[/then][else]
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]]
+[founditems]
+		[hideif [countchars][test_date][/countchars]=0][format .2f][math][!]
+		[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqcatdatarq=[group]&eqsizedatarq=[size_1]][!]
+		[/!][founditems][qn][/founditems][/search]/[!]
+		[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]([qn])[/founditems][/search][!]
+		[/!][/math][/format] <small>CBM</small>[/hideif]
+[/founditems]
+[/search]
+<br>&nbsp;
+[!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqcatdatarq=[group]&eqsizedatarq=[size_1]][founditems]
+<small>([math][qn]*0.98[/math]-[math][qn]*1.02[/math] CBM)</small>[/founditems][/search][/!]
+
+	[/else][/if]
+	
+</td><td align=center class="l2 b2">
+
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]]
+	[founditems]
+		[if [size_1]<3][then]
+		<small>[Vt] Liters<br>([math][vt]*.98[/math]-[math][vt]*1.02[/math] liters)</small>
+		[/then][else]
+		[hideif [countchars][test_date][/countchars]=0][format .3f][math][!]
+		[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+		[/!][founditems][qt][/founditems][/search]/[!]
+		[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]([qt])[/founditems][/search][!]
+		[/!][/math][/format] <small>CBM</small>[/hideif]
+		<br>&nbsp;[/else]
+		[/if]
+	[/founditems]
+	[/search]
+
+
+</td><td align=center class="l2 b2">
+
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]]
+	[founditems]
+		[if [size_1]<3][then]
+		<small>[Vmin] Liters<br>([format .1f][math][vmin]*.95[/math][/format]-[format .1f][math][vmin]*1.05[/math][/format] liters)</small>
+		[/then][else]
+		[hideif [countchars][test_date][/countchars]=0][format .3f][math][!]
+		[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+		[/!][founditems][qmin][/founditems][/search]/[!]
+		[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]([qmin])[/founditems][/search][!]
+		[/!][/math][/format] <small>CBM</small>[/hideif]
+		<br>&nbsp;[/else]
+		[/if]
+	[/founditems]
+	[/search]
+
+
+</td>
+</tr>
+[/then][else]
+	<tr><td style="border-bottom:2px solid #000;border-left:2px solid #000;padding:2px;">Tank Volume<br><small>(Range / Limits)</small></td>
+	[founditems]
+	<td align=center class="l2 b2">
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]]
+	[founditems][format .2f][math][v_max]/[math]([qmax])[/math][/math][/format] CBM
+	<br>
+	<small>([format .2f][math]([v_max]/[math]([qmax])[/math])*.98[/math][/format]- 
+	[format .2f][math]([v_max]/[math]([qmax])[/math])*1.02[/math][/format] 
+	CBM)</small>[/founditems]
+	[/search]
+	</td><td align=center class="l2 b2">
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]]
+	[founditems][format .2f][math][v_n]/[math]([qn])[/math][/math][/format] CBM
+	<br>
+	<small>([format .2f][math]([v_n]/[math]([qn])[/math])*.98[/math][/format]- 
+	[format .2f][math]([v_n]/[math]([qn])[/math])*1.02[/math][/format] 
+	CBM)</small>[/founditems]
+	[/search]
+	</td><td align=center class="l2 b2">
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]]
+	[founditems][format .3f][math][v_t]/[math]([qt])[/math][/math][/format] CBM
+	<br>
+	<small>([format .3f][math]([v_t]/[math]([qt])[/math])*.98[/math][/format]- 
+	[format .3f][math]([v_t]/[math]([qt])[/math])*1.02[/math][/format] 
+	CBM)</small>
+	[/founditems]
+	[/search]
+	</td><td align=center class="l2 b2">
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]]
+	[founditems][format .3f][math][v_min]/[math]([qmin])[/math][/math][/format] CBM
+	<br>
+	<small>([format .3f][math]([v_min]/[math]([qmin])[/math])*.95[/math][/format]- 
+	[format .3f][math]([v_min]/[math]([qmin])[/math])*1.05[/math][/format] 
+	CBM)</small>
+	[/founditems]
+	[/search]
+	</td>
+	[/founditems]
+	</tr>
+[/else][/if]
+[/search]
+
+
+[!]===================================
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]]
+[founditems]
+<tr class="noprint" bgcolor=pink><td style="border-bottom:2px solid #000;border-left:2px solid #000;padding:2px;">Tank Volume (old)<br>
+<small>(Range / Limits)</small></td><td align=center class="l2 b2">
+	[if [size_1]<3][then]<small>
+	[Vmax] Liters<br>
+	([math][vmax]*.98[/math]-[math][vmax]*1.02[/math] liters)
+	</small>
+	[/then][else]
+	[hideif [countchars][test_date][/countchars]=0][format .2f][math][!]
+	[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+	[/!][founditems][qmax][/founditems][/search]/[!]
+	[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]([qmax])[/founditems][/search][!]
+	[/!][/math][/format] <small>CBM</small>[/hideif]
+	<br>[search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][founditems]
+	<small>([math][qmax]*0.98[/math]-[math][qmax]*1.02[/math] CBM)</small>[/founditems][/search]
+	[/else][/if]
+</td><td align=center class="l2 b2">
+	[if [size_1]<3][then]n/a[/then][else]
+	[hideif [countchars][test_date][/countchars]=0][format .2f][math][!]
+	[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+	[/!][founditems][qn][/founditems][/search]/[!]
+	[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]([qn])[/founditems][/search][!]
+	[/!][/math][/format] <small>CBM</small>[/hideif]
+	<br>[search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][founditems]
+	<small>([math][qn]*0.98[/math]-[math][qn]*1.02[/math] CBM)</small>[/founditems][/search]
+	[/else][/if]
+</td><td align=center class="l2 b2">
+	[if [size_1]<3][then]
+	<small>[Vt] Liters<br>
+	([math][vt]*.98[/math]-[math][vt]*1.02[/math] liters)
+	</small>
+	[/then][else]
+	[hideif [countchars][test_date][/countchars]=0][format .3f][math][!]
+	[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+	[/!][founditems][qt][/founditems][/search]/[!]
+	[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]([qt])[/founditems][/search][!]
+	[/!][/math][/format] <small>CBM</small>[/hideif]
+	<br>[search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][founditems]
+	<small>([math][qt]*0.98[/math]-[math][qt]*1.02[/math] CBM)</small>[/founditems][/search]
+	[/else][/if]
+</td><td align=center class="l2 b2">
+	[if [size_1]<3][then]
+	<small>
+	[Vmin] Liters<br>
+	([format .1f][math][vmin]*.95[/math][/format]-[format .1f][math][vmin]*1.05[/math][/format] liters)
+	</small>
+	[/then][else]
+	[hideif [countchars][test_date][/countchars]=0][format .3f][math][!]
+	[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+	[/!][founditems][qmin][/founditems][/search]/[!]
+	[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]([qmin])[/founditems][/search][!]
+	[/!][/math][/format] <small>CBM</small>[/hideif]
+	<br>[search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][founditems]
+	<small>([math][qmin]*0.95[/math]-[math][qmin]*1.05[/math] CBM)</small>[/founditems][/search]
+	[/else][/if]
+</td></tr>
+[/founditems]
+[/search]
+======================================[/!]
+
+
+[!]===========range guide ends==================[/!]
+
+
+
+[!]==================
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]]
+[founditems]
+<tr><td class="l2 space">Tank Volume</td>
+<td align=center class="l2">[if [size_1]<3][then][Vmax] Liters[/then][else]
+[hideif [countchars][test_date][/countchars]=0][format .2f][math][!]
+[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+[/!][founditems][qmax][/founditems][/search]/[!]
+[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]([qmax])[/founditems][/search][!]
+[/!][/math][/format] <small>CBM</small>[/hideif][/else][/if]</td>
+<td align=center class="l2">[if [size_1]<3][then]n/a[/then][else]
+[hideif [countchars][test_date][/countchars]=0][format .2f][math][!]
+[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+[/!][founditems][qn][/founditems][/search]/[!]
+[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]([qn])[/founditems][/search][!]
+[/!][/math][/format] <small>CBM</small>[/hideif][/else][/if]</td>
+<td align=center class="l2">[if [size_1]<3][then][Vt] Liters[/then][else]
+[hideif [countchars][test_date][/countchars]=0][format .3f][math][!]
+[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+[/!][founditems][qt][/founditems][/search]/[!]
+[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]([qt])[/founditems][/search][!]
+[/!][/math][/format] <small>CBM</small>[/hideif][/else][/if]</td>
+<td align=center class="l2">[if [size_1]<3][then][Vmin] Liters[/then][else]
+[hideif [countchars][test_date][/countchars]=0][format .3f][math][!]
+[/!][search db=[fldr]/client/[theclient]/db/volumemeter.db&eqCatDataRQ=[group]&eqSizeDataRQ=[size_1]][!]
+[/!][founditems][qmin][/founditems][/search]/[!]
+[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]([qmin])[/founditems][/search][!]
+[/!][/math][/format] <small>CBM</small>[/hideif][/else][/if]</td>
+</tr>
+[/founditems]
+[/search]
+=================[/!]
+
+<tr><td class="l2 b2 space">Final Reading</td>
+<td class="l2 b2" align=center>
+
+
+[if [size_1]<3][then]
+
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][!]
+[/!][if [countchars][test_rdg][/countchars]>0][then][!]
+[/!][format 0.3f][!]
+[/!][math]((floor([math][test_rdg]+([vmax]*[qmax])/1000)[/math]*1000))/1000)[/math][!]
+[/!][/format][!]
+[/!][/then][else]&nbsp;[/else][/if][!]
+[/!][/founditems][/search]
+
+
+
+
+[!]=======
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][!]
+[/!][if [countchars][test_rdg][/countchars]>0][then][!]
+[/!][math][test_rdg]+([vmax]*[qmax])/1000)[/math][!]
+[/!][/then][else]&nbsp;[/else][/if][!]
+[/!][/founditems][/search]
+==========[/!]
+
+
+[/then][else]
+
+
+[!]===3up===[/!]
+
+
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][!]
+[/!][if [countchars][test_rdg][/countchars]>0][then][!]
+[/!][format 0.3f][math][search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]][!]
+[/!][founditems][v_max][/founditems][/search][!]
+[/!]+[!]
+[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][!]
+[/!][test_rdg][/founditems][/search][!]
+[/!][/math][/format][!]
+[/!][/then][else]&nbsp;[/else][/if][!]
+[/!][/founditems][/search]
+
+
+[/else][/if]
+
+
+
+</td><td align=center class="l2 b2" align=center>
+
+[if [size_1]<3][then]
+n/a
+[/then][else]
+
+[!]===3up===[/!]
+[math][search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]][!]
+[/!][founditems][v_n]+[v_max][/founditems][/search][!]
+[/!]+[!]
+[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][!]
+[/!][test_rdg][/founditems][/search][!]
+[/!][/math]
+
+[/else]
+[/if]
+
+
+
+
+
+
+</td><td class="l2 b2" align=center>
+
+
+
+[if [size_1]<3][then]
+
+
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][!]
+[/!][if [countchars][test_rdg][/countchars]>0][then][!]
+[/!][format .4f][math][test_rdg]+(([vmax]*[qmax])/1000)+(([vt]*[qt])/1000)[/math][/format][!]
+[/!][/then][else]&nbsp;[/else][/if][!]
+[/!][/founditems][/search]
+
+
+[/then][else]
+
+
+
+[!]===3up===[/!]
+[math][search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]][!]
+[/!][founditems][v_t]+[v_n]+[v_max][/founditems][/search][!]
+[/!]+[!]
+[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][!]
+[/!][test_rdg][/founditems][/search][!]
+[/!][/math]
+
+
+[/else]
+[/if]
+
+
+
+</td><td class="l2 b2" align=center>
+
+
+
+
+
+[if [size_1]<3][then]
+
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][!]
+[/!][if [countchars][test_rdg][/countchars]>0][then][!]
+[/!][format .4f][math][test_rdg]+(([vmax]*[qmax])/1000)+(([vt]*[qt])/1000)+(([vmin]*[qmin])/1000)[/math][/format][!]
+[/!][/then][else]&nbsp;[/else][/if][!]
+[/!][/founditems][/search]
+
+[/then][else]
+
+
+
+[!]===3up===[/!]
+[math][search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]][!]
+[/!][founditems][v_min]+[v_t]+[v_n]+[v_max][/founditems][/search][!]
+[/!]+[!]
+[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][!]
+[/!][test_rdg][/founditems][/search][!]
+[/!][/math]
+
+
+[/else]
+[/if]
+
+
+</td></tr>
+
+<tr><td class="l2 b2 space">Initial Reading</td>
+<td class="l2 b2" align=center>
+
+
+
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems]
+[if [countchars][test_rdg][/countchars]>0][then]
+[format 0.3f][math]((floor([test_rdg]*1000))/1000)[/math][/format]
+[/then][else]&nbsp;[/else][/if]
+[/founditems][/search]
+
+
+
+
+
+
+[!]
+[/!]
+
+
+[!]===============
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][!]
+[/!][test_rdg][!]
+[/!][/founditems][/search]
+=================[/!]
+
+
+</td><td align=center class="l2 b2">
+
+
+[if [size_1]<3][then]
+n/a[/then][else]
+[!]===3up===[/!]
+[math][search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]][!]
+[/!][founditems][v_max][/founditems][/search][!]
+[/!]+[!]
+[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][!]
+[/!][test_rdg][/founditems][/search][!]
+[/!][/math]
+[/else][/if]
+
+
+</td><td class="l2 b2" align=center>
+
+
+
+
+[if [size_1]<3][then]
+
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][!]
+[/!][if [countchars][test_rdg][/countchars]>0][then][!]
+	[/!][format .4f][math][test_rdg]+[!]
+	[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][!]
+	[/!][hideif [countchars][test_date][/countchars]=0][!]
+	[/!][format .3f][math]([vmax]*[qmax])/1000[/math][/format][!]
+	[/!][/hideif][!]
+	[/!][/founditems][/search][/math][/format][!]
+[/!][/then][else]&nbsp;[/else][/if][!]
+[/!][/founditems][/search]
+
+[/then][else]
+
+[!]===3up===[/!]
+[math][search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]][!]
+[/!][founditems][v_n]+[v_max][/founditems][/search][!]
+[/!]+[!]
+[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][!]
+[/!][test_rdg][/founditems][/search][!]
+[/!][/math]
+
+
+[/else][/if]
+
+
+</td><td class="l2 b2" align=center>
+
+
+
+[if [size_1]<3][then]
+
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][!]
+[/!][if [countchars][test_rdg][/countchars]>0][then][!]
+[/!][format .4f][math][test_rdg]+(([vmax]*[qmax])/1000)+(([vt]*[qt])/1000)[/math][/format][!]
+[/!][/then][else]&nbsp;[/else][/if][!]
+[/!][/founditems][/search]
+
+[/then][else]
+
+[!]===3up===[/!]
+
+[math][search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]][!]
+[/!][founditems][v_t]+[v_n]+[v_max][/founditems][/search][!]
+[/!]+[!]
+[/!][search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]][founditems][!]
+[/!][test_rdg][/founditems][/search][!]
+[/!][/math]
+
+[/else][/if]
+
+
+
+
+
+
+</td></tr>
+
+
+
+
+
+[showif [size_1]>2.9]
+[search db=[fldr]/client/[theclient]/db/volumemeter.db&eqcatdatarq=[group]&eqsizedatarq=[size_1]]
+[founditems]
+<tr><td class="l2 b2 space">Meter Volume
+
+[search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]]
+[hideif [numfound]=0]<i class="fa">&#xf0c3;</i>[/hideif]
+[/search]
+</td>
+
+[search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]]
+[if [numfound]=0][then]
+<td align=center class="l2 b2">[qmax] CBM</td>
+<td align=center class="l2 b2">[qn] CBM</td>
+<td align=center class="l2 b2">[Qt] CBM </td>
+<td align=center class="l2 b2">[Qmin] CBM</td>
+[/then][else]
+[founditems]
+<td align=center class="l2 b2">[format .3f][v_max][/format] CBM</td>
+<td align=center class="l2 b2">[format .3f][v_n][/format] CBM</td>
+<td align=center class="l2 b2">[format .3f][v_t][/format] CBM </td>
+<td align=center class="l2 b2">[format .3f][v_min][/format] CBM</td>
+[/founditems]
+[/else][/if]
+[/search]
+
+</tr>
+[/founditems]
+[/search]
+[/showif]
+
+
+
+[if [size_1]<3][then]
+	[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]]
+	[founditems]
+	<tr><td class="l2 b2 space">Meter Volume Registered</td><td align=center class="l2 b2">
+	[hideif [countchars][test_date][/countchars]=0]
+	[format .0f][math][vmax]*[qmax][/math][/format] Liters
+	[/hideif]
+	</td>
+	<td align=center class="l2 b2">—</td><td align=center class="l2 b2">
+	[hideif [countchars][test_date][/countchars]=0]
+	
+	[format [if [vt]=400][then].0f[/then][else].1f[/else][/if]][math][vt]*[qt][/math][/format]
+	
+	 Liters
+	[/hideif]
+	</td><td align=center class="l2 b2">
+	[hideif [countchars][test_date][/countchars]=0]
+	[format .1f][math][vmin]*[qmin][/math][/format] Liters
+	[/hideif]
+	</td></tr>
+	[/founditems]
+	[/search]
+[/then][else]
+
+[!]===========HIDE THIS, REDUNDANT========
+	[search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[this_sku]]
+	[founditems]
+	<tr bgcolor=red ><td class="l2 space">Meter Volume</td>
+	<td align=center class="l2">[format .2f][v_max][/format] CBM</td>
+	<td align=center class="l2">[format .2f][v_n][/format] CBM</td>
+	<td align=center class="l2">[format .3f][v_t][/format] CBM</td>
+	<td align=center class="l2">[format .3f][v_min][/format] CBM</td>
+	</tr>
+	[/founditems]
+	[/search]
+=======================================[/!]
+
+[/else][/if]
+
+
+
+
+
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]]
+[founditems]
+
+<tr><td class="l2 space">Accuracy</td><td align=center class="l2">
+
+
+[if "[test_date]"="n/a"][then]&#151;[/then][else]
+[hideif [countchars][test_date][/countchars]=0]
+	<table border=0 cellpadding=0 cellspacing=0 width=100%>
+	<tr><td width=30% align=right>&nbsp;</td><td align=center width=40%>
+[format .2f][math]([qmax])*100[/math][/format]%
+	</td><td width=30% align=left style="color:red;">
+	[if [math][qmax][/math]=0][then]<i class="fa">&#xf00d;</i>[/then][else]
+	[showif [math][qmax]*100[/math]>102]&#9650;[/showif]
+	[showif [math][qmax]*100[/math]<98]&#9660;[/showif]
+	[/else][/if]
+	</td></tr></table>
+[/hideif]
+[/else][/if]
+
+
+
+</td><td align=center style="border-left:2px solid #000;">
+
+[if "[test_date]"="n/a"][then]&#151;[/then][else]
+[hideif [countchars][test_date][/countchars]=0]
+	[SHOWif [size_1]<3]n/a[/showif]
+	[hideif [size_1]<3]
+	
+	<table border=0 cellpadding=0 cellspacing=0 width=100%>
+	<tr><td width=30% align=right>&nbsp;</td><td align=center width=40%>
+	[format .2f][math]([qn])*100[/math][/format]%
+	</td><td width=30% align=left style="color:red;">
+	[if [math][qn][/math]=0][then]<i class="fa">&#xf00d;</i>[/then][else]
+	[showif [math][qn]*100[/math]>102]&#9650;[/showif]
+	[showif [math][qn]*100[/math]<98]&#9660;[/showif]
+	[/else][/if]
+	</td></tr></table>
+	
+	[/hideif]
+[/hideif]
+[/else][/if]
+
+
+</td><td align=center style="border-left:2px solid #000;">
+	[if "[test_date]"="n/a"][then]&#151;[/then][else]
+	[hideif [countchars][test_date][/countchars]=0]
+	<table border=0 cellpadding=0 cellspacing=0 width=100%>
+	<tr><td width=30% align=right>&nbsp;</td><td align=center width=40%>
+	[format .2f][math][qt]*100[/math][/format]%
+	</td><td width=30% align=left style="color:red;">
+	[if [math][qt][/math]=0][then]<i class="fa">&#xf00d;</i>[/then][else]
+	[showif [math][qt]*100[/math]>102]&#9650;[/showif]
+	[showif [math][qt]*100[/math]<98]&#9660;[/showif]
+	[/else][/if]
+	</td></tr></table>
+	[/hideif]
+	[/else][/if]
+</td><td align=center style="border-left:2px solid #000;">
+	[if "[test_date]"="n/a"][then]&#151;[/then][else]
+	[hideif [countchars][test_date][/countchars]=0]
+	<table border=0 cellpadding=0 cellspacing=0 width=100%>
+	<tr><td width=30% align=right>&nbsp;</td><td align=center width=40%>
+	[format .2f][math][qmin]*100[/math][/format]%
+	</td><td width=30% align=left style="color:red;">
+	[if [math][qmin][/math]=0][then]<i class="fa">&#xf00d;</i>[/then][else]
+	[showif [math][qmin]*100[/math]>105]&#9650;[/showif]
+	[showif [math][qmin]*100[/math]<95]&#9660;[/showif]
+	[/else][/if]
+	</td></tr></table>
+	[/hideif]
+	[/else][/if]
+	
+</td></tr>
+
+
+
+<!----
+<tr class="noprint"><td>No PRINT</td><td>
+qmax=
+
+[text]TheQmax=[!]
+[/!][if ([math]([Qmax])[/math]>0.9799) & ([math]([Qmax])[/math]<1.0201)][then][/then][else][!]
+	[/!][if [math]([Qmax])[/math]=0][then]Stuck-up[/then][!]
+	[/!][else][hideif [countchars][Qmax][/countchars]=0][!]
+	[/!][showif [math]([Qmax])[/math]>1]over[/showif][!]
+	[/!][showif [math]([Qmax])[/math]<1]under[/showif]-register[!]
+	[/!][/hideif][/else][/if][!]
+[/!][/else][/if][!]
+[/!][/text]
+[theqmax]
+</td><td>
+[text]theqn=[!]
+[/!][if ([math]([qn])[/math]>0.9799) & ([math]([qn])[/math]<1.0201)][then][/then][else][!]
+	[/!][if [math]([qn])[/math]=0][then]Stuck-up[/then][!]
+	[/!][else][hideif [countchars][qn][/countchars]=0][!]
+	[/!][showif [math]([qn])[/math]>1]over[/showif][!]
+	[/!][showif [math]([qn])[/math]<1]under[/showif]-register[!]
+	[/!][/hideif][/else][/if][!]
+[/!][/else][/if][!]
+[/!][/text]
+</td><td>
+[text]TheQt=[!]
+[/!][if ([math]([Qt])[/math]>0.9799) & ([math]([Qt])[/math]<1.0201)][then][/then][else][!]
+	[/!][if [math]([Qt])[/math]=0][then]Stuck-up[/then][!]
+	[/!][else][hideif [countchars][Qt][/countchars]=0][!]
+	[/!][showif [math]([Qt])[/math]>1]over[/showif][!]
+	[/!][showif [math]([Qt])[/math]<1]under[/showif]-register[!]
+	[/!][/hideif][/else][/if][!]
+[/!][/else][/if][!]
+[/!][/text]
+
+</td><td>
+
+[qmin]=[math](0/0)+1[/math]
+[text]TheQmin=[!]
+[/!][if ([math]([Qmin])[/math]>0.9499) & ([math]([Qmin])[/math]<1.0501)][then][/then][else][!]
+	[/!][if [math]([Qmin])[/math]=0][then]Stuck-up[/then][!]
+	[/!][else][hideif [countchars][Qmin][/countchars]=0][!]
+	[/!][showif [math]([Qmin])[/math]>1]over[/showif][!]
+	[/!][showif [math]([Qmin])[/math]<1]under[/showif]-register[!]
+	[/!][/hideif][/else][/if][!]
+[/!][/else][/if][!]
+[/!][/text]
+
+</td></tr>
+
+--->
+
+
+
+</table>
+
+
+
+[text]tester=[tester][/text]
+[text]testresult=[result_][/text]
+[text]test_date=[test_date][/text]
+[text]remarks=[remarks][/text]
+
+[text]qmax=[qmax][/text]
+[text]qt=[qt][/text]
+[text]qmin=[qmin][/text]
+[/founditems]
+[/search]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table width=[inner_width] border=0 cellpadding=0 cellspacing=0 style="border-right: 2px solid #000;border-bottom: 2px solid #000;border-left: 2px solid #000;">
+<tr><td style="border-right:2px solid #000;padding-left:2px;" colspan=2>Test Result</td>
+
+[hideif [countchars][test_date][/countchars]=0]
+<td style="border-right:2px solid #000;" width=110>&nbsp; Accuracy Rate</td>
+<td style="border-right:2px solid #000;">&nbsp; Test Remarks</td>
+[/hideif]
+
+<td style="border-right:2px solid #000;" width=130>&nbsp; Tested by:</td><td align=center width=90>Testing Date</td></tr>
+
+
+<tr>
+<td><img src=[fldr]/img/indent.gif border=0 height=55 width=1></td>
+<td valign=[!]
+[/!][if [countchars][test_date][/countchars]=0][then]top[/then][else]center[/else][/if] style="border-right:2px solid #000;">
+
+[showif [countchars][test_date][/countchars]=0]
+	<div style="font-size:18px;padding-left:40px;">
+		<table border=0 style="border-right:1px solid #000;"><tr><td style="font-size:18px;width:230px;">
+		[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]]
+		[founditems]
+			[hideif [countchars][jo_no][/countchars]=0]
+				<small>([showif "[job]"="corr"]Corrective Maintenance[/showif][!]
+				[/!][showif "[job]"="prev"]Preventive Maintenance[/showif])</small>
+			[/hideif]
+		[/founditems][/search]<br>
+		[ &nbsp; ] PASSED &nbsp; &nbsp;  [ &nbsp; ] FAILED   
+		</td></tr></table>
+	</div>
+[/showif]
+
+	[text]resulta=[math](([qmax])+([qt]))/2[/math][/text]
+
+[!]=======FORCED TEST RESULT DUE TO INCOMPLETE sn===[/!]
+	[hideif "[test_date]"="n/a"]
+	<div style="padding-left:10px;">
+
+		[showif [countchars][test_date][/countchars]!0]
+			[if ([math]([resulta])[/math]>0.9799) & ([math]([resulta])[/math]<1.0201)][then]
+			<i class="fa" style="font-size:14px;">&#xf00c;</i> Within Acceptable Range<div style="font-size:10px;padding-left:18px;">[98% - 102%]</div>[/then]
+			[else]
+ 
+			[showif [resulta]=0]<i class="fa" style="font-size:14px;">&#xf056;</i> STUCK UP[/showif]
+			[showif [resulta]!0]<i class="fa" style="font-size:14px;">&#xf00d;</i> Outside Acceptable Range<div style="font-size:10px;padding-left:18px;">
+			[98% - 102%]</div>[/showif]
+			[/else][/if]
+		[/showif]
+	</div>
+	[/hideif]
+[!]=======FORCED TEST RESULT DUE TO INCOMPLETE sn===[/!]	
+
+
+[!]=======DELETE====	
+	[hideif [countchars][sn][/countchars]=0]
+	[hideif "[test_date]"="n/a"]
+	<div style="padding-left:10px;">
+		[showif [countchars][test_date][/countchars]!0]
+			[if ([math]([resulta])[/math]>0.9799) & ([math]([resulta])[/math]<1.0201)][then]
+			Within Acceptable Range<div style="font-size:10px;">[98% - 102%] <i class="fa">&#xf164;</i></div>[/then]
+			[else]
+				
+			[showif [resulta]=0]STUCK UP[/showif]
+			[showif [resulta]!0]Outside Acceptable Range<div style="font-size:10px;">[98% - 102%] <i class="fa">&#xf165;</i></div>[/showif]
+			[/else][/if]
+		[/showif]
+	</div>
+	[/hideif]
+	[/hideif]
+====================[/!]
+
+
+</td>
+
+[hideif [countchars][test_date][/countchars]=0]
+
+<td style="border-right:2px solid #000;" align=center valign=center>
+[showif [countchars][test_date][/countchars]=0]
+&nbsp;
+[/showif]
+
+
+[!]=======FORCED TEST RESULT DUE TO INCOMPLETE sn===[/!]
+
+[hideif "[test_date]"="n/a"]<div style="font-size:24px;">[format .2f][math][resulta]*100[/math][/format]%</div>[/hideif]
+[!]=======FORCED TEST RESULT DUE TO INCOMPLETE sn===[/!]
+
+	[!]=======DELETE====
+	[hideif [countchars][sn][/countchars]=0]
+		[hideif [countchars][test_date][/countchars]=0]
+		[hideif "[test_date]"="n/a"]<div style="font-size:24px;">[format .2f][math][resulta]*100[/math][/format]%</div>[/hideif]
+		[/hideif]
+	[/hideif]
+	==================[/!]
+
+</td><td style="border-right:2px solid #000;" valign=center>
+
+
+
+[text]komento=[!]
+[/!]<div style="width:170px;padding-left:15px;">[hideif [countchars][theqmax][/countchars]=0]
+[showif [math][qmax]*100[/math]>102]&#9650;[/showif]
+[showif [math][qmax]*100[/math]<98]&#9660;[/showif]
+Qmax, [/hideif][!]
+[/!][theqmax][!]
+[/!][hideif [countchars][theqmax][/countchars]=0][/hideif][!]
+
+[/!][hideif [size_1]<3][hideif [countchars][theqn][/countchars]=0]<li>Qn, [/hideif][!]
+[/!][theqn][!]
+[/!][hideif [countchars][theqn][/countchars]=0][/hideif][/hideif][!]
+
+[/!][hideif [countchars][theqt][/countchars]=0]
+
+[hideif [math][countchars][theqmax][/countchars]+[countchars][theqn][/countchars][/math]=0]<br>[/hideif]
+
+[showif [math][qt]*100[/math]>102]&#9650;[/showif]
+[showif [math][qt]*100[/math]<98]&#9660;[/showif]
+Qt, [/hideif][!]
+[/!][theqt][!]
+[/!][hideif [countchars][theqt][/countchars]=0][/hideif][!]
+
+[/!][hideif [countchars][theqmin][/countchars]=0]
+
+[hideif [math][countchars][theqmax][/countchars]+[countchars][theqn][/countchars]+[countchars][theqt][/countchars][/math]=0]<br>[/hideif]
+ 
+
+[showif [math][qmin]*100[/math]>105]&#9650;[/showif]
+[showif [math][qmin]*100[/math]<95]&#9660;[/showif]
+Qmin, [/hideif][!]
+[/!][theqmin][!]
+[/!]</div>[/text]
+
+[search db=[fldr]/client/[theclient]/db/jobs.db&eqskudata=[this_sku]]
+[founditems]
+	[showif [countchars][test_date][/countchars]=0]
+	<div style="padding-left:10px;">[ &nbsp; ] PASSED</div> 
+	<div style="padding-left:10px;padding-top:3px;">[ &nbsp; ] FAILED</div>
+	<div style="padding-left:10px;padding-top:3px;">[ &nbsp; ] STUCK-UP</div>
+	[/showif]
+	[showif [countchars][Test_Date][/countchars]!0]
+		[showif "[test_stat]"="P"]<center>Meter is <br> Normal</center>[/showif]
+		[showif "[test_stat]"="F"]
+		<div style="font-size: 12px; width:130px;padding-left:4px;">[komento]</div>
+		[/showif]
+		[showif "[test_stat]"="SU"]
+		<div style="text-align:center;">STUCK-UP</div>
+		[/showif]
+		[showif "[test_stat]"="B"]
+		<div style="text-align:center;">BLANK<br>DISPLAY</div>
+		[/showif]
+		[showif "[test_stat]"="S"]
+		<div style="text-align:center;">STOLEN METER</div>
+		[/showif]
+	[/showif]
+
+[/founditems]
+[/search]
+</td>
+[/hideif]
+
+
+<td align=center valign=center style="border-right:2px solid #000;[!]
+[/!][showif "[tester]"="rcom"]background-image: url([fldr]/client/[theclient]/files/rcom_sig.png); background-repeat:no-repeat; width: 167px; height: 30px;[/showif]">
+
+[if [countchars][test_date][/countchars]=0]
+[then]
+	[if [size_1]>2.9][then]
+	R. Comendador
+	[/then][else]
+	
+		[search db=[fldr]/client/[theclient]/db/settings.db&eqcatdata=tester]
+		[founditems]
+			[search db=[fldr]/client/[theclient]/db/tester.db&eqtesterdata=[entry]][founditems]
+			<a href="testers.tpl" class="printnolink">[fullname]</a>[/founditems][/search]
+		[/founditems]
+		[/search]
+	[/else][/if]
+[/then]
+[else]
+
+	[if "[tester]"="rcom"][then]
+	<div style="font-size:12px; padding-top:35px;">R. Comendador </div>
+	[/then][else]
+		[search db=[fldr]/client/[theclient]/db/tester.db&eqtesterdata=[tester]]
+		[founditems]
+		[fullname]
+		[hideif [countchars][death][/countchars]=0]&dagger;[/hideif]
+		[/founditems]
+		[/search]
+	[/else][/if]
+[/else][/if]
+
+
+[!]==================
+[showif [countchars][test_date][/countchars]!0]
+	[showif "[Tester]"="WINSTON"]Winston Mier[/showif]
+	[showif "[Tester]"="GLENN"]Glenn Castillon[/showif]
+	[showif "[Tester]"="EDMUND"]C. Comendador[/showif]
+[/showif]
+[showif [countchars][test_date][/countchars]=0]
+[if [size_1]>2.9][then]
+C. Comendador
+[/then][else]
+	[search db=[fldr]/client/[theclient]/db/settings.db&eqcatdata=tester]
+	[founditems]
+		[search db=[fldr]/client/[theclient]/db/tester.db&eqtesterdata=[entry]][founditems]
+		<a href="testers.tpl" class="printnolink">[fullname]</a>[/founditems][/search]
+	[/founditems]
+	[/search]
+[/else][/if]
+[/showif]
+===============[/!]
+
+</td><td align=center valign=center>[test_date]</td></tr>
+</table>
+

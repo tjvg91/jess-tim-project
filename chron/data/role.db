@@ -1,0 +1,17 @@
+seq	section	author	dev	agent	demo	registrar	recorder	bookkeeper	accountant	ext_aud	tax_mapper	exec	committee	member	all_member	custom
+1	client_mgt	Edit		Edit	Edit											
+2	set_up	Edit		Edit	Edit			Edit	Edit							
+3	coa	Edit		View	Edit		View	Edit	Edit	View		View	View			
+4	budget	Edit							Edit							
+5	voucher	Edit		View	Edit		Edit	Edit	Edit	View	View	View	View			
+6	notes_to_fs	Edit		View	Edit		View	Edit	Edit							
+7	client_pref	Edit		View	Edit		View	Edit	Edit	View		View	View			
+8	member	Edit			Edit		View	Edit	View			Edit	View	View		
+9	enrollment	Edit				Edit	Edit	Edit	View							
+10	form_137	Edit				Edit	View	Edit	View							
+11	biller	Edit				View	Edit	Edit	Edit							
+12	acctg_link	View		View	View		View	View	View	View	View	View	View	View		
+13	acctgyear_limit									y	y					
+14	hymn_editor	y														
+15	hymn_add_more	y														
+16	hymn_sunday	y														

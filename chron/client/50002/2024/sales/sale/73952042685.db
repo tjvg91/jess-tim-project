@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952042685	09/26/2024	11:51:25	Grabfood			walk-in												
+2	73952042685	09/26/2024	11:51:51							Spaghetti Filipina	10047	1	140						
+3	73952042685	09/26/2024	11:52:05							Iced Coffee	10002	1	100						
+4	73952042685														60				

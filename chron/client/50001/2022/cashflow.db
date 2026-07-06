@@ -1,0 +1,128 @@
+seq	entry_date	cash_flow_acct	doc	doc_no	indirect	until	amount	section	fund_column
+1	01/01/2022	Beginning Balances	jv	2022300001			4422492.69	beg_bal	unrestricted
+2	01/01/2022	Beginning Balances	jv	2022300001			563690.89	beg_bal	restricted
+3	01/03/2022	Cash Receipts from Tithes, Offerings	rv	2022200001			35501	oper_plus	unrestricted
+4	01/09/2022	Cash Receipts from Tithes, Offerings	rv	2022200002			28720	oper_plus	unrestricted
+5	01/01/2022	Payment of Cash Operating Expenses	dv	2022100001			59000	oper_minus	unrestricted
+6	01/01/2022	Payment of Accrued Expenses	dv	2022100001			6209	oper_minus	unrestricted
+7	01/17/2022	Payment of Accrued Expenses	dv	2022100003			10214.78	oper_minus	unrestricted
+8	01/17/2022	Payment of Cash Operating Expenses	dv	2022100003			5183.87	oper_minus	unrestricted
+9	01/18/2022	Payment of Cash Operating Expenses	dv	2022100004			16597	oper_minus	unrestricted
+10	02/09/2022	Payment of Cash Operating Expenses	dv	2022100005			59000	oper_minus	unrestricted
+11	02/12/2022	Payment of Accrued Expenses	dv	2022100006			1340	oper_minus	unrestricted
+12	02/12/2022	Payment of Cash Operating Expenses	dv	2022100006			18401.68	oper_minus	unrestricted
+13	03/05/2022	Payment of Cash Operating Expenses	dv	2022100008			47986.6	oper_minus	unrestricted
+14	03/05/2022	Payment of Cash Operating Expenses	dv	2022100009			59000	oper_minus	unrestricted
+15	01/16/2022	Cash Receipts from Tithes, Offerings	rv	2022200003			30992	oper_plus	unrestricted
+16	01/23/2022	Cash Receipts from Tithes, Offerings	rv	2022200004			32330	oper_plus	unrestricted
+17	01/31/2022	Cash Receipts from Tithes, Offerings	rv	2022200005			48720	oper_plus	unrestricted
+18	02/07/2022	Cash Receipts from Tithes, Offerings	rv	2022200006			26095	oper_plus	unrestricted
+19	02/14/2022	Cash Receipts from Tithes, Offerings	rv	2022200007			47460	oper_plus	unrestricted
+20	02/20/2022	Cash Receipts from Tithes, Offerings	rv	2022200008			25261	oper_plus	unrestricted
+21	02/28/2022	Cash Receipts from Tithes, Offerings	rv	2022200009			35613	oper_plus	unrestricted
+22	03/07/2022	Cash Receipts from Tithes, Offerings	rv	2022200010			41804	oper_plus	unrestricted
+23	03/14/2022	Cash Receipts from Tithes, Offerings	rv	2022200011			46230	oper_plus	unrestricted
+24	03/23/2022	Cash Receipts from Tithes, Offerings	rv	2022200012			49545	oper_plus	unrestricted
+26	03/27/2022	Cash Receipts from Tithes, Offerings	rv	2022200014			23440	oper_plus	unrestricted
+27	04/03/2022	Cash Receipts from Tithes, Offerings	rv	2022200015			21881	oper_plus	unrestricted
+28	04/10/2022	Cash Receipts from Tithes, Offerings	rv	2022200016			38130	oper_plus	unrestricted
+29	04/17/2022	Cash Receipts from Tithes, Offerings	rv	2022200017			31683	oper_plus	unrestricted
+30	04/24/2022	Cash Receipts from Tithes, Offerings	rv	2022200018			26726.46	oper_plus	unrestricted
+31	05/01/2022	Cash Receipts from Tithes, Offerings	rv	2022200019			36773	oper_plus	unrestricted
+32	05/08/2022	Cash Receipts from Tithes, Offerings	rv	2022200020			22490	oper_plus	unrestricted
+33	05/15/2022	Cash Receipts from Tithes, Offerings	rv	2022200021			51712	oper_plus	unrestricted
+34	05/22/2022	Cash Receipts from Tithes, Offerings	rv	2022200022			52670	oper_plus	unrestricted
+35	05/29/2022	Cash Receipts from Tithes, Offerings	rv	2022200023			27017	oper_plus	unrestricted
+36	03/05/2022	Payment of Cash Operating Expenses	dv	2022100010			1822.36	oper_minus	unrestricted
+37	03/05/2022	Advances to Jeffrey Piezas	dv	2022100010		07/28/2022	20000	oper_minus	unrestricted
+38	03/19/2022	Payment of Cash Operating Expenses	dv	2022100011			48000	oper_minus	unrestricted
+39	04/06/2022	Payment of Cash Operating Expenses	dv	2022100012			19229.03	oper_minus	unrestricted
+40	04/06/2022	Payment of Cash Operating Expenses	dv	2022100013			25000	oper_minus	unrestricted
+41	04/06/2022	Payment of Cash Operating Expenses	dv	2022100014			59000	oper_minus	unrestricted
+42	04/06/2022	Payment of Cash Operating Expenses	dv	2022100015			17985.22	oper_minus	unrestricted
+43	05/11/2022	Payment of Cash Operating Expenses	dv	2022100016			59000	oper_minus	unrestricted
+44	03/31/2022	Interest from bank deposits, net of tax	jv	2022300005			319.33	finance_plus	unrestricted
+45	05/17/2022	Payment of Cash Operating Expenses	dv	2022100017			50208.64	oper_minus	unrestricted
+46	06/04/2022	Payment of Cash Operating Expenses	dv	2022100018			59000	oper_minus	unrestricted
+48	06/21/2022	Payment of Cash Operating Expenses	dv	2022100019			51390.54	oper_minus	unrestricted
+50	06/05/2022	Cash Receipts from Tithes, Offerings	rv	2022200024			31901	oper_plus	unrestricted
+51	06/12/2022	Cash Receipts from Tithes, Offerings	rv	2022200025			21241	oper_plus	unrestricted
+52	06/20/2022	Cash Receipts from Tithes, Offerings	rv	2022200026			33822	oper_plus	unrestricted
+53	06/26/2022	Cash Receipts from Tithes, Offerings	rv	2022200027			35873	oper_plus	unrestricted
+54	07/07/2022	Cash Receipts from Tithes, Offerings	rv	2022200028			36977	oper_plus	unrestricted
+55	07/06/2022	Payment of Cash Operating Expenses	dv	2022100020			59000	oper_minus	unrestricted
+56	07/13/2022	Cash Receipts from Tithes, Offerings	rv	2022200029			19944	oper_plus	unrestricted
+57	06/30/2022	Interest from bank deposits, net of tax	jv	2022300009			330.46	finance_plus	unrestricted
+58	07/09/2022	Payment of Cash Operating Expenses	dv	2022100021			15509.58	oper_minus	unrestricted
+59	07/18/2022	Cash Receipts from Tithes, Offerings	rv	2022200030			22760	oper_plus	unrestricted
+60	07/26/2022	Cash Receipts from Tithes, Offerings	rv	2022200031			12870	oper_plus	unrestricted
+61	07/09/2022	Advances to Jeffrey Piezas	dv	2022100021		07/28/2022	10000	oper_minus	unrestricted
+62	07/28/2022	Payment of Cash Operating Expenses	jv	2022300011			26814	oper_minus	unrestricted
+63	07/28/2022	Advances to Jeffrey Piezas	jv	2022300011		09/27/2022	3186	oper_minus	unrestricted
+64	07/16/2022	Payment of Cash Operating Expenses	dv	2022100022			13762.99	oper_minus	unrestricted
+65	08/06/2022	Payment of Cash Operating Expenses	dv	2022100025			59000	oper_minus	unrestricted
+66	07/31/2022	Cash Receipts from Tithes, Offerings	rv	2022200032			29803	oper_plus	unrestricted
+67	08/08/2022	Cash Receipts from Tithes, Offerings	rv	2022200033			42955	oper_plus	unrestricted
+68	08/02/2022	Payment of Cash Operating Expenses	dv	2022100023			28705.2	oper_minus	unrestricted
+69	08/06/2022	Payment of Cash Operating Expenses	dv	2022100024			13516.61	oper_minus	unrestricted
+70	08/31/2022	Payment of Cash Operating Expenses	dv	2022100026			54877.85	oper_minus	unrestricted
+71	09/03/2022	Payment of Cash Operating Expenses	dv	2022100027			7030.4	oper_minus	unrestricted
+72	09/03/2022	Payment of Cash Operating Expenses	dv	2022100028			59000	oper_minus	unrestricted
+73	10/04/2022	Payment of Cash Operating Expenses	dv	2022100029			17150.53	oper_minus	unrestricted
+74	10/04/2022	Payment of Cash Operating Expenses	dv	2022100030			23304.46	oper_minus	unrestricted
+75	08/23/2022	Cash Receipts from Tithes, Offerings	rv	2022200036			15271.69	oper_plus	unrestricted
+76	09/12/2022	Cash Receipts from Tithes, Offerings	rv	2022200039			38882	oper_plus	unrestricted
+77	09/26/2022	Cash Receipts from Tithes, Offerings	rv	2022200041			30267	oper_plus	unrestricted
+78	10/08/2022	Cash Receipts from Tithes, Offerings	rv	2022200042			37311.38	oper_plus	unrestricted
+79	10/05/2022	Payment of Cash Operating Expenses	dv	2022100033			59000	oper_minus	unrestricted
+80	10/05/2022	Release of loan to Mabua	dv	2022100031	yes		150000	oper_minus	unrestricted
+81	09/19/2022	Cash Receipts from Tithes, Offerings	rv	2022200040			23985	oper_plus	unrestricted
+82	09/05/2022	Cash Receipts from Tithes, Offerings	rv	2022200038			30980	oper_plus	unrestricted
+83	10/10/2022	Cash Receipts from Tithes, Offerings	rv	2022200043			69762	oper_plus	unrestricted
+84	08/29/2022	Cash Receipts from Tithes, Offerings	rv	2022200037			35897	oper_plus	unrestricted
+85	11/04/2022	Payment of Cash Operating Expenses	dv	2022100035			59000	oper_minus	unrestricted
+86	10/18/2022	Cash Receipts from Tithes, Offerings	rv	2022200044			21484.94	oper_plus	unrestricted
+87	11/04/2022	Payment of Cash Operating Expenses	dv	2022100034			9851.51	oper_minus	unrestricted
+88	10/24/2022	Cash Receipts from Tithes, Offerings	rv	2022200045			28131	oper_plus	unrestricted
+89	10/31/2022	Cash Receipts from Tithes, Offerings	rv	2022200046			35903	oper_plus	unrestricted
+90	11/26/2022	Payment of Cash Operating Expenses	dv	2022100037			58700	oper_minus	unrestricted
+91	11/07/2022	Cash Receipts from Tithes, Offerings	rv	2022200047			17201	oper_plus	unrestricted
+92	11/15/2022	Cash Receipts from Tithes, Offerings	rv	2022200048			80241	oper_plus	unrestricted
+93	11/26/2022	Payment of Cash Operating Expenses	dv	2022100036			39125.43	oper_minus	unrestricted
+94	11/30/2022	Cash Receipts from Tithes, Offerings	rv	2022200050			72693	oper_plus	unrestricted
+95	12/08/2022	Payment of Cash Operating Expenses	dv	2022100038			23258.08	oper_minus	unrestricted
+96	12/08/2022	Payment of Cash Operating Expenses	dv	2022100039			6154.04	oper_minus	unrestricted
+97	12/08/2022	Payment of Cash Operating Expenses	dv	2022100041			59000	oper_minus	unrestricted
+99	08/10/2022	Recovery of advances, Dinagat	rv	2022200034	yes		96700	oper_plus	unrestricted
+100	08/10/2022	Cash Receipts from Tithes, Offerings	rv	2022200034			19660	oper_plus	unrestricted
+101	08/10/2022	Donation from TBC / Canton church	rv	2022200034			39650	finance_plus	restricted
+102	08/15/2022	Cash Receipts from Tithes, Offerings	rv	2022200035			15805.5	oper_plus	unrestricted
+103	11/21/2022	Cash Receipts from Tithes, Offerings	rv	2022200049			14761.73	oper_plus	unrestricted
+104	12/06/2022	Cash Receipts from Tithes, Offerings	rv	2022200051			49482	oper_plus	unrestricted
+105	12/12/2022	Cash Receipts from Tithes, Offerings	rv	2022200052			44702	oper_plus	unrestricted
+106	12/19/2022	Cash Receipts from Tithes, Offerings	rv	2022200053			31973	oper_plus	unrestricted
+107	09/30/2022	Interest from bank deposits, net of tax	jv	2022300013			354.77	finance_plus	unrestricted
+108	12/25/2022	Cash Receipts from Tithes, Offerings	rv	2022200054			65914	oper_plus	unrestricted
+109	12/25/2022	From cash advances, petroleum barrels	rv	2022200054	yes		46630	oper_plus	unrestricted
+110	12/23/2022	Payment of Cash Operating Expenses	dv	2022100042			13245	oper_minus	unrestricted
+111	12/28/2022	Payment of Cash Operating Expenses	dv	2022100043			7235.21	oper_minus	unrestricted
+112	12/31/2022	Payment of Cash Operating Expenses	dv	2022100044			22774.95	oper_minus	unrestricted
+113	03/23/2022	Donation from TBC / Canton church	rv	2022200013			200000	finance_plus	restricted
+114	12/31/2022	Interest from bank deposits, net of tax	jv	2022300019			357.88	finance_plus	unrestricted
+115	12/15/2022	Payment of Cash Operating Expenses	jv	2022300016			-642.34	oper_minus	unrestricted
+116	12/15/2022	Payment of Prepaid Expense	jv	2022300016	yes		642.34	oper_minus	unrestricted
+117	08/10/2022	Reclassified as Financing Activity	rv	2022200034	yes		39650	minus_from	restricted
+118	03/23/2022	Reclassified as Financing Activity	rv	2022200013	yes		200000	minus_from	restricted
+119	12/31/2022	Depreciation Expense	jv	2022300018	yes		175403.43	add_to	unrestricted
+120	03/31/2022	Reclassified as Financing Activity	jv	2022300005	yes		319.33	minus_from	unrestricted
+121	06/30/2022	Reclassified as Financing Activity	jv	2022300009	yes		330.46	minus_from	unrestricted
+122	09/30/2022	Reclassified as Financing Activity	jv	2022300013	yes		354.77	minus_from	unrestricted
+123	12/31/2022	Reclassified as Financing Activity	jv	2022300019	yes		357.88	minus_from	unrestricted
+124	01/17/2022	Utilization of prepayments	jv	2022300003	yes		480.18	add_to	unrestricted
+125	01/01/2022	Decrease in Accrued Expenses	jv	2022300002	yes		6209	minus_from	unrestricted
+126	01/17/2022	Decrease in Accrued Expenses	jv	2022300003	yes		10214.78	minus_from	unrestricted
+127	02/12/2022	Decrease in Accrued Expenses	jv	2022300004	yes		1340	minus_from	unrestricted
+128	05/31/2022	Advances written-off (camp)	jv	2022300007	yes		5000	add_to	unrestricted
+129	06/30/2022	Expiration of Covid supplies	jv	2022300010	yes		1800	add_to	unrestricted
+130	12/29/2022	Add-back (non-cash) Accrued Expense	jv	2022300017	yes		18791.71	add_to	unrestricted
+131	12/31/2022	Advances written-off (Siargao)	jv	2022300021	yes		25500	add_to	unrestricted

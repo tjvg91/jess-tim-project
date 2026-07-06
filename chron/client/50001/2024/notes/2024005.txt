@@ -1,0 +1,71 @@
+
+<style>
+.drop_it {
+  position: relative;
+  display: inline-block;
+}
+
+.drop_it-content {
+  display: none;
+  position: absolute;
+
+  
+  padding: 2px;
+  z-index: 1;
+}
+
+.drop_it:hover .drop_it-content {
+  display: block;
+}
+</style>
+
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" width=600 border=0>
+
+<tr><td colspan=3><b><u>[showif "[notes_to_fs]"="edit"]<a href="acctg_ledger.tpl?[security]&theyear=2024&acct_id=100083" class="printable">[/showif]Benevolence: external / non-member[showif "[notes_to_fs]"="edit"]</a>[/showif]:</u></b></td></tr>
+
+<tr><td style="padding-left:25px;" colspan=2>[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=2024100005][founditems][entry_date][/founditems][/search], Nita's sister (Jan budget) [showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100005" class="printable">[/showif]<i class="fa">&#xf0f6;</i>[showif "[notes_to_fs]"="edit"]</a>[/showif]</td><td align=right>2,000.00</td></tr>
+<tr><td style="padding-left:25px;" colspan=2>[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=2024100005][founditems][entry_date][/founditems][/search], Loloy (kidney) (Feb budget) [showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100005" class="printable">[/showif]<i class="fa">&#xf0f6;</i>[showif "[notes_to_fs]"="edit"]</a>[/showif]</td><td align=right>2,000.00</td></tr>
+<tr><td style="padding-left:25px;" colspan=2>[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=2024100012][founditems][entry_date][/founditems][/search], Daniel Angga, Kitcharao, Agusan (Mar) [showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100012" class="printable">[/showif]<i class="fa">&#xf0f6;</i>[showif "[notes_to_fs]"="edit"]</a>[/showif]</td><td align=right>2,000.00</td></tr>
+<tr><td style="padding-left:25px;" colspan=2>[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=2024100031][founditems][entry_date][/founditems][/search], Zach Lebante Funeral [showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100031" class="printable">[/showif]<i class="fa">&#xf0f6;</i>[showif "[notes_to_fs]"="edit"]</a>[/showif]</td><td align=right>3,000.00</td></tr>
+<tr><td style="padding-left:25px;" colspan=2>[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=2024300009][founditems][entry_date][/founditems][/search], Bad debt, Jayross P. [showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024300009" class="printable">[/showif]<i class="fa">&#xf0f6;</i>[showif "[notes_to_fs]"="edit"]</a>[/showif]</td><td align=right>7,000.00</td></tr>
+<tr><td style="padding-left:25px;" colspan=2>[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=2024100045][founditems][entry_date][/founditems][/search], Daniel (Kitsarao) dengue [showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100045" class="printable">[/showif]<i class="fa">&#xf0f6;</i>[showif "[notes_to_fs]"="edit"]</a>[/showif]</td><td align=right>5,000.00</td></tr>
+<tr><td style="padding-left:25px;" colspan=2>[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=2024100056][founditems][entry_date][/founditems][/search], Theresita Martinez (Grace Reigns) [showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100056" class="printable">[/showif]<i class="fa">&#xf0f6;</i>[showif "[notes_to_fs]"="edit"]</a>[/showif]</td><td align=right>1,500.00</td></tr>
+
+
+
+
+<tr><td class="top bottom">External (annual budget 30k, balance 7.5k)</td><td class="top bottom">[showif [search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100083][math][founditems]+[amount][/founditems][/math][/search]=22500]<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100083" class="printable" style="text-decoration:none;" target="_blank"><span style="border-radius:30px;padding:0px;border:2px solid #1c3064;font-size:9px;"><i class="fa" style="border-radius:30px 0 0 30px;padding:0 5px 0 8px;">&#xf00c;</i><span style="background:#1c3064;color:#fff;border-radius:0 30px 30px 0;padding:0 10px 0 5px;">auto-verified</span></span></a>[/showif]</td><td class="top bottom" align=right>22,500.00</td></tr>
+<tr><td colspan=3>&nbsp;</td></tr>
+<tr><td colspan=2><b><u>[showif "[notes_to_fs]"="edit"]<a href="acctg_ledger.tpl?[security]&theyear=2024&acct_id=100084" class="printable">[/showif]Benevolence: internal / member[showif "[notes_to_fs]"="edit"]</a>[/showif]:</u></b></td></tr>
+<tr><td style="padding-left:25px;" colspan=2>Member, assistance [showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100032" class="printable">[/showif]<i class="fa">&#xf0f6;</i>[showif "[notes_to_fs]"="edit"]</a>[/showif]</td><td align=right>5,000.00</td></tr>
+<tr><td style="padding-left:25px;" colspan=2>Member, insurance [showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100032" class="printable">[/showif]<i class="fa">&#xf0f6;</i>[showif "[notes_to_fs]"="edit"]</a>[/showif]</td><td align=right>4,000.00</td></tr>
+<tr><td style="padding-left:25px;" colspan=2>Monthly support, member (Nov) [showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100073" class="printable">[/showif]<i class="fa">&#xf0f6;</i>[showif "[notes_to_fs]"="edit"]</a>[/showif]</td><td align=right>1,000.00</td></tr>
+<tr><td style="padding-left:25px;" colspan=2>Monthly support, member (Dec) [showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100078" class="printable">[/showif]<i class="fa">&#xf0f6;</i>[showif "[notes_to_fs]"="edit"]</a>[/showif]</td><td align=right>1,000.00</td></tr>
+<tr><td style="padding-left:25px;" colspan=2>Member <div class="drop_it"><span style="padding: 1px 6px; border-radius:15px;" class="top right bottom left"> Monthly <i class="fa">&#xf0d7;</i></span> support<div class="drop_it-content top right bottom left" style="background:[if "[t]"="d"][then]#111[/then][else]#fff[/else][/if];width: 300px; padding:10px;"><table cellpadding=4 cellspacing=0 border=1 width=100% style="border-collapse:collapse;"><tr><td>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100010" class="printable">[/showif]Voucher # 2024100010[showif '[notes_to_fs]'='edit']</a>[/showif] JAN</td><td align=right>1,500.00</td></tr><tr><td>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100018" class="printable">[/showif]Voucher # 2024100018[showif '[notes_to_fs]'='edit']</a>[/showif] FEB</td><td align=right>1,500.00</td></tr><tr><td>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100026" class="printable">[/showif]Voucher # 2024100026[showif '[notes_to_fs]'='edit']</a>[/showif] MAR</td><td align=right>1,500.00</td></tr><tr><td>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100029" class="printable">[/showif]Voucher # 2024100029[showif '[notes_to_fs]'='edit']</a>[/showif] APR</td><td align=right>1,500.00</td></tr><tr><td>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100036" class="printable">[/showif]Voucher # 2024100036[showif '[notes_to_fs]'='edit']</a>[/showif] MAY</td><td align=right>1,500.00</td></tr><tr><td>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100041" class="printable">[/showif]Voucher # 2024100041[showif '[notes_to_fs]'='edit']</a>[/showif] JUN</td><td align=right>1,500.00</td></tr><tr><td>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100047" class="printable">[/showif]Voucher # 2024100047[showif '[notes_to_fs]'='edit']</a>[/showif] JUL</td><td align=right>1,500.00</td></tr><tr><td>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100056" class="printable">[/showif]Voucher # 2024100056[showif '[notes_to_fs]'='edit']</a>[/showif] AUG</td><td align=right>1,500.00</td></tr><tr><td>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100062" class="printable">[/showif]Voucher # 2024100062[showif '[notes_to_fs]'='edit']</a>[/showif] SEP</td><td align=right>1,500.00</td></tr><tr><td>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100073" class="printable">[/showif]Voucher # 2024100073[showif '[notes_to_fs]'='edit']</a>[/showif] OCT</td><td align=right>1,500.00</td></tr><tr><td>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100074" class="printable">[/showif]Voucher # 2024100074[showif '[notes_to_fs]'='edit']</a>[/showif] NOV</td><td align=right>1,500.00</td></tr><tr><td>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100078" class="printable">[/showif]Voucher # 2024100078[showif '[notes_to_fs]'='edit']</a>[/showif] DEC</td><td align=right>1,500.00</td></tr><tr><td>Total</td><td align=right>18,000.00</td></tr></table>  </div></div></td><td align=right>18,000.00</td></tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr><td class="top bottom">Internal (annual budget 35k, balance 6k)</td><td class="top bottom">[showif [search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100084][math][founditems]+[amount][/founditems][/math][/search]=29000]<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100084" class="printable" style="text-decoration:none;" target="_blank"><span style="border-radius:30px;padding:0px;border:2px solid #1c3064;font-size:9px;"><i class="fa" style="border-radius:30px 0 0 30px;padding:0 5px 0 8px;">&#xf00c;</i><span style="background:#1c3064;color:#fff;border-radius:0 30px 30px 0;padding:0 10px 0 5px;">auto-verified</span></span></a>[/showif]</td><td class="top bottom" align=right>29,000.00</td></tr>
+<tr><td colspan=3>&nbsp;</td></tr>
+<tr><td class="thick" colspan=2>TOTAL (annual budget 65k, balance 13.5k)</td><td class="thick" align=right>51,500.00</td></tr>
+
+
+</table>
+
+

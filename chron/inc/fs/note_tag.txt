@@ -1,0 +1,37 @@
+<div id="hov_option">
+
+
+
+
+
+[search db=[fldr]/client/[theclient]/[theyear]/notes_ref.db&eqfs_labeldata=[!]
+[/!][showif "[display]"="pbs"][acct_title][/showif][!]
+[/!][showif "[display]"="pis"][acct_title][/showif][!]
+[/!][showif "[display]"="pcf"][cash_flow_acct][/showif][!]
+[/!][showif "[display]"="pcf_ind"][cash_flow_acct][/showif]]
+
+[hideif "[confidential]"="yes"]
+<a href="[thispage]?[security]&theyear=[theyear]&display=[display]&assign_note=yes&thefs_label=[!]
+	[/!][showif "[display]"="pbs"][acct_title][/showif][!]
+	[/!][showif "[display]"="pis"][acct_title][/showif][!]
+	[/!][showif "[display]"="pcf"][cash_flow_acct][/showif][!]
+	[/!][showif "[display]"="pcf_ind"][cash_flow_acct][/showif]" class="printable" style="text-decoration:none;">
+[/hideif]
+[if [numfound]=0][then]
+	[hideif "[confidential]"="yes"]
+	<span class="more_option">Add</span>
+	<span title="Add Note" class="noprint no_option">+</span>
+	[/hideif]
+	[/then][else]
+	<span title="Edit">([!]=====Note[showif [numfound]>1]s[/showif]:====
+	[/!][founditems][!]
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[fsnote_item]][!]
+		[/!][founditems][note_seq][/founditems][/search][hideif [index]=[numfound]], [/hideif][!]
+	[/!][/founditems])</span>
+[/else][/if]
+[hideif "[confidential]"="yes"]</a>[/hideif]
+
+[/search]
+
+
+</div>

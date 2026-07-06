@@ -1,0 +1,83 @@
+[!]======== modal ===========[/!]
+<div id="add_acctg_year" class="w3-modal">
+<div class="w3-modal-content" style="max-width:500px;padding:7px;">
+<div class="w3-container boxshadow" style="color:#000;padding-left:20px;padding-right:20px;background-color:#fff;">
+<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:18px;">
+Add Accounting Year
+</td><td align=right><span onclick="document.getElementById('add_acctg_year').style.display='none'" style="font-size:48px;cursor:pointer;">&times;</span>
+</td></tr></table>
+<hr>
+
+	<div style="padding-bottom:10px;">
+	<div style="overflow-x:auto;"><div style="max-width:100%;">
+
+<table cellpadding=7 cellspacing=0 border=0><tr><td valign=top>
+	[search table=myyearfolder&neyr_folderdata=[blank]&deyr_foldersort=1&yr_foldertype=number]
+	<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;">
+	[founditems]
+	<tr><td>[index]</td><td>
+	<a href="[thispage]?[security]&c=[c]&theyear=[yr_folder]">[yr_folder]</a>
+	</td><td align=center>[showif [yr_folder]=[theyear]]&#10003;[/showif]</td><td>
+	
+	
+	[if [search db=[fldr]/client/[theclient]/tuig.db&eqtuigdata=[yr_folder]][numfound][/search]=0][then]
+	<a href="[thispage]?[security]&theyear=[theyear]&action=publish_year&audit_year=[yr_folder]">close</a>
+	
+	[/then][else]
+	open
+	[/else][/if]
+	
+	[showif "[action]"="publish_year"]
+	append[audit_year]
+	[/showif]
+	
+	</td></tr>
+	[/founditems]
+	</table>
+	[/search]
+</td><td valign=top>
+Add Year:</td><td valign=top>
+
+
+[table name=folder_years&fields=what_year]
+[loop start=2018&end=[math][format days_to_date %Y][math]{[date]}[/math][/format]+1[/math]&advance=1]
+[index]
+[/loop][/table]
+
+
+
+		<form method="post" action="[thispage]?[security]&client_action=create_yearfolder">
+		<select name="tuig_folder" style="padding:2px;">
+		[search table=folder_years&newhat_yeardata=[blank]&dewhat_yearsort=1&what_yeartype=number]
+		<option></option>
+		[founditems]
+		[showif [search table=myyearfolder&eqyr_folderdata=[what_year]][numfound][/search]=0]
+		<option value="[what_year]">[what_year]</option>[/showif]
+		[/founditems]
+		[/search]
+		</select>
+		<button>Create</button>
+		</form>
+
+	
+	
+
+
+
+</td></tr>
+</table>
+
+
+
+[include [fldr]/inc/create_yearfolder.txt]
+
+
+
+
+<div style="padding:12px;"></div>
+
+	</div></div>
+	</div>
+
+</div></div></div>
+

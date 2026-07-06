@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73947971969	08/16/2024	19:59:29	Gf 257	grab		walk-in												
+2	73947971969	08/16/2024	20:00:12							Spaghetti Filipina	10047	1	140						
+3	73947971969	08/16/2024	20:00:42							Cheese Sticks	10068	1	80						
+4	73947971969	08/16/2024	20:01:11							Saba	10039	1	20						
+5	73947971969														60				

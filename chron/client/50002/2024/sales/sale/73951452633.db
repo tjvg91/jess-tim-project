@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951452633	09/20/2024	14:37:13	T7 218			walk-in												
+2	73951452633	09/20/2024	14:37:46							Pork Sinigang	10054	1	290						
+3	73951452633	09/20/2024	14:37:56							Binagoongang Pork	10052	1	210						
+4	73951452633	09/20/2024	14:38:05							Bintana Roast Beef, with rice or mash	10058	1	200						
+5	73951452633	09/20/2024	14:38:22							Iced Tea Pitcher	10014	1	160						
+6	73951452633	09/20/2024	14:38:30							Vietnamese	10005	1	150						

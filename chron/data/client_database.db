@@ -1,0 +1,15 @@
+seq	file_name	file_type	location	col_count	col_1	col_2	col_3	col_4	col_5	col_6	col_7	col_8	col_9	col_10
+1	lib	folder	sub	0										
+2	ledger	folder	sub	0										
+3	sub	folder	sub	0										
+4	budget.db	dbase	sub	7	seq	item	tag	exp	acct_id	side	amount			
+5	cash.db	dbase	sub	1	acct_id									
+6	cashflow.db	dbase	sub	10	seq	entry_date	cash_flow_acct	doc	doc_no	indirect	until	amount	section	fund_column
+7	hide.db	dbase	sub	1	hide									
+8	images.db	dbase	sub	5	seq	picture	doc	doc_no	dimension					
+9	journal_entry.db	dbase	sub	8	entry	col	col	doc	doc_no	acct_id	side	amount		
+10	voucher.db	dbase	sub	9	seq	prep_by	entry_date	doc	doc_no	cancel	check_no	payee	desc	
+11	notes.txt	text	sub	0										
+12	acct_chart.db	dbase	main	7	line	acct_id	tag	acct_title	sub_ledger	default_bal	classification			
+13	banks.db	dbase	main	10	ref	acct_id	desciption	bank_acct_no	prod_code	bank_prod	bank_currency	branch	bank_name	bank_code
+14	client_pref.db	dbase	main	3	seq	pref_set	pref_val							

@@ -1,0 +1,108 @@
+[table name=travel_accts&fields=rank,acct_ids]
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100082][founditems][line][/founditems][/search]	100082
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100172][founditems][line][/founditems][/search]	100172
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100058][founditems][line][/founditems][/search]	100058
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100059][founditems][line][/founditems][/search]	100059
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100060][founditems][line][/founditems][/search]	100060
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100061][founditems][line][/founditems][/search]	100061
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100062][founditems][line][/founditems][/search]	100062
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100063][founditems][line][/founditems][/search]	100063
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100064][founditems][line][/founditems][/search]	100064
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100065][founditems][line][/founditems][/search]	100065
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100066][founditems][line][/founditems][/search]	100066
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100067][founditems][line][/founditems][/search]	100067
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100068][founditems][line][/founditems][/search]	100068
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100069][founditems][line][/founditems][/search]	100069
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100177][founditems][line][/founditems][/search]	100177
+[/table]
+
+[!]===
+[search table=travel_accts&neacct_idsdata=[blank]&ranksort=1&ranktype=number]
+
+
+[founditems]
+[rank]) [acct_ids] = [search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_ids]][founditems][acct_title][/founditems][/search]
+= 
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_ids]&eqsidedatarq=dr][math][founditems]+[amount][/founditems][/math][/search]
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_ids]&eqsidedatarq=cr][math][founditems]-[amount][/founditems][/math][/search]
+<br>
+[/founditems]
+<br>Total = 
+[math][founditems]+[math][!]
+[/!]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_ids]&eqsidedatarq=dr][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!]-[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_ids]&eqsidedatarq=cr][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!][/math][/founditems][/math]
+
+[/search]
+===[/!]
+
+<button id="toggleButton">Show All Visits <i class="fa">&#xf0d7;</i> </button>
+
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" border=0 id="fareTable">
+
+
+
+<tr id="no_fare"><td align=right>Jan 07, 2024<br>Lapu-lapu City</td><td><img src='[fldr]/id_photo/10005.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf1b9;</i></td><td><a href="https://www.facebook.com/1689federalismo/" class="printable" target=blank>Grace Reigns Reformed Baptist Church</a></td><td align=right>&#151;&nbsp;</td></tr>
+<tr id="no_fare"><td align=right>Jan 28, 2024<br>Naga</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21c;</i></td><td>Langtad Reformed Church</td><td align=right>&#151;&nbsp;</td></tr>
+<tr id="no_fare"><td align=right>Feb 11, 2024<br>Barili</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf1b9;</i></td><td>Barili Reformed Baptist Church<br><i>Monthly Visit</i></td><td align=right>&#151;&nbsp;</td></tr>
+<tr><td align=right>Mar 10, 2024<br>Cagayan de Oro</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td>Gethsemane Independent Baptist Fellowship</td><td align=right>0.00</td></tr>
+<tr><td align=right>Mar 28, 2024<br>Dipolog</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td><a href="https://solascripturachurch.weebly.com/" class="printable" target=blank>Sola Scriptura Ministries, Inc.</a>&nbsp; &nbsp;<a href="https://mcbcmoments.wordpress.com/2019/05/09/dipolog-sola-scriptura/" class="printable" target=blank><I class="fa">&#xf19a;</i></a></td><td align=right>0.00</td></tr>
+<tr id="no_fare"><td align=right>Apr 20, 2024<br>Barili</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf1b9;</i></td><td>Barili Reformed Baptist Church<br><i>Monthly Visit</i></td><td align=right>&#151;&nbsp;</td></tr>
+<tr><td align=right>Apr 26, 2024<br>Inopakan</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td><a href="https://www.facebook.com/igbcconnect" class="printable" target=blank>Inopakan Grace Bible Church</a>&nbsp; &nbsp;<a href="https://fb.watch/rI6Q3HJ6qQ/" class="printable" target=blank><I class="fa">&#xf03d;</i></a></td><td align=right>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100027" class="printable" style="text-decoration:none;">[/showif]2,760.00[showif '[notes_to_fs]'='edit']</a>[/showif]</td></tr>
+<tr><td align=right>May 11, 2024<br>Agusan</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td>Lift Jesus Church&nbsp; &nbsp;<a href="https://www.facebook.com/francisco.duroca.5" class="printable" target=blank><I class="fa"> &#xf2c0;</i></a></td><td align=right>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100032" class="printable" style="text-decoration:none;">[/showif]6,240.00[showif '[notes_to_fs]'='edit']</a>[/showif]</td></tr>
+<tr id="no_fare"><td align=right>May 26, 2024<br>Barili</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf1b9;</i></td><td>Barili Reformed Baptist Church<br><i>Monthly Visit</i></td><td align=right>&#151;&nbsp;</td></tr>
+<tr><td align=right>May 28, 2024<br>Dinagat</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td>Tubajon Covenant Baptist Church<br><i>Church Anniversary</i></td><td align=right>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100036" class="printable" style="text-decoration:none;">[/showif]6,500.00[showif '[notes_to_fs]'='edit'][/showif]</td></tr>
+<tr id="no_fare"><td align=right>Jun 09, 2024<br>San Fernando</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21c;</i></td><td><a href="https://www.facebook.com/SGCC2021" class="printable" target=blank>Sovereign Grace Community Church </a>&nbsp;<a href="" class="printable" target=blank><I class="fa">&#xf230;</i></a><br><i>3rd Church Anniversary</i></td><td align=right>&#151;&nbsp;</td></tr>
+<tr id="no_fare"><td align=right>Jun 15, 2024<br>Barili</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf1b9;</i></td><td>Barili Reformed Baptist Church<br><i>Monthly Visit</i></td><td align=right>&#151;&nbsp;</td></tr>
+<tr><td align=right>Jun 27, 2024<br>Campokpok</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td>Campokpok, Tabango, Province of Leyte</td><td align=right>0.00</td></tr>
+<tr><td align=right>Jun 29, 2024<br>Davao</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf072;</i></td><td><a href="https://www.facebook.com/HeraldofGraceDavao/" class="printable" target=blank>Herald of Grace Covenant Bible Fellowship Davao</a>&nbsp;<a href="" class="printable" target=blank><I class="fa">&#xf230;</i></a><br><i>Church Covenanting</i></td><td align=right>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100038" class="printable" style="text-decoration:none;">[/showif]5,443.20[showif '[notes_to_fs]'='edit']</a>[/showif]</td></tr>
+<tr><td align=right>Jul 12, 2024<br>Siargao</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf072;</i></td><td>Tubajon Covenant Baptist Church<br><i>Anniversary, Mabua Joint Youth Camp</i></td><td align=right>0.00</td></tr>
+<tr id="no_fare"><td align=right>Jul 20, 2024<br>Barili</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf1b9;</i></td><td>Barili Reformed Baptist Church<br><i>Monthly Visit</i></td><td align=right>&#151;&nbsp;</td></tr>
+<tr><td align=right>Aug 09, 2024<br>Ozamis</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td><a href="https://www.youtube.com/@rebap_ozamiz" class="printable" target=blank>Ozamis Reformed Baptist Church</a>&nbsp;<a href="" class="printable" target=blank><I class="fa">&#xf16a;</i></a></td><td align=right>0.00</td></tr>
+<tr id="no_fare"><td align=right>Aug 17, 2024<br>Barili</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf1b9;</i></td><td>Barili Reformed Baptist Church<br><i>Monthly Visit</i></td><td align=right>&#151;&nbsp;</td></tr>
+<tr><td align=right>Sep 05, 2024<br>Libho</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td><a href="https://web.facebook.com/profile.php?id=100005306387637" class="printable" target=blank>Libho Covenant Baptist Church</a></td><td align=right>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100056" class="printable" style="text-decoration:none;">[/showif]5,485.86[showif '[notes_to_fs]'='edit']</a>[/showif]</td></tr>
+<tr id="no_fare"><td align=right>Sep 21, 2024<br>Barili</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf1b9;</i></td><td>Barili Reformed Baptist Church<br><i>Monthly Visit</i></td><td align=right>&#151;&nbsp;</td></tr>
+<tr><td align=right>Sep 27, 2024<br>Surigao</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td>Mabua Covenant Baptist Church</td><td align=right>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100061" class="printable" style="text-decoration:none;">[/showif]5,485.86[showif '[notes_to_fs]'='edit'][/showif]</td></tr>
+<tr><td align=right>Oct 11, 2024<br>Cagayan de Oro</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td>Gethsemane Independent Baptist Fellowship</td><td align=right>0.00</td></tr>
+<tr><td align=right>Oct 13, 2024<br>Davao</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf207;</i></td><td><a href="https://web.facebook.com/p/Davao-City-Reformed-Baptist-Church-100079296050499/" class="printable" target=blank>Davao City Reformed Baptist Church</a>&nbsp; &nbsp;<a href="" class="printable" target=blank><I class="fa">&#xf230;</i></a></td><td align=right>0.00</td></tr>
+<tr id="no_fare"><td align=right>Nov 09, 2024<br>Barili</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf1b9;</i></td><td>Barili Reformed Baptist Church<br><i>Monthly Visit</i></td><td align=right>&#151;&nbsp;</td></tr>
+<tr><td align=right>Nov 24, 2024<br>Merida</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td>Hilltop Reform Bible Church<br><i>8th Anniversary</i></td><td align=right>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100027" class="printable" style="text-decoration:none;">[/showif]3,120.00[showif '[notes_to_fs]'='edit'][/showif]</td></tr>
+<tr><td align=right>Dec 15, 2024<br>Kanangga</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td><a href="https://web.facebook.com/kanangacbc.com.ph" class="printable" target=blank>Kananga Community Bible Church</a>&nbsp; &nbsp;<a href="" class="printable" target=blank><I class="fa">&#xf230;</i></a></td><td align=right>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2024100074" class="printable" style="text-decoration:none;">[/showif]2,590.82[showif '[notes_to_fs]'='edit']</a>[/showif]</td></tr>
+<tr><td align=right>Dec 25, 2024<br>Ozamis</td><td><img src='[fldr]/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td><a href="https://www.youtube.com/@rebap_ozamiz" class="printable" target=blank>Ozamis Reformed Baptist Church</a>&nbsp;<a href="" class="printable" target=blank><I class="fa">&#xf16a;</i></a></td><td align=right>0.00</td></tr>
+
+
+
+
+<tr><td colspan=3 class="top thick">&nbsp;</td><td class="top thick">TOTAL</td><td align=right class="top thick">
+[search table=travel_accts&neacct_idsdata=[blank]&ranksort=1&ranktype=number]
+[format thousands .2f][math][founditems]+[math][!]
+[/!]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_ids]&eqsidedatarq=dr][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!]-[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_ids]&eqsidedatarq=cr][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!][/math][/founditems][/math][/format]
+[/search]
+</td></tr>
+</table>
+
+
+
+<script>
+document.getElementById("toggleButton").addEventListener("click", function() {
+  const fareTable = document.getElementById("fareTable");
+  const noFareRows = fareTable.querySelectorAll("tr[id='no_fare']");
+
+  if (noFareRows[0].style.display === "none") {
+    for (const row of noFareRows) {
+      row.style.display = ""; // Reset display to default
+    }
+    this.textContent = "Hide Local Visits";
+  } else {
+    for (const row of noFareRows) {
+      row.style.display = "none";
+    }
+    this.textContent = "Show All Visits";
+  }
+});
+
+// Hide no_fare rows initially by default
+document.querySelectorAll("tr[id='no_fare']").forEach(row => row.style.display = "none");
+</script>

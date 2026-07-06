@@ -1,0 +1,107 @@
+<!HAS_WEBDNA_TAGS>
+[listwords delimiters=/&words=[thisurl]]
+[text]thispage=[word][/text]
+[/listwords]
+
+[text]fldr=../[if [ipaddress]=127.000.000.001 ][then]webdna[/then][else]chron[/else][/if][/text]
+
+
+[text]security=[/text]
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<link rel="shortcut icon" href="favicon.ico">
+
+
+<title>Hymns</title>
+
+[!]
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">[/!]
+
+<meta charset="ISO-8859-1">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://i.ibb.co/74N5GCS/rcbcc-logo.png">
+
+<style>
+
+.printable {color:#000;}
+
+body {
+  /* Location of the image */
+
+  background-image: url(data/bg.jpg);
+  
+  /* Image is centered vertically and horizontally at all times */
+  background-position: center center;
+  
+  /* Image doesn't repeat */
+  background-repeat: no-repeat;
+  
+  /* Makes the image fixed in the viewport so that it doesn't move when 
+     the content height is greater than the image height */
+  background-attachment: fixed;
+  
+  /* This is what makes the background image rescale based on its container's size */
+  background-size: cover;
+  
+  /* Pick a solid background color that will be displayed while the background image is loading */
+  background-color:#1b120d;
+
+[!]====
+  /* SHORTHAND CSS NOTATION
+   * background: url(background-photo.jpg) center center cover no-repeat fixed;
+   */
+====[/!]
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  
+}
+
+
+</style>
+
+
+<link rel="stylesheet" href="css/font-awesome.min.css">
+<body>
+
+
+<center>
+<div class="container"> 
+
+<div style="padding-top:25px;padding-bottom:25px;font-size:48px;"></div>
+
+
+	<table cellpadding=0 cellspacing=0 border=0 style="padding: 12px 20px; border: 1px solid #fff;border-radius: 50px;">
+	<tr><td>
+	<a href="index.htm?r=[r]" style="text-decoration:none;color:#000;font-size:32px;">[!]
+	[/!]<button style="background:none; border:0px;cursor:pointer;outline: none;" class="fa">&#xf00d;</button></a>
+	</td><form method="post" action="index.htm?r=[r]"><td align=center>
+	<input type="text" name="q" placeholder="Search Hymns" autocomplete="off" [!]autofocus
+	[/!]style="max-width:500px;font-size:24px;padding:7px; width:90%;text-align:center;outline: none;border-radius:5px;border: 1px solid #ddd;">
+	</td><td>
+	<button style="background:none;border:0px;cursor:pointer;font-size:32px;outline: none;" class="fa">&#xf002;</button>
+	</td></form>
+	</tr>
+	</table>
+<iframe  src="https://docs.google.com/forms/d/e/1FAIpQLSeKeEw3-TP2LGz-gxt07m1qxVNh_G7vBqhykjgWdMgtZl4BcQ/viewform" style="width:700px;height:500px;">
+</iframe>
+</DIV>
+</center>
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957445757	11/19/2024	12:42:37	Food panda			walk-in												
+2	73957445757	11/19/2024	12:42:54							Thick Bestek	10050	2	190						
+3	73957445757	11/19/2024	12:43:23							Plain Rice	10041	4	25						
+4	73957445757														120				

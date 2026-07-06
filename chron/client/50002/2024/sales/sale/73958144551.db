@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958144551	11/26/2024	12:22:31	G1			walk-in												
+2	73958144551	11/26/2024	12:22:42							Thick Bestek	10050	1	190						
+3	73958144551	11/26/2024	12:22:52							Burger Steak	10048	1	180						
+4	73958144551	11/26/2024	12:22:58							The Basic Porkchop	10049	1	190						
+5	73958144551	11/26/2024	12:23:06							Iced Mocha	10001	1	100						
+6	73958144551	11/26/2024	12:23:14							Canned Soda	10029	1	80						

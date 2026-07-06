@@ -1,0 +1,377 @@
+[showif "[tab]"="[raw][tab][/raw]"]
+[text]tab=new[/text]
+[/showif]
+
+
+
+
+
+
+
+<table border=0 cellpadding="10" cellspacing=0 width=100%>
+
+
+<tr><td style="width:100px;padding:4px;text-align:center;border-top-left-radius:8px;;border-top-right-radius:8px;" [!]
+[/!]class="[if "[tab]"="new"][then]left top right[/then][else]bottom[/else][/if]" [!]
+[/!]onmouseover="this.style.backgroundColor='[if "[t]"="d"][then]#111[/then][else]#ddd[/else][/if]';" onmouseout="this.style.backgroundColor='';">
+
+<a href="[thispage]?[security]&listing=[listing]&tab=new" class="printable" style="text-decoration:none;">New Students</a>
+
+</td>
+
+[search db=[fldr]/client/[theclient]/school_levels.db&neseqdata=[blank]&seqsort=1&seqtype=number][founditems]
+	[search table=all_studs&eqlatest_sydatarq=[theyear]&eqlatest_grdatarq=[seq]]
+	[hideif [numfound]=0]
+		<td style="width:60px;text-align:center;border-top-left-radius:8px;;border-top-right-radius:8px;" [!]
+		[/!]class="[if [subtab]=[seq]][then]left top right[/then][else]bottom[/else][/if]" [!]
+		[/!]onmouseover="this.style.backgroundColor='[if "[t]"="d"][then]#111[/then][else]#ddd[/else][/if]';" onmouseout="this.style.backgroundColor='';">
+		
+		<a href="[thispage]?[security]&listing=[listing]&tab=grade&subtab=[seq]&theyear=[theyear]" class="printable noprint" style="text-decoration:none;">[k12]</a>
+		<span class="printthis">[grade]</span>
+		
+		</td>
+	[/hideif]
+	[/search]
+[/founditems][/search]
+</tr>
+
+
+
+
+
+<tr><td colspan="17" class="left right bottom" style="padding:17px;">
+
+[showif "[tab]"="grade"]
+
+[search table=all_studs&eqlatest_sydatarq=[theyear]&eqlatest_grdatarq=[subtab][!]
+[/!]&desexsort=1&lastnamesort=2&firstnamesort=3]
+
+
+
+<div style="padding-bottom:15px;">
+	<table border=0><tr><td>
+	<span class="remarks"><span class="left top right bottom" style="border-radius:17px;padding:7px;">[numfound] students</span></span>
+	</td><td>
+	
+	<button onclick="exportTableToExcel('tblData')" class="noprint">Export Table Data To Excel File</button>
+	</td><td>&nbsp;</td><td>
+	
+	SY: [theyear]-[math][theyear]+1[/math] 
+		[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[subtab]]
+		[founditems]
+		[k12]
+		[/founditems]
+		[/search]
+
+
+</td></tr></table>
+</div>
+
+
+
+
+
+
+          
+
+<div>
+
+
+
+	<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;">
+		<tr><th>&nbsp;</th><td align=center>ID No.</th><td align=center>LRN</th><th>Name</th><th>Sex</th>
+	<th align=center>Birthdate</th><th>Latest<br>Photo</th><th align=center>Blood Type</th>
+	<th>Address</th>
+	<th>Contact / Guardian</th><th align=center>Contact No.</th><th align=center>
+	Action
+	</th></tr>
+
+
+
+
+
+
+
+	[founditems]
+	<tr[showif [idno]=[this_idno]] style="background-color: #d32f2f;"[/showif] class="[!]
+	[/!][if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td>[index]</td><td>
+	<a href="student.tpl?[security]&idno=[idno]&school_action=getprofile" class="printable">[idno]</a>
+	</td><td align=center>
+		[if [subtab]<104][then]n/a[/then][else]
+			[if [countchars][lrn][/countchars]=0][then]Pending[/then][else][lrn][/else][/if]
+		[/else][/if]
+	</td><td>
+	[lastname], [firstname]
+
+	[hideif [countchars][mdlname][/countchars]=0][getchars start=1&end=1][mdlname][/getchars].[/hideif]
+	[hideif [countchars][new][/countchars]=0]
+	<span style="font-size:8px;border-radius:5px;padding:1px 4px;vertical-align:text-top;" class="top right bottom left" title="New">[!]
+	[/!]<a href="student.tpl?[security]&theyear=[theyear]&idno=[idno]&school_action=req_ltr" class="printable" style="text-decoration:none;">[!]
+	[/!][new]</a></span>
+	[/hideif]
+	
+	</td><td align=center>[uppercase][sex][/uppercase]</td><td>
+		[hideif [countchars][bmn][bdy][byr][/countchars]<5]
+		[math date]{[bmn]/[bdy]/[byr]}[/math]
+		[/hideif]
+	</td><td>
+	
+[table name=[idno]_photo&fields=folderyear,photoid][search table=folder&gefolderdata=0&foldersort=1][founditems]
+[folder]	[listfiles path=[fldr]/client/[theclient]/files/photo_stud/[folder]/&name=[idno]&exact=f][!]
+[/!][filename][/listfiles]
+[/founditems][/search][/table]
+
+	<a href="[thispage]?[security]&listing=[listing]&tab=[tab]&subtab=[subtab]&theyear=[theyear]&this_idno=[idno]&my_photos=yes" [!]
+	[/!] class="printable">[!]
+	[/!][search table=[idno]_photo&nephotoiddata=[blank]&defolderyearsort=1&max=1][!]
+	[/!][if [numfound]=0][then][!]
+	[/!][showif "[sex]"="m"]<img src=[fldr]/img/male.png style="width:32px;height:32px;border-radius:50%;">[/showif][!]
+	[/!][showif "[sex]"="f"]<img src=[fldr]/img/female.png style="width:32px;height:32px;border-radius:50%;">[/showif][!]
+	[/!][/then][else][!]
+	[/!][founditems][!]
+	[/!]<img src="[fldr]/client/[theclient]/files/photo_stud/[folderyear]/[photoid]" style="width:32px;height:32px;border-radius:50%;">[!]
+	[/!][/founditems][!]
+	[/!][/else][/if][!]
+	[/!][/search]</a>
+
+
+		
+	</td><td align=center>[blood]</td><td>[unurl][address][/unurl]</td><td>
+	
+[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]][founditems]
+	
+	[cont_person]
+	[showif [math][if [countchars][cont_person][/countchars]=0][then]0[/then][else]1[/else][/if]+[!]
+	[/!][if [countchars][guardian][/countchars]=0][then]0[/then][else]1[/else][/if][/math]=2]<br>[/showif]
+	[guardian]
+	
+	</td><td>
+	[tel_nos]
+[/founditems]
+[/search]
+	
+	</td><td align=center>
+	<a href="[thispage]?[security]&listing=[listing]&tab=[tab]&subtab=[subtab]&theyear=[theyear]&this_idno=[idno]&edit_stud=yes" [!]
+	[/!] class="printable"><i class="fa">&#xf040;</i></a>
+	</td></tr>
+	[/founditems]
+	</table>
+	
+</div>
+[/search]
+
+
+
+[/showif]
+
+
+[showif "[tab]"="new"]
+
+[table name=count_new&fields=idno,level,new][search db=[fldr]/client/[theclient]/school_enroll.db&eqsyeardata=[theyear]][founditems]
+[idno]	[level]	[search db=[fldr]/client/[theclient]/school_enroll.db&eqsyeardatarq=[math][syear]-1[/math]&eqidnodatarq=[idno]][showif [numfound]=0]new[/showif][/search]
+[/founditems][/search][/table]
+
+[search table=count_new&eqnewdata=new&levelsort=1&leveltype=number]
+
+New Student[showif [numfound]>1]s[/showif]: [numfound]
+<table cellpadding=7 cellspacing=0 border=1 style="border-collapse: collapse;">
+<tr><td>&nbsp;</td><td align=center>Level</td><td align=center>ID No.</td><td align=center>LRN</td><td align=center>
+Name</td><td align=center>Sex</td><td align=center>Birthdate</td><td align=center>Latest<br>Photo</td><td align=center>Blood Type</td><td align=center>
+Address</td><td align=center>Contact / Guardian</td><td align=center>Phone No.</td><td align=center>Action</td></tr>
+[founditems]
+<tr[showif [idno]=[this_idno]] style="background-color: #d32f2f;"[/showif] class="[!]
+	[/!][if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td>[index]</td><td>
+
+<span class="remarks">[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[level]][founditems][k12][/founditems][/search]</span>
+
+</td><td>
+
+<a href="student.tpl?[security]&idno=[idno]&school_action=getprofile" class="printable">[idno]</a>
+
+</td><td align=center>
+
+[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]][founditems]
+		
+		[if [level]<104][then]n/a[/then][else]
+			[if [countchars][lrn][/countchars]=0][then]Pending[/then][else][lrn][/else][/if]
+		[/else][/if]
+		
+	</td><td>
+
+	<a href="main.tpl?[security]&theyear=[theyear]&school_action=search&q=[idno]" class="printable">
+	[lastname], [firstname] [mdlname] [extn]</a>
+	
+	</td><td align=center>[uppercase][sex][/uppercase]
+	</td><td>
+	
+	[showif [math]+[if [countchars][bmn][/countchars]=0][then]0[/then][else]1[/else][/if][!]
+	[/!]+[if [countchars][bdy][/countchars]=0][then]0[/then][else]1[/else][/if][!]
+	[/!]+[if [countchars][byr][/countchars]=0][then]0[/then][else]1[/else][/if][!]
+	[/!][/math]=3][math date]{[bmn]/[bdy]/[byr]}[/math][/showif]
+	
+	</td><td align=center>
+		
+[table name=[idno]_photo&fields=folderyear,photoid][search table=folder&gefolderdata=0&foldersort=1][founditems]
+[folder]	[listfiles path=[fldr]/client/[theclient]/files/photo_stud/[folder]/&name=[idno]&exact=f][!]
+[/!][filename][/listfiles]
+[/founditems][/search][/table]
+
+
+
+	<a href="[thispage]?[security]&listing=[listing]&tab=[tab]&subtab=[level]&theyear=[theyear]&this_idno=[idno]&my_photos=yes" [!]
+	[/!] class="printable">[!]
+	[/!][search table=[idno]_photo&nephotoiddata=[blank]&defolderyearsort=1&max=1][!]
+	[/!][if [numfound]=0][then][!]
+	[/!][showif "[sex]"="m"]<img src=[fldr]/img/male.png style="width:32px;height:32px;border-radius:50%;">[/showif][!]
+	[/!][showif "[sex]"="f"]<img src=[fldr]/img/female.png style="width:32px;height:32px;border-radius:50%;">[/showif][!]
+	[/!][/then][else][!]
+	[/!][founditems][!]
+	[/!]<img src="[fldr]/client/[theclient]/files/photo_stud/[folderyear]/[photoid]" style="width:32px;height:32px;border-radius:50%;">[!]
+	[/!][/founditems][!]
+	[/!][/else][/if][!]
+	[/!][/search]</a>
+
+	</td><td align=center>
+	[blood]
+	</td><td>
+	
+	[address]
+	</td><td>
+	[cont_person]
+	[showif [math][if [countchars][cont_person][/countchars]=0][then]0[/then][else]1[/else][/if]+[!]
+	[/!][if [countchars][guardian][/countchars]=0][then]0[/then][else]1[/else][/if][/math]=2]<br>[/showif]
+	[guardian]
+	</td><td>
+	
+	[tel_nos]
+[/founditems][/search]
+</td><td align=center>
+
+	<a href="[thispage]?[security]&listing=[listing]&tab=[tab]&subtab=[level]&theyear=[theyear]&this_idno=[idno]&edit_stud=yes" [!]
+	[/!] class="printable"><i class="fa">&#xf040;</i></a>
+
+
+
+</td>
+</tr>
+[/founditems]
+</table>
+[/search]
+
+
+
+
+[/showif]
+
+
+
+
+
+</td></tr>
+</table>
+
+
+[showif "[my_photos]"="yes"]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:90%;">
+	<div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+	<div style="overflow-x:auto;">
+	<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+	ID No. [this_idno]</td><td align=right>
+	<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security][!]
+	[/!]&listing=[listing]&tab=[tab]&subtab=[subtab]&theyear=[theyear]" [!]
+	[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+	</td></tr>
+	<tr><td colspan=2 style="padding:10px;" class="top">
+	
+<h2>[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[this_idno]]
+[founditems][lastname], [firstname] [mdlname] [extn][/founditems]
+[/search]</h2>
+
+	<p>
+	[search table=[this_idno]_photo&nephotoiddata=[blank]&defolderyearsort=1]
+	<table border=1>
+	
+	[if [numfound]=0][then]
+	[showif "[sex]"="m"]<img src=[fldr]/img/male.png style="width:32px;height:32px;border-radius:50%;">[/showif]
+	[showif "[sex]"="f"]<img src=[fldr]/img/female.png style="width:32px;height:32px;border-radius:50%;">[/showif]
+	[/then][else]
+	<table cellpadding=7 cellspacing=0 border=0>
+	[founditems]
+	<tr><td style="font-size:24px;" class="top bottom left">[folderyear]</td><td class="top right bottom">
+	<img src="[fldr]/client/[theclient]/files/photo_stud/[folderyear]/[photoid]" style="width:32px;height:32px;border-radius:50%;"></td>
+	</tr>
+	[/founditems]
+	</table>
+	[/else][/if]
+	
+	</table>
+	[/search]
+	
+	<p>
+	</td></tr></table>
+	</div>
+	</div>
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+
+
+		[showif "[edit_stud]"="yes"]
+		<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+		[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+		<center>
+		<div style="max-width:90%;">
+		 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+		 <div style="overflow-x:auto;">
+			<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+			ID No. [this_idno]</td><td align=right>
+			<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security][!]
+			[/!]&listing=[listing]&tab=[tab]&subtab=[subtab]&theyear=[theyear]" [!]
+			[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+			</td></tr>
+			<tr><td colspan=2 style="padding:10px;" class="top">
+			<form method="post" action="[thispage]?[security]&listing=[listing]&tab=[tab]&subtab=[subtab]&theyear=[theyear]&this_idno=[this_idno]&save_this_edit=yes">
+				[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[this_idno]]
+				<table border=1 cellpadding=7 cellspacing=0>
+				[founditems]
+				<tr><td>Name</td><td>[lastname], [firstname]</td></tr>
+				<tr><td>Grade Level</td><td>
+				[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[subtab]][founditems][k12][/founditems][/search]
+				</td></tr>
+				<tr><td>Blood Type</td><td><input type="text" name="blood" style="width: 400px;" value="[blood]"></td></tr>
+				<tr><td>Father</td><td>[father]</td></tr>
+				<tr><td>Mother</td><td>[mother]</td></tr>
+				
+				<tr><td>Address</td><td><input type="text" name="address" style="width: 400px;" value="[address]"></td></tr>
+				<tr><td>Guardian</td><td><input type="text" name="guardian" style="width: 400px;" value="[guardian]"></td></tr>
+				<tr><td>Contact Person</td><td><input type="text" name="cont_person" style="width: 400px;" value="[cont_person]"></td></tr>
+				
+				<tr><td>Contact Numbers</td><td><input type="text" name="tel_nos" style="width: 400px;" value="[tel_nos]"></td></tr>
+	
+				[/founditems]
+				<tr><td colspan=2 align=center><button>Save</button></td></tr>
+				</table>
+				[/search]
+			</form>
+			
+			</td></tr></table>
+		</div>
+		</div>
+		</div>
+		</center>
+		</div>
+		[/showif]
+
+		[showif "[save_this_edit]"="yes"]
+		[replace db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[this_idno]][!]
+		[/!]blood=[url][blood][/url]&address=[url][address][/url]&cont_person=[url][cont_person][/url][!]
+		[/!]&guardian=[url][guardian][/url]&tel_nos=[url][tel_nos][/url][!]
+		[/!][/replace]
+		[redirect url=[url][thispage]?[security]&listing=[listing]&tab=[tab]&subtab=[subtab]&theyear=[theyear][/url]]
+		[/showif]

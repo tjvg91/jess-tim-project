@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948963414	08/26/2024	17:36:54	T1			walk-in												
+2	73948963414	08/26/2024	17:37:32							Bintana Roast Beef, with mash 	10060	1	220						
+3									y	Cappuccino 		1	150						

@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950653189	09/12/2024	14:46:29	G2 194			walk-in												
+2	73950653189	09/12/2024	14:46:52							Kare-kare Bowl	10063	1	320						
+3	73950653189	09/12/2024	14:47:39							Plain Rice	10041	1	25						
+4	73950653189	09/12/2024	14:48:36							Thick Bestek	10050	1	190						
+5	73950653189	09/12/2024	14:48:46							Avocado Shake	10025	2	120						
+6	73950653189	09/12/2024	14:48:57							Mango-Banana Shake	10024	1	120						

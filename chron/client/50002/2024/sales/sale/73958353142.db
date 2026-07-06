@@ -1,0 +1,10 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958353142	11/28/2024	14:45:42	T1			walk-in												
+2	73958353142	11/28/2024	14:46:05							Wings 	10057	1	280						
+3	73958353142	11/28/2024	14:46:14							Plain Rice	10041	1	25						
+4	73958353142	11/28/2024	14:46:24							Bintana Burger	10046	1	130						
+5	73958353142	11/28/2024	14:46:32							Spaghetti Filipina	10047	1	140						
+6	73958353142	11/28/2024	14:46:41							Thick Fries	10069	1	120						
+7	73958353142	11/28/2024	14:46:59							Iced Coffee	10002	2	100						
+8	73958353142	11/28/2024	14:47:18							Iced Calamansi	10019	2	120						
+9	73958353142	11/28/2024	14:47:26							Brownie ala Mode	10031	1	120						

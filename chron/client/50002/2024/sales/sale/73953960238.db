@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73953960238	10/15/2024	16:43:58	T.0			walk-in												
+2									y	Fruit cake		1	80						
+3									y	Spanish S.S		1	170						

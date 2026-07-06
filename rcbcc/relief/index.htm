@@ -1,0 +1,520 @@
+<!HAS_WEBDNA_TAGS>
+
+<!DOCTYPE html>
+<html>
+
+<title>Relief Effort</title>
+
+<meta property="og:title" content="Relief Effort: Bogo Quake & Typhoons Tino & Uwan">
+<meta property="og:description" content="Report on Bogo Quake & Typhoons Tino & Uwan Reflief Effort">
+<meta property="og:image" content="http://157.230.9.81/rcbcc/relief/jelson.jpg">
+<meta property="og:url" content="http://157.230.9.81/rcbcc/relief/">
+<meta property="og:type" content="website">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+
+<!--
+[text]t=d[/text]
+[text]fldr=../../[if [ipaddress]=127.000.000.001][then]webdna[/then][else]chron[/else][/if][/text]
+
+[text]theclient=50001[/text]
+[listwords delimiters=/&words=[thisurl]]
+[text]thispage=[word][/text]
+[/listwords]
+[!]==detect if safari===[/!]
+
+[text]safari_ver=[showif [findstring source=[browsername]&find=safari]>0][!]
+[/!][showif [findstring source=[browsername]&find=Version/]>0][!]
+[/!][getchars start=[findstring source=[math][browsername]&find=version/]+7[/math]&end=[math][browsername]&find=version/]+7[/math]][browsername][/getchars][!]
+[/!][/showif][!]
+[/!][/showif][/text]
+-->
+
+
+[text]theyear=2025[/text]
+
+[text]confidential=yes[/text]
+
+[text]themonth=[!]
+[/!][showif [theyear]=[format days_to_date %Y][math]{[date]}[/math][/format]][format days_to_date %m][math]{[date]}[/math][/format][/showif][!]
+[/!][showif [theyear]<[format days_to_date %Y][math]{[date]}[/math][/format]]12[/showif][!]
+[/!][/text]
+
+
+
+
+
+
+<link rel="shortcut icon" type="image/x-icon" href="[search table=files&eqfilenamedata=favicon.ico][!]
+[/!][if [numfound]=0][then][fldr]/img/favicon.ico[!]
+[/!][/then][else][fldr]/client/[theclient]/files/favicon.ico[!]
+[/!][/else][/if][!]
+[/!][/search]">
+
+<link rel="stylesheet" href="[fldr]/css/font-awesome.min.css">
+
+
+
+[include [fldr]/inc/003_darktheme.txt]
+[include [fldr]/inc/004_header.txt]
+
+<style>
+
+.zebra2:nth-child(even) {background-color: #111;}
+
+.bg {
+  background-image: url(background.jpg);
+  background-color:#000;
+  /* Full height */
+  height: 100%; 
+  /* Center and scale the image nicely */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+</style>
+
+
+<body topmargin=0 leftmargin=0 rightmargin=0 bottommargin=0 bgcolor=#212121>
+
+<div id="fb-root"></div>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v24.0&appId=287266461412556"></script>
+
+
+
+[text]keywordLength=128[/text]
+[text]chars=abcdefghijkmprstuvwxyz0123456789~@$^*ABCDEFGHJKLMNPQRSTUVWXYZ[/text]
+[text]max=[countchars][chars][/countchars][/text]
+[text]key=[/text]
+[loop start=1&end=[keywordLength]]
+  [text]X=[math]ceil([random format=float]*[max])[/math][/text]
+  [text]key=[key][getchars start=[X]&end=[X]][Chars][/getchars][/text]
+[/loop]
+
+[text]security=[key][/text]
+
+
+
+
+[showif "[display]"="[raw][display][/raw]"]
+[text]display=pbs[/text]
+[/showif]
+
+
+
+<div class="noprint">	
+	<div class="selector navshadow" style="position:fixed;width:100%;z-index:1000;">
+	<div class="nav_mobile">[include navmobile.txt]</div>
+	<div class="nav_tab">[include navdesk.txt]</div>
+	</div>
+	<div style="padding-bottom:43px;"></div>
+	<div class="nav_mobile"><div style="padding-bottom:13px;"></div></div>
+</div>
+
+
+
+
+
+
+
+[search db=[fldr]/data/client.db&eqclient_iddata=[theclient]]
+[founditems]
+[text]c=[public_id][/text]
+[/founditems]
+[/search]
+
+
+[!]===========modal====[/!]
+<div id="jelson" style="z-index:3;display:none;padding-top:30px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.6);">
+<div style="padding:5px;">
+<div style="margin:auto;position:relative;padding:0;outline:0;">
+<div style="padding:16px;" onclick="document.getElementById('jelson').style.display='none'">
+<span style="float:right;font-size:32px;cursor:pointer;">&times;</span>
+<div style="padding:5px;"></div>
+<center>
+<img src="jelson.jpg" height=480 style="box-shadow: 0px 0px 19px 15px rgba(0,0,0,0.35);">
+</center>
+</div></div></div></div>
+
+
+<div id="pepard" style="z-index:3;display:none;padding-top:30px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.6);">
+<div style="padding:5px;">
+<div style="margin:auto;position:relative;padding:0;outline:0;">
+<div style="padding:16px;" onclick="document.getElementById('pepard').style.display='none'">
+<span style="float:right;font-size:32px;cursor:pointer;">&times;</span>
+<div style="padding:5px;"></div>
+<center>
+<img src="pepard.jpg" height=480 style="box-shadow: 0px 0px 19px 15px rgba(0,0,0,0.35);">
+</center>
+</div></div></div></div>
+
+
+
+<div id="bogo" style="z-index:3;display:none;padding-top:30px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.6);">
+<div style="padding:5px;">
+<div style="margin:auto;position:relative;padding:0;outline:0;">
+<div style="padding:16px;">
+<span style="float:right;font-size:32px;cursor:pointer;" onclick="document.getElementById('bogo').style.display='none'">&times;</span>
+<div style="padding:5px;"></div>
+<center>
+[!]<img src="bogo.jpg" height=480 style="box-shadow: 0px 0px 19px 15px rgba(0,0,0,0.35);">[/!]
+
+<div style="max-width:600px">
+  <img class="mySlides" src="bogo.jpg" style="width:100%;">
+  <img class="mySlides" src="tabogon1.jpg" style="width:100%;display:none">
+  <img class="mySlides" src="tabogon2.jpg" style="width:100%;display:none">
+
+	<div>
+	<img class="demo w3-opacity w3-hover-opacity-off" src="bogo.jpg" style="height:108px;cursor:pointer" onclick="currentDiv(1)">
+	<img class="demo w3-opacity w3-hover-opacity-off" src="tabogon1.jpg" style="height:108px;cursor:pointer" onclick="currentDiv(2)">
+	<img class="demo w3-opacity w3-hover-opacity-off" src="tabogon2.jpg" style="height:108px;cursor:pointer" onclick="currentDiv(3)">
+	</div>
+
+</div>
+
+
+
+
+
+
+
+</center>
+</div></div></div></div>
+
+
+<div id="clothes" style="z-index:3;display:none;padding-top:30px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.6);">
+<div style="padding:5px;">
+<div style="margin:auto;position:relative;padding:0;outline:0;">
+<div style="padding:16px;" onclick="document.getElementById('clothes').style.display='none'">
+<span style="float:right;font-size:32px;cursor:pointer;">&times;</span>
+<div style="padding:5px;"></div>
+<center>
+<img src="clothes.jpg" height=480 style="box-shadow: 0px 0px 19px 15px rgba(0,0,0,0.35);">
+</center>
+</div></div></div></div>
+
+<script>
+function currentDiv(n) {
+  showDivs(slideIndex = n);
+}
+
+function showDivs(n) {
+  var i;
+  var x = document.getElementsByClassName("mySlides");
+  var dots = document.getElementsByClassName("demo");
+  if (n > x.length) {slideIndex = 1}
+  if (n < 1) {slideIndex = x.length}
+  for (i = 0; i < x.length; i++) {
+    x[i].style.display = "none";
+  }
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" w3-opacity-off", "");
+  }
+  x[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " w3-opacity-off";
+}
+</script>
+[!]===========modal====[/!]
+
+
+
+
+
+
+<center>
+<div style="overflow-x:hidden;" class="[!]scrollbar[/!][hideif [ipaddress]=127.000.000.001] noprint[/hideif]">
+
+[!]=============start report======[/!]
+
+
+<div style="padding:10px;" class="bg">
+
+<div style="padding:5px;">&nbsp;</div>
+
+<table border=0 cellpadding=7 cellspacing=0 class="top right bottom left" style="padding:12px;border-radius:5px;">
+<tr><td colspan=5 align=center>
+
+
+<div style="font-size:18px;line-height: 1.5;text-justify: inter-word;">
+
+A Consolidated Report for the Joint Relief Effort<br>
+in response to the Bogo Quake & Typhoons Tino & Uwan<br>
+Updated: 12/21/2025
+  
+</div>
+
+
+
+
+<div class="bottom" style="height:15px;"></div>
+
+
+
+</td></tr>
+
+<tr><td colspan=5 align=right>
+
+
+[!]
+https://developers.facebook.com/docs/plugins/share-button/#configurator
+<span class="fb-like" data-href="http://157.230.9.81/rcbcc/relief/" data-width="" data-layout="" data-action="" data-size="" data-share="true" style="width:100px;background-color:transparent;"></span>
+[/!]
+
+
+
+
+
+<span class="fb-share-button" data-href="http://157.230.9.81/rcbcc/relief/" data-layout="" data-size="">
+<a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F157.230.9.81%2Frcbcc%2Frelief%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore printable">Share <i class="fa">&#xf1e0;</i></a></span>
+
+
+</td></tr>
+[!]============start liquidation======[/!]
+
+
+<tr><td colspan=5>RECEIPTS</td></tr>
+
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/04/2025</td><td>BPI *86622</td><td valign=top align=center>Neri</td><td align=right valign=top>500.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/04/2025</td><td>Gcash *23867</td><td valign=top align=center>Neri</td><td align=right valign=top>1,500.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/04/2025</td><td>Gcash, *45094, 0939***5432</td><td valign=top align=center>Neri</td><td align=right valign=top>2,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/05/2025</td><td>Offering Pouch</td><td valign=top align=center>d. Jess</td><td align=right valign=top>4,600.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/05/2025</td><td>Unknown, Gotyme *24001</td><td valign=top align=center>Neri</td><td align=right valign=top>100.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/05/2025</td><td>Gcash *12704, 0922***2574</td><td valign=top align=center>Neri</td><td align=right valign=top>1,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/05/2025</td><td>Gcash *71769, 0970***7350, JA ***E G</td><td valign=top align=center>Neri</td><td align=right valign=top>2,200.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/05/2025</td><td>Gcash *57425, 0909***6676</td><td valign=top align=center>Neri</td><td align=right valign=top>1,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/05/2025</td><td>Gcash *91102, 0906***1974, LE**** A P</td><td valign=top align=center>Neri</td><td align=right valign=top>200.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/05/2025</td><td>Gethsemane Independent Baptist Fellowship c/o Renante Daayata</td><td valign=top align=center>Neri</td><td align=right valign=top>2,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/05/2025</td><td>Sovereign Grace Baptist Fellowship Tacloban</td><td valign=top align=center>Neri</td><td align=right valign=top>5,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/05/2025</td><td>Gcash *16142, 0918***6636, MI****D A.</td><td valign=top align=center>Neri</td><td align=right valign=top>500.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/05/2025</td><td>Gcash *23958, 0917***7738</td><td valign=top align=center>Neri</td><td align=right valign=top>1,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/06/2025</td><td>LRBC Ptr Fidel</td><td valign=top align=center>Neri</td><td align=right valign=top>7,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/06/2025</td><td>Gcash *19731, 0997***7901, Sh***A L.</td><td valign=top align=center>Neri</td><td align=right valign=top>2,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/06/2025</td><td>Gcash *49507, 0917***2338, No**I T.</td><td valign=top align=center>Neri</td><td align=right valign=top>1,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/06/2025</td><td>Gcash *28495, 0915***3145, Ro****A A.</td><td valign=top align=center>Neri</td><td align=right valign=top>4,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/07/2025</td><td>David G's parents</td><td valign=top align=center>Neri</td><td align=right valign=top>10,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/08/2025</td><td>Gcash *69906, 0956***7531, AR**E M.</td><td valign=top align=center>Neri</td><td align=right valign=top>800.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/08/2025</td><td>Gcash *04722, 0917***2338, NO**I T.</td><td valign=top align=center>Neri</td><td align=right valign=top>3,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/10/2025</td><td>LRBC Ptr Fidel</td><td valign=top align=center>Neri</td><td align=right valign=top>3,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/13/2025</td><td>Ozamis Reformed Baptist Church (*84866)</td><td valign=top align=center>Neri</td><td align=right valign=top>10,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/13/2025</td><td>Ozamis Reformed Baptist Church (*78496)</td><td valign=top align=center>Neri</td><td align=right valign=top>1,550.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/16/2025</td><td>Libjo Covenant Baptist Church</td><td valign=top align=center>Neri</td><td align=right valign=top>10,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/18/2025</td><td>Redeemed by Grace Baptist Church, QC Pastor Diego Bulatao</td><td valign=top align=center>d. Jess</td><td align=right valign=top>10,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/31/2025</td><td>Shang / Leslie Branzuela</td><td valign=top align=center>ptr. Paul</td><td align=right valign=top>21,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>11/08/2025</td><td>Brethren from Tagum, Clent Serrano (metrobank transfer), for meds</td><td valign=top align=center>d. Jess</td><td align=right valign=top>1,500.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>11/09/2025</td><td>Offering Pouch, special offering</td><td valign=top align=center>d. Jess</td><td align=right valign=top>5,600.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>11/11/2025</td><td>Redeemed by Grace Baptist Church, QC Ptr Bulatao</td><td valign=top align=center>d. Jess</td><td align=right valign=top>5,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>11/16/2025</td><td>Cash from Leslie B.</td><td valign=top align=center>d. Jess</td><td align=right valign=top>3,050.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>11/27/2025</td><td>Pastor Jorge Gumop-as</td><td valign=top align=center>d. Jess</td><td align=right valign=top>10,000.00</td></tr>
+
+<tr><td class="top bottom">&nbsp;</td><td colspan=3  class="top bottom">TOTAL RECEIPTS</td><td align=right  class="top bottom">130,100.00</td></tr>
+
+<tr><td colspan=5>LESS: EXPENSES</td></tr>
+
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>10/08/2025</td><td>24 packs rice @ 25kg/ea (600kg)</td><td valign=top align=center>Racky</td><td align=right valign=top>22,800.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top></td><td>Transportation / fuel expenses</td><td valign=top align=center>Racky</td><td align=right valign=top>1,500.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top></td><td>Cash for Emmanuel Bogo Fundamental Church</td><td valign=top align=center>Racky</td><td align=right valign=top>30,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top></td><td>Cash for Calnaan Valley Fundamental Baptist Church,Tabogon</td><td valign=top align=center>Racky</td><td align=right valign=top>30,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top></td><td>Gcash to Meloy of Medellin</td><td valign=top align=center>Neri</td><td align=right valign=top>1,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>11/01/2025</td><td>Cash for Nick church, San Remegio</td><td valign=top align=center>Racky</td><td align=right valign=top>10,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top></td><td>Transportation / fuel expenses</td><td valign=top align=center>Racky</td><td align=right valign=top>2,500.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top></td><td>Cash for Lara, NCC, Medellin</td><td valign=top align=center>Racky</td><td align=right valign=top>2,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top></td><td>Solar-powered lamps</td><td valign=top align=center>Racky</td><td align=right valign=top>4,616.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>11/12/2025</td><td>Plastic Bags</td><td valign=top align=center>Kemuel</td><td align=right valign=top>173.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top></td><td>Masking tape</td><td valign=top align=center>Kemuel</td><td align=right valign=top>172.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top></td><td>XXL black bag</td><td valign=top align=center>Kemuel</td><td align=right valign=top>591.50</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top></td><td>Transportation / fuel expenses</td><td valign=top align=center>Kemuel</td><td align=right valign=top>500.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top></td><td>Doxycycline</td><td valign=top align=center>Monsiok</td><td align=right valign=top>3,000.00</td></tr>
+<tr class="zebra2"><td>&nbsp;</td><td align=center valign=top>12/21/2025</td><td>cash assistance, Jelson (Talisay flood)</td><td valign=top align=center>d. Jess</td><td align=right valign=top>21,247.50</td></tr>
+
+<tr><td class="top bottom">&nbsp;</td><td colspan=3  class="top bottom">TOTAL EXPENSES</td><td align=right  class="top bottom">130,100.00</td></tr>
+
+<tr><td class="thick" colspan=4>BALANCE END</td><td align=right class="thick">0.00</td></tr>
+
+
+[!]============end liquidation======[/!]
+
+<tr><td colspan=5 align=center>
+<p><hr style="width:60%;"><p>
+<div style="padding:2px;">
+Our people must also learn to engage in good deeds to meet pressing needs,<br>
+so that they will not be unfruitful.<br>
+Titus 3:14 <small>NASB</small>
+</div>
+<p><hr style="width:60%;"><p>
+</td></tr>
+
+
+
+
+<tr><td colspan=5 align=center>
+	<table style="text-align:left;max-width:600px;line-height:1.6;" cellpadding=0 cellspacing=0 border=0>
+	<tr><td colspan=2 style="font-weight:bold;"><U>Disaster Relief Efforts: Earthquake and Typhoon Response:</U></td></tr>
+	<tr><td colspan=2>&nbsp;</td></tr>
+	<tr><td colspan=2>
+		The whole operation was overseen by the elders of Redeemer's Covenant Baptist Church of Cebu (RCBCC) .
+		<p>
+		Following the 6.9 earthquake in Bogo, Northern Cebu on Sept 30, certain RCBCC members initiated the gathering of funds. 
+		A special offering was also being done and more were coming in. Other churches likewise sent out their financial support.
+		<p>
+		As Typhoons Kalmaegi/Tino (Oct 4) and Fung-wong/Uwan (Nov 7) subsequently struck the region, the scope of the relief effort was 
+		broadened to provide continuous aid to those affected by both the earthquake and the tropical storms.
+		
+		
+	</td></tr>
+	
+	<tr><td colspan=2>
+	Financial Summary:<p>
+			<center>
+			<table cellpadding=2 cellspacing=0 border=0 style="width:60%;">
+			
+<tr><td colspan=2><b>Receipts:</b></td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Individuals</td><td align=right>27,800.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Pouch</td><td align=right>10,200.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Groups / Churches</td><td align=right>68,050.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Leslie / Bintana</td><td align=right>24,050.00</td></tr>
+<tr><td class="top bottom">Total Receipts</td><td align=right class="top bottom">130,100.00</td></tr>
+<tr><td colspan=2><b>Less: Expenses</b></td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Rice</td><td align=right>22,800.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Solar-powered lamps</td><td align=right>4,616.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Cash assistance</td><td align=right>94,247.50</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Packaging</td><td align=right>936.50</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Meds</td><td align=right>3,000.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td style="padding-left:20px;">Fuel cost</td><td align=right>4,500.00</td></tr>
+<tr><td class="top bottom">Total Expenses</td><td align=right class="top bottom">130,100.00</td></tr>
+<tr><td class="thick">Net Balance</td><td align=right class="thick">0.00</td></tr>
+
+[text]receipt=130100[/text]
+[text]expense=130100[/text]
+[text]balance=0[/text]
+
+	
+			
+			</table>
+			</center>
+
+
+	</td></tr>
+	<tr><td>&nbsp;</td></tr>
+	<tr><td valign=top style="width:80px;">Oct 08, 2025</td><td valign=top>
+		<b>First Bogo Relief Run</b><p>
+		<img src=jelson.jpg onclick="document.getElementById('jelson').style.display='block'" style="cursor:pointer;width:100px;margin-left:5px;" align=right>
+		Two men traveled to Bogo: a visitor with his vehicle and one of the members from the RCBCC church. 
+		They were able to purchase and distribute 24 sacks (25kg each) of rice and cash. This relief effort was 
+		coordinated and held at the Emmanuel Bogo Fundamental Church, led by Pastor Isagani Nailon. This church 
+		was initially consulted and served as the local contact, as Pastor Nailon is known by one of the RCBCC members.
+		
+	</td></tr>
+	<tr><td colspan=2>&nbsp;</td></tr>
+	<tr><td valign=top>Nov 01, 2025</td><td valign=top>
+		<b>Second Bogo Relief Wave</b><p>
+		Additional men from RCBCC joined in & returned to the area to deliver a second wave of aid and continue relief operations. 
+		<img src=bogo.jpg onclick="document.getElementById('bogo').style.display='block'" style="cursor:pointer;width:100px;margin-left:5px;" align=right>
+		The team distributed solar-powered lamps and additional cash assistance.
+		<p> 
+		This effort was again partnered with the Emmanuel Bogo Fundamental Church and was joined 
+		by Pastor Jonathan Rondina Nuena of Calnaan Valley Fundamental Baptist Church of Tabogon.
+		Cash assistance was also provided to a church in San Remigio, where Nick Gandionco is a member, and to another in Medellin.
+
+	</td></tr>
+	<tr><td colspan=2>&nbsp;</td></tr>
+	<tr><td valign=top>Nov 08, 2025</td><td valign=top><b>Local Clean-up Drive</b><p>
+	
+		<img src=pepard.jpg onclick="document.getElementById('pepard').style.display='block'" style="cursor:pointer;width:100px;margin-left:5px;" align=right>
+
+		A church team performed a clean-up of two houses belonging to regular RCBCC visitors.<p>
+		They first worked on a house (owned by the visitor mentioned in the preceding Oct 8 first response) in Talisay on a prior date, 
+		and then cleaned a second one located in Bonifacio Street, Cebu City.<p>
+		Following the clean-up drive, the team was advised to take leptospirosis medicine, particularly those exposed during the clean-up. 
+		As suggested by a pastor, the purchase of this medicine can be funded using a specific donation with permission for such purpose.
+
+	</td></tr>
+	<tr><td colspan=2>&nbsp;</td></tr>
+	<tr><td valign=top>Nov 12, 2025</td><td valign=top>
+		<b>Talisay Clothing Drive</b><p>
+		<img src=clothes.jpg onclick="document.getElementById('clothes').style.display='block'" style="cursor:pointer;width:100px;margin-left:5px;" align=right>
+	
+		Another team was organized to manage the clothing drive for those affected by Typhoon Tino's catastrophic flooding of the Mananga River. 
+		They successfully gathered the clothes and subsequently completed a clothes distribution event in Talisay City.
+		
+		
+	</td></tr>
+
+	<tr><td colspan=2><hr></td></tr>
+	
+	<tr><td colspan=2>
+[!]=======
+	<p>
+	The joint relief effort concluded with total receipts of [format thousands 0.2f][receipt][/format] against total expenses of 
+	[format thousands 0.2f][expense][/format], resulting in an excess cash balance (Cash on Hand) of [format thousands 0.2f][balance][/format].
+	<p>
+	To simplify accountability and enable the potential transfer of residual amounts into a dedicated Relief Fund for similar future emergency response, 
+	the Elders has resolved that the entire expenditure of [format thousands 0.2f][expense][/format] shall be charged first and in full against External Contributions. 
+	Consequently, the resulting excess cash balance of  [format thousands 0.2f][balance][/format] is formally and entirely attributed to Internal Contributions.
+	<p>
+======[/!]
+	<p>
+	This Joint Relief Effort has now reached its conclusion, 
+	with 100% of receipts fully utilized in field operations and community aid. 
+	We thank all our partners and volunteers for their active participation in response to these calamities.
+	<p>
+	
+	<div style="text-align:right;font-weight:bold;padding-right: 10%;margin-bottom:10%;">~ The Elders of Redeemer’s Covenant Baptist Church of Cebu</div>
+
+	<p>
+
+	<center>
+	-oOo-
+	</center>
+	</td></tr>
+	</table>	
+
+
+
+	</td></tr>
+	
+	</table>
+
+
+
+
+</td></tr>
+
+
+
+</table>
+<div style="padding:10px;" class="noprint">&nbsp;</div>
+
+<div style="text-align:left;max-width:620px;">
+<h2>Comments</h2>
+[include comment.txt]
+</div>
+
+<div style="padding:25px;" class="noprint">&nbsp;</div>
+</div>
+
+
+
+
+[!]=============end report======[/!]	
+
+
+</div>
+
+</center>
+
+
+
+
+
+
+
+<div class="noprint">
+[include footer.txt]
+</div>
+</body>
+</html>

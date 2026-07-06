@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952459414	09/30/2024	16:30:14	G2 122			walk-in												
+2									y	Cappuccino 		1	150						
+3	73952459414	09/30/2024	16:31:02							Bulletproof - Senorita	10010	1	140						
+4	73952459414	09/30/2024	18:42:55							Tuna Omelette	10064	1	150						
+5	73952459414	09/30/2024	18:43:04							Bintana Burger	10046	1	130						

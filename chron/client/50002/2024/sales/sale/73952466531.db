@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952466531	09/30/2024	18:28:51	T5 129			walk-in												
+2	73952466531	09/30/2024	18:29:53							Wings 	10057	1	280						
+3	73952466531	09/30/2024	18:30:02							Thick Bestek	10050	1	190						
+4	73952466531	09/30/2024	18:30:11							Plain Rice	10041	2	25						
+5	73952466531	09/30/2024	18:30:21							Iced Tea Pitcher	10014	1	160						

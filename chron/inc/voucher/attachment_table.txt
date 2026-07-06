@@ -1,0 +1,292 @@
+[table name=img_attachment&fields=seq,filename,size]
+[listfiles path=[fldr]/client/[theclient]/[theyear]/sub/] 
+[index]	[filename]	[size]
+[/listfiles][/table]
+
+
+
+[!]
+[search table=img_attachment&bwfilenamedata=[doc_no]&filenamesort=1]
+[founditems]
+[filename] = [size]<br>
+[/founditems]
+[/search]
+
+[/!]
+
+
+
+
+[!]===moved to attach.txt====
+[search table=img_attachment&bwfilenamedata=[doc_no]]
+[founditems]+[size][/founditems]
+[text]attach_qty=[numfound][/text]
+[text]count_attach=[!]
+[/!][showif [numfound]=0]0[/showif][!]
+[/!][showif [numfound]=1]1[/showif][!]
+[/!][showif [numfound]=2]2[/showif][!]
+[/!][showif [numfound]>2]3[/showif][!]
+[/!][/text]
+[/search]
+[text]numitemspertr=[count_attach][/text]
+[text]numitemspertr=3[/text]
+[text]numsampleimages=5[/text] <!-- removed-->
+[/!]
+
+
+
+[text]numitemspertr=3[/text]
+
+
+
+[!]---this will fill out the last <tr> 
+with the right number of these: "<td align=center> &nbsp; </td>" ...as was requested.---[/!]
+<table border=0 cellpadding=10 cellspacing=0 width=100% class="left">
+
+<tr><td colspan=3 class="top bottom right">
+	<table cellpadding=2 cellspacing=0 border=0 width=100%><tr><td align=left>
+	<span class="fa">&#xf0c6;</span> attachments
+	[!]
+	[include [fldr]/inc/voucher/upload.txt]
+	[/!]
+	
+	([attach_size] bytes)
+	
+	</td><td align=right><span style="padding:4px; border:1px solid #000;">[format .2d][attach_qty][/format]</span></td></tr></table>
+</td></tr>
+
+[search table=img_attachment&bwfilenamedata=[doc_no]&startat=[url][startat][/url]&filenamesort=1]
+[text]totalitems=[numfound][/text]
+[founditems]
+
+[showif [index]=1]
+<tr>
+[text]trstatus=open[/text]
+[text]tdsthistr=0[/text]
+[/showif]
+
+[text]tdsthistr=[math][tdsthistr]+1[/math][/text]
+
+
+<td align=center valign=bottom [search db=[fldr]/client/[theclient]/[theyear]/images.db&eqpicturedata=[filename]]
+[founditems][showif "[action]"="del[seq]_confirm"] id=error[/showif][/founditems]
+[/search] class="right bottom"[showif [search db=[fldr]/client/[theclient]/[theyear]/images.db&eqpicturedata=[filename]][!]
+[/!][countchars][founditems][dimension][/founditems][/countchars][/search]=0] bgcolor=#222[/showif]>
+
+
+
+
+[text]this_doc_no=[doc_no][/text]
+
+[!]====[filename]===========[/!]
+
+
+[search db=[fldr]/client/[theclient]/[theyear]/images.db&neseqdata=[blank]]
+[if [numfound]=0][then]
+[text]next_imgsec=01[/text]
+[/then][else]
+[text]next_imgsec=[format .2d][math][max field=seq]+1[/math][/format][/text]
+[/else][/if]
+[/search]
+
+
+
+[search db=[fldr]/client/[theclient]/[theyear]/images.db&eqpicturedata=[filename]]
+
+
+
+
+
+[showif [numfound]=0]
+<span class="fa" style="font-size:32px;padding-bottom:25px;padding-top:75px;">&#xf03e;</span>
+[hideif "[del_unmanage_pic]"="yes"]
+<a href="[thispage]?[security]&theyear=[theyear]&modal=voucher_attach&doc=[doc]&doc_no=[this_doc_no]&del_unmanage_pic=yes" class="printable"><i class="fa">&#xf00d;</i></a>
+[/hideif]
+<div style="width:50px;background-color:#000;color:#fff;">[index]</div>
+
+<form method="post" action="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=voucher_attach&subaction=log_image#save[seq]">
+[!]=======================
+<input type="hidden" name="command" value="append">
+<input type="hidden" name="db" value="[fldr]/client/[theclient]/[theyear]/images.db">
+========================[/!]
+<input type="hidden" name="seq" value="[next_imgsec]">
+<input type="hidden" name="picture" value="[filename]">
+<input type="hidden" name="doc" value="dv">
+<input type="hidden" name="doc_no" value="[this_doc_no]">
+<input type="submit" value="manage size">
+</form> 
+
+
+[/showif]
+
+[showif "[del_unmanage_pic]"="yes"]
+[deletefile file=[fldr]/client/[theclient]/[theyear]/sub/[filename]]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&modal=voucher_attach&doc=[doc]&doc_no=[this_doc_no][/url]]
+[/showif]
+
+
+
+
+[hideif [numfound]=0]
+[founditems]
+<a href="[fldr]/client/[theclient]/[theyear]/sub/[picture]" target=_blank>
+<img src=[fldr]/client/[theclient]/[theyear]/sub/[picture] width=120 border=0></a>
+[/founditems]
+[/hideif]
+
+<a name="save[seq]"></a>
+
+
+[founditems]
+
+
+<a name="[picture]"></a>
+
+<a name="save2[seq]"></a>
+
+<div style="border:1px solid #000; padding:4px;">
+
+[hideif "[action]"="del[seq]_confirm"]
+	<a href="[thispage]?[security]&theyear=[theyear]&modal=voucher_attach&action=del[seq]_confirm&doc=[doc]&doc_no=[this_doc_no]&picture=[picture]#[picture]">del</a> | 
+
+	[if "[action]"="replace[seq]"][then]
+	Replacing...[/then][else]
+	<a href="[thispage]?[security]&theyear=[theyear]&modal=voucher_attach&action=replace[seq]&doc=[doc]&doc_no=[this_doc_no]&picture=[picture]#[picture]">replace[seq]</a>
+	[/else][/if]
+
+	[showif "[action]"="replace[seq]"]
+	<div style="z-index:300;display:block;padding-top:180px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="z-index:300;display:block;padding-top:180px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+		<div class="w3-container">
+		<table bgcolor=white><tr><td>
+		Old<br>
+		<img src=[fldr]/client/[theclient]/[theyear]/sub/[picture] width=150>
+		</td><td>New Picture<br>
+		<h1>Re-upload [picture]</h1>
+		</td></tr>
+		<tr><td colspan=2>
+		<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[this_doc_no]&picture=[picture]#[picture]">Close</a>
+		</td></tr></table>
+		</div>
+	</center>
+	</div>
+	[/showif]
+
+[/hideif]
+
+	[showif "[action]"="del[seq]_confirm"]
+	are you sure to delete? 
+	<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[this_doc_no]&modal=voucher_attach&subaction=del[seq]_now&picture=[picture]">yes</a> | 
+	<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[this_doc_no]&modal=voucher_attach">no</a> [this_doc_no]
+	[/showif]
+
+	[showif "[subaction]"="del[seq]_now"]
+	[delete db=[fldr]/client/[theclient]/[theyear]/images.db&eqpicturedata=[picture]]
+	[deletefile file=[fldr]/client/[theclient]/[theyear]/sub/[filename]]
+	[picture]
+	<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[this_doc_no]&modal=voucher_attach">ok</a>
+	[/showif]
+
+
+</div>
+[/founditems]
+<div style="padding:5px;"></div>
+
+
+	[showif "[action]"="del[seq]_confirm"]
+	are you sure to delete? 
+	<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[this_doc_no]&modal=voucher_attach&subaction=del[seq]_now&picture=[picture]">yes</a> | 
+	<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[this_doc_no]&modal=voucher_attach">no</a> [this_doc_no]
+	[/showif]
+	
+
+[hideif [numfound]=0]
+[founditems]
+<form method="post" action="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[this_doc_no]&modal=voucher_attach#save2[seq]">
+<input type="hidden" name="command" value="replace">
+<input type="hidden" name="template" value="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[this_doc_no]">
+<input type="hidden" name="db" value="[fldr]/client/[theclient]/[theyear]/images.db">
+<input type="hidden" name="eqseqdata" value="[seq]">
+<select name="dimension">
+<option value=""></option>
+
+<option value="max-width: auto;height: 380px;"[showif "[dimension]"="max-width: auto;height: 380px;"] selected[/showif]>Full height[!]380ht, auto w[/!]</option>
+<option value="max-width: auto;height: 300px;"[showif "[dimension]"="max-width: auto;height: 300px;"] selected[/showif]>Small[!]fit h, auto w[/!]</option>
+<option value="max-width: 600px;height: auto;"[showif "[dimension]"="max-width: 600px;height: auto;"] selected[/showif]>Large[!]fit w, auto h[/!]</option>
+<option value="max-width: 300px;height: auto;"[showif "[dimension]"="max-width: 300px;height: auto;"] selected[/showif]>Enlarge[!]w limit 300px[/!]</option>
+</select><br>
+<input type="submit" value="Save Dimension">
+</form> 
+
+
+
+
+
+[!]===
+<a href="#save[seq]">go here save3[seq]</a>
+<a name="save[seq]">save3[seq]</a>
+====[/!]
+[/founditems]
+[/hideif]
+[/search]
+
+[!]===============[/!]
+
+
+
+</td>
+[showif [index]\[numitemspertr]]</tr>
+[text]trstatus=closed[/text]
+	[hideif [index]=[totalitems]]<tr>
+	[text]trstatus=open[/text]
+	[text]tdsthistr=0[/text]
+	[/hideif]
+[/showif]
+[/founditems]
+
+[if ("[trstatus]"="open")]
+[then]
+[!]---here we fill in any empty td slots with blanks, and close the tr---[/!]
+[text]numblankstdsneeded=[math][numitemspertr]-[tdsthistr][/math][/text]
+[loop start=1&end=[numblankstdsneeded]&advance=1]
+<td width=30% align=center class="right bottom"><div style="height:200px;">
+<div style="height:40%;">&nbsp;</div>
+<div style="height:60%;font-size:24px;">
+
+<span onclick="document.getElementById('id_upload').style.display='block'" class="fa" style="color:#000;cursor:pointer;">&#xf093;</span>
+
+</div>
+</div> 
+
+
+</td>
+[/loop]
+</tr>
+[/then]
+[/if]
+<tr><td colspan=3 class="bottom right">
+&nbsp;
+[hideif [numfound]=0]
+
+<a href="#" onclick="document.getElementById('id_upload').style.display='block'">Upload Attachment</a> <span class='fa'>&#xf08e;</span>
+[/hideif]
+
+</td></tr>
+[/search]
+</table>
+
+
+[showif "[subaction]"="log_image"]
+
+
+seq=[seq]&picture=[picture]&doc=[doc]&doc_no=[doc_no]
+
+[append db=[fldr]/client/[theclient]/[theyear]/images.db]seq=[seq]&picture=[picture]&doc=[doc]&doc_no=[doc_no][/append] 
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=voucher_attach[/url]]
+[/showif]
+
+

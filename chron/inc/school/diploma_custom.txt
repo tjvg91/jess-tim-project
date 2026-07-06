@@ -1,0 +1,73 @@
+
+[hideif "[get_diploma_id]"="[raw][get_diploma_id][/raw]"]
+	
+	<div style="width:1030px;height:750px;position: relative; background: url([fldr]/client/[theclient]/files/diploma/[!]
+	[/!][search table=diploma&eqdiploma_gradedata=[latestlevel]][!]
+	[/!][founditems][canva_cert][/founditems][/search]);[!]
+	[/!]background-repeat: no-repeat;background-size: contain;">
+	
+	<div style="position: absolute;width: 1020px;top: 160px;text-align: center;color: #254118;">
+	<table border=0 cellpadding=0 cellspacing=0 width=100%><tr><td align=center>
+	
+		<table cellpadding=0 cellspacing=0 style="font-family: [name_font];font-size: 96px;font-weight: 100;width:800px;text-align:center;">
+		<tr><td id="resize_text" contenteditable="true">[!]
+		[/!][firstname]
+		[!]
+		[/!][hideif "[mdlname]"="n/a"] [!]
+		[/!][if [countchars][firstname] [mdlname] [lastname] [extn][/countchars]>29][then]
+		[getchars start=1&end=1][mdlname][/getchars].
+		[/then][else][mdlname][/else][/if] [/hideif][!]
+		[/!] [lastname] [extn][!]
+		[/!]</td></tr></table>[!]
+	[/!]</td></tr>[!]
+	[/!]<tr><td align=center>[!]
+		[/!]<table border=0 cellpadding=0 cellspacing=0 style="font-family: glassantiqua; font-size: 28px;line-height: 115%;">
+		<tr><td align=center contenteditable="true">[!]
+		[/!](Learner's Reference Number: [lrn])<br>
+		has attended and has satisfactorily completed<br>
+		[uppercase][search table=diploma&eqdiploma_gradedata=[latestlevel]][founditems][papel][/founditems][/search][/uppercase]
+		<br>
+		during the
+		<br>
+		School Year [latestsy]-[math][latestsy]+1[/math]
+		<br>
+		and is therefore awarded this Certificate of Promotion to 
+		[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[math][latestlevel]+1[/math]]
+		[founditems][k12][/founditems][/search]
+		<br>
+		Signed in the City of Cebu, Philippines this [graduation_day].
+		</td></tr></table>[!]
+	[/!]</td></tr>[!]
+	[/!]</table>
+	</div>
+[/hideif]
+
+
+[hideif "[get_loyalty_id]"="[raw][get_loyalty_id][/raw]"]
+	<div style="width:1030px;height:750px;position: relative; background: url([fldr]/client/[theclient]/files/diploma/loyalty.png);[!]
+	[/!]background-repeat: no-repeat;background-size: contain;">
+	
+	<div style="position: absolute;width: 1020px;top: 200px;text-align: center;color: #254118;">
+	<table border=0 cellpadding=0 cellspacing=0 width=100%><tr><td align=center>[!]
+		[/!]<table cellpadding=0 cellspacing=0 style="font-family: remora;font-size: 60px;font-weight: 100;width:800px;text-align:center;">
+		<tr><td id="resize_text" contenteditable="true">[!]
+		[/!][firstname]
+		[!]
+		[/!][hideif "[mdlname]"="n/a"] [!]
+		[/!][if [countchars][firstname] [mdlname] [lastname] [extn][/countchars]>29][then]
+		[getchars start=1&end=1][mdlname][/getchars].
+		[/then][else][mdlname][/else][/if] [/hideif][!]
+		[/!] [lastname] [extn][!]
+		[/!]</td></tr></table>[!]
+	[/!]</td></tr>[!]
+	[/!]<tr><td align=center><div style="padding:50px;"></div>[!]
+		[/!]<table border=0 cellpadding=0 cellspacing=0 style="font-family: glassantiqua; font-size: 24px;"><tr><td align=center>[!]
+		[/!]This award is given to the student who has attended our school from 
+		[showif [latestlevel]=114]Grade 3 to Grade 10.[/showif]
+		[showif [latestlevel]=110]Kinder 1 to Grade 6.[/showif]<br>
+		Signed in the City of Cebu, Philippines this [graduation_day].
+		</td></tr></table>[!]
+	[/!]</td></tr>[!]
+	[/!]</table>
+	</div>
+[/hideif]

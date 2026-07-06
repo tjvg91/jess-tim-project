@@ -1,0 +1,35 @@
+
+
+
+
+<div id="id_upload" class="w3-modal">
+<div class="w3-modal-content">
+<div class="w3-container">
+<center>
+<table border=0 width=600 bgcolor=#fff cellpadding=7 cellspacing=0><tr><td class="bottom">Upload an attachment (image)</td><td align=right class="bottom">
+<span onclick="document.getElementById('id_upload').style.display='none'" style="font-size:32px;cursor:pointer;">&times;</span>
+</td></tr><tr><td colspan=2>[search table=sub&bwattachdata=[doc_no]][showif [numfound]>0][!]===[founditems][index]. [attach] = [doc_no][hideif [index]=1]_[math][index]-1[/math][/hideif].png<br>[/founditems]===[/!][text]next_file=[doc_no]_[format .3d][math][numfound][/math][/format].jpg[/text][/showif][showif [numfound]=0][text]next_file=[doc_no]_000.jpg[/text][/showif][/search]<br>New filename = [next_file]<br><a href="upload.dna?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&next_file=[next_file]" target="upload_frame">Upload an image:</a><br>
+
+<iframe src="upload.dna?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&next_file=[next_file]" name="upload_frame" width=400 height=150 border=0 style="border: 1px solid #000;"></iframe><br>
+
+
+
+
+<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&action=reload">move & reload</a>Upload Folder:<br>
+[showif "[action]"="reload"]
+<meta http-equiv="refresh"  content=".1; url=[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]">
+[!][redirect url=[url][thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no][/url]][/!]
+[/showif]
+
+
+[listfiles path=[fldr]/upload/&name=[doc_no]&exact=f] 
+[!]<img src="upload/[filename]" width=50><br>[/!]
+[movefile from=[fldr]/upload/[filename]&to=[fldr]/client/[theclient]/[theyear]/sub/[filename]]
+[/listfiles]
+<p>
+</td></tr></table> 
+</center>       
+</div>
+</div>
+</div>
+

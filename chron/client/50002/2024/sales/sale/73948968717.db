@@ -1,0 +1,3 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948968717	08/26/2024	19:05:17	Calvin			walk-in												
+2	73948968717	08/26/2024	19:05:33							Chicken Curry	10055	1	190						

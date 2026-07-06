@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956255764	11/07/2024	15:29:24	T1			walk-in												
+2	73956255764	11/07/2024	15:30:37							Cheese Sticks	10068	1	80						
+3	73956255764	11/07/2024	15:31:09							Thick Fries	10069	1	120						

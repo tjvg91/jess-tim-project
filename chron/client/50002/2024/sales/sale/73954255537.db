@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954255537	10/18/2024	15:25:37	Grabfood			walk-in												
+2	73954255537	10/18/2024	15:25:55							Pork Sinigang	10054	1	290						
+3	73954255537	10/18/2024	15:26:06							Mashed Potato	10042	1	25						
+4	73954255537	10/18/2024	15:26:15							Cold Brew - Puti	10003	1	120						
+5	73954255537	10/18/2024	20:20:33							Pork Sinigang	10054	1	290						
+6	73954255537														181.25				

@@ -1,0 +1,541 @@
+[include [fldr]/inc/members_table.txt]
+
+<table border=0>
+
+<tr><td style="font-size:24px;"><b>Church Officer Nomination</b></td><td align=right>
+
+<a href="[thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]&nominate_form=yes"><button class="b3d blue">Nominate</button></a>
+</td></tr>
+<tr><td valign=top>
+
+[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1]
+[text]thelimit=[numfound][/text]
+<table border=0 class="top right bottom left"><tr><td style="vertical-align: center; text-align: center;width:30px;" class="right">
+<span style="-ms-writing-mode: tb-rl; -webkit- writing-mode: vertical-tb; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;font-size:24px;">
+The Alpha List of [numfound] Men</span>
+</td><td>
+<div style="max-width:500px;text-align:center;padding:7px;">
+[founditems]
+<img src="[fldr]/client/[theclient]/files/id_photo/[avatar]" width=60 style="border-radius:50%;margin:2px;" [!]
+[/!]title ="[if [countchars][nick][/countchars]=0][then][firstname][/then][else][nick][/else][/if]">
+[/founditems]
+</div>
+</td></tr></table>
+[/search]
+
+</td><td valign=top style="padding:0px 30px;"x>
+
+[table name=nomination_tally&fields=nominate_id,elder_max,elder_min,deacon_max,deacon_min,total_tally][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&neseqdata=[blank]&nominated_idsumm=t][founditems]
+[nominated_id]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominated_id]&eqcatdatarq=elder_max][numfound][/search]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominated_id]&eqcatdatarq=elder_min][numfound][/search]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominated_id]&eqcatdatarq=deacon_max][numfound][/search]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominated_id]&eqcatdatarq=deacon_min][numfound][/search]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddata=[nominated_id]][numfound][/search][!]
+[/!][/founditems][/search]
+[/table]
+
+[search table=nomination_tally&nenominate_iddata=[blank][!]
+[/!]&detotal_tallysort=1&total_tallytype=number[!]
+[/!]&deelder_maxsort=2&elder_maxtype=number[!]
+[/!]&deelder_minsort=3&elder_mintype=number[!]
+[/!]&dedeacon_maxsort=4&deacon_maxtype=number[!]
+[/!]&dedeacon_minsort=5&deacon_mintype=number[!]
+[/!]]
+
+[text]overall_tally=[math][founditems]+[total_tally][/founditems][/math][/text]
+
+[table name=nominators&fields=seq,nominator_id,nominators,date_subm]
+[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&neseqdata=[blank]&nominator_idsumm=t][founditems]
+[index]	[nominator_id]	[search db=[fldr]/client/[theclient]/members.db&eqentryiddata=[nominator_id]][founditems][surname] [ext] [firstname][/founditems][/search]	[date_subm]
+[/founditems][/search][/table]
+
+
+
+[table name=count_submissions&fields=nominator_id,count]
+[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&neseqdata=[blank]&nominator_idsumm=t][founditems][!]
+[/!][nominator_id]	[!]
+[/!][if [nominator_id]=000][then][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&neanondata=[blank]&anonsumm=t][numfound][/search][!]
+[/!][/then][else]1[/else][/if]
+[/founditems]
+[/search][/table]
+
+
+[search table=count_submissions&nenominator_iddata=[blank]]
+[text]respondents=[math][founditems]+[count][/founditems][/math][/text]
+[/search]
+
+
+
+	<table cellpadding=7 cellspacing=0 border=1>
+	<tr><td colspan=4>
+	For the [theyear] survey, [numfound] names were brought forward from 
+	
+		<div class="drop_it">
+		<span style="cursor:pointer;padding: 1px 6px; border-radius:15px;" class="top right bottom left">[!]
+		[/!][respondents] submission[!]
+		[/!][showif [numfound]>1]s[/showif] <i class="fa">&#xf0d7;</i></span>
+		<div class="drop_it-content top right bottom left" style="text-align:left;right: 0;width: 300px;max-height:300px;overflow-y:auto;[!]
+		[/!]background:[if "[t]"="d"][then]#111[/then][else]#fff[/else][/if];padding:7px;">
+		
+		<table cellpadding=4 cellspacing=0 border=1 width=100% style="border-collapse:collapse;">
+		[search table=nominators&neseqdata=[blank]&nominatorssort=1]
+		[founditems]
+			<r><td>[index]</td><td>
+			
+			[if [nominator_id]=000][then]NO NAME 
+			([search db=[fldr]/client/[theclient]/[theyear]/nominate.db&neanondata=[blank]&anonsumm=t][numfound][/search])[/then][else]
+			<a href="[thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]&my_nominee=yes&nominator_id=[nominator_id]" class="printable">
+			[nominators]</a>[/else][/if]
+			</td><td align=center>
+			[hideif [nominator_id]=000][date_subm][/hideif]
+			</td></tr>
+		
+		[/founditems]
+		</table>
+		[/search]
+		
+		</div> 
+		</div> :
+	</td><td align=center><a href="[thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]&get_tally=yes" class="printable">Tally</a></td></tr>
+	[founditems]
+	<tr><td>[index].</td><td>[search table=allmembers&eqentryiddata=[nominate_id]][founditems][firstname] [surname][/founditems][/search]</td>
+	<td>[total_tally]</td>
+	<td width=300>
+	<div style="width:[math]([total_tally]/[overall_tally])*100[/math]%;background-color:#34c85a;">&nbsp;</div>
+	</td><td>
+
+	<table border=1 style="border-collapse:collapse;">
+	<td>[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominate_id]&eqcatdatarq=elder_max][numfound][/search]</td>
+	<td>[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominate_id]&eqcatdatarq=elder_min][numfound][/search]</td>
+	<td>[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominate_id]&eqcatdatarq=deacon_max][numfound][/search]</td>
+	<td>[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominate_id]&eqcatdatarq=deacon_min][numfound][/search]</td>
+	</table>
+	
+	</td></tr>
+	[/founditems]
+	</table>
+
+[/search]
+</td></tr>
+</table>
+
+
+
+
+[showif "[my_nominee]"="yes"]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:90%;">
+	<div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		
+		[search db=[fldr]/client/[theclient]/members.db&eqentryiddata=[nominator_id]][founditems][surname] [ext] [firstname][/founditems][/search]
+		</td><td align=right>
+		<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]" [!]
+		[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+		</td></tr></table>
+		<div style="overflow-x:auto;">
+
+
+
+	<table border=1 cellpadding=12 cellspacing=0 style="border-collpase:collapse;">
+	<tr><td align=center>Church Office</td><td align=center>Strongly Recommended</td><td align=center>Emerging Potential</td></tr>
+
+	<tr><td>Eldership</td><td valign=top>
+			[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominator_iddatarq=[nominator_id]&eqcatdatarq=elder_max]
+			[showif [numfound]=0]&nbsp;[/showif]
+			[founditems]
+			[index].) 			
+			[search db=[fldr]/client/[theclient]/members.db&eqentryiddata=[nominated_id]][founditems][surname] [ext] [firstname][/founditems][/search]
+			<br>
+			[/founditems]
+			[/search]
+	</td><td valign=top>
+			[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominator_iddatarq=[nominator_id]&eqcatdatarq=elder_min]
+			[founditems]
+			[index].) 			
+			[search db=[fldr]/client/[theclient]/members.db&eqentryiddata=[nominated_id]][founditems][surname] [ext] [firstname][/founditems][/search]
+			<br>
+			[/founditems]
+			[/search]
+	</td></tr>
+	<tr><td>Deaconete</td><td valign=top>
+			[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominator_iddatarq=[nominator_id]&eqcatdatarq=deacon_max]
+			[showif [numfound]=0]&nbsp;[/showif]
+			[founditems]
+			[index].) 			
+			[search db=[fldr]/client/[theclient]/members.db&eqentryiddata=[nominated_id]][founditems][surname] [ext] [firstname][/founditems][/search]
+			<br>
+			[/founditems]
+			[/search]
+	</td><td valign=top>
+			[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominator_iddatarq=[nominator_id]&eqcatdatarq=deacon_min]
+			[founditems]
+			[index].) 			
+			[search db=[fldr]/client/[theclient]/members.db&eqentryiddata=[nominated_id]][founditems][surname] [ext] [firstname][/founditems][/search]
+			<br>
+			[/founditems]
+			[/search]
+	</td></tr>
+	</table>
+
+
+
+
+
+		<div style="padding: 13px;"></div>
+		</div>
+	</div>
+	</div>
+	</center>
+	</div>
+
+[/showif]
+
+[showif "[nominate_form]"="yes"]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:90%;">
+	<div style="max-width:720px;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Nomination Form</td><td align=right>
+		<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]" [!]
+		[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+		</td></tr></table>
+		<div style="overflow-x:auto;">
+
+
+[!]====nomination form start====[/!]
+
+<form method="POST" action="[thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]&nominate_officer=yes">
+<table border=0>
+<tr><td>Select your Name (nominator)</td><td>
+[search table=allmembers&eqactivedatarq=yes&eqstatusdatarq=regular&surnamesort=1]
+<select required name="nominator">
+<option></option>
+[founditems]
+<option value="[entryid]">[surname], [firstname]</option>
+[/founditems]
+<option value="000">No Name ([math][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&neanondata=[blank]][max field=anon][/search]+1[/math])</option>
+</select>
+[/search]
+<input type="text" value="[date]" name="nom_date" id="datepicker1">
+</td></tr>
+<tr><td colspan=2>
+<style>
+.mySlides {display:none;}
+</style>
+
+<table border=0 cellpadding=7 cellspacing=0 width=700><tr>
+<td style="padding:0;">
+<span onclick="plusDivs(-1)" class="fa" style="cursor:pointer;font-size:48px;">&#xf053;</span></td><td>
+<div class="mySlides">
+	<h3>1.) Who among the men do you <u>strongly recommend</u> for the <u>Eldership</u> now?</h3>
+	
+	<table><tr><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=1&max=10]
+	[founditems]
+	[format .2d][index][/format]) <input type="checkbox" name="elder_max[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=11&max=10]
+	[founditems]
+	[index]) <input type="checkbox" name="elder_max[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=21&max=10]
+	[founditems]
+	[index]) <input type="checkbox" name="elder_max[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td></tr>
+	</table>
+	
+</div>
+<div class="mySlides">
+	<h3>2.) Who among the men do you think <u>may have potential for eldership</u> in the future?</h3>
+	
+	<table><tr><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=1&max=10]
+	[founditems]
+	[format .2d][index][/format]) <input type="checkbox" name="elder_min[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=11&max=10]
+	[founditems]
+	[index]) <input type="checkbox" name="elder_min[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=21&max=10]
+	[founditems]
+	[index]) <input type="checkbox" name="elder_min[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td></tr>
+	</table>
+	
+</div>
+<div class="mySlides">
+	<h3>3.) Who among the men do you <u>strongly recommend</u> for the <u>Diaconate</u> now?</h3>
+	
+	<table><tr><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=1&max=10]
+	[founditems]
+	[format .2d][index][/format]) <input type="checkbox" name="deacon_max[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=11&max=10]
+	[founditems]
+	[index]) <input type="checkbox" name="deacon_max[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=21&max=10]
+	[founditems]
+	[index]) <input type="checkbox" name="deacon_max[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td></tr>
+	</table>
+	
+</div>
+<div class="mySlides">
+	<h3>4.) Who among the men do you think <u>may have potential for diaconate</u> in the future?</h3>
+	
+	<table><tr><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=1&max=10]
+	[founditems]
+	[format .2d][index][/format]) <input type="checkbox" name="deacon_min[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=11&max=10]
+	[founditems]
+	[index]) <input type="checkbox" name="deacon_min[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=21&max=10]
+	[founditems]
+	[index]) <input type="checkbox" name="deacon_min[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td></tr>
+	</table>
+	
+</div>
+</td><td style="padding:0;"><span onclick="plusDivs(1)" class="fa" style="cursor:pointer;font-size:48px;">&#xf054;</span></td>
+</tr>
+</table>
+
+<script>
+var slideIndex = 1;
+showDivs(slideIndex);
+
+function plusDivs(n) {
+  showDivs(slideIndex += n);
+}
+
+function showDivs(n) {
+  var i;
+  var x = document.getElementsByClassName("mySlides");
+  if (n > x.length) {slideIndex = 1}
+  if (n < 1) {slideIndex = x.length}
+  for (i = 0; i < x.length; i++) {
+    x[i].style.display = "none";  
+  }
+  x[slideIndex-1].style.display = "block";  
+}
+</script>
+
+
+
+	
+	
+</td></tr>
+
+</table>
+
+<button class="b3d green">Submit Nomination</button>
+
+</form>
+
+<p>
+
+[!]====nomination form ends=====[/!]
+
+		</div>
+	</div>
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+
+
+
+[!]======
+[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&neseqdata=[blank]&nominated_idsumm=t]
+<table>
+[founditems]
+<tr><td>[index]</td><td>
+[nominated_id], [search table=allmembers&eqentryiddata=[nominated_id]][founditems][firstname] [surname][/founditems][/search] = 
+</td>
+
+<td>[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominated_id]&eqcatdatarq=elder_max][numfound][/search]</td>
+<td>[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominated_id]&eqcatdatarq=elder_min][numfound][/search]</td>
+<td>[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominated_id]&eqcatdatarq=deacon_max][numfound][/search]</td>
+<td>[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqnominated_iddatarq=[nominated_id]&eqcatdatarq=deacon_min][numfound][/search]</td>
+</tr>
+
+[/founditems]
+</table>
+[/search]
+====[/!]
+
+
+
+
+
+
+[showif "[nominate_officer]"="yes"]
+
+[table name=nominees&fields=categ,candidate]
+[loop start=1&end=[thelimit]&advance=1][hideif [interpret][elder_max[index]][/interpret]=[elder_max[index]]]
+elder_max	[interpret][elder_max[index]][/interpret][/hideif][/loop]
+[loop start=1&end=[thelimit]&advance=1][hideif [interpret][elder_min[index]][/interpret]=[elder_min[index]]]
+elder_min	[interpret][elder_min[index]][/interpret][/hideif][/loop]
+[loop start=1&end=[thelimit]&advance=1][hideif [interpret][deacon_max[index]][/interpret]=[deacon_max[index]]]
+deacon_max	[interpret][deacon_max[index]][/interpret][/hideif][/loop]
+[loop start=1&end=[thelimit]&advance=1][hideif [interpret][deacon_min[index]][/interpret]=[deacon_min[index]]]
+deacon_min	[interpret][deacon_min[index]][/interpret][/hideif][/loop]
+[/table]
+[search table=nominees&necategdata=[blank]]
+<pre>
+
+[showif [nominator]=000]
+[text]unique_id=[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&neanondata=[blank]][!]
+[/!][if [numfound]=0][then]1[/then][else][math][max field=anon]+1[/math][/else][/if][/search][/text]
+[/showif]
+
+[founditems]
+[append db=[fldr]/client/[theclient]/[theyear]/nominate.db][!]
+[/!]seq=[math][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&neseqdata=[blank]][!]
+[/!][if [numfound]=0][then]0[/then][else][max field=seq][/else][/if][/search][!]
+[/!]+[index][/math]&nominator_id=[nominator][!]
+[/!][showif [nominator]=000]&anon=[unique_id][/showif][!]
+[/!]&date_subm=[nom_date]&cat=[categ]&nominated_id=[candidate][!]
+[/!][/append]
+[/founditems]
+</pre>
+[/search]
+apppended...[wait]
+[redirect url=[url][thispage]?[security]&the_tool=[the_tool]&theyear=[theyear][/url]]
+[/showif]
+
+
+
+
+[showif "[get_tally]"="yes"]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:90%;">
+	<div style="max-width:650px;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+		Tally ([respondents] respondents[!]
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&neanondata=[blank]&anonsumm=t][!]
+		[/!][hideif [numfound]=0], w/ [numfound] unidentified[/hideif][/search])
+		</td><td align=right>
+		<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]" [!]
+		[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+		</td></tr></table>
+		<div style="overflow-x:auto;">
+
+[table name=poll_result&fields=cat,nominated_id,count]
+[search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqcatdata=elder_max&nominated_idsumm=t][founditems][!]
+[/!]elder_max	[nominated_id]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqcatdatarq=elder_max&eqnominated_iddatarq=[nominated_id]][numfound][/search]
+[/founditems][/search][!]
+
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqcatdata=elder_min&nominated_idsumm=t][founditems][!]
+[/!]elder_min	[nominated_id]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqcatdatarq=elder_min&eqnominated_iddatarq=[nominated_id]][numfound][/search]
+[/founditems][/search][!]
+
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqcatdata=deacon_max&nominated_idsumm=t][founditems][!]
+[/!]deacon_max	[nominated_id]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqcatdatarq=deacon_max&eqnominated_iddatarq=[nominated_id]][numfound][/search]
+[/founditems][/search][!]
+
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqcatdata=deacon_min&nominated_idsumm=t][founditems][!]
+[/!]deacon_min	[nominated_id]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/nominate.db&eqcatdatarq=deacon_min&eqnominated_iddatarq=[nominated_id]][numfound][/search]
+[/founditems][/search][/table]
+
+
+
+		<table width=100% cellpadding=7 cellspacing=0 border=1 style="line-height: 1.6;">
+		<tr><td>Readiness Level</td><td align=center>Eldership</td><td align=center>Deaconete</td></tr>
+
+		<tr><td valign=top>Strongly Recommended</td><td valign=top>
+			[search table=poll_result&eqcatdata=elder_max&decountsort=1&counttype=number][founditems]
+			[format .2d][index][/format]) [search db=[fldr]/client/[theclient]/members.db&eqentryiddata=[nominated_id]][founditems][firstname] [surname][!]
+			[/!][hideif [countchars][ext][/countchars]=0] [ext][/hideif][/founditems][/search] (<small>[count]</small>) 
+			<span style="padding:0px 7px;border-radius:15px;"[showif [math][count]/[respondents][/math]>.19] class="top right bottom left"[/showif]>
+			[format .0f][math]([count]/[respondents])*100[/math][/format]%</span><br>
+			[/founditems]
+			[/search]
+		</td><td valign=top>
+			[search table=poll_result&eqcatdata=deacon_max&decountsort=1&counttype=number][founditems]
+			[format .2d][index][/format]) [search db=[fldr]/client/[theclient]/members.db&eqentryiddata=[nominated_id]][founditems][firstname] [surname][!]
+			[/!][hideif [countchars][ext][/countchars]=0] [ext][/hideif][/founditems][/search] (<small>[count]</small>) 
+			<span style="padding:0px 7px;border-radius:15px;"[showif [math][count]/[respondents][/math]>.19] class="top right bottom left"[/showif]>
+			[format .0f][math]([count]/[respondents])*100[/math][/format]%</span><br>
+			[/founditems]
+			[/search]
+		</td></tr>
+
+		
+
+		<tr><td valign=top>Emerging Potential</td><td valign=top>
+			[search table=poll_result&eqcatdata=elder_min&decountsort=1&counttype=number][founditems]
+			[format .2d][index][/format]) [search db=[fldr]/client/[theclient]/members.db&eqentryiddata=[nominated_id]][founditems][firstname] [surname][!]
+			[/!][hideif [countchars][ext][/countchars]=0] [ext][/hideif][/founditems][/search] (<small>[count]</small>)  
+			<span style="padding:0px 7px;border-radius:15px;"[showif [math][count]/[respondents][/math]>.19] class="top right bottom left"[/showif]>
+			[format .0f][math]([count]/[respondents])*100[/math][/format]%</span><br>
+			[/founditems]
+			[/search]
+		</td><td valign=top>
+			[search table=poll_result&eqcatdata=deacon_min&decountsort=1&counttype=number][founditems]
+			[format .2d][index][/format]) [search db=[fldr]/client/[theclient]/members.db&eqentryiddata=[nominated_id]][founditems][firstname] [surname][!]
+			[/!][hideif [countchars][ext][/countchars]=0] [ext][/hideif][/founditems][/search] (<small>[count]</small>) 
+			<span style="padding:0px 7px;border-radius:15px;"[showif [math][count]/[respondents][/math]>.19] class="top right bottom left"[/showif]>
+			[format .0f][math]([count]/[respondents])*100[/math][/format]%</span><br>
+			[/founditems]
+			[/search]
+
+		</td></tr>
+
+		
+		</table>
+
+		<div style="padding: 13px;"></div>
+		</div>
+	</div>
+	</div>
+	</center>
+	</div>
+[/showif]

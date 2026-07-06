@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949465932	08/31/2024	18:18:52	T5 111			walk-in												
+2	73949465932	08/31/2024	18:46:55							Burger Steak	10048	1	180						
+3	73949465932	08/31/2024	18:47:07							Pork Sinigang	10054	2	290						
+4	73949465932	08/31/2024	18:47:34							Plain Rice	10041	3	25						
+5	73949465932	08/31/2024	18:48:16							Mango Shake	10022	2	120						
+6	73949465932	08/31/2024	18:48:34							Iced Chocolate	10027	1	120						
+7	73949465932	08/31/2024	18:48:49							Brownie ala Mode	10031	1	120						

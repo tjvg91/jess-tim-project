@@ -1,0 +1,324 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"
+        "http://www.w3.org/MarkUp/Wilbur/HTML32.dtd">
+<!--
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+        "http://www.w3.org/TR/html4/loose.dtd">
+-->
+<!--HAS_WEBDNA_TAGS-->
+<!--[protect admin]-->
+<!--
+[showif |[raw][WebDNA_Not_Configured][/raw]||^|[WebDNA_Not_Configured]|]
+	[text]WebDNA_Not_Configured=Welcome[/text]
+[/showif]
+-->
+[include file=[showif [url][platform][/url]^[url]Windows[/url]]../../../wwwroot[/showif]/WebCatalog/incs/admn_head.inc&WebDNA_Not_Configured=Security]
+
+[ShowIf [lookup db=../Users.db&value=UPDATEDONE&lookInField=user&returnField=user&notFound=]!UPDATEDONE]
+[!]
+
+<h3>If you can see this text, then your web server is not configured properly, or you are not viewing this page through your web server.  You can solve this problem yourself right now.</h3>
+<OL>
+<LI>Make sure your web server has a suffix mapping set up for ".dna" files to use WebDNA.  Refer to your web server documentation for details on how to set up a suffix mapping
+<LI>On a Windows web server, make sure you shut down and then restart your web server software after installing WebDNA, and make sure either WebDNA Standalone program is running (DBServer.exe) or the WebCat Service is installed and running in the Services Control Panel
+<LI>In your web browser window, look at the "Location" textbox and make sure that the URL begins with "http://".  If it begins with "file://" then you are <span style="font-weight:700;">not</span> using your web server, and you should proceed to step 4.
+<LI>Use your web browser to go to the URL http://www.<span style="font-weight:700;"><your server></span>.com/WebCatalog
+</OL>
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+[/!]
+
+WebDNA encrypts passwords in the Users.db database.  You are seeing this message because WebDNA has determined that the passwords in Users.db have not been encrypted yet.  In order to ensure that your administration pages and [raw][Protect][/raw] tags work, it is necessary to encrypt the passwords now, by clicking the link below.  Only the passwords will be encrypted -- the other fields will remain unchanged.<br /><br />
+If you want to make a backup copy of your original Users.db file, you should do that now before clicking this link.<br />
+<h3><a href="update_users.dna[showif [passthru]=T]?username=[url][username][/url]&password=[url][password][/url][/showif]">Encrypt Passwords in Users.db Now</a></h3>
+[/ShowIf]
+
+[ShowIf [lookup db=../Users.db&value=UPDATEDONE&lookInField=user&returnField=user&notFound=]=UPDATEDONE]
+	[!] ** Orderfile Security Welcome ** [/!]
+[!] Decide if we need to pass username/password through every link [/!]
+[text]passthru=[FileInfo file=^../AuthenticateChecker][Exists][/FileInfo][/text]
+
+
+[function name=HasIllegalCharacters]
+[text]ret=F[/text]
+[showif [url][instring][/url]^[url]&[/url]][text]ret=T[/text][/showif]
+[showif [url][instring][/url]^[url]/[/url]][text]ret=T[/text][/showif]
+[showif [url][instring][/url]^[url]\[/url]][text]ret=T[/text][/showif]
+[showif [url][instring][/url]^[url]:[/url]][text]ret=T[/text][/showif]
+[showif [url][instring][/url]^[url]*[/url]][text]ret=T[/text][/showif]
+[showif [url][instring][/url]^[url]?[/url]][text]ret=T[/text][/showif]
+[showif [url][instring][/url]^[url]"[/url]][text]ret=T[/text][/showif]
+[showif [url][instring][/url]^[url]<[/url]][text]ret=T[/text][/showif]
+[showif [url][instring][/url]^[url]>[/url]][text]ret=T[/text][/showif]
+[showif [url][instring][/url]^[url]|[/url]][text]ret=T[/text][/showif]
+[showif [url][instring][/url]^[url] [/url]][text]ret=T[/text][/showif]
+[showif [url][instring][/url]^[url].[/url]][text]ret=T[/text][/showif]
+[showif [url][instring][/url]^[url]+[/url]][text]ret=T[/text][/showif]
+[return][ret][/return]
+[/function]
+
+[showif [submit]=Add]
+[text]ok=T[/text]
+
+[!] Check if prefix is empty [/!]
+[showif =[_prefix]]
+[text]ok=F[/text]
+<p>You must supply an Key.<p>
+[/showif]
+
+[!] Check if this prefix exists [/!]
+[showif [search db=WDNA_OFS.db&eqprefixdatarq=[_prefix]][numfound][/search]>0]
+[text]ok=F[/text]
+<p>[_prefix] is allready taken.<p>
+[/showif]
+
+[!] Check if key is empty [/!]
+[showif =[url][_key][/url]]
+[text]ok=F[/text]
+<p>You must supply a key to be used for Credit Card encryption<p>
+[/showif]
+
+[showif [HasIllegalCharacters instring=[url][_prefix][/url]]=T]
+[text]ok=F[/text]
+Sorry, but "[_prefix]" contains illegal characters and can not be used for a Credit Card encryption prefix
+[/showif]
+
+[showif [ok]=T]
+[append db=WDNA_OFS.db][!]
+[/!]prefix=[url][_prefix][/url]&[!]
+[/!]key=[url][_key][/url]&[!]
+[/!]active=F&[!]
+[/!]create_date=[date format=%Y%m%d].[time format=%H%M]&[!]
+[/!]mod_date=[date format=%Y%m%d].[time format=%H%M]&[!]
+[/!]create_user=[username]&[!]
+[/!]mod_user=[username][/append]
+
+[/showif] [!] ok=T [/!]
+
+[/showif] [!] submit=Add [/!]
+
+
+
+
+[showif [submit]=Delete]
+<span style="font-weight:700;">Are you sure you wish to delete this Prefix/Key record?</span>
+<form method="post" action="OrderfileSecurity.dna">
+<input type="hidden" name="_prefix" value="[_prefix]">
+<input type="submit" name="submit" value="Yes, Delete This Record">
+</form>
+<p>
+<form method="post" action="OrderfileSecurity.dna">
+<input type="submit" name="submit" value="Cancel">
+</form>
+</p>
+<div class="rule"></div>
+[search db=WDNA_OFS.db&eqprefixdatarq=[_prefix]&max=1]
+[founditems]
+<table bolder="0" cellpadding="4" width="100%">
+<tr><td>prefix</td><td>[prefix]</td></tr>
+<tr><td>key</td><td>[key]</td></tr>
+<tr><td>Created</td><td>[create_date] by [create_user]</td></tr>
+</table>
+[/founditems]
+[/search]
+[/showif]
+
+
+[showif [submit]=Yes, Delete This Record]
+[delete db=WDNA_OFS.db&eqprefixdatarq=[url][_prefix][/url]]
+[/showif]
+
+
+
+
+[showif [submit]=Activate]
+<span style="font-weight:700;">Are you sure you wish to activate this Prefix/Key record?<p>
+This means that the key descibed below will be used, from this point on, for secure orderfile headers encryption.</span>
+<form method="post" action="OrderfileSecurity.dna">
+<input type="hidden" name="_prefix" value="[_prefix]">
+<input type="submit" name="submit" value="Yes, Activate This Record">
+</form>
+<p>
+<form method="post" action="OrderfileSecurity.dna">
+<input type="submit" name="submit" value="Cancel">
+</p>
+</form>
+<div class="rule"></div>
+[search db=WDNA_OFS.db&eqprefixdatarq=[_prefix]&max=1]
+[founditems]
+<table bolder="0" cellpadding="4" width="100%">
+<tr><td>prefix</td><td>[prefix]</td></tr>
+<tr><td>key</td><td>[key]</td></tr>
+<tr><td>Created</td><td>[create_date] by [create_user]</td></tr>
+</table>
+[/founditems]
+[/search]
+[/showif]
+
+
+[showif [submit]=Yes, Activate This Record]
+[replace db=WDNA_OFS.db&neprefixdatarq=[blank]]active=F[/replace]
+[replace db=WDNA_OFS.db&eqprefixdatarq=[url][_prefix][/url]]active=T[!]
+[/!]&mod_date=[date format=%Y%m%d].[time format=%H%M][!]
+[/!]&mod_user=[username][/replace]
+[/showif]
+
+
+
+
+[showif [submit]=Deactivate]
+<span style="font-weight:700;">Are you sure you wish to deactivate this Prefix/Key record?<p>
+If there is no active key, the WebDNA process will no longer encrypt secure orderfile headers.</span>
+<form method="post" action="OrderfileSecurity.dna">
+<input type="hidden" name="_prefix" value="[_prefix]">
+<input type="submit" name="submit" value="Yes, Deactivate This Record">
+</form>
+<p>
+<form method="post" action="OrderfileSecurity.dna">
+<input type="submit" name="submit" value="Cancel">
+</p>
+</form>
+<div class="rule"></div>
+[search db=WDNA_OFS.db&eqprefixdatarq=[_prefix]&max=1]
+[founditems]
+<table bolder="0" cellpadding="4" width="100%">
+<tr><td>prefix</td><td>[prefix]</td></tr>
+<tr><td>key</td><td>[key]</td></tr>
+<tr><td>Created</td><td>[create_date] by [create_user]</td></tr>
+</table>
+[/showif]
+
+
+[showif [submit]=Yes, Deactivate This Record]
+[replace db=WDNA_OFS.db&eqprefixdatarq=[url][_prefix][/url]]active=F[!]
+[/!]&mod_date=[date format=%Y%m%d].[time format=%H%M][!]
+[/!]&mod_user=[username][/replace]
+[/showif]
+
+
+
+
+[hideif |Delete|Activate|Deactivate|^|[submit]|]
+<table border="0" cellpadding="3" cellspacing="0" width="100%">
+	<tr>
+		<td>
+		<table cellpadding="3" cellspacing="0" border="0" width="100%" class="pageHead">
+		<tr><td width="25%"><span class="mssg">Updated 05/09/2009, 3:00:00 PM</span></td>
+		<th width="50%"><h3>WebDNA - Orderfile Security</h3></th>
+		<td width="25%" align="right"><a href="javascript:popUp('Help.dna#OrderfileSecurity')"><img src="imgs/question.gif" border="0"></a></td></tr>
+		</table>
+		</td>
+	</tr>
+	<!--
+	<tr>
+		<td class="pageSubHead"><h3>Prefix/Key pairs</h3></td>
+	</tr>
+	-->
+	<tr>
+		<td width="100%">
+			<table border="0" width="100%" cellpadding="3" cellspacing="0">
+				<tr class="pageSubHead" style="text-align:left;"><th>PREFIX : KEY</th><th>ACTION</th><th>INFO</th></tr>
+				[search db=WDNA_OFS.db&neprefixdata=[blank]&asCREATE_DATEsort=1&CREATE_DATEtype=num]
+				[founditems]
+				[text]bgcolor=bgcolor=#FFFFEE[/text]
+				[showif [index]\2][text]bgcolor=bgcolor=#FFFFFF[/text][/showif]
+				<form action="OrderfileSecurity.dna" method="POST" enctype="application/x-www-form-urlencoded">
+				<input type=hidden name="_prefix" value="[prefix]">
+				<tr [bgcolor]>
+					<td>
+						<span style="font-weight:700;">[prefix] : [key]</span>[showif [active]=T]     *** ACTIVE ***[/showif]<br />
+					</td>
+					<td>
+						<input type="submit" name="submit" value="Delete">
+						[showif [active]=F]
+							<input type="submit" name="submit" value="Activate">
+						[/showif]
+						[hideif [active]=F]
+							<input type="submit" name="submit" value="Deactivate">
+						[/hideif]
+					</td>
+					<td>
+						<span class="mssg">
+						<span style="font-weight:700;">Created:</span> [create_date] - [create_user]<br />
+						<span style="font-weight:700;">Last Changed:</span> [mod_date] - [mod_user]
+						</span>
+					</td>
+				</tr>
+				</form>
+				[/founditems]
+				[/search]
+				<form action="OrderfileSecurity.dna" method="POST" enctype="application/x-www-form-urlencoded">
+				<tr>
+					<td>
+						Enter a unique prefix (up to 8 characters):<br />
+						<input name="_prefix" type="text" value="" size="12" maxlength="8"><br />
+						Enter a Key (seed) valued for this prefix (up to 8 characters):<br />
+						<input name="_key" type="text" value="" size="12" maxlength="8">
+					</td>
+					<td colspan="2"><input type="submit" name="submit" value="Add"></td>
+				</tr>
+				</form>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td align="center">
+	<span style="font-weight:700;">STATUS:<p>
+[search db=WDNA_OFS.db&eqACTIVEdatarq=T&rank=off]
+[showif [numfound]>0]
+	[founditems]
+	[showif [index]=1]
+	WebDNA is set to encrypt the following orderfile headers using a seed value of '[key]':<p>
+	ACCOUNTNUM<br />
+	BANKROUTINGNUMBER<br />
+	BANKACCOUNTNUMBER<br />
+	CCID<br />
+	CUSTOMERTAXID<br />
+	DRIVERSLICENSENUMBER<br />
+	RESELLERNUMBER<p>
+	The encrypted headers will be prefixed with the text '[prefix]'.<p>
+	[/showif]
+	[/founditems]
+[/showif]
+[hideif [numfound]>0]
+	<p>There is no ACTIVE record.  WebDNA will not encrypt the headers when writting an orderfile to disk.<p>
+	You 'Activate' a record above to start using this feature.
+[/hideif]
+[/search]
+</span><p>
+<span style="font-weight:700;">Note:</span> Whether or not there is an active encryption record, the WebDNA process will check against all keys in this table when an encrypted orderfile header is encountered.</td></tr>
+</td></tr></table>
+[/hideif] [!] submit=Delete [/!]
+
+[/ShowIf] [!] ** UPDATE DONE ** [/!]
+
+[include file=[showif [url][platform][/url]^[url]Windows[/url]]../../../wwwroot[/showif]/WebCatalog/incs/admn_foot.inc]

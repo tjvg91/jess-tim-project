@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952244210	09/28/2024	12:16:50	G2 110			walk-in												
+2	73952244210	09/28/2024	12:17:20							Chicken Curry	10055	1	190						
+3	73952244210	09/28/2024	12:17:29							Bintana Roast Beef, with rice or mash	10058	1	200						
+4	73952244210	09/28/2024	12:17:38							Bintana Burger	10046	1	130						
+5	73952244210	09/28/2024	12:17:47							Vietnamese	10005	2	150						
+6	73952244210	09/28/2024	12:17:54							Watermelon Shake	10021	1	120						

@@ -1,0 +1,10 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957442965	11/19/2024	11:56:05	T6			walk-in												
+2	73957442965	11/19/2024	11:56:40							Spicy Beef Caldereta	10062	1	230						
+3	73957442965	11/19/2024	11:56:47							Thick Bestek	10050	1	190						
+4	73957442965	11/19/2024	11:57:00							Chicken Curry	10055	2	190						
+5	73957442965	11/19/2024	11:57:08							Paksiw na Liempo	10053	2	210						
+6	73957442965	11/19/2024	11:57:16							Mango Shake	10022	2	120						
+7	73957442965	11/19/2024	11:57:23							Banana Shake	10023	2	120						
+8	73957442965	11/19/2024	11:57:32							Four Seasons Glass	10013	1	60						
+9	73957442965	11/19/2024	11:57:43							Canned Soda	10029	1	80						

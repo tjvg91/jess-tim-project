@@ -1,0 +1,174 @@
+[showif "[testertab]"="[raw][testertab][/raw]"][text]testertab=set[/text][/showif]
+
+	[text]thistabstyle=width:180px;font-size:18px;[/text]
+
+	<table border=0 width=100% cellpaddding=0 cellspacing=0>
+	<tr><td width=1 class="noprint"></td><td width=50 class="bottom noprint" style="padding: 20px 2px;">&nbsp;</td>
+	<td align=center style="[thistabstyle]" class="noprint left top right[hideif "[testertab]"="set"] bottom[/hideif]">
+	
+	[if "[testertab]"="set"][then]Setup Testers[/then][else]
+	<a href="[thispage]?[security]&testertab=set" style="text-decoration:none;" class="printable">Setup Testers</a>
+	[/else][/if]
+	
+	</td><td width=10 class="bottom noprint">&nbsp;</td>
+	<td align=center style="[thistabstyle]" class="noprint left top right[hideif "[testertab]"="sheet"] bottom[/hideif]">
+	
+	[if "[testertab]"="sheet"][then]Testing Sheet[/then][else]
+	<a href="[thispage]?[security]&testertab=sheet" style="text-decoration:none;" class="printable">Testing Sheet</a>
+	[/else][/if]
+	
+	</td><td width=10 class="bottom noprint">&nbsp;</td>
+	<td align=center style="[thistabstyle]" class="noprint left top right[hideif "[testertab]"="testpad"] bottom[/hideif]">
+
+	[if "[testertab]"="testpad"][then]Console Pad[/then][else]
+	<a href="[thispage]?[security]&testertab=testpad" style="text-decoration:none;" class="printable">Console Pad</a>
+	[/else][/if]	
+	
+	</td><td class="bottom noprint">&nbsp;</td><td width=1 class="noprint"></td>
+	</tr>
+	<tr><td width=1 class="right noprint"></td><td colspan=7>&nbsp;</td><td width=1 class="left noprint"></td></tr>
+	<tr><td width=1 class="right noprint"></td><td colspan=7 valign=top>
+
+	[!]==========tab content starts=====[/!]
+	
+	[showif "[testertab]"="set"]
+	
+				[search table=all_testers&neemp_iddata=[blank]&surnamesort=1&first_namesort=2]
+				<table cellpadding=7 cellspacing=0 border=1 style="border-collapse:collpase;">
+				<tr><td>&nbsp;</td><td align=center>ID No.</td><td align=center>Name</td><td align=center>Database</td><td align=center>Username</td></tr>
+				[founditems]
+				<tr><td>[index]</td><td align=center>[emp_id]</td><td>[surname], [first_name]</td><td>create</td><td>xxx</td></tr>
+				
+				[/founditems]
+				</table>
+				[/search]	
+	[/showif]
+	
+	[showif "[testertab]"="sheet"]
+		<table width=100% cellpadding=0 cellspacing=0 border=0><tr><td valign=top class="noprint" style="padding:0px 0px 0px 17px;">
+		Tester<br>
+		[search db=[fldr]/client/[theclient]/role_local.db&neuiddata=[blank]]
+		[numfound] Testers<br>
+		[founditems]
+		[index]. 
+		<a href="[thispage]?[security]&testertab=[testertab]&gettestingsheet=yes&emp_id=[emp_id]">[!]
+		[/!][search db=[fldr]/client/[theclient]/db/employees.db&eqemp_iddata=[emp_id]]
+		[founditems][surname], [first_name][/founditems]
+		[/search]</a>
+		
+		<br>
+		
+		[/founditems]
+		[/search]
+		
+		[showif "[gettestingsheet]"="yes"]
+			[currentyear] Monthly Testing Sheets:<br>
+			[search db=[fldr]/client/[theclient]/testing/[currentyear]/[emp_id].db&netest_datedata=[blank]]
+			<table border=1>
+			<tr><th>Test Date</th><th>Page</th><th>File</th><th>Flows</th><th>Remarks</th></tr>
+			[founditems]
+			<tr><td>[test_date]</td><td>[pahina]</td>
+			<td>
+
+			
+			<a href="[thispage]?[security]&testertab=[testertab]&gettestingsheet=yes&emp_id=[emp_id][!]
+			[/!]&test_file=[test_file]" class="printable">Test Sheet</a> 
+			
+			<a href="[thispage]?[security]&testertab=[testertab]&gettestingsheet=yes&emp_id=[emp_id][!]
+			[/!]&test_file=[test_file]&open_console=yes" class="printable"><i class="fa">&#xf1ec;</i> Console</a>
+			
+			</td><td>[test_type]</td><td>[test_label]</td></tr>
+			
+			[/founditems]
+			</table>
+			[/search]
+		[/showif]
+		
+		</td><td valign=top>
+ 
+			[if "[open_console]"="yes"][then]
+			<div style="height:800px;text-align:center;">
+
+
+					
+							[text]bezel=#000[/text]
+							
+							<table border=0 cellpadding=0 cellspacing=0>
+							<tr><td colspan=3><div style="background:[bezel];padding:5px;border-radius:15px 15px 0px 0px;">
+					
+								
+								<table width=100% cellpadding=7 cellspacing=0 border=0 style="font-size:16px;"><tr><td>MSSD</td><td align=right>
+									 
+									 [date] <i class="fa">	&#xf09e;</i>&nbsp;[!]
+									 [/!]<i class="fa">&#xf012;</i>&nbsp;<i class="fa">&#xf241;</i> &nbsp;</td></tr></table>
+								
+								
+							</div></td></tr>
+							<tr><td style="width:15px;background:[bezel]">&nbsp;</td><td width=400><div>[include [fldr]/inc/mssd/test_mobile.txt]</div></td>
+							<td style="width:15px;background:[bezel]">&nbsp;</td></tr>
+							<tr><td colspan=3>
+								<div style="background:[bezel];padding:10px;border-radius:0px 0px 5px 5px;">
+								<center>
+								<div style="border-radius:15px;width:200px;height:20px;" class="top right bottom left">&nbsp;</div>
+								</center>
+								</div>
+							</td></tr>
+							</table>
+
+	
+
+
+			</div>
+			[/then][else]
+			[include [fldr]/inc/mssd/test_print.txt]
+			[/else][/if]
+			
+			
+			
+		</td></tr></table>
+		
+	[/showif]
+	
+	[showif "[testertab]"="testpad"]
+	
+	<table width=100%><tr><td valign=top>Menu</td><td valign=top>
+		[text]test_file=10042023053101[/text]
+		[text]emp_id=1004[/text]
+		[text]bezel=#000[/text]
+		
+		<table border=0 cellpadding=0 cellspacing=0>
+		<tr><td colspan=3><div style="background:[bezel];padding:5px;border-radius:15px 15px 0px 0px;">
+
+			
+			<table width=100% cellpadding=7 cellspacing=0 border=0 style="font-size:16px;"><tr><td>MSSD</td><td align=right>
+				 
+				 [date] <i class="fa">&#xf1eb;</i>&nbsp;<i class="fa">&#xf012;</i>&nbsp;<i class="fa">&#xf241;</i> &nbsp;</td></tr></table>
+			
+			
+		</div></td></tr>
+		<tr><td style="width:15px;background:[bezel]">&nbsp;</td><td width=400><div>[include [fldr]/inc/mssd/test_mobile.txt]</div></td>
+		<td style="width:15px;background:[bezel]">&nbsp;</td></tr>
+		<tr><td colspan=3>
+			<div style="background:[bezel];padding:10px;border-radius:0px 0px 5px 5px;">
+			<center>
+			<div style="border-radius:15px;width:200px;height:20px;" class="top right bottom left">&nbsp;</div>
+			</center>
+			</div>
+		</td></tr>
+		</table>
+	</td></tr></table>
+	
+		[!]====[search db=[fldr]/client/[theclient]/role_local.db&equiddata=[myuid]]
+		[if [numfound]=0][then]No file DB yet[/then][else]
+			[include [fldr]/inc/mssd/test_mobile.txt]
+		[/else][/if]
+		[/search]====[/!]
+	[/showif]
+
+	[!]==========tab content ends=====[/!]
+
+	
+	</td><td width=1 class="left noprint"></td></tr>
+	<tr><td width=1 class="right noprint"></td><td colspan=7 class="noprint">&nbsp;</td><td width=1 class="left noprint"></td></tr>
+	<tr><td width=1 class="noprint"></td><td class="top noprint" colspan=7><div></div></td><td width=1 class="noprint"></td></tr>
+	</table>

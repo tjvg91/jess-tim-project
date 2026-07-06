@@ -1,0 +1,10 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957659611	11/21/2024	16:33:31	T2			walk-in												
+2	73957659611	11/21/2024	16:34:00							Bintana Roast Beef, with rice or mash	10058	1	200						
+3	73957659611	11/21/2024	16:34:12							Spaghetti Filipina	10047	1	140						
+4	73957659611	11/21/2024	16:34:21							Cheese Sticks	10068	1	80						
+5	73957659611	11/21/2024	16:34:31							Iced Tea Glass	10012	1	60						
+6	73957659611	11/21/2024	16:34:39							Iced Mocha	10001	1	100						
+7	73957659611	11/21/2024	16:34:48							Iced Chocolate	10027	1	120						
+8	73957659611	11/21/2024	16:34:55							Cold Brew - Puti	10003	1	120						
+9	73957659611	11/21/2024	16:35:04							Thick Fries	10069	1	120						

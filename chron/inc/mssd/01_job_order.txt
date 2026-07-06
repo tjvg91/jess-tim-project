@@ -1,0 +1,1125 @@
+<script src="[fldr]/lib/html2canvas.min.js"></script>
+
+
+<table width=100%><tr><td valign=top class="noprint">
+
+
+[!]=======
+[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[if "[raw][sku][/raw]"="[sku]"][then][latest_sku][/then][else][select_sku][/else][/if]]
+[founditems]
+[sku] JO [jo_no] [ref_id] 
+Next
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqjo_nodata=[math][jo_no]+1[/math]]
+	[if [numfound]=0][then]none[/then][else]
+	[founditems]
+	[sku] JO 
+	<a href="[thispage]?[security]&ref_id=[ref_id]&select_sku=[sku]">[jo_no]</a> [ref_id]
+	[/founditems]
+	[/else][/if]
+	[/search]
+[/founditems]
+[/search]
+==========[/!]
+
+<div>
+
+	<table border=0 width=100% cellpadding=4 cellspacing=0>
+	[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]]
+
+	[founditems]
+	<tr><td style="padding-bottom:10px;"><span style="font-size:18px;"><a href="[thispage]?[security]&ref_id=[ref_id]" class="printable">[concode]</a></span>
+	
+	[hideif [countchars][status][/countchars]=0]<span id="error">[status]</span>[/hideif]
+	</td><td align=right style="padding-bottom:10px;">
+
+[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&nesndata=[blank]&deins_datesort=1&ins_datetype=date&max=1][!]
+	[/!]
+	
+	[showif [numfound]=0]<a href="[thispage]?[security]&ref_id=[ref_id]&add_new_account=yes"><button>Continue Account Setup</button><a/>[/showif]
+
+
+[showif "[add_new_account]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				Account Set-up</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&ref_id=[ref_id]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+
+	[!]======================ADD CONCDOE STARTS========[/!]
+
+	<table border=0 cellpadding=2 cellspacing=0>
+	
+	<form method="posT" action="[thispage]?[security]&ref_id=[ref_id]&subaction=transmit">
+	
+		<tr><td>Ref ID</td><td><input type="hidden" name="ref_id" value="[ref_id]">[ref_id]</td></tr>
+		[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]]
+		
+		<tr><td>Concode</td><td>
+		[founditems]<input autocomplete="off" name="concode" value="[concode]">[concode][/founditems]
+		</td></tr>
+		
+		[/search]
+		
+		<tr><td>Acct No*</td><td><input autocomplete="off" name="acct_no" value="" required></td></tr>
+		<tr><td>Group*</td><td>
+		<select name="grouping" Required>
+		<option value=""></option>
+		<option value="comm">Commercial</option>
+		<option value="prod">Production</option>
+		</select>
+		</td></tr>
+		<tr><td>Account Name*</td><td><input name="account_name" value="" size=50 required></td></tr>
+		<tr><td>Address*</td><td><input name="address" value="" required size=50></td></tr>
+		<tr><td>Area</td><td>
+		<input list="areas" autocomplete=off name="area" value="" required size=50>
+		<datalist id="areas">
+		[search db=[fldr]/client/[theclient]/db/profile.db&neareadata=[blank]&areasumm=t&areasort=1]
+		[founditems]
+		<option>[area]</option>
+		[/founditems]
+		[/search]
+		</datalist>
+		</td></tr>
+		<tr><td>Latitude</td><td><input type=text autocomplete="off" name="lat" value="" class="select"> 
+		Longitude <input type=text autocomplete="off" name="long" value="" class="select">
+		</td></tr>
+		
+		<tr><td>Contact</td><td><input type=text name="contact" value="" size=50></td></tr>
+		<tr><td>Tel No</td><td><input name="tel_no" value="" size=50></td></tr>
+
+	<tr><td>Brand*</td><td>
+	
+	
+	<select name="brand">
+	<option value=""></option>
+	[search db=[fldr]/client/[theclient]/db/brands.db&nerefdata=[blank]&brandsort=1]
+	[founditems]
+	<option value="[brand]"[showif "[brand]"="[thisbrand]"] selected[/showif]>[brand_name]</option>
+	[/founditems][/search]
+	</select>
+	Size * 
+		<select name="dako" required>
+	<option value=""></option>
+	[text]thesize=[size][/text]
+	[search db=[fldr]/client/[theclient]/db/sizes.db&nesizedata=0.5&sizesort=1&sizetype=number]
+	[founditems]
+	<option value="[size]"[showif "[size]"="[thesize]"] selected[/showif]>[sign]"</option>
+	[/founditems][/search]
+	</select>"&#216;
+	
+	
+	</td></tr>
+
+	<tr><td>Serial No.*</td><td>
+	<input type=text list="sn" name="sn" value="" required>
+
+	<datalist id="sn">
+	[search db=[fldr]/client/[theclient]/db/jobs.db&neskudata=[blank]&snsumm=t&snsort=1]
+	[founditems]
+	<option>[sn]</option>
+	[/founditems]
+	[/search]
+	</datalist>
+	</td></tr>
+	<tr><td>Condition*</td><td>
+	<select name="mtr_cond" required>
+	<option></option>
+	<option value="rec">Reconditioned</option>
+	<option value="new">Brand New</option>
+	</select>
+	</td></tr>
+	<tr><td>Install Date*</td><td><input type=text autocomplete="off" name="ins_date" value="" required id="datepicker">
+	</td></tr>
+
+
+	</table>
+	<button>Save</button>
+	
+	</form>
+	[!]======================ADD CONCODE ENDS==========[/!]				
+
+				
+				
+				</td></tr></table>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]
+	
+	[founditems]
+	
+
+	
+	[showif [search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&nesndata=[blank]&deins_datesort=1&ins_datetype=date&max=1][!]
+	[/!][founditems][math]([format days_to_date %Y][math]{[date]}[/math][/format]-[format days_to_date %Y][math]{[ins_date]}[/math][/format])-[!]
+	[/!][search db=[fldr]/client/[theclient]/db/sizes.db&eqsizedata=[size]][founditems][term][/founditems][/search][/math][!]
+	[/!][/founditems][/search]>-1]<span class="blink"><b>Due for PM</b></span>[/showif]
+	&nbsp;
+
+
+	<a href="https://bit.ly/mcwdassets" class="printable" style="text-decoration:none;" title="ArcGIS" target=_blank>
+	<span style="padding:4px 6px;border-radius:5px;" class="top right bottom left">ArcGIS</a>
+	&nbsp; 
+
+	<a href="[thispage]?[security]&ref_id=[ref_id]&edit_profile=yes" class="printable" title="Edit Profile">
+	<span style="padding:4px 6px;border-radius:50%;" class="top right bottom left"><i class="fa">&#xf040;</i></span></a>
+	&nbsp; 
+	<a href="[thispage]?[security]&ref_id=[ref_id]&show_letter=yes" class="printable" title="Letter of Notice">
+	<span style="padding:4px 6px;border-radius:50%;" class="top right bottom left"><i class="fa">&#xf0f6;</i></span></a>
+	&nbsp; 
+
+
+	[search db=[fldr]/client/[theclient]/db/pending.db&eqref_iddata=[ref_id]][if [numfound]=0][then]
+	<a href="[thispage]?[security]&ref_id=[ref_id]&mark_forresol=yes" class="printable" title="For Resol">[!]
+	[/!]<span style="padding:5px 6px;border-radius:50%;" class="top right bottom left"><i class="fa">&#xf0a2;</i></span></a>
+	[/then][else]
+	<a href="meter_pending.tpl?[security]" class="printable" title="Subject for resolution">[!]
+	[/!]<span style="padding:5px 6px;border-radius:50%;background-color:#d32f2f;" class="top right bottom left"><i class="fa">&#xf0a2;</i></span></a>[!]
+	[/!][/else][/if]
+	[/search]
+
+	&nbsp; 
+
+	[search db=[fldr]/client/[theclient]/db/stat.db&eqref_iddata=[ref_id]][if [numfound]=0][then]
+	<a href="[thispage]?[security]&ref_id=[ref_id]&action=alert" class="printable" title="Tag this">[!]
+	[/!]<span style="padding:5px 8px;border-radius:50%;" class="top right bottom left"><i class="fa">&#xf08d;</i></span></a>
+	[/then][else]
+	<a href="[thispage]?[security]&ref_id=[ref_id]&action=unalert" class="printable" title="Untag this">[!]
+	[/!]<span style="padding:5px 8px;border-radius:50%;background-color:#d32f2f;" class="top right bottom left"><i class="fa blink">&#xf08d;</i></span></a>
+	[/else][/if][/search]
+
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[if "[raw][sku][/raw]"="[sku]"][then][latest_sku][/then][else][select_sku][/else][/if]]
+	[founditems]
+	&nbsp; 
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqjo_nodata=[math][jo_no]+1[/math]]
+	[if [numfound]=0][then]
+	<span style="padding:4px 8px;border-radius:50%;" class="top right bottom left disallow"><i class="fa">&#xf051;</i></span>
+	[/then][else]
+	[founditems]<a href="[thispage]?[security]&ref_id=[ref_id]&select_sku=[sku]" class="printable" title="Next Job Order">[!]
+	[/!]<span style="padding:4px 8px;border-radius:50%;" class="top right bottom left"><i class="fa">&#xf051;</i></span></a>
+	[/founditems]
+	[/else][/if]
+	[/search]
+
+[/founditems]
+[/search]
+
+
+[showif "[mark_forresol]"="yes"]
+
+[append db=[fldr]/client/[theclient]/db/pending.db][!]
+[/!]ref=[search db=[fldr]/client/[theclient]/db/pending.db&nerefdata=[blank]][math][max field=ref]+1[/math][/search][!]
+[/!]&ref_id=[ref_id]&concode=[concode][!]
+[/!][/append]
+[redirect url=[url][thispage]?[security]&ref_id=[ref_id][/url]]
+[/showif]
+
+
+
+
+[showif "[action]"="alert"]
+
+[append db=[fldr]/client/[theclient]/db/stat.db]ref_id=[ref_id]&stat_id=1[/append] 
+[redirect url=[url][thispage]?[security]&ref_id=[ref_id][/url]]
+[/showif]
+[showif "[action]"="unalert"]
+[delete db=[fldr]/client/[theclient]/db/stat.db&eqref_iddata=[ref_id]] 
+[redirect url=[url][thispage]?[security]&ref_id=[ref_id][/url]]
+[/showif]
+
+
+
+	</td></tr>
+	<tr><td colspan=2 class="top right bottom left">
+	
+		<table cellpadding=0 cellspacing=0 border=0 width=100% style="padding: 4px 0px;">
+		<tr><td>[account_name]
+		[hideif [countchars][stat_date][/countchars]=0]
+		([status] [stat_date])
+		[/hideif]
+		</td><td align=right style="white-space: nowrap;" valign=top>
+		<a id="a-make" href="#" style="text-decoration:none;" class="printable">
+		<span style="padding:2px 7px;border-radius:15px;" class="top right bottom left"><i class="fa">&#xf030;</i> Screenshot</span></a>
+		<a id="a-download" href="#" style="display:none;text-decoration:none;" class="printable">
+		<span style="padding:2px 7px;border-radius:15px;" class="top right bottom left"><i class="fa">&#xf019;</i> Download</span></a>
+		</td></tr></table>
+	
+	
+	</td></tr>
+	
+	[text]group=[group][/text]
+	[/founditems]
+	</table>
+	[/search]
+	
+
+
+
+	
+[showif "[create_job_order]"="yes"]
+[include [fldr]/inc/mssd/create_joborder.txt]
+[/showif]
+
+[showif "[add_complaint]"="yes"]
+[!]==called from fldr]/inc/mssd/create_joborder.txt===[/!]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:90%;">
+	<div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0 border=0 class="bottom"><tr><td style="font-size:24px;" valign=center>
+		Manage Complaint</td><td align=right>
+		<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&ref_id=[ref_id]&create_job_order=yes" [!]
+		[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+		</td></tr></table>
+		
+		<div style="overflow-x:auto;">
+		
+
+		
+		<table width=100% cellpadding=0 cellspacing=0 border=0>
+		<tr><td style="padding:10px;">
+		Complaint / Defect:<p>
+		<div style="height:250px;overflow:auto;">
+		[search db=[fldr]/client/[theclient]/db/complaint.db&necomp_nodata=[blank]&the_complaintsort=1]
+		<table border=1 style="width:300px;border-collapse:collapse;">
+		[founditems]
+		<tr><td width=5>[index]</td>
+		[if [this_comp_no]=[comp_no]][then]
+		<form method="post" action="[thispage]?[security]&ref_id=[ref_id]&add_complaint=[add_complaint]&thecomp_no=[comp_no]&save_comp_change=yes">
+		<td><input type="text" name="comp_change" value="[the_complaint]">
+		<button>Save</button>
+		</form></td><td align=center>
+		<a href="[thispage]?[security]&ref_id=[ref_id]&add_complaint=[add_complaint]"><i class="fa printable">&#xf00d;</i></a></td>
+		[/then][else]
+		<td>[capitalize][the_complaint][/capitalize]</td><td align=center><a href="[thispage]?[security]&ref_id=[ref_id]&add_complaint=[add_complaint]&this_comp_no=[comp_no]&editthiscomplaint=yes">[!]
+		[/!] <i class="fa printable">&#xf040;</i></a></td>
+		[/else][/if]
+
+		</tr>
+		[/founditems]
+		
+		</table>
+		[/search]
+		</div>
+		[showif "[save_comp_change]"="yes"]
+		[replace db=[fldr]/client/[theclient]/db/complaint.db&eqcomp_nodata=[thecomp_no]]the_complaint=[comp_change][/replace]
+		[redirect url=[url][thispage]?[security]&ref_id=[ref_id]&add_complaint=[add_complaint][/url]]
+		[/showif]
+		
+		</td><td valign=top style="padding:15px;">
+		<form method="post" action="[thispage]?[security]&ref_id=[ref_id]&save_added_complaint=yes[!]
+		[/!]&sku=[sku]&select_sku=[select_sku]">
+		<input type="text" name="new_complaint" value="">
+		<br><br>
+		<button>Add</button>
+		</form>
+		</td></tr></table>
+		
+
+
+		<div style="padding: 13px;"></div>
+		</div>
+	</div>
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+[showif "[save_added_complaint]"="yes"]
+
+
+[search db=[fldr]/client/[theclient]/db/complaint.db&necomp_nodata=[blank]]
+[append db=[fldr]/client/[theclient]/db/complaint.db][!]
+[/!]comp_no=[math][max field=comp_no]+1[/math]&the_complaint=[url][lowercase][new_complaint][/lowercase][/url][!]
+[/!][/append]
+
+[redirect url=[url][thispage]?[security]&ref_id=[ref_id][/url]]
+
+[/search]
+[/showif]
+
+
+[showif "[edit_job_order]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:800px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				Edit this Job Order</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&ref_id=[ref_id]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+[!]====content========[/!]
+<form method="post" action="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&update_joborder=yes">
+<table><tr><td valign=top>
+
+
+<script type="text/javascript">
+function add_sub(el)
+{
+   if (el.checked)
+   {
+	var total = el;
+	total.form.elements['remarks'].value+=el.value;
+    }
+else
+{
+var re=new RegExp('(.*)'+el.value+'(.*)$');
+	el.form.elements['remarks'].value=el.form.elements['type'].value.replace(re,'$1$2');
+		}
+}
+</script>	
+
+<div style="width:300px;height:90px;overflow:scroll;padding:5px;overflow-x: hidden;" class="top right bottom left">
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf0f6;</i> WORKORDER #</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf0f6;</i> &nbsp; WORKORDER #<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf0e5;</i> Complaint:</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf0e5;</i> &nbsp; Complaint:<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf265;</i> 1st replacement</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf265;</i> &nbsp; 1st replacement<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf095;</i> Contact:</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>	&#xf095;</i> &nbsp; Contact: <br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf088;</i> &nbsp; Low - zero Consumption </span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf088;</i> &nbsp; Low to zero Consumption<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf24d;</i> in lieu of JO#</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf24d;</i> &nbsp; in lieu of JO#<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf003;</i> Letter dated: [date]</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf003;</i> &nbsp;  Letter dated: [date]<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf065;</i> &nbsp; Meter resized</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf065;</i> &nbsp; Meter resized<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf0f6;</i> &nbsp; [!]
+[/!]SCID JO, METER RETRIEVED FOR FINAL CLOSURE OF ACCT</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf0f6;</i> &nbsp; <small>SCID JO, METER RETRIEVED FOR FINAL CLOSURE OF ACCT</small><br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf013;</i> &nbsp; Damaged Meter</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf013;</i> &nbsp; Damaged Meter<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf201;</i> &nbsp; Rising bill consumption</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf201;</i> &nbsp; Rising bill consumption<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf0e3;</i> &nbsp; Reactivated/reconnected:</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf0e3;</i> &nbsp; Reactivated/reconnected:<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf127;</i> &nbsp; for DISCONNECTION</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf127;</i> &nbsp; for DISCONNECTION<br>
+
+<input type="checkbox" value="<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf043;</i> &nbsp; with other water source</span></span>&nbsp; " onclick="add_sub(this);">
+<i class='fa'>&#xf043;</i> &nbsp; with other water source<br>
+
+
+	
+</div>
+
+
+[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]]
+<table>
+[founditems]
+<tr><td>Job Order No.</td><td><input type="text" name="jo_no" value="[jo_no]" required autocomplete="off"></td></tr>
+<tr><td>Date Created</td><td><input type="text" name="jo_date" value="[jo_date]" id="datepicker" required autocomplete="off"></td></tr>
+
+<tr><td>JO Type</td><td>
+	<select name="thejob" class="select">
+	<option value=""></option>
+	<option value="corr"[showif "[job]"="corr"] selected[/showif]>CORRECTIVE</option>
+	<option value="prev"[showif "[job]"="prev"] selected[/showif]>PREVENTIVE</option>
+	<option value="new"[showif "[job]"="new"] selected[/showif]>NEW SETUP</option>
+	</select>
+</td></tr>
+
+[/founditems]
+</table>
+[/search]
+
+
+</td><td valign=top>
+
+<input type="text" name="remarks1" placeholder="Last Reading Data" value="" autocomplete="off"><br>
+
+<textarea name="remarks" rows=8 cols=50 class="choose" tabindex="4">[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]][!]
+[/!][founditems][remarks][/founditems][/search]</textarea>
+
+
+
+</td></tr>
+</table>
+
+
+
+
+
+
+<button>Update</button>
+</form>
+
+
+
+
+<div style="padding:30px;"></div>
+
+
+[!]====content========[/!]
+				</td></tr></table>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]
+
+
+[showif "[update_joborder]"="yes"]
+[replace db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]][!]
+[/!]jo_no=[jo_no]&jo_date=[jo_date]&job=[thejob]&remarks=[!]
+[/!][hideif [countchars][remarks1][/countchars]=0][!]
+[/!][url]<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf0e4;</i> Last Reading: [remarks1]&nbsp;</span></span> [/url][/hideif][!]
+[/!][url][remarks][/url][!]
+[/!][/replace]
+[redirect url=[url][thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku][/url]]
+[/showif]
+
+
+[showif "[subaction]"="transmit"]
+[text]next_sku=[!]
+[/!][search db=[fldr]/client/[theclient]/db/replace.db&neskudata=[blank]][math][max field=sku]+1[/math][/search][!]
+[/!][/text]
+[replace db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]]&group=[grouping]&acct_no=[acct_no]&area=[area][!]
+[/!]&account_name=[uppercase][url][account_name][/url][/uppercase]&address=[address]&tel_no=[tel_no]&contact=[contact][!]
+[/!]&lat=[lat]&long=[long][/replace]
+[append db=[fldr]/client/[theclient]/db/replace.db]sku=[next_sku][!]
+[/!]&ref_id=[ref_id]&concode=[concode]&brand=[brand]&size=[dako]&sn=[sn]&mtr_cond=[mtr_cond]&ins_date=[ins_date][/append]
+[append db=[fldr]/client/[theclient]/db/tested.db]sku=[next_sku][!]
+[/!]&ref_id=[ref_id][/append]
+[redirect url=[url][thispage]?[security]&ref_id=[ref_id][/url]]
+[/showif]
+
+<div style="padding:2px;"></div>
+
+	[showif "[sku]"="[raw][sku][/raw]"][text]sku=[latest_sku][/text][/showif]
+	
+	<table border=1 cellpadding=4 width=100% cellspacing=0 style="border-collapse:collapse;">
+	<tr><td colspan=3>
+
+
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&nesndata=[blank]&deins_datesort=1&ins_datetype=date&max=1]
+	[founditems][text]defaultsize=[size][/text][brand]-[size]"-[sn][/founditems][/search] 
+	[!]sku=[if "[select_sku]"="[raw][select_sku][/raw]"][then][latest_sku][/then][else][select_sku][/else][/if][/!]
+	
+	</td><td colspan=5 align=right>
+
+	<div style="padding:10px 1px;">
+
+
+	
+	
+
+
+[showif [search db=[fldr]/client/[theclient]/db/corr_comp.db&eqskudatarq=[sku]&eqref_iddatarq=[ref_id]][founditems][init_comp][/founditems][/search]=5]
+
+<a href="[thispage]?[security]&ref_id=[ref_id]&show_letter=yes&show_invitation=yes&select_sku=[sku]&sku=[sku]&ref_id=[ref_id]" class="printable" title="Invitation Notice">[!]
+[/!]<span style="padding:4px 7px;border-radius:15px;" class="top right bottom left">Hi-Con</span></a>
+[/showif]
+&nbsp;
+
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]]
+	[founditems]
+
+
+[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&eqins_datedatarq=[blank]]
+
+[if [numfound]=0][then]
+	<a href="[thispage]?[security]&ref_id=[ref_id]&create_job_order=yes" class="printable" title="Create Job Order">
+	<span style="padding:4px 7px;border-radius:50%;background:[if [countchars][ins_date][/countchars]=0][then][!]
+		[/!][if "[t]"="d"][then]#d32f2f[/then][else]#f9b29c[/else][/if][!]
+	[/!][/then][else]#0652c5[/else][/if];" [!]
+	[/!]class="top right bottom left"><i class="fa">&#xf067;</i></span></a>
+[/then][else]
+
+<span style="padding:4px 7px;border-radius:15px;" class="top right bottom left disallow"><i class="fa">&#xf067;</i></span>
+
+[/else][/if]
+[/search]
+	
+
+	
+			
+	<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&meter_rep=yes" class="printable" title="Meter Replacement">
+	<span style="padding:4px 6px;border-radius:50%;background:[if [countchars][ins_date][/countchars]=0][then][!]
+		[/!][if "[t]"="d"][then]#d32f2f[/then][else]#f9b29c[/else][/if][!]
+	[/!][/then][else]#0652c5[/else][/if];" [!]
+	[/!]class="top right bottom left"><i class="fa">&#xf0ad;</i></span></a>
+	
+	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[sku]]
+	[founditems]	
+	<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&meter_test=yes" class="printable" title="Meter Test">
+	<span style="padding:5px 6px;border-radius:50%;background:[if [countchars][test_date][/countchars]=0][then][!]
+		[/!][if "[t]"="d"][then]#d32f2f[/then][else]#f9b29c[/else][/if][!]
+	[/!][/then][else]#0652c5[/else][/if];" [!]
+	[/!]class="top right bottom left"><i class="fa">&#xf0e4;</i></span></a>
+	[/founditems]
+	[/search]
+	
+	[include [fldr]/inc/mssd/this_joborder.txt]
+
+
+	[if [size_1]>2][then]
+	
+	[search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[sku]]
+	
+		<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&meter_vol=yes" class="printable" title="Volume">[!]
+		[/!]<span style="padding:5px 6px;border-radius:50%;background:[!]
+		[/!][if [numfound]=0][then][!]
+			[/!][if "[t]"="d"][then]#d32f2f[/then][else]#f9b29c[/else][/if][!]
+		[/!][/then][else]#0652c5[/else][/if];" class="top right bottom left"[showif [numfound]>1] id="error"[/showif]><i class="fa">&#xf0c3;</i></span></a>
+	[/search]
+	
+	[/then][else]
+	<span style="padding:5px 6px;border-radius:50%;" class="top right bottom left disallow"><i class="fa">&#xf0c3;</i></span>
+	[/else][/if]
+
+
+
+	[/founditems]
+	[/search]
+
+
+	
+	</div>
+	
+	</td></tr>
+	<tr><th>Install Date</th><th>Test Date</th><th>Accuracy</th><th>Job Order</th><th>Brand</th><th>Serial No.</th><th>Cond</th></tr>
+
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&eqins_datedatarq=[blank]&deskusort=1&skutype=number]
+	[founditems]
+	<tr[if "[select_sku]"="[raw][select_sku][/raw]"][then][!]
+	[/!] style="background:[if "[t]"="d"][then]#0652c5[/then][else]#37d5d6[/else][/if];"[!]
+	[/!][/then][else][!]
+	[/!][showif "[sku]"="[select_sku]"] style="background:[if "[t]"="d"][then]#0652c5[/then][else]#37d5d6[/else][/if];"[/showif][!]
+	[/!][/else][/if]>
+	<td align=center>[ins_date]</td><td>
+
+	&nbsp;</td><td>
+	
+	<table width=100% border=0 cellpadding=0 cellspacing=0><tr><td align=center>
+	[!]
+	[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&edit_nojo=yes
+	[/!]
+	
+	<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&edit_job_order=yes" class="printable" title="Edit this Job Order">
+	<i class="fa">&#xf040;</i></a>
+	</td><td align=center>
+	<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&delete_jo=yes" class="printable" title="Delete Job Order">[!]
+	[/!]<i class="fa" style="color:[if "[t]"="d"][then]#fff[/then][else]#000[/else][/if];font-size:16px;">&#xf057;</i></a>
+	</td></tr></table>
+	
+	
+	
+	</td><td>
+	
+	[if [countchars][jo_no][/countchars]=0][then](sku=[sku])[/then][else]
+	<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]" class="printable">[jo_no]</a>
+	[/else][/if]
+	
+	</td><td>
+	[hideif [countchars][ins_date][/countchars]=0][brand]-[size]"[/hideif]
+	</td><td align=center>[sn]
+	
+	</td><td>[mtr_cond]</td></tr>
+	[/founditems]
+	[/search]
+	
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqref_iddatarq=[ref_id]&neins_datedatarq=[blank]&deins_datesort=1&ins_datetype=date]
+	[founditems]
+	<tr[if "[select_sku]"="[raw][select_sku][/raw]"][then][!]
+	[/!][showif "[sku]"="[latest_sku]"] style="background:[if "[t]"="d"][then]#0652c5[/then][else]#37d5d6[/else][/if];"[/showif][!]
+	[/!][/then][else][!]
+	[/!][showif "[sku]"="[select_sku]"] style="background:[if "[t]"="d"][then]#0652c5[/then][else]#37d5d6[/else][/if];"[/showif][!]
+	[/!][/else][/if]>
+	<td align=center>[ins_date]</td>
+	<td align=center>
+	[search db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[sku]][founditems]
+	[test_date][/founditems]
+	</td><td>
+	
+	[founditems]
+		[hideif [countchars][qmax][qt][/countchars]=0][test_stat]-[format .0f][math]((([qmax])+([qt]))/2)*100[/math][/format]%[/hideif]
+	[/founditems]
+	
+	[/search]
+	
+	[showif [countchars][jo_no][/countchars]=0]
+	<div style="border-radius:15px; padding:2px 0px; text-align:center;" class="top right bottom left">[!]
+	[/!]<table width=100% border=0 cellpadding=0 cellspacing=0><tr><td align=center>[!]
+	[/!]<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&edit_nojo=yes" class="printable"><i class="fa">&#xf040;</i></a>
+	</td><td align=center>[!]
+	[/!]<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&delete_jo=yes" class="printable" title="Delete Job Order">[!]
+	[/!]<i class="fa" style="color:[if "[t]"="d"][then]#fff[/then][else]#000[/else][/if];font-size:16px;">&#xf057;</i></a>[!]
+	[/!]</td></tr></table>[!]
+	[/!]</div>
+	[/showif]
+	</td><td style="white-space: nowrap;">
+	
+	
+	
+	[if [countchars][jo_no][/countchars]=0][then]No JO[/then][else]
+	<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]" class="printable">[jo_no]</a>[/else][/if]
+	
+	
+
+	
+	</td><td style="white-space: nowrap;">
+	[hideif [countchars][sn][/countchars]=0][brand]-[size]"[/hideif]
+	</td>
+	
+
+[table name=thedup_[index]&fields=check_dup_sn,stat]
+[search db=[fldr]/client/[theclient]/db/replace.db&sndata=[sn]&deins_datesort=1&ins_datetype=date][!]
+[/!][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/db/replace.db&ref_iddata=[ref_id]&deins_datesort=1&ins_datetype=date&max=1][!]
+[/!][founditems][sn][/founditems][/search]	[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]][!]
+[/!][founditems][status][/founditems][/search]
+[/founditems][/search][/table]
+
+	<td style="white-space: nowrap;">
+	<a href="meter_sn.tpl?[security]&sn=[sn]" class="printable[!]
+	[/!][showif [search table=thedup_[index]&eqcheck_dup_sndatarq=[sn]&eqstatdatarq=[blank]][numfound][/search]>1] blink[/showif]">[sn]</a> 
+
+
+
+	
+	
+	
+	
+	</td><td align=center>
+	<small>[uppercase][mtr_cond][/uppercase]</small>
+	</td></tr>
+	[/founditems]
+	[/search]	
+	</table>
+	
+</div>
+<hr>
+
+
+<p>
+<div class="top right bottom left" style="padding:14px;">
+INTRANET:<p>
+<a href="file://mssd-gis/d/mms/index.htm" target=_blank><button>Jess Villamor</button></a><p>
+	<a href="http://172.168.100.34/forms/frmservlet?config=mcwd_system" target=_new>BCCS</a>
+	[<a href="" target=bccs>Close</a>]
+	<iframe name=bccs height=0 width=0  frameborder=0 scrolling=no></iframe>
+	<p>
+	
+	<a href="http://172.168.100.34/forms/frmservlet?config=mms" target=_new>MMS</a>
+	[<a href="" target=mms>Close</a>]
+	<iframe name=mms height=0 width=0  frameborder=0 scrolling=no></iframe>
+	<p>
+	
+	<a href="http://172.168.100.34/forms/frmservlet?config=inventory" target=_new>SRS</a>
+	[<a href="" target=srs>Close</a>]
+	<iframe name=srs height=0 width=0 frameborder=0 scrolling=no></iframe>
+	<p>
+	
+	<a href="http://172.168.100.49/forms/frmservlet?config=hris" target=_new>HRD</a>
+	[<a href="" target=hrd>Close</a>]
+	<iframe name=hrd height=0 width=0 frameborder=0 scrolling=no></iframe>
+	<p>
+	
+	<a href="http://172.168.100.48/webdev/" target=_new>WebDev</a><p>
+	<a href="http://172.168.100.48" target=_new>MCWD</a><p>
+</div>
+
+show_letter=[show_letter]<br>
+
+
+[showif "[show_letter]"="yes"]
+
+Signatories
+
+
+[/showif]
+
+Print header = 
+<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&print_header=hide&show_letter=yes">Hide</a>
+<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&show_letter=yes">Show</a>
+
+print_header=[print_header]
+
+<br>
+this_joborder.txt [sku]
+
+
+[!]===================================
+[include [fldr]/inc/mssd/this_joborder.txt] === moved up to volume detect
+[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]]
+[founditems]
+<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&meter_rep=yes">
+<button>Meter Replacement</button></a>
+[if [countchars][ins_date][/countchars]>0][then]<i class="fa">&#xf00c;</i> ok[/then][else]<i class="fa">&#xf00d;</i>[/else][/if]
+<p>
+<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&meter_test=yes"><button style="cursor:pointer;">Meter Test</button></a>
+[if [countchars][test_date][/countchars]>0][then]<i class="fa">&#xf00c;</i> ok[/then][else]
+<span class="blink"><i class="fa">&#xf00d;</i></span>[/else][/if]
+[/founditems]
+[/search]
+<p>
+[showif [size_1]>2]
+	<a href="tank_vol.tpl?sku=[sku]">Volume</a>
+	<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&meter_vol=yes"><button style="cursor:pointer;">Meter Volume</button></a>
+	[search db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[sku]]
+	[if [numfound]>0][then]<i class="fa">&#xf00c;</i> ok[/then][else]<span class="blink"><i class="fa">&#xf00d;</i></span>[/else][/if]
+	[/search]
+[/showif]
+==========================[/!]
+
+
+
+[showif "[meter_rep]"="yes"][include [fldr]/inc/mssd/meter_rep.txt][/showif]
+[showif "[meter_test]"="yes"][include [fldr]/inc/mssd/meter_test.txt][/showif]
+[showif "[meter_vol]"="yes"][include [fldr]/inc/mssd/meter_vol.txt][/showif]
+[showif "[edit_nojo]"="yes"][include [fldr]/inc/mssd/edit_nojo.txt][/showif]
+
+
+
+
+
+[showif "[delete_jo]"="yes"][include [fldr]/inc/mssd/delete_jo.txt][/showif]
+
+
+[showif "[delete_jo_confirmed]"="yes"]
+[delete db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]]
+[delete db=[fldr]/client/[theclient]/db/remarks.db&eqskudata=[sku]]
+[delete db=[fldr]/client/[theclient]/db/corr_comp.db&eqskudata=[sku]]
+[delete db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[sku]]
+[redirect url=[url][thispage]?[security]&ref_id=[ref_id][/url]]
+<a href="[thispage]?[security]&ref_id=[ref_id]">reload</a>
+[/showif]
+
+
+[showif "[save_nojo]"="yes"]
+[replace db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[sku]][!]
+[/!]ins_date=[ins_date]&brand=[brand][!]
+[/!]&size=[size]&sn=[sn]&mtr_cond=[mtr_cond][!]
+[/!]&remarks=[url][remarks][/url][!]
+[/!][/replace]
+
+[replace db=[fldr]/client/[theclient]/db/remarks.db&eqskudata=[sku]]remarks=[url][theremarks][/url][/replace]
+
+[redirect url=[url][thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku][/url]]
+
+[/showif]
+
+[showif "[save_meter_rep]"="yes"]
+
+
+
+
+[replace db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[thesku]][!]
+[/!]jo_no=[thejo_no]&team=[theteam]&job=[thejob]&ins_date=[theins_date]&jo_date=[thejo_date][!]
+[/!]&last_rdg=[thelast_rdg]&brand=[thebrand]&size=[thesize][!]
+[/!]&sn=[uppercase][thesn][/uppercase]&mtr_cond=[themtr_cond]&init_rdg=[theinit_rdg][!]
+[/!][hideif "[raw][theacknow][/raw]"="[theacknow]"]&acknow=[url][theacknow][/url][/hideif][!]
+[/!][/replace]
+
+[replace db=[fldr]/client/[theclient]/db/remarks.db&eqskudata=[thesku]][!]
+[/!]&remarks=[url][theremarks][/url][/replace]
+
+[replace db=[fldr]/client/[theclient]/db/corr_comp.db&eqskudata=[thesku]][!]
+[/!]&init_comp=[init_comp][/replace]
+
+<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[thesku]&select_sku=[thesku]">Loading...</a>
+
+[redirect url=[url][thispage]?[security]&ref_id=[ref_id]&sku=[thesku]&select_sku=[thesku][/url]]
+[flushcache] 
+[flushdatabases]
+
+
+
+[/showif]
+
+
+
+
+
+[showif "[save_meter_test]"="yes"]
+[flushcache] 
+[flushdatabases]
+[replace db=[fldr]/client/[theclient]/db/tested.db&eqskudata=[thesku]][!]
+[/!]tester=[thetester]&test_rdg=[thetest_rdg][!]
+[/!][hideif "[raw][thetest_date][/raw]"="[thetest_date]"]&test_date=[thetest_date][/hideif][!]
+[/!]&test_stat=[thetest_stat]&qmax=[theqmax][hideif "[raw][theqn][/raw]"="[theqn]"]&qn=[theqn][/hideif]&qt=[theqt]&qmin=[theqmin][!]
+[/!][/replace]
+[redirect url=[url][thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku][/url]]
+[/showif]
+
+
+	[showif "[append_meter_vol]"="yes"]
+	[append db=[fldr]/client/[theclient]/db/vol_large.db][!]
+	[/!]sku=[sku]&v_max=[v_max]&v_n=[v_n]&v_t=[v_t]&v_min=[v_min][!]
+	[/!][/append]
+	[redirect url=[url][thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku][/url]]
+	[/showif]
+	
+	[showif "[replace_meter_vol]"="yes"]
+	
+	[replace db=[fldr]/client/[theclient]/db/vol_large.db&eqskudata=[sku]][!]
+	[/!]v_max=[v_max]&v_n=[v_n]&v_t=[v_t]&v_min=[v_min][!]
+	[/!][/replace]
+	[redirect url=[url][thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku][/url]]
+	
+	
+	[/showif]
+	
+	"[size_1]" + [size_2]
+	[defaultsize]
+
+	[showif "[save_joborder]"="yes"]
+	[flushcache] 
+	[flushdatabases]
+	
+	[text]newsku=[search db=[fldr]/client/[theclient]/db/replace.db&neskudata=[blank]][math][max field=sku]+1[/math][/search][/text]
+	
+	[append db=[fldr]/client/[theclient]/db/replace.db][!]
+	[/!]sku=[newsku]&ref_id=[ref_id]&concode=[concode]&jo_no=[jo_no]&job=[job]&size=[defaultsize]&jo_date=[jo_date][!]
+	[/!][/append]
+	
+	[append db=[fldr]/client/[theclient]/db/remarks.db]sku=[newsku]&ref_id=[ref_id]&concode=[concode][!]
+	[/!]&remarks=[!]
+	[/!][hideif [countchars][remarks1][/countchars]=0][!]
+	[/!][url]<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf0e4;</i> Last Reading: [remarks1]&nbsp;</span></span> [/url][/hideif][!]
+	[/!][url][remarks][/url][/append]	
+
+	[hideif [countchars][init_comp][/countchars]=0]
+	[append db=[fldr]/client/[theclient]/db/corr_comp.db]sku=[newsku]&ref_id=[ref_id]&init_comp=[init_comp][/append]
+	[/hideif]
+	
+	[append db=[fldr]/client/[theclient]/db/tested.db]sku=[newsku]&ref_id=[ref_id][/append]
+	
+	[!]==[append db=[fldr]/client/[theclient]/db/acct_name.db]sku=[newsku]&account_name=[url][account_name][/url][/append]===[/!]
+	
+	[redirect url=[url][thispage]?[security]&ref_id=[ref_id]&sku=[newsku]&select_sku=[newsku][/url]]
+	
+	[/showif]
+	
+	<hr>
+
+
+
+
+	[if "[off_url]"="yes"][then]
+	URL off[/then][else]
+	<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&off_url=yes">Turn OFF url</a>
+	[/else][/if]
+	
+	<br>
+	Mapping
+	
+	
+	[showif "[map_loc]"="[raw][map_loc][/raw]"][text]map_loc=[if "[ipaddress]"="127.000.000.001"][then]int[/then][else]ext[/else][/if][/text][/showif]
+	[map_loc]
+	
+	
+	[showif  "[map_loc]"="int"]
+	<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&map_loc=ext" class="printable"><i class="fa">&#xf204;</i> online</a>
+	[/showif]
+	[showif  "[map_loc]"="ext"]
+	<a href="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&map_loc=int" class="printable"><i class="fa">&#xf205;</i> offline</a>
+	[/showif]
+
+
+
+
+	[search db=[fldr]/client/[theclient]/db/profile.db&eqconcodedata=[concode]]
+	[founditems]
+	[text]default_msg=[!]
+	[/!][Account_name]<br>[!]
+	[/!][capitalize][Address][/capitalize][/text]
+	[/founditems]
+	[/search]
+
+
+
+	Leaflet map Pop-up baloon msg:<br>
+	<table><tr>
+	<form method="post" action="[thispage]?[security]&ref_id=[ref_id]&sku=[sku]&select_sku=[sku]&blob=yes">
+	<td colspan=2>
+	<textarea rows="4" cols="50" name="custom_msg" style="resize:vertical;">[!]
+	[/!][if "[custom_msg]"="[raw][custom_msg][/raw]"][then][default_msg][/then][else][custom_msg][/else][/if][!]
+	[/!]</textarea></td></tr>
+	<tr><td align=right><button>Save</button></td>
+	</form><td><a href="[thispage]?[security]&ref_id=[ref_id]"><button>Reset</button></a></td></tr>
+	</table>
+
+
+
+
+	<div style="width:300px; border-radius:5px;padding:10px;" class="top right bottom left">
+	[if "[custom_msg]"="[raw][custom_msg][/raw]"][then]
+	[text]map_desc=[default_msg][/text]
+	[/then][else]
+	[text]map_desc=[grep search=
+	&replace=][custom_msg][/grep][/text][/else][/if]
+	
+	[map_desc]
+	
+	</div>
+	
+	
+	<p>
+	
+	<a href="[thispage]?[security]&ref_id=[ref_id]&pic_box=arc_gis"><button>ArcGIS</button></a>
+
+
+</td><td valign=top style="width:100%;" align=center>
+
+
+
+  
+<div style="padding-left: 5px; padding-right: 5px; color: #000; background: #fff;">
+	[text]inner_width=736[/text]
+
+[!]=============
+inner_width=736
+
+<div class="noprint">	
+	<table border=1>
+	<tr><th>OLD SKU</th><th>NEW SKU</th></tr>
+	<tr><td valign=top>
+	OLD SKU=[old_sku]<br>
+	JO# [search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[old_sku]][founditems][jo_no][/founditems][/search]
+	</td><td valign=top>
+	[this_sku]<br>
+	JO# [search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[this_sku]][founditems][jo_no][/founditems][/search]
+	</td></tr>
+	<tr><td valign=top>
+
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[old_sku]][founditems]
+	[ins_date]<br>[brand][size]"-[sn]
+	[/founditems][/search]
+	</td><td valign=top>
+	[search db=[fldr]/client/[theclient]/db/replace.db&eqskudata=[this_sku]][founditems]
+	[ins_date]<br>[brand][size]"-[sn]
+	[/founditems][/search]
+	</td></tr>
+	</table>
+</div>
+===============[/!]
+
+	
+
+
+
+
+
+[if "[show_letter]"="yes"][then]
+	[if "[show_invitation]"="yes"][then]
+	
+	[include [fldr]/inc/mssd/hi_con.txt]
+	<div style="border-top: 1px dashed red;"></div>
+	[include [fldr]/inc/mssd/hi_con.txt]
+	
+	[/then][else]
+	[include [fldr]/inc/mssd/letter.txt][/else][/if]
+	
+[/then][else]
+
+<div id="main">
+<div id="screenshot">
+
+	<div style="padding:8px;width:728px;">[!]===job order header top spacing from 6px to 8px=====[/!]</div>
+
+	[include [fldr]/inc/mssd/jo2_header.txt]
+
+	<div style="padding:1px;"></div>
+	
+	[search db=[fldr]/client/[theclient]/db/profile.db&eqref_iddata=[ref_id]]
+	[founditems]
+	[include [fldr]/inc/mssd/jo2_profile.txt]
+	[/founditems]
+	[/search]
+	<div style="padding:1px;"></div>
+	[include [fldr]/inc/mssd/jo3_meter.txt]
+
+	<table width=736 border=0 cellpadding=0 cellspacing=0>
+	<tr><td align=left valign=top>
+	<div style="font-size:10px; padding-left:2px;"><i class="fa">&#xf05a;</i> 
+	For Water Meter Maintenance use only | 
+	[hideif [countchars][serial_2][/countchars]=0]
+	Printed: [format days_to_date %m.%d.%Y][math]{[date]}[/math][/format] | [/hideif] A4 paper size</div>
+	</td><td style="font-size:10px; padding-right:2px;" align=right>
+	Form Version 15 (2020) | Developed & Maintained for & by MSSD&nbsp;</td></tr></table>
+	<div style="padding:4px;" class="noprint"></div>
+</div>
+</div>
+[/else][/if]	
+</div>
+
+</td></tr></table>
+
+
+
+  <script>
+    function makeScreenshot() {
+        var mapContainer = document.getElementById("map-container");
+
+        if (mapContainer) {
+            // Create the dummy text element to replace the map
+            var dummyText = document.createElement('div');
+            dummyText.innerHTML = '<p style="text-align: center;">No map available for screenshot.</p>';
+            dummyText.style.height = mapContainer.style.height;
+            dummyText.style.width = mapContainer.style.width;
+            dummyText.style.display = 'flex';
+            dummyText.style.alignItems = 'center';
+            dummyText.style.justifyContent = 'center';
+            dummyText.style.backgroundColor = '#f0f0f0';
+
+            // Replace the map content with the dummy text
+            mapContainer.innerHTML = '';
+            mapContainer.appendChild(dummyText);
+        }
+
+        html2canvas(document.getElementById("screenshot"), { scale: 2 }).then(canvas => {
+            canvas.id = "canvasID";
+            var main = document.getElementById("main");
+            if (main) {
+                while (main.firstChild) {
+                    main.removeChild(main.firstChild);
+                }
+                main.appendChild(canvas);
+            }
+        });
+    }
+
+    document.getElementById("a-make").addEventListener('click', function() {
+        document.getElementById("a-make").style.display = "none";
+        makeScreenshot();
+        document.getElementById("a-download").style.display = "inline";
+    }, false);
+
+    document.getElementById("a-download").addEventListener('click', function() {
+        this.href = document.getElementById("canvasID").toDataURL();
+        this.download = "canvas-image.png";
+    }, false);
+  </script>
+

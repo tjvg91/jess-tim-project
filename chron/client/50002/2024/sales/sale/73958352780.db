@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958352780	11/28/2024	14:39:40	T10			walk-in												
+2	73958352780	11/28/2024	14:40:59							The Basic Porkchop	10049	1	190						
+3	73958352780	11/28/2024	14:41:08							Thick Bestek	10050	1	190						
+4	73958352780	11/28/2024	14:41:23							Iced Tea Glass	10012	1	60						
+5									y	SO V60		1	160						

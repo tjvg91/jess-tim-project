@@ -1,0 +1,13 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73953669638	10/12/2024	19:20:38	Food panda			walk-in												
+2	73953669638	10/12/2024	19:20:54							Tuna Omelette	10064	1	150						
+3	73953669638	10/12/2024	19:21:04							Plain Rice	10041	1	25						
+4	73953669638	10/12/2024	19:21:17							Spaghetti Filipina	10047	3	140						
+5	73953669638	10/12/2024	19:21:26							Thick Fries	10069	1	120						
+6	73953669638	10/12/2024	19:21:36							Four Seasons Glass	10013	1	60						
+7	73953669638	10/12/2024	19:21:45							Bagoong	10037	1	20						
+8	73953669638	10/12/2024	19:21:53							Chicken Curry	10055	1	190						
+9	73953669638	10/12/2024	19:22:02							Cheese Sticks	10068	1	80						
+10	73953669638	10/12/2024	19:22:10							Buwad	10044	1	25						
+11									y	Garlic fried		1	45						
+12	73953669638														283.75				

@@ -1,0 +1,128 @@
+
+[table name=conf_attend&fields=seq,first_name,m_name,last_name,ext_name,b_day,church_name,address,ch_designation,fb]
+1	Jullios	J.	Libres		07/19/1992	MCBC	Mabua&comma; Surigao City	Member	
+2	Charles Anthony		De Leon	Sr	01/02/1981	Libjo Covenant Baptist Church	General Aguinaldo&comma; Libjom Dinagat Isalnds	Member	
+3	Marvin		Bondoc		01/18/1991	MCF	Tungkil&comma; Minglanilla	Member	
+4	Daniel	C.	Baguip		12/30/1975	SGBC	Tacloban City&comma; Leyte	Pastor	
+5	Rhio	A.	Caitum		09/22/2002	N/A	Gen. Aguinaldo&comma; Libgjo&comma; Dinagat Islands	Member	
+6	Alan	S.	Divina		04/22/1974	Karangalan Grace Community Church	No. 53 Kalakasan St. Karangalan Village&comma; Pasig City	Pastor	
+7	Sigfredo		Urag		05/02/1963	Living Bread	Surigao City	Pastor	
+8	Joel	O	Caitom		12/10/1979	Libjo Covenant Baptist Church	Linjo Covenant Baptist Church	Member	joel.caitom.5
+9	Timestocles		Dandoy		12/22/1957	Inopacan Grace Bible Church	Tao Taon Inopacan Leyte	Pastor	timmy.dandoy
+10	Treceelio	M.	Villarin		03/01/1975	Grace Life Reformed Bible Fellowship	Lower Cavojuan&comma; Minglanilla&comma; Cebu	Pastor	
+11	Ronald		Bacierto		01/25/1984	Inopacan Grace Bible Church	Inopacan&comma; Leyte	Member	ronald.bacierto.7
+12	Juanchito	P.	Salazar		02/28/1959	CCF	Tagum City	Pastor	
+13	Jefrey		Antonio		02/10/1985	Foursquare Church	Purok 8&comma; Brgy. Canatan Asuncion&comma; Davao Del Norte	Host Pastor	
+14	Leonardo	G.	Magpale		12/09/1975	N/A	Solong-on Tapub&comma; Dalaguete&comma; Cebu	Pastor	
+15	Robert	I.	De Rosas		01/14/1971	BUCCI (Bradford)	340. P Ascencion St. Sambag II Cebu City	Mission Pastor	
+16	Villarin		Luis		10/06/1991	Naga Chistian Church	West Poblacion	Member	
+17	Raymund		Onayan		11/24/1990	CFBC	Cabangahan&comma; Abis&comma; Mabinay&comma; Negros Oriental	Preacher	
+18	Jason		Laurito		12/26/2001	Valeria Reformed Bible Fellowship	Lapu-Lapu St. Poblacion&comma; Valereia City&comma; bukidnon	Lay Preacher	
+19	Renante	M.	Atchecoso		09/23/1971	Kananga Community Bible Church	Kananga Islands	Pastor	renante.atchecoso
+20	Julio		Nacua		07/14/1975	GOC	Poblacion&comma; cordova&comma; Cebu	Pastor	
+21	Amoin Kelvin		Klein		01/12/1993	Grace Reigns (RBC)	Ampalaya Village St&comma; Lapu-Lapu City	Pastor	
+22	Arvee	P.	Mercado		10/03/1995	Hilltop Reform Bible Church	Merida&comma; Leyte	Attendee (Visitor)	
+23	Ramon Arthur	C.	Palacio		07/20/2006	Hilltop Reform Bible Church	Mahalit&comma; Merida&comma; Leyte	Member	
+24	Severino	T.	Repollo		11/04/1969	Hilltop Reform Bible Church	Mahalit&comma; Merida&comma; Leyte	Pastor	profile.php?id=100006199602814
+25	Jonillo	B.	Parilla		09/08/1981	Hilltop Reform Bible Church	Mahalit&comma; Merida&comma; Leyte	Member	parilla.jonillo.9
+26	Jayfrey		Domingo		10/04/1988	Solid Rock Baptist Church	Purok 1&comma; BongBong&comma; Ozamiz	Pastor	
+27	Enemesio	T.	Bacalso	Jr.	01/18/1993	Naga Chistian Church	Naga Pob. City	Pastor	1993bacalso
+28	Linnel	V.	Fatt		10/31/1985	BRBC	Barili&comma; Cebu	Member	Kloud.Neil
+29	Herald	T.	Sumagaysay		07/14/1967	CFBC	Himamaylan City&comma; Negros Occidental City	Pastor	herald.sumagaysay.5
+30	Gener	B.	Cagare		11/15/1971	Soli Deo Gloria Christian Church	Tagum City&comma; Davao Del Norte	Pastor	
+31	Rusty		Ybanez		12/21/1972	Soli Deo Gloria Christian Church	Tagum City&comma; Davao Del Norte	Worship Leader	
+32	Clent		Serrano		04/14/1988	Soli Deo Gloria Christian Church	Tagum City&comma; Davao Del Norte	Member	
+33	Herbert	R.	Cortes		12/10/1981	Bible Baptist Church	Surigao Del Norte	Pastor	
+34	Julito	B.	Muñasque		03/16/1990	Grace Reigns Reformed Baptist Church	Kalawisan&comma; Lapu-Lapu City	Pastor	
+35	Noel	J.	Maquiling		12/08/1981	Cornerstone Space Gospel Church	Cagayan De oro City	Pastor	
+36	Ramil	T.	Lutero			Grace Reigns Reformed Baptist Church	Kalawisan&comma; Lapu-Lapu City	Pastor	ramil.lutero.9
+37	Ronald		Billar						
+[/table]
+
+
+
+
+<table cellpadding=7 cellspacing=0 border=0><tr><td valign=top>
+
+<img src=[fldr]/client/[theclient]/2025/notes/conf.jpg width=300 height=300>
+
+
+</td><td valign=top>
+
+
+
+	<table cellpadding=4 cellspacing=0 border=0>
+	<tr><td colspan=3><b><u>Summary:</u></b></td></tr>
+	
+
+
+
+<tr><td>Potable Water</td><td align=right>635.00</td><td align=center>0.89%</td></tr>
+<tr><td>Supplies</td><td align=right>10,893.15</td><td align=center>15.35%</td></tr>
+<tr><td>Meals</td><td align=right>49,371.00</td><td align=center>69.56%</td></tr>
+<tr><td>Fare</td><td align=right>3,000.00</td><td align=center>4.23%</td></tr>
+<tr><td>Clean-up</td><td align=right>1,500.00</td><td align=center>2.11%</td></tr>
+<tr><td>Electricity</td><td align=right>2,532.00</td><td align=center>3.57%</td></tr>
+<tr><td>Notetaking materials</td><td align=right>3,044.00</td><td align=center>4.29%</td></tr>
+<tr><td class="top bottom">Gross Expense</td><td align=right class="top bottom">70,975.15</td><td align=center>100.%</td></tr>
+<tr><td colspan=3>LESS: Donations:</td></tr>
+<tr><td style="padding-left:12px;">Gandionco Family</td><td align=right>30,000.00</td><td>&nbsp;</td></tr>
+<tr><td style="padding-left:12px;">Joshua Villahermosa</td><td align=right>7,100.00</td><td>&nbsp;</td></tr>
+<tr><td class="top bottom">Sub-total, Donations</td><td align=right class="top bottom">37,100.00</td><td>&nbsp;</td></tr>
+<tr><td class="thick">Net Conference Expense</td><td align=right class="thick">33,875.15</td><td>
+[if [math]([search db=[fldr]/client/[theclient]/2025/journal_entry.db&eqacct_iddata=100050][!]
+[/!][founditems][!]
+[/!][showif "[side]"="dr"]+[amount][/showif][!]
+[/!][showif "[side]"="cr"]-[amount][/showif][!]
+[/!][/founditems][!]
+[/!][/search])-33875.15[/math]=0]
+[then]<span style="border-radius: 15px; padding: 1px 4px; white-space: nowrap;" class="top right bottom left">[!]
+[/!]<i class="fa">&#xf00c;</i> verified</span>[/then][else]<span class="blink">
+<span style="padding:0px 4px;background:red;">Error</span></span>[/else][/if]
+</td></tr>
+
+
+
+	</table>
+
+</td></tr>
+</table>
+
+
+
+
+
+<p>
+
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+Aside from the cash contributions, the conference also received in-kind donations of two (2) sacks of rice (estimated value of 5,000.00), 
+which were fully utilized for the 3-day event's meal requirements.
+</div>
+<p>
+[search table=conf_attend&grseqdata=0&last_namesort=1]
+
+
+<div id="hide_conf">
+Registered Attendees: [numfound] <a href="javascript:ReverseContentDisplay('hide_conf'); ReverseContentDisplay('show_conf');" class="printable">Show</a> &#9660;</div>
+
+<div id="show_conf" style="display:none;">
+Registered Attendees: [numfound] <a href="javascript:ReverseContentDisplay('hide_conf'); ReverseContentDisplay('show_conf');" class="printable">Hide</a> &#9650;<p>
+
+	<table cellpadding=7 cellspacing=0 border=1 style="border-collapse:collapse;">
+	<tr><td>&nbsp;</td><td align=center>Name</td><td align=center>Church/Group</td><td align=center>Address</td><td align=center>Designation</td></tr>
+	[founditems]
+	
+	<tr><td>[index]</td><td>[last_name], [first_name] [ext_name] 
+	[hideif [countchars][fb][/countchars]<1]&nbsp; 
+		<a href="https://web.facebook.com/[fb]" target=_blank class="printable"><i class="fa" style="color:#007bff ;">&#xf230;</i></a>
+	[/hideif]
+	</td><td>
+	
+	[church_name]</td><td>[address]</td><td>[ch_designation]
+	</td></tr>
+	[/founditems]
+	</table>
+Source:
+<a href="https://docs.google.com/spreadsheets/d/16gQgZiYxuGS49H_Ub1MZjg3eSe5OrFoaZ8uT1JskyyU/edit?usp=sharing" target=_blank class="printable">Google Sheets</a>
+</div>
+[/search]

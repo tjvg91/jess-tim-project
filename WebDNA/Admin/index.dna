@@ -1,0 +1,575 @@
+[redirect AdminPrefs.dna]
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"
+        "http://www.w3.org/MarkUp/Wilbur/HTML32.dtd">
+<!--
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+        "http://www.w3.org/TR/html4/loose.dtd">
+-->
+<!--HAS_WEBDNA_TAGS-->
+<!--[protect admin]-->
+<!--
+[showif |[raw][WebDNA_Not_Configured][/raw]||^|[WebDNA_Not_Configured]|]
+	[text]WebDNA_Not_Configured=Welcome[/text]
+[/showif]
+-->
+[include file=incs/admn_head.inc]
+
+[ShowIf [lookup db=../Users.db&value=UPDATEDONE&lookInField=user&returnField=user&notFound=]!UPDATEDONE]
+[!]
+
+<h3>If you can see this text, then your web server is not configured properly, or you are not viewing this page through your web server.  You can solve this problem yourself right now.</h3>
+<OL>
+<LI>Make sure your web server has a suffix mapping set up for ".tpl" files to use WebDNA.  Refer to your web server documentation for details on how to set up a suffix mapping
+<LI>On a Windows web server, make sure you shut down and then restart your web server software after installing WebDNA, and make sure either WebDNA Standalone program is running (DBServer.exe) or the WebCat Service is installed and running in the Services Control Panel
+<LI>In your web browser window, look at the "Location" textbox and make sure that the URL begins with "http://".  If it begins with "file://" then you are <b>not</b> using your web server, and you should proceed to step 4.
+<LI>Use your web browser to go to the URL http://www.<b>&lt;your server&gt;</b>.com/WebCatalog
+</OL>
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+[/!]
+
+[!] Decide if we need to pass username/password through every link [/!]
+[text]passthru=[FileInfo file=^../AuthenticateChecker][Exists][/FileInfo][/text]
+
+WebDNA encrypts passwords in the Users.db database.  You are seeing this message because WebDNA has determined that the passwords in Users.db have not been encrypted yet.  In order to ensure that your administration pages and [raw][Protect][/raw] tags work, it is necessary to encrypt the passwords now, by clicking the link below.  Only the passwords will be encrypted -- the other fields will remain unchanged.<br /><br />
+If you want to make a backup copy of your original Users.db file, you should do that now before clicking this link.<br />
+<h3><a href="update_users.tpl[showif [passthru]=T]?username=[url][username][/url]&password=[url][password][/url][/showif]">Encrypt Passwords in Users.db Now</a></h3>
+[/ShowIf]
+
+[ShowIf [lookup db=../Users.db&value=UPDATEDONE&lookInField=user&returnField=user&notFound=]=UPDATEDONE]
+	[!] ** Admin Prefs ** [/!]
+[!] Decide if we need to pass username/password through every link [/!]
+[text]passthru=[FileInfo file=^../AuthenticateChecker][Exists][/FileInfo][/text]
+
+[ShowIf [command]=AdminPut]
+[Replace db=[prefsDB]&eqPreferencedata=ReadDateFormat&append=T]preference=ReadDateFormat&value=[ReadDateFormat][/Replace]
+[/ShowIf]
+
+<FORM ACTION="AdminPrefs.tpl" METHOD="POST" ENCTYPE="application/x-www-form-urlencoded">
+<input type="hidden" name="command" value="AdminPut">
+[showif [passthru]=T]<input type="hidden" name="username" value="[username]">
+<input type="hidden" name="password" value="[password]">
+[/showif]
+
+<TABLE BORDER="1" CELLPADDING="0" CELLSPACING="0">
+	<TR>
+		<td>
+		<table cellpadding=0 cellspacing=0 border=0 width=100%>
+		<tr><td width=25% BGCOLOR="#CCCCFF"><font size=-1>Updated [FileInfo file=^../[PrefsDB]][moddate], [modtime][/FileInfo]</font></td>
+[showif [sandboxid]>]
+		<TH width=50% BGCOLOR="#CCCCFF"><FONT SIZE="5">ISP Sandbox: "[sandboxid]" Preferences</FONT></TH>
+[/showif]
+[hideif [sandboxid]>]
+		<TH width=50% BGCOLOR="#CCCCFF"><FONT SIZE="5">[product] Preferences</FONT></TH>
+[/hideif]
+		<td width=25% BGCOLOR="#CCCCFF" align=right><input type=submit value="Save Changes"></td></tr>
+		</table>
+		</td>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP" BGCOLOR="#FFFFCC" ALIGN=CENTER><FONT SIZE="4">General</FONT></TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="100%">
+
+				<TR>
+					<td valign=top><a target=Help href="Help.tpl#RequireTag">?</a></td>
+					<TD valign=top>
+						<P ALIGN="RIGHT">Require tag on every page?
+					</TD>
+					<TD><INPUT TYPE="radio" NAME="InterpretAll" VALUE="F" [showif F=[lookup db=[PrefsDB]&lookInField=preference&value=InterpretAll&returnField=value]]checked[/showif]> &lt;!--HAS_WEBDNA_TAGS--&gt; tag
+						required<br />
+						<INPUT TYPE="radio" NAME="InterpretAll" VALUE="T" [showif T=[lookup db=[PrefsDB]&lookInField=preference&value=InterpretAll&returnField=value]]checked[/showif]> Always interpret WebDNA [xxx] tags
+						on all pages</TD>
+				</TR>
+[hideif [sandboxid]>]
+				<TR>
+					<td></td>
+					<TD>
+						<P ALIGN="RIGHT">Serial #
+					</TD>
+					<TD><INPUT TYPE="TEXT" NAME="SerialNumber" SIZE="24" VALUE="[ShowIf [IsDeveloper]=F][lookup db=[PrefsDB]&lookInField=preference&value=SerialNumber&returnField=value&notFound=demo][/ShowIf]"></TD>
+				</TR>
+				<TR>
+					<td></td>
+					[showif [lookup db=[PrefsDB]&lookInField=preference&value=SerialNumber&returnField=value&notFound=demo]^WISP-]
+					<TD> </TD><TD><A href="EditDomains.tpl">Edit</A> Domain List.</TD>
+					[/showif]
+					[hideif [lookup db=[PrefsDB]&lookInField=preference&value=SerialNumber&returnField=value&notFound=demo]^WISP-]
+					<TD>
+						<P ALIGN="RIGHT">'Domain Count' Serial #
+					</TD>
+					<TD><INPUT TYPE="TEXT" NAME="SerialNumber2" SIZE="24" VALUE="[ShowIf [IsDeveloper]=F][lookup db=[PrefsDB]&lookInField=preference&value=SerialNumber2&returnField=value&notFound=][/ShowIf]">
+					&nbsp;&nbsp;&nbsp;&nbsp;<A href="EditDomains.tpl">Edit</A> Domain List.
+					</TD>
+					[/hideif]
+				</TR>
+				[showif [fileinfo file=../smsi.txt][exists][/fileinfo]=T]
+				<TR>
+					<TD></TD>
+					<TD>
+						<P ALIGN="RIGHT">SMSI Message
+					</TD>
+					<TD>
+						[text]numlines=1[/text]
+						[ListWords words=[convertchars db=0B_to_09.db][include file=../smsi.txt][/convertchars]&Tabs=T]
+						[text]numlines=[math][numlines]+1[/math][/text]
+						[showif [math]([countchars][word][/countchars]/40)[/math]>1][text]numlines=[math][numlines]+([countchars][word][/countchars]/80)[/math][/text][/showif]
+						[/ListWords]
+						<textarea class=info cols=40 rows=[numlines]>[input][include file=../smsi.txt][/input]</textarea>
+					</TD>
+				</TR>
+				[/showif]
+[/hideif]
+				<TR>
+					<td><A target=Help HREF="/WebCatalog/WebCatReference/AllTags.html#Date">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Date Display Format
+					</TD>
+					<TD><INPUT TYPE="TEXT" NAME="DateFormat" SIZE="10" VALUE="[lookup db=[PrefsDB]&lookInField=preference&value=DateFormat&returnField=value&notFound=%m/%d/%Y]">
+					</TD>
+				</TR>
+				<TR>
+					<td><A target=Help HREF="/WebCatalog/WebCatReference/AllTags.html#Time">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Time Display Format
+					</TD>
+					<TD><INPUT TYPE="TEXT" NAME="TimeFormat" SIZE="10" VALUE="[lookup db=[PrefsDB]&lookInField=preference&value=TimeFormat&returnField=value&notFound=%H:%M:%S]">
+					</TD>
+				</TR>
+				<TR>
+					<td><A target=Help HREF="Help.tpl#ReadDate">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Read Date Format
+					</TD>
+					<TD><SELECT NAME="ReadDateFormat">
+					<OPTION VALUE="mdy" [ShowIf mdy=[lookup db=[PrefsDB]&lookInField=preference&value=ReadDateFormat&returnField=value&notFound=mdy]]selected[/ShowIf]>Month/Day/Year (American)
+					<OPTION VALUE="dmy" [ShowIf dmy=[lookup db=[PrefsDB]&lookInField=preference&value=ReadDateFormat&returnField=value&notFound=mdy]]selected[/ShowIf]>Day/Month/Year (European)
+					<OPTION VALUE="ymd" [ShowIf ymd=[lookup db=[PrefsDB]&lookInField=preference&value=ReadDateFormat&returnField=value&notFound=mdy]]selected[/ShowIf]>Year/Month/Day (Text-Sortable)
+					</SELECT></TD>
+				</TR>
+				<TR>
+					<td><a target=Help href="Help.tpl#MathUseDateFormat">?</a></td>
+					<TD>
+						<P ALIGN="RIGHT">Math to use Date Display Format?
+					</TD>
+					<TD><SELECT NAME="MathUseDateFormat">
+					<OPTION VALUE="1" [ShowIf 1=[lookup db=[PrefsDB]&lookInField=preference&value=MathUseDateFormat&returnField=value&notFound=0]]selected[/ShowIf]>Yes
+					<OPTION VALUE="0" [ShowIf 0=[lookup db=[PrefsDB]&lookInField=preference&value=MathUseDateFormat&returnField=value&notFound=0]]selected[/ShowIf]>No
+					</SELECT></TD>
+				</TR>
+				<TR>
+					<td><a target=Help href="Help.tpl#MaxFound">?</a></td>
+					<TD>
+						<P ALIGN="RIGHT">Maximum Found Items
+					</TD>
+					<TD><INPUT TYPE="TEXT" NAME="MaxFound" SIZE="4" VALUE="[lookup db=[PrefsDB]&lookInField=preference&value=MaxFound&returnField=value&notFound=500]"></TD>
+				</TR>
+				<TR>
+					<td><a target=Help href="Help.tpl#CenturyBreak">?</a></td>
+					<TD>
+						<P ALIGN="RIGHT">Century Break
+					</TD>
+					<TD><INPUT TYPE="TEXT" NAME="CenturyBreak" SIZE="2" VALUE="[lookup db=[PrefsDB]&lookInField=preference&value=CenturyBreak&returnField=value&notFound=0]"></TD>
+				</TR>
+[hideif [sandboxid]>]
+				<TR>
+					<td><a target=Help href="Help.tpl#LimitThreads">?</a></td>
+					<TD>
+						<P ALIGN="RIGHT">Maximum Number of Concurrent Threads
+					</TD>
+					<TD><input type=text size=3 NAME="LimitThreads" value=[lookup db=[PrefsDB]&lookInField=preference&value=LimitThreads&returnField=value&notFound=0]>  0 = No Limit (Default = [ShowIf [platform]=Macintosh]10[/Showif][HideIf [platform]=Macintosh]0[/Hideif])</td>
+				</TR>
+[/hideif]
+				<TR>
+					<td><a target=Help href="Help.tpl#ZapNulls">?</a></td>
+					<TD>
+						<P ALIGN="RIGHT">Filter Null Characters (Zap Gremlins)
+					</TD>
+					<TD><SELECT NAME="ZapNulls">
+					<OPTION VALUE="1" [ShowIf 1=[lookup db=[PrefsDB]&lookInField=preference&value=ZapNulls&returnField=value&notFound=0]]selected[/ShowIf]>Yes
+					<OPTION VALUE="0" [ShowIf 0=[lookup db=[PrefsDB]&lookInField=preference&value=ZapNulls&returnField=value&notFound=0]]selected[/ShowIf]>No
+					</SELECT></TD>
+				</TR>
+				<TR>
+					<td><a target=Help href="Help.tpl#PreParse">?</a></td>
+					<TD>
+						<P ALIGN="RIGHT">Enable 'Pre-Parse' Script.
+					</TD>
+					<TD><SELECT NAME="PreParseScript">
+					<OPTION VALUE="1" [ShowIf 1=[lookup db=[PrefsDB]&lookInField=preference&value=PreParseScript&returnField=value&notFound=0]]selected[/ShowIf]>Yes
+					<OPTION VALUE="0" [ShowIf 0=[lookup db=[PrefsDB]&lookInField=preference&value=PreParseScript&returnField=value&notFound=0]]selected[/ShowIf]>No
+					</SELECT>
+					&nbsp;&nbsp;&nbsp;&nbsp;<A href="EditScript.tpl?mode=Pre">Edit</A> 'Pre-Parse' Script.
+					</TD>
+				</TR>
+				<TR>
+					<td><a target=Help href="Help.tpl#PostParse">?</a></td>
+					<TD>
+						<P ALIGN="RIGHT">Enable 'Post-Parse' Script.
+					</TD>
+					<TD><SELECT NAME="PostParseScript">
+					<OPTION VALUE="1" [ShowIf 1=[lookup db=[PrefsDB]&lookInField=preference&value=PostParseScript&returnField=value&notFound=0]]selected[/ShowIf]>Yes
+					<OPTION VALUE="0" [ShowIf 0=[lookup db=[PrefsDB]&lookInField=preference&value=PostParseScript&returnField=value&notFound=0]]selected[/ShowIf]>No
+					</SELECT>
+					&nbsp;&nbsp;&nbsp;&nbsp;<A href="EditScript.tpl?mode=Post">Edit</A> 'Post-Parse' Script.
+					</TD>
+				</TR>
+				<TR>
+					<td><a target=Help href="Help.tpl#CartMode">?</a></td>
+					<TD>
+						<P ALIGN="RIGHT">Cart Mode
+					</TD>
+					<TD><SELECT NAME="CartMode">
+					<OPTION VALUE="0" [ShowIf 0=[lookup db=[PrefsDB]&lookInField=preference&value=CartMode&returnField=value&notFound=0]]selected[/ShowIf]>Use original code
+					<OPTION VALUE="1" [ShowIf 1=[lookup db=[PrefsDB]&lookInField=preference&value=CartMode&returnField=value&notFound=0]]selected[/ShowIf]>Use cart_hook.inc
+					</SELECT>
+					</TD>
+				</TR>
+				<TR>
+					<td><a target=Help href="Help.tpl#PurchaseTimeStamp">?</a></td>
+					<TD>
+						<P ALIGN="RIGHT">Enable Order File Time Stamp on 'Purchase'.
+					</TD>
+					<TD><SELECT NAME="PurchaseTimeStamp">
+					<OPTION VALUE="1" [ShowIf 1=[lookup db=[PrefsDB]&lookInField=preference&value=PurchaseTimeStamp&returnField=value&notFound=0]]selected[/ShowIf]>Yes
+					<OPTION VALUE="0" [ShowIf 0=[lookup db=[PrefsDB]&lookInField=preference&value=PurchaseTimeStamp&returnField=value&notFound=0]]selected[/ShowIf]>No
+					</SELECT>
+					</TD>
+				</TR>
+			</TABLE>
+		</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP" BGCOLOR="#FFFFCC" ALIGN=CENTER><FONT SIZE="4">Performance</FONT></TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="100%">
+[hideif [sandboxid]>]
+				<TR>
+					<td valign=top><A target=Help HREF="Help.tpl#TemplateCaching">?</A></td>
+					<TD valign=top align=right>Template Cachingee
+		   </TD>
+					<TD><INPUT TYPE="radio" NAME="CacheTemplates" VALUE="F" [showif F=[lookup db=[PrefsDB]&lookInField=preference&value=CacheTemplates&returnField=value]]checked[/showif]>Don't Cache Templates<br />
+						<INPUT TYPE="radio" NAME="CacheTemplates" VALUE="T" [showif T=[lookup db=[PrefsDB]&lookInField=preference&value=CacheTemplates&returnField=value]]checked[/showif]>Cache Templates</TD>
+				</TR>
+				<TR>
+					<td><A target=Help HREF="Help.tpl#CheckCache">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Check for template modifications every
+					</TD>
+					<TD><INPUT TYPE="TEXT" NAME="CheckTemplateInterval" SIZE="3" VALUE="[lookup db=[PrefsDB]&lookInField=preference&value=CheckTemplateInterval&returnField=value&notFound=]">
+						seconds</TD>
+				</TR>
+[/hideif]
+				<TR>
+					<td><A target=Help HREF="Help.tpl#Commit">?</A></td>
+					<TD valign=top>
+						<P ALIGN="RIGHT">Commit Databases
+					</TD>
+					<TD><INPUT TYPE="radio" NAME="AutoCommit" VALUE="F" [showif F=[lookup db=[PrefsDB]&lookInField=preference&value=AutoCommit&returnField=value]]checked[/showif]>Only commit databases to disk when
+						instructed<br />
+						<INPUT TYPE="radio" NAME="AutoCommit" VALUE="T" [showif T=[lookup db=[PrefsDB]&lookInField=preference&value=AutoCommit&returnField=value]]checked[/showif]>Automatically commit databases to
+						disk after modification</TD>
+				</TR>
+[hideif [sandboxid]>]
+				<TR>
+					<td><A target=Help HREF="Help.tpl#BusyDB">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Seconds to wait for busy database
+					</TD>
+					<TD><INPUT NAME="DeadlockSeconds" size=3 VALUE="[lookup db=[PrefsDB]&lookInField=preference&value=DeadlockSeconds&returnField=value&notFound=]"></TD>
+				</TR>
+[ShowIf [platform]=Macintosh]
+				<TR>
+					<td><A target=Help HREF="Help.tpl#ThreadSwitch">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Ticks between thread switches
+					</TD>
+					<TD><INPUT NAME="ThreadSwitchTicks" size=3 VALUE="[lookup db=[PrefsDB]&lookInField=preference&value=ThreadSwitchTicks&returnField=value&notFound=]"></TD>
+				</TR>
+[/ShowIf]
+[/hideif]
+				<TR>
+				<td><A target=Help HREF="Help.tpl#SafeWriteDatabase">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Safe Write for database
+					</TD>
+					<TD WIDTH="50%">
+						<SELECT NAME="SafeWriteDatabase">
+						<OPTION VALUE="0" [showif [lookup db=[PrefsDB]&lookInField=preference&value=SafeWriteDatabase&returnField=value&notFound=0]=0]selected[/showif]>No
+						<OPTION VALUE="1" [showif [lookup db=[PrefsDB]&lookInField=preference&value=SafeWriteDatabase&returnField=value&notFound=]=1]selected[/showif]>Yes
+						</SELECT>
+					</TD>
+				</TR>
+			</TABLE>
+		</TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP" BGCOLOR="#FFFFCC" ALIGN=CENTER><FONT SIZE="4">Security</FONT></TD>
+	</TR>
+	<TR>
+		<TD>
+			<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="100%">
+[HideIf [product]~Typhoon]
+			<TR>
+				<td valign=top><A target=Help HREF="Help.tpl#CommandSecurity">?</A></td>
+				<TD valign=top>
+					<P ALIGN=RIGHT>Command Security
+				</TD>
+				<TD>
+					<INPUT TYPE="radio" NAME="CommandSecurity" VALUE="F" [showif F=[lookup db=[PrefsDB]&lookInField=preference&value=CommandSecurity&returnField=value]]checked[/showif]>Allow all commands<br />
+					<INPUT TYPE="radio" NAME="CommandSecurity" VALUE="T" [showif T=[lookup db=[PrefsDB]&lookInField=preference&value=CommandSecurity&returnField=value]]checked[/showif]>Only the following commands may be issued by non-administrators<br />
+					<INPUT TYPE="TEXT" NAME="CommandsAllowed" size=40 value="[lookup db=[PrefsDB]&lookInField=preference&value=CommandsAllowed&returnField=value]"><br />
+				</TD>
+			</TR>
+[/HideIf]
+			<TR>
+				<td valign=top><A target=Help HREF="Help.tpl#TemplateExtensions">?</A></td>
+				<TD valign=top>
+					<P ALIGN=RIGHT>Allowed Template Extensions:
+				</TD>
+				<TD>
+					<INPUT TYPE="radio" NAME="CheckTemplateExtensions" VALUE="F" [showif F=[lookup db=[PrefsDB]&lookInField=preference&value=CheckTemplateExtensions&returnField=value]]checked[/showif]>Display Any Template Extensions<br />
+					<INPUT TYPE="radio" NAME="CheckTemplateExtensions" VALUE="T" [showif T=[lookup db=[PrefsDB]&lookInField=preference&value=CheckTemplateExtensions&returnField=value]]checked[/showif]>Only the following file extensions may be displayed:<br />
+					<INPUT TYPE="TEXT" NAME="ValidTemplateExtensions" value="[lookup db=[PrefsDB]&lookInField=preference&value=ValidTemplateExtensions&returnField=value]"><br />
+				</TD>
+			</TR>
+			<TR>
+				<td valign=top><A target=Help HREF="Help.tpl#DatabaseExtensions">?</A></td>
+				<TD valign=top>
+					<P ALIGN=RIGHT>Allowed Database Extensions:
+				</TD>
+				<TD>
+					<INPUT TYPE="radio" NAME="CheckDatabaseExtensions" VALUE="F" [showif F=[lookup db=[PrefsDB]&lookInField=preference&value=CheckDatabaseExtensions&returnField=value]]checked[/showif]>Allow Any Database Extensions<br />
+					<INPUT TYPE="radio" NAME="CheckDatabaseExtensions" VALUE="T" [showif T=[lookup db=[PrefsDB]&lookInField=preference&value=CheckDatabaseExtensions&returnField=value]]checked[/showif]>Only the following file extensions may be used as databases:<br />
+					<INPUT TYPE="TEXT" NAME="ValidDatabaseExtensions" value="[lookup db=[PrefsDB]&lookInField=preference&value=ValidDatabaseExtensions&returnField=value]"><br />
+				</TD>
+			</TR>
+			<TR>
+				<td><A target=Help HREF="Help.tpl#PricePassword">?</A></td>
+				<TD valign=top>
+					<P ALIGN=RIGHT>Price Change Password:
+				</TD>
+				<TD>
+					<INPUT TYPE="TEXT" NAME="LineItemChangePassword" SIZE="10" VALUE="[lookup db=[PrefsDB]&lookInField=preference&value=LineItemChangePassword&returnField=value&notFound=password]">
+				</TD>
+			</TR>
+			<TR>
+				<td><a target=Help href="Help.tpl#AbsolutePath">?</a></td>
+				<TD>
+					<P ALIGN="RIGHT">Allow 'Absolute Path' Prefix 
+				</TD>
+				<TD><SELECT NAME="AbsolutePath">
+				<OPTION VALUE="1" [ShowIf 1=[lookup db=[PrefsDB]&lookInField=preference&value=AbsolutePath&returnField=value&notFound=0]]selected[/ShowIf]>Yes
+				<OPTION VALUE="0" [ShowIf 0=[lookup db=[PrefsDB]&lookInField=preference&value=AbsolutePath&returnField=value&notFound=0]]selected[/ShowIf]>No
+				</SELECT></TD>
+			</TR>
+[ShowIf [platform]~unix-]
+			<TR>
+				<td><A target=Help HREF="Help.tpl#InsecureFileMode">?</A></td>
+				<TD>
+					<P ALIGN="RIGHT">Insecure File Mode
+				</TD>
+				<TD><INPUT TYPE="TEXT" NAME="InsecureFileMode" SIZE="10" VALUE="[lookup db=[PrefsDB]&lookInField=preference&value=InsecureFileMode&returnField=value&notFound=666]">
+				</TD>
+			</TR>
+			<TR>
+				<td><A target=Help HREF="Help.tpl#SecureFileMode">?</A></td>
+				<TD>
+					<P ALIGN="RIGHT">Secure File Mode
+				</TD>
+				<TD><INPUT TYPE="TEXT" NAME="SecureFileMode" SIZE="10" VALUE="[lookup db=[PrefsDB]&lookInField=preference&value=SecureFileMode&returnField=value&notFound=644]">
+				</TD>
+			</TR>
+[/ShowIf]
+			</TABLE>
+			</TD>
+	</TR>
+[ShowIf [platform]=Macintosh]
+	<TR>
+		<TD BGCOLOR="#FFFFCC" ALIGN=CENTER><FONT SIZE="4">Folders</FONT></TD>
+	</TR>
+	<TR>
+		<TD>
+			<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="100%">
+				<TR>
+				<td><A target=Help HREF="Help.tpl#WebServerFolder">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Web Server Folder
+					</TD>
+					<TD><INPUT TYPE="TEXT" NAME="WebServerFolder" SIZE="30" VALUE="[lookup db=[PrefsDB]&lookInField=preference&value=WebServerFolder&returnField=value&notFound=../]"></TD>
+				</TR>
+			</TABLE>
+		</TD>
+	</TR>
+[/ShowIf]
+[!]Hidden to reduce confusion - jv 5-10-2000
+				<TR>
+				<td><A target=Help HREF="Help.tpl#ShoppingCartFolder">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Shopping Cart Folder
+					</TD>
+					<TD><INPUT TYPE="TEXT" NAME="ShoppingCartFolder" SIZE="30" VALUE="[lookup db=[PrefsDB]&lookInField=preference&value=ShoppingCartFolder&returnField=value&notFound=ShoppingCarts/]"></TD>
+				</TR>
+				<TR>
+				<td><A target=Help HREF="Help.tpl#OrdersFolder">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Orders Folder
+					</TD>
+					<TD><INPUT TYPE="TEXT" NAME="OrdersFolder" SIZE="30" VALUE="[lookup db=[PrefsDB]&lookInField=preference&value=OrdersFolder&returnField=value&notFound=Orders/]">
+				</TR>
+				<TR>
+				<td><A target=Help HREF="Help.tpl#CompletedOrdersFolder">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Completed Orders Folder
+					</TD>
+					<TD><INPUT TYPE="TEXT" NAME="CompletedFolder" SIZE="30" VALUE="[lookup db=[PrefsDB]&lookInField=preference&value=CompletedFolder&returnField=value&notFound=WebMerchant/CompletedOrders/]">
+				</TR>
+				<TR>
+				<td><A target=Help HREF="Help.tpl#ProblemsFolder">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Problem Orders Folder
+					</TD>
+					<TD><INPUT TYPE="TEXT" NAME="ProblemsFolder" SIZE="30" VALUE="[lookup db=[PrefsDB]&lookInField=preference&value=ProblemsFolder&returnField=value&notFound=WebMerchant/Problems/]">
+				</TR>
+[/!]				
+	<TR>
+		<TD VALIGN="TOP" BGCOLOR="#FFFFCC" ALIGN=CENTER><FONT SIZE="4">Technical</FONT></TD>
+	</TR>
+	<TR>
+		<TD VALIGN="TOP">
+			<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="100%">
+				<TR>
+				<td><A target=Help HREF="Help.tpl#TechSupport">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Technical Support Information
+					</TD>
+					<TD WIDTH="50%">
+						<SELECT NAME="DebugLevel">
+						<OPTION VALUE="0" [showif [lookup db=[PrefsDB]&lookInField=preference&value=DebugLevel&returnField=value&notFound=0]=0]selected[/showif]>No
+						<OPTION VALUE="1" [showif [lookup db=[PrefsDB]&lookInField=preference&value=DebugLevel&returnField=value&notFound=]=1]selected[/showif]>Yes
+						</SELECT>
+					</TD>
+				</TR>
+[ShowIf [platform]~unix-]
+				<TR>
+				<td><A target=Help HREF="Help.tpl#CatchSignal">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Catching Terminate signal
+					</TD>
+					<TD WIDTH="50%">
+						<SELECT NAME="CatchSignal">
+						<OPTION VALUE="0" [showif [lookup db=[PrefsDB]&lookInField=preference&value=CatchSignal&returnField=value&notFound=0]=0]selected[/showif]>No
+						<OPTION VALUE="1" [showif [lookup db=[PrefsDB]&lookInField=preference&value=CatchSignal&returnField=value&notFound=]=1]selected[/showif]>Yes
+						</SELECT>
+					</TD>
+				</TR>
+[/ShowIf]
+				<TR>
+				<td><A target=Help HREF="Help.tpl#LogError">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Log Error Messages
+					</TD>
+					<TD WIDTH="50%">
+						<SELECT NAME="LogError">
+						<OPTION VALUE="1" [showif [lookup db=[PrefsDB]&lookInField=preference&value=LogError&returnField=value&notFound=]=1]selected[/showif]>Yes
+						<OPTION VALUE="0" [showif [lookup db=[PrefsDB]&lookInField=preference&value=LogError&returnField=value&notFound=0]=0]selected[/showif]>No
+						</SELECT>
+					</TD>
+				</TR>
+				<TR>
+				<td><A target=Help HREF="Help.tpl#DisplayError">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Display Error Messages
+					</TD>
+					<TD WIDTH="50%">
+						<SELECT NAME="DisplayError">
+						<OPTION VALUE="1" [showif [lookup db=[PrefsDB]&lookInField=preference&value=DisplayError&returnField=value&notFound=]=1]selected[/showif]>Yes
+						<OPTION VALUE="0" [showif [lookup db=[PrefsDB]&lookInField=preference&value=DisplayError&returnField=value&notFound=0]=0]selected[/showif]>No
+						</SELECT>
+					</TD>
+				</TR>
+[ShowIf [platform]=Windows]
+				<TR>
+				<td><A target=Help HREF="Help.tpl#MIMEHeader">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">First MIME Header
+					</TD>
+					<TD WIDTH="50%"><INPUT TYPE="TEXT" NAME="FirstMimeHeader" SIZE="30" VALUE="[lookup db=[PrefsDB]&lookInField=preference&value=FirstMimeHeader&returnField=value&notFound=]"></TD>
+				</TR>
+[/ShowIf]
+[ShowIf [platform]=Macintosh]
+				<TR>
+				<td><A target=Help HREF="Help.tpl#ThreadMem">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Memory for Threads
+					</TD>
+					<TD WIDTH="50%"><SELECT NAME="ThreadMem">
+					<OPTION VALUE="0" [ShowIf 0=[lookup db=[PrefsDB]&lookInField=preference&value=ThreadMem&returnField=value&notFound=0]]selected[/ShowIf]>Default
+					<OPTION [ShowIf 16=[lookup db=[PrefsDB]&lookInField=preference&value=ThreadMem&returnField=value&notFound=0]]selected[/ShowIf]>16
+					<OPTION [ShowIf 32=[lookup db=[PrefsDB]&lookInField=preference&value=ThreadMem&returnField=value&notFound=0]]selected[/ShowIf]>32
+					<OPTION [ShowIf 48=[lookup db=[PrefsDB]&lookInField=preference&value=ThreadMem&returnField=value&notFound=0]]selected[/ShowIf]>48
+					<OPTION [ShowIf 64=[lookup db=[PrefsDB]&lookInField=preference&value=ThreadMem&returnField=value&notFound=0]]selected[/ShowIf]>64
+					<OPTION [ShowIf 96=[lookup db=[PrefsDB]&lookInField=preference&value=ThreadMem&returnField=value&notFound=0]]selected[/ShowIf]>96
+					<OPTION [ShowIf 128=[lookup db=[PrefsDB]&lookInField=preference&value=ThreadMem&returnField=value&notFound=0]]selected[/ShowIf]>128
+					<OPTION [ShowIf 200=[lookup db=[PrefsDB]&lookInField=preference&value=ThreadMem&returnField=value&notFound=0]]selected[/ShowIf]>200
+					</SELECT>Kilobytes per thread</TD>
+				</TR>
+				<TR>
+				<td><A target=Help HREF="Help.tpl#SSI">?</A></td>
+					<TD>
+						<P ALIGN="RIGHT">Server Side Includes
+					</TD>
+					<TD WIDTH="50%">
+						<SELECT NAME="ProcessSSI">
+						<OPTION VALUE="None" [showif [lookup db=[PrefsDB]&lookInField=preference&value=ProcessSSI&returnField=value&notFound=notFound]=notFound]selected[/showif]>None
+						<OPTION VALUE="Before" [showif [lookup db=[PrefsDB]&lookInField=preference&value=ProcessSSI&returnField=value&notFound=]=Before]selected[/showif]>Before
+						<OPTION VALUE="After" [showif [lookup db=[PrefsDB]&lookInField=preference&value=ProcessSSI&returnField=value&notFound=]=After]selected[/showif]>After
+						<OPTION VALUE="Before+After" [showif [lookup db=[PrefsDB]&lookInField=preference&value=ProcessSSI&returnField=value&notFound=]=Before+After]selected[/showif]>Before+After
+						</SELECT>
+				</TR>
+[/ShowIf]
+			</TABLE>
+  </TD>
+	</TR>
+<tr><td align=center bgcolor="#CCCCFF"><input type=submit value="Save Changes"></td></tr>
+</TABLE>
+</FORM>
+[/ShowIf] [!] ** UPDATE DONE ** [/!]
+
+[include file=incs/admn_foot.inc]

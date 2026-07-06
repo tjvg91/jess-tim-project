@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954267225	10/18/2024	18:40:25	T4			walk-in												
+2	73954267225	10/18/2024	18:40:49							The Basic Porkchop	10049	1	190						
+3	73954267225	10/18/2024	18:41:10							Binagoongang Pork	10052	1	210						
+4	73954267225	10/18/2024	18:41:30							Spicy Beef Caldereta	10062	1	230						

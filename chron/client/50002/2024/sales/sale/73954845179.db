@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954845179	10/24/2024	12:32:59	T1			walk-in												
+2	73954845179	10/24/2024	12:33:13							Binagoongang Pork	10052	1	210						
+3	73954845179	10/24/2024	12:33:20							The Basic Porkchop	10049	1	190						
+4	73954845179	10/24/2024	12:33:28							Vietnamese	10005	1	150						

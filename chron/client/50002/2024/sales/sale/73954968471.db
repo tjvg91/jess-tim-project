@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954968471	10/25/2024	19:01:11	T6			walk-in												
+2	73954968471	10/25/2024	19:01:34							Pork Sinigang	10054	1	290						
+3	73954968471	10/25/2024	19:01:41							Thick Bestek	10050	1	190						
+4	73954968471	10/25/2024	19:01:52							Banana Cue ala Mode	10032	1	120						
+5	73954968471	10/25/2024	19:10:50							Plain Rice	10041	1	25						

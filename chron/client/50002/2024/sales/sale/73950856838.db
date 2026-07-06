@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950856838	09/14/2024	15:47:18	T7 113			walk-in												
+2	73950856838	09/14/2024	15:47:56							Yakult - Lemon Shake	10020	1	120						
+3	73950856838	09/14/2024	15:48:05							Watermelon Shake	10021	1	120						
+4	73950856838	09/14/2024	15:48:17							Iced Calamansi	10019	1	120						
+5	73950856838	09/14/2024	15:48:32							Cold Brew - Puti	10003	1	120						
+6									y	Iced Latte 		1	150						
+7									y	Cappuccino 		1	150						

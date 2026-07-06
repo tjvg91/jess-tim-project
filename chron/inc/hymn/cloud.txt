@@ -1,0 +1,117 @@
+<style>
+.box {
+  
+  position: relative;
+  border: 1px solid #BBB;
+  background: #EEE;
+}
+.ribbon {
+  position: absolute;
+  right: -5px; top: -5px;
+  z-index: 1;
+  overflow: hidden;
+  width: 75px; height: 75px;
+  text-align: right;
+}
+.ribbon span {
+  font-size: 10px;
+  font-weight: bold;
+  color: #FFF;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 20px;
+  transform: rotate(45deg);
+  -webkit-transform: rotate(45deg);
+  width: 100px;
+  display: block;
+  background: #79A70A;
+  background: linear-gradient(#2989d8 0%, #1e5799 100%);
+  box-shadow: 0 3px 10px -5px rgba(0, 0, 0, 1);
+  position: absolute;
+  top: 19px; right: -21px;
+}
+.ribbon span::before {
+  content: "";
+  position: absolute; left: 0px; top: 100%;
+  z-index: -1;
+  border-left: 3px solid #1e5799;
+  border-right: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-top: 3px solid #1e5799;
+}
+.ribbon span::after {
+  content: "";
+  position: absolute; right: 0px; top: 100%;
+  z-index: -1;
+  border-left: 3px solid transparent;
+  border-right: 3px solid #1e5799;
+  border-bottom: 3px solid transparent;
+  border-top: 3px solid #1e5799;
+}
+
+ </style>
+<div style="max-width:420px;border-radius:7px;padding:7px 4px;;font-size:14px;position: relative;" class="top right bottom left">
+	<div style="font-size:14px;padding:10px;background:#222;color:#fff;border-top-left-radius:7px;border-top-right-radius:7px;">
+	Hymns most frequently sang
+	<div class="ribbon"><span>RANK</span></div>
+	</div>
+	<div style="padding:4px;"></div>
+</div>
+ 
+
+
+[table name=freq&fields=seq,hymn_no,freq]
+[search db=hymn/data/freq.db&nefreqdata=0&freqtype=number&defreqsort=1][founditems]
+[index]	[hymn_no]	[freq]
+[/founditems][/search][/table]
+
+
+
+[table name=rank&fields=freq][search table=freq&neseqdata=[blank]&deseqsort=1&freqsumm=t][founditems]
+[freq]
+[/founditems][/search][/table]
+
+
+
+		
+		
+		
+<div style="padding:7px;"></div>
+
+
+
+
+
+	
+<div style="max-width:420px;border-radius:7px;padding:7px 4px;;font-size:14px;" class="top right bottom left">
+[search table=rank&nefreqdata=[blank]&defreqsort=1&freqtype=number]
+[founditems]
+[search table=freq&eqfreqdata=[freq]&max=5][founditems]
+<a href="[thispage]?[security]&q=[hymn_no]" style="text-decoration:none;" class="printable">
+<span class='remarks' style="padding:2px;"><span class='remarks_p' style="padding:2px 8px;"><i class='fa'>&#xf001;</i> [hymn_no] 
+</span></span></a> 
+[/founditems][/search]
+[/founditems]
+[/search]
+</div>
+
+[!]=====================
+
+[index]	[freq] = 
+	[search table=freq&eqfreqdata=[freq]][numfound] hymns[/search]<br>
+	
+	
+[table name=hymn_rank&fields=rank,hymn_no,freq]
+[search table=freq&neseqdata=[blank]&deseqsort=1&freqsumm=t][founditems]
+[math]10-[index][/math]	[hymn_no]	[freq]
+[/founditems][/search][/table]
+
+[search table=freq&neseqdata=[blank]&defreqsort=1&freqtype=number]
+[founditems]
+[hymn_no]	[freq] [search table=hymn_rank&eqfreqdata=[freq]][founditems][rank][/founditems][/search]<br>
+[/founditems][/search]
+
+
+<span class='remarks'><span class='remarks_p'><i class='fa'>&#xf0c0;</i> Hymn No. 200 </span></span>&nbsp; 
+===================[/!]
+

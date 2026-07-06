@@ -1,0 +1,266 @@
+<style>
+.full {
+  display: none;
+}
+
+/* By default, or for mobile, the 'mobile' class is shown. */
+.mobile {
+  display: block; /* Use block or flex/grid depending on desired layout */
+}
+@media (min-width: 937px) {
+  .mobile {
+    display: none;
+  }
+  .full {
+    display: block;
+  }
+}
+
+
+
+
+
+
+
+/* Reset and Restore the List Indentation */
+.verse-list {
+  /* Use default browser list padding to create the indent */
+  padding-left: 40px; /* Standard browser default is often 40px */
+}
+
+.verse-list li {
+  /* 1. Make the LI the reference point for absolute positioning */
+  position: relative; 
+  /* 2. Set the margin/padding to standard list values */
+  margin-left: 0;
+  padding-left: 0; 
+  /* 3. Ensure the list marker (number) is outside the content */
+  list-style-position: outside; /* This is the key to the hanging indent! */
+}
+
+/* Style for the Clickable Number Hitbox */
+.verse-number-link {
+  /* 4. Make the empty link a block to set its size */
+  display: block;
+  /* 5. Position it absolutely relative to the LI */
+  position: absolute;
+  /* 6. Move the link to the location of the *list number* (outside the LI padding) */
+  top: 0;
+  /* Typically needs to be a negative value to move it into the marker area */
+  left: -40px; 
+  
+  /* 7. Set its clickable area */
+  height: 1.2em; /* Adjust to cover the number's height */
+  width: 35px; /* Adjust to cover the number's width/spacing */
+  
+  cursor: pointer;
+  z-index: 10; /* Ensure it is above the text */
+}
+
+/* Optional: Clean up the link's appearance */
+.verse-list li a {
+  text-decoration: none; 
+  color: inherit; 
+}
+</style>
+
+<script>
+function selectAllText(elementId) {
+  const element = document.getElementById(elementId);
+  if (!element) return; 
+
+  // --- PART 1: Perform the Standard Text Selection ---
+
+  // Use the modern Selection API
+  if (window.getSelection) {
+    const selection = window.getSelection();
+    const range = document.createRange();
+
+    // Select the content inside the <span> element
+    range.selectNodeContents(element); 
+
+    // Clear any previous selection that might exist
+    selection.removeAllRanges(); 
+    
+    // Apply the new selection (this creates the standard blue highlight)
+    selection.addRange(range); 
+  } 
+  // Fallback for older browsers
+  else if (document.body.createTextRange) {
+    const range = document.body.createTextRange();
+    range.moveToElementText(element);
+    range.select();
+  }
+
+  // NOTE: The line element.classList.toggle('highlight'); is removed.
+}
+</script>
+
+
+[!]===
+css for this:
+<div class="full">Hide this when screen is 936px up</div>
+<div class="mobile"> and show this when screen 96px and below</div>
+====[/!]
+
+
+
+
+
+
+
+
+
+
+
+    
+<table cellpadding=0 cellspacing=0 border=0>
+<tr><td valign=top>
+
+[search db=[fldr]/inc/bible/data/bk_id.db&nebk_iddata=[blank]&bk_idsort=1&bk_idtype=number]
+<div style="overflow: auto;height: 400px; width: 150px;" class="top right bottom left full">
+<table width=100% border=0 cellpadding=0 cellspacing=0>
+[founditems]
+[!][bk_id][/!]
+
+
+
+	
+	
+	
+	[if [bk_id]=[this_bk_id]][then]
+	<tr><td style="background:#5f7d8e;padding:4px 12px;">[book]</td></tr>
+	[/then][else]
+	<tr><td style="padding:4px 12px;">
+	<a href="[thispage]?[security]&view=directory&book=[book]&bk_id=[bk_id]&this_bk_id=[bk_id]&thischapter=1" class="printable">[book]</a>
+	</td></tr>
+	[/else][/if]
+
+
+[/founditems]
+</table>
+</div>
+[/search]
+
+</td><td valign=top align=center>
+
+
+
+[search db=[fldr]/inc/bible//toc.db&eqbk_iddata=[bk_id]&chaptersort=1&chaptertype=number&chaptersumm=t]
+
+<div style="overflow: auto;height: 400px; width: 80px; line-height: 1.6;" class="top right bottom left full">
+<table border=0 cellpadding=0 cellspacing=0 width=100%>
+[founditems]
+
+[if [thischapter]=[chapter]][then]
+<tr><td style="padding:0px 6px;background:#e75055;" align=center>[chapter]</td></tr>
+[/then][else]
+<tr><td style="padding:0px 6px;" align=center>
+<a href="[thispage]?[security]&view=directory&book=[book]&bk_id=[bk_id]&this_bk_id=[bk_id]&thischapter=[chapter]" class="printable" style="text-decoration:none;">[chapter]</a>
+</td></tr>
+[/else][/if]
+
+
+[/founditems]
+</table>
+</div>
+[/search]
+
+</td><td valign=top align=center>
+
+[search db=[fldr]/inc/bible//toc.db&eqBk_IDdatarq=[bk_id]&eqChapterDatarq=[thischapter]&VerseSort=1&VerseType=number]
+<div style="overflow: auto;height: 400px; width: 80px; border:1px solid #000;" class="full">
+[founditems]
+
+<a href="[thispage]?[security]&view=directory&book=[book]&bk_id=[bk_id]&this_bk_id=[bk_id]&thischapter=[chapter]&the_verse=[verse]">[verse]</a>
+
+[!]
+<a href="[thispage]?[security]&view=directory&book=[book]&[!]
+[/!]command=Replace&db=data/view.db&eqSeqdata=1&bk_id=[bk_id]&chapter=[chapter]&verse=[verse][!]
+[/!]&thisChapter=[chapter]&lineselect=[line]#[math][line]-3[/math]">[verse]</a> 
+[/!]
+
+<br>
+[/founditems]
+</div>
+[/search]
+
+
+
+
+</td><td valign=top style="font-size:12px;padding-right:25px;">
+
+<div id="resizableDiv">
+
+
+[search db=[fldr]/inc/bible/bible_verses.db&eqbk_iddatarq=[bk_id]&eqchpdatarq=[thischapter]&linesort=1&linetype=number]
+
+
+
+<ol class="verse-list" style="line-height: 1.6;">
+[founditems]
+  <li id="v1">
+    <a href="#v[verses]" class="verse-number-link" onclick="selectAllText('v[verses]-text'); return false;"></a> 
+    <span id="v[verses]-text"[showif [verses]=[the_verse]] style="background-color:yellow;color:#000;"[/showif]>
+    [search db=[fldr]/inc/bible/bibles/nasb.db&eqlinedata=[line]][founditems]
+	[bible_text][/founditems][/search]
+	
+    </span>
+  </li>
+[/founditems]
+
+[!]========================
+			<ol type=1 style="line-height: 1.6;">
+			[founditems]
+			<li> <span class="hide_but_copy">
+			[if [verses]=1][then]
+				[search db=[fldr]/inc/bible/data/bk_id.db&eqbk_iddata=[bk_id]][founditems]
+				[capitalize][book][/capitalize][/founditems][/search] [thischapter]:[verses]
+			[/then][else][verses][/else][/if]
+			</span>
+			
+			[search db=[fldr]/inc/bible/bibles/nasb.db&eqlinedata=[line]][founditems]
+			[bible_text][/founditems]
+			[/search]
+			<br>
+			[/founditems]
+=========================[/!]
+
+
+
+</ol>
+[/search]
+<br><br>
+
+</div>
+
+    <script>
+        // Get references to the HTML elements
+        const slider = document.getElementById('sizeSlider');
+        const resizableDiv = document.getElementById('resizableDiv');
+        const currentSizeSpan = document.getElementById('currentSize');
+
+        // Function to update the font size
+        function updateFontSize() {
+            // Get the current value from the slider (which is a number)
+            const newSize = slider.value; 
+
+            // Set the font-size CSS property of the DIV
+            // We append 'px' to the value to make it a valid CSS unit
+            resizableDiv.style.fontSize = newSize + 'px'; 
+            
+            // Update the display to show the current size
+            currentSizeSpan.textContent = newSize; 
+        }
+
+        // Add an event listener to run the update function whenever the slider value changes
+        slider.addEventListener('input', updateFontSize); 
+        // We use 'input' for continuous updates as the user drags the slider.
+        // You could use 'change' for an update only when the user releases the slider handle.
+
+        // Initial call to set the size based on the default value of the slider
+        updateFontSize(); 
+
+    </script>
+</td>
+</tr></table>

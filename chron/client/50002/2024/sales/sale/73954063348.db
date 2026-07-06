@@ -1,0 +1,3 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954063348	10/16/2024	17:35:48	G2			walk-in												
+2	73954063348	10/16/2024	17:36:00							Bulletproof - Senorita	10010	1	140						

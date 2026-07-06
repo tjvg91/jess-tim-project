@@ -1,0 +1,181 @@
+[table name=utility&fields=sku,the_class,acct_id,mons,actual,target,ratio]
+1	the_base	12345	12	12	12	[math]12/12[/math]
+2	veco_bldg	100035	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100035&eqsidedatarq=dr][numfound]	[!]
+[/!][math][founditems]+[amount][/founditems][/math]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100035][math][founditems]+[amount][/founditems][/math][/search]	[!]
+[/!][math]([math][founditems]+[amount][/founditems][/math])/[!]
+[/!]([search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100035][math][founditems]+[amount][/founditems][/math][/search])[/math][!]
+[/!][/search]
+3	veco_res	100036	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100036&eqsidedatarq=dr][numfound]	[!]
+[/!][math][founditems]+[amount][/founditems][/math]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100036][math][founditems]+[amount][/founditems][/math][/search]	[!]
+[/!][math]([math][founditems]+[amount][/founditems][/math])/[!]
+[/!]([search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100036][math][founditems]+[amount][/founditems][/math][/search])[/math][!]
+[/!][/search]
+4	mcwd_bldg	100037	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100037&eqsidedatarq=dr][numfound]	[!]
+[/!][math][founditems]+[amount][/founditems][/math]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100037][math][founditems]+[amount][/founditems][/math][/search]	[!]
+[/!][math]([math][founditems]+[amount][/founditems][/math])/[!]
+[/!]([search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100037][math][founditems]+[amount][/founditems][/math][/search])[/math][!]
+[/!][/search]
+5	mcwd_res	100038	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100038&eqsidedatarq=dr][numfound]	[!]
+[/!][math][founditems]+[amount][/founditems][/math]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100038][math][founditems]+[amount][/founditems][/math][/search]	[!]
+[/!][math]([math][founditems]+[amount][/founditems][/math])/[!]
+[/!]([search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100038][math][founditems]+[amount][/founditems][/math][/search])[/math][!]
+[/!][/search]
+6	internet	100039	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100039&eqsidedatarq=dr][math][numfound]+1[/math]	[!]
+[/!][math][founditems]+[amount][/founditems][/math]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100039][math][founditems]+[amount][/founditems][/math][/search]	[!]
+[/!][math]([math][founditems]+[amount][/founditems][/math])/[!]
+[/!]([search db=[fldr]/client/[theclient]/[theyear]/budget.db&eqacct_iddata=100039][math][founditems]+[amount][/founditems][/math][/search])[/math][!]
+[/!][/search]
+7	sample	10002	12	15	12	[math]12/12[/math]
+[/table]
+
+
+[search table=utility&neskudata=[blank]&skusort=1&skutype=number]
+[text]max_ratio2=[max field=ratio][/text]
+[!]===
+
+	<table border=1>
+	[founditems]
+	<tr><td>[sku]</td><td>[the_class]</td><td>[mons]</td><td>[acct_id]</td><td>[actual]</td><td>[target]</td><td>[format .2f][ratio][/format]</td><td>
+	[format .2f][math]([ratio]/[max field=ratio])[/math][/format]
+	</td><td width=200>
+	[hideif [countchars][ratio][/countchars]=0]
+	<div style="background: red; width:[math]([ratio]/[max_ratio])*100[/math]%;">&nbsp;</div>
+	[/hideif]
+	</td></tr>
+	[/founditems]
+	</table>
+<p>
+===[/!]
+
+[/search]
+
+
+<table cellpadding=0 cellspacing=0 border=0 width=100%>
+<tr><td colspan=2 class="top bottom">&nbsp;</td><td class="top bottom" style="width:500px;">
+
+
+
+		[search table=utility&eqthe_classdata=the_base][founditems]
+		
+
+	
+
+		<table cellpadding=0 cellspacing=0 border=0 style="font-size:.7em;width:[math]([ratio]/[max_ratio2])*100[/math]%;">
+		<tr>
+		<td align=center>JAN</td><td align=center>FEB</td><td align=center>MAR</td><td align=center>APR</td>
+		<td align=center>MAY</td><td align=center>JUN</td><td align=center>JUL</td><td align=center>AUG</td>
+		<td align=center>SEP</td><td align=center>OCT</td><td align=center>NOV</td><td align=center>DEC</td>
+		</tr>
+		</table>
+		[/founditems][/search]
+</td></tr>
+
+
+[!]===veco====[/!]
+<tr><td rowspan=2 style="vertical-align: center; text-align: center;width:20px;" class="bottom right">
+  <span style="-ms-writing-mode: tb-rl; -webkit- writing-mode: vertical-tb; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;">VECO</span>
+  </td><td style="padding: 4px;" align=right>
+  
+	[showif "[notes_to_fs]"="edit"]<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100035" class="printable">[/showif][!]
+	[/!]Church Building[showif "[notes_to_fs]"="edit"]</a>[/showif]
+	</td><td style="padding: 4px 0px 4px 0px;">
+	
+	[search table=utility&eqthe_classdata=veco_bldg][founditems]
+	<div style="text-align:right;padding:12px 5px 12px 0px;background:#c0504e;color:#fff;width:[math]([ratio]/[max_ratio2])*100[/math]%;">&nbsp;[!]
+	[/!][format thousands .2f][actual][/format]</div>
+	<div style="background:#9bbb58;width:[!]
+	[/!][math]([mons]/12)*[!]
+	[/!]([search table=utility&eqthe_classdata=the_base][founditems][ratio]/[max_ratio2][/founditems][/search])[!]
+	[/!]*100[/math]%;"><div style="padding:4px;"></div></div>
+	[/founditems][/search]
+
+
+</td></tr>
+<tr><td style="padding: 4px;" class="bottom" align=right>
+	[showif "[notes_to_fs]"="edit"]<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100036" class="printable">[/showif][!]
+	[/!]Parsonage[showif "[notes_to_fs]"="edit"]</a>[/showif]</td><td class="bottom" style="padding: 0px 0px 4px 0px;">
+
+
+	[search table=utility&eqthe_classdata=veco_res][founditems]
+	<div style="text-align:right;padding:12px 5px 12px 0px;background:#c0504e;color:#fff;width:[math]([ratio]/[max_ratio2])*100[/math]%;">&nbsp;[!]
+	[/!][format thousands .2f][actual][/format]</div>
+	<div style="background:#9bbb58;width:[!]
+	[/!][math]([mons]/12)*[!]
+	[/!]([search table=utility&eqthe_classdata=the_base][founditems][ratio]/[max_ratio2][/founditems][/search])[!]
+	[/!]*100[/math]%;"><div style="padding:4px;"></div></div>
+	[/founditems][/search]
+
+</td></tr>
+
+
+[!]===mcwd====[/!]
+<tr><td rowspan=2 style="vertical-align: center; text-align: center;width:20px;" class="bottom right">
+  <span style="-ms-writing-mode: tb-rl; -webkit- writing-mode: vertical-tb; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;">MCWD</span>
+  </td><td style="padding: 4px;" align=right>
+  [showif "[notes_to_fs]"="edit"]<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100037" class="printable">[/showif][!]
+  [/!]Church Building[showif "[notes_to_fs]"="edit"]</a>[/showif]
+  </td><td style="padding: 4px 0px 4px 0px;">
+
+	[search table=utility&eqthe_classdata=mcwd_bldg][founditems]
+	<div style="text-align:right;padding:12px 5px 12px 0px;background:#c0504e;color:#fff;width:[math]([ratio]/[max_ratio2])*100[/math]%;">&nbsp;[!]
+	[/!][format thousands .2f][actual][/format]</div>
+	<div style="background:#9bbb58;width:[!]
+	[/!][math]([mons]/12)*[!]
+	[/!]([search table=utility&eqthe_classdata=the_base][founditems][ratio]/[max_ratio2][/founditems][/search])[!]
+	[/!]*100[/math]%;"><div style="padding:4px;"></div></div>
+	[/founditems][/search]
+
+</td></tr>
+<tr><td style="padding: 4px;" class="bottom" align=right>
+	[showif "[notes_to_fs]"="edit"]<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100038" class="printable">[/showif][!]
+	[/!]Parsonage[showif "[notes_to_fs]"="edit"]</a>[/showif]</td><td class="bottom" style="padding: 0px 0px 4px 0px;">
+
+	[search table=utility&eqthe_classdata=mcwd_res][founditems]
+	<div style="text-align:right;padding:12px 5px 12px 0px;background:#c0504e;color:#fff;width:[math]([ratio]/[max_ratio2])*100[/math]%;">&nbsp;[!]
+	[/!][format thousands .2f][actual][/format]</div>
+	<div style="background:#9bbb58;width:[!]
+	[/!][math]([mons]/12)*[!]
+	[/!]([search table=utility&eqthe_classdata=the_base][founditems][ratio]/[max_ratio2][/founditems][/search])[!]
+	[/!]*100[/math]%;"><div style="padding:4px;"></div></div>
+	[/founditems][/search]
+
+</td></tr>
+
+[!]===converge====[/!]
+<tr><td style="vertical-align: center; text-align: center;" class="bottom right">
+<span style="-ms-writing-mode: tb-rl; -webkit- writing-mode: vertical-tb; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;">Converge&nbsp;</span>
+</td>
+<td class="bottom" align=right style="padding: 4px;">
+  [showif "[notes_to_fs]"="edit"]<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100039" class="printable">[/showif][!]
+  [/!]Internet[showif "[notes_to_fs]"="edit"]</a>[/showif]
+  </td><td style="padding: 4px 0px 4px 0px;" class="bottom">
+
+	[search table=utility&eqthe_classdata=internet][founditems]
+	<div style="text-align:right;padding:12px 5px 12px 0px;background:#c0504e;color:#fff;width:[math]([ratio]/[max_ratio2])*100[/math]%;">&nbsp;[!]
+	[/!][format thousands .2f][actual][/format]</div>
+	<div style="background:#9bbb58;width:[!]
+	[/!][math]([mons]/12)*[!]
+	[/!]([search table=utility&eqthe_classdata=the_base][founditems][ratio]/[max_ratio2][/founditems][/search])[!]
+	[/!]*100[/math]%;"><div style="padding:4px;"></div></div>
+	[/founditems][/search]
+
+
+</td></tr>
+
+
+
+
+
+
+</table>
+

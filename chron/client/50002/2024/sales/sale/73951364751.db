@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951364751	09/19/2024	17:59:11	T7 212			walk-in												
+2									y	Flat white 		1	160						
+3	73951364751	09/19/2024	17:59:49							Bintana Roast Beef, with rice or mash	10058	1	200						

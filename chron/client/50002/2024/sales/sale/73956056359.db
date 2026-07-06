@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956056359	11/05/2024	15:39:19	T1			walk-in												
+2	73956056359	11/05/2024	15:39:57							Banana Cue ala Mode	10032	1	120						
+3	73956056359	11/05/2024	15:40:12							Grilled Cheese Sandwich, with Tomato	10071	1	90						
+4	73956056359	11/05/2024	15:40:24							Chicken Curry	10055	1	190						
+5	73956056359	11/05/2024	15:40:38							Iced Coffee	10002	1	100						
+6	73956056359	11/05/2024	15:40:53							Watermelon Shake	10021	1	120						

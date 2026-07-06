@@ -1,0 +1,161 @@
+
+<form method="POST" action="[thispage]?[security]&the_tool=[the_tool]&theyear=[theyear]&nominate_officer=yes">
+<table border=0>
+<tr><td>Select your Name (nominator)</td><td>
+[search table=allmembers&eqactivedatarq=yes&eqstatusdatarq=regular&surnamesort=1]
+<select required name="nominator">
+<option></option>
+[founditems]
+<option value="[entryid]">[surname], [firstname]</option>
+[/founditems]
+</select>
+[/search]
+<input type="text" value="[date]" name="nom_date" id="datepicker1">
+</td></tr>
+<tr><td colspan=2>
+<style>
+.mySlides {display:none;}
+</style>
+
+<table border=0 cellpadding=7 cellspacing=0 width=700><tr>
+<td style="padding:0;">
+<span onclick="plusDivs(-1)" class="fa" style="cursor:pointer;font-size:48px;">&#xf053;</span></td><td>
+<div class="mySlides">
+	<h3>1.) Who among the men do you <u>strongly recommend</u> for the <u>Eldership</u> now?</h3>
+	
+	<table><tr><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=1&max=10]
+	[founditems]
+	[format .2d][index][/format]) <input type="checkbox" name="elder_max[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=11&max=10]
+	[founditems]
+	[index]) <input type="checkbox" name="elder_max[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=21&max=10]
+	[founditems]
+	[index]) <input type="checkbox" name="elder_max[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td></tr>
+	</table>
+	
+</div>
+<div class="mySlides">
+	<h3>2.) Who among the men do you think <u>may have potential for eldership</u> in the future?</h3>
+	
+	<table><tr><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=1&max=10]
+	[founditems]
+	[format .2d][index][/format]) <input type="checkbox" name="elder_min[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=11&max=10]
+	[founditems]
+	[index]) <input type="checkbox" name="elder_min[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=21&max=10]
+	[founditems]
+	[index]) <input type="checkbox" name="elder_min[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td></tr>
+	</table>
+	
+</div>
+<div class="mySlides">
+	<h3>3.) Who among the men do you <u>strongly recommend</u> for the <u>Diaconate</u> now?</h3>
+	
+	<table><tr><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=1&max=10]
+	[founditems]
+	[format .2d][index][/format]) <input type="checkbox" name="deacon_max[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=11&max=10]
+	[founditems]
+	[index]) <input type="checkbox" name="deacon_max[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=21&max=10]
+	[founditems]
+	[index]) <input type="checkbox" name="deacon_max[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td></tr>
+	</table>
+	
+</div>
+<div class="mySlides">
+	<h3>4.) Who among the men do you think <u>may have potential for diaconate</u> in the future?</h3>
+	
+	<table><tr><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=1&max=10]
+	[founditems]
+	[format .2d][index][/format]) <input type="checkbox" name="deacon_min[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=11&max=10]
+	[founditems]
+	[index]) <input type="checkbox" name="deacon_min[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td><td valign=top>
+	[search table=allmembers&eqactivedatarq=yes&eqsexdatarq=m&eqstatusdatarq=regular&surnamesort=1&startat=21&max=10]
+	[founditems]
+	[index]) <input type="checkbox" name="deacon_min[index]" value="[entryid]"> [surname], [firstname]<br>
+	[/founditems]
+	[/search]
+	</td></tr>
+	</table>
+	
+</div>
+</td><td style="padding:0;"><span onclick="plusDivs(1)" class="fa" style="cursor:pointer;font-size:48px;">&#xf054;</span></td>
+</tr>
+</table>
+
+<script>
+var slideIndex = 1;
+showDivs(slideIndex);
+
+function plusDivs(n) {
+  showDivs(slideIndex += n);
+}
+
+function showDivs(n) {
+  var i;
+  var x = document.getElementsByClassName("mySlides");
+  if (n > x.length) {slideIndex = 1}
+  if (n < 1) {slideIndex = x.length}
+  for (i = 0; i < x.length; i++) {
+    x[i].style.display = "none";  
+  }
+  x[slideIndex-1].style.display = "block";  
+}
+</script>
+
+
+
+	
+	
+</td></tr>
+
+</table>
+
+<button class="b3d green">Submit Nomination</button>
+
+</form>
+
+<p>
+
+

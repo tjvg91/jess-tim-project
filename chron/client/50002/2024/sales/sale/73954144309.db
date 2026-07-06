@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954144309	10/17/2024	12:18:29	T1			walk-in												
+2	73954144309	10/17/2024	12:18:48							All-day Breakfast Bangus, whole	10067	1	300						
+3	73954144309	10/17/2024	12:18:59							All-day Breakfast Bangus, medium cut	10066	1	210						
+4	73954144309	10/17/2024	12:19:15							Tuna Omelette	10064	1	150						
+5	73954144309	10/17/2024	12:20:11							Atchara	10035	1	20						
+6	73954144309	10/17/2024	12:20:38							Plain Rice	10041	1	25						

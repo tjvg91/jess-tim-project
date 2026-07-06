@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948763580	08/24/2024	17:39:40	G2 190			walk-in												
+2	73948763580	08/24/2024	17:40:04							The Negra	10051	1	200						
+3	73948763580	08/24/2024	17:40:13							Spicy Chicken	10056	1	190						
+4	73948763580	08/24/2024	17:40:23							Bintana Roast Beef, with rice or mash	10058	1	200						
+5	73948763580	08/24/2024	17:40:37							Canned Soda	10029	1	80						

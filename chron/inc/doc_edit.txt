@@ -1,0 +1,65 @@
+<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]">
+<form method="post" action="[thispage]?[security]&doc_action=savedocedit">
+<td align=center class="tdn">[index]
+
+<input type="hidden" size="5" name="theyear" value="[theyear]">
+
+<input type="hidden" size="5" name="doc" value="[doc]">
+<input type="hidden" size="5" name="doc_no_edit" value="[doc_no]">
+</td>
+<td class="tdn">[doc_no]</td>
+<td class="tdi" align=center><input type="text" name="entry_date" value="[entry_date]" size="8" id="datepicker" style="text-align:center;"></td>
+<td class="tdn">&nbsp;</td>
+<td class="tdi" align=center>
+[if "[doc]"="dv"][then]<input type="text" name="check_no" value="[check_no]" size="10" style="text-align:center;">[/then][else]&nbsp;[/else][/if]
+
+</td>
+
+<td class="tdi" colspan=2><input type="text" name="desc" size="45" value="[desc]"></td>
+
+<td class="tdi" colspan=2>
+
+
+
+	[showif "[doc]"="dv"]
+	<input size="38" name="payee" value="[payee]" list="payees" placeholder="Payee" autocomplete=off>
+	<datalist id="payees">
+	[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&nedoc_nodata=[blank]&payeesumm=t]
+	[founditems]
+	<option>[payee]</option>
+	[/founditems]
+	[/search]
+	</datalist>
+	[/showif]
+
+[showif "[doc]"="rv"]
+	[search db=[fldr]/client/[theclient]/acct_chart.db&bwacct_titledata=cash&linesort=1&linetype=number]
+	<select name="payee">
+	<option></option>
+	[founditems]
+	<option value="[acct_id]"[showif [payee]=[acct_id]] selected[/showif]>
+	[capitalize][acct_title][hideif [countchars][sub_ledger][/countchars]=0], [sub_ledger][/hideif][/capitalize]
+	</option>
+	[/founditems]
+	</select>
+	[/search]
+[!]<input type="text" name="payee" value="[payee]" placeholder="Depository">[/!]
+[/showif]
+
+[showif "[doc]"="jv"]
+[!]========have to include this to send a blank PAYEE in JV=======[/!]
+<input type="hidden" name="payee" value="">&nbsp;
+[/showif]
+
+</td>
+
+<td colspan=2>
+
+<button style="cursor:pointer;">Save</button>
+</form>
+
+<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]"><button style="cursor:pointer;">Cancel</button></a>
+
+</td>
+
+</tr>

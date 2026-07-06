@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949967980	09/05/2024	18:53:00	G4 148			walk-in												
+2	73949967980	09/05/2024	18:53:33							Thick Bestek	10050	1	190						
+3	73949967980	09/05/2024	18:53:48							Tuna Omelette	10064	1	150						
+4	73949967980	09/05/2024	18:54:00							Bintana Roast Beef, with mash 	10060	1	220						
+5	73949967980	09/05/2024	18:54:16							Mango Shake	10022	1	120						
+6	73949967980	09/05/2024	18:54:25							Avocado Shake	10025	2	120						

@@ -1,0 +1,80 @@
+
+
+<div id="clock-wrapper">
+    <div class="centering-helper">
+        <div id="clocktext"></div>
+        <div id="datetext"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    "use strict";
+    
+    var clockElem = document.getElementById("clocktext");
+    var dateElem = document.getElementById("datetext");
+    var wrapper = document.getElementById("clock-wrapper");
+    var philTrigger = document.getElementById("philTime");
+    var secondTrigger = document.getElementById("secondTrigger");
+    
+    function updateClock() {
+        var d = new Date();
+        
+        // Update Trigger 1 (Standard Time)
+        var philOptions = { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+        philTrigger.textContent = d.toLocaleString('en-PH', philOptions);
+
+        // Update Fullscreen Clock (Compatible with Firefox 52)
+        var hours = d.getHours();
+        var displayHours = ((hours + 11) % 12 + 1);
+        var minutes = ("0" + d.getMinutes()).slice(-2);
+        var seconds = ("0" + d.getSeconds()).slice(-2);
+        var ampm = hours >= 12 ? "pm" : "am";
+        clockElem.textContent = displayHours + ":" + minutes + ":" + seconds + " " + ampm;
+
+        // Update Fullscreen Date
+        var dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        dateElem.textContent = d.toLocaleDateString(undefined, dateOptions);
+        
+        setTimeout(updateClock, 1000 - (Date.now() % 1000));
+    }
+
+    // Launch Fullscreen
+    function openClockFullscreen() {
+        // Use setProperty to override the !important in CSS
+        wrapper.style.setProperty("display", "block", "important"); 
+
+        if (wrapper.requestFullscreen) {
+            wrapper.requestFullscreen();
+        } else if (wrapper.mozRequestFullScreen) {
+            wrapper.mozRequestFullScreen();
+        } else if (wrapper.webkitRequestFullscreen) {
+            wrapper.webkitRequestFullscreen();
+        }
+    }
+
+    philTrigger.onclick = openClockFullscreen;
+    secondTrigger.onclick = openClockFullscreen;
+
+    // Exit on click
+    wrapper.onclick = function() {
+        if (document.exitFullscreen) {
+            document.exitFullscreen();
+        } else if (document.mozCancelFullScreen) {
+            document.mozCancelFullScreen();
+        }
+    };
+
+    // Clean up visibility on exit
+    function checkFSExit() {
+        var isFS = document.fullscreenElement || document.mozFullScreenElement || document.webkitFullscreenElement;
+        if (!isFS) {
+            wrapper.style.setProperty("display", "none", "important");
+        }
+    }
+
+    document.addEventListener("fullscreenchange", checkFSExit);
+    document.addEventListener("mozfullscreenchange", checkFSExit);
+    document.addEventListener("webkitfullscreenchange", checkFSExit);
+    
+    updateClock();
+</script>

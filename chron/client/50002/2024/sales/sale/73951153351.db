@@ -1,0 +1,9 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951153351	09/17/2024	14:49:11	Grabfood 			walk-in												
+2	73951153351	09/17/2024	14:49:31							Pork Sinigang	10054	1	290						
+3	73951153351	09/17/2024	16:40:12							Spicy Beef Caldereta	10062	2	230						
+4	73951153351	09/17/2024	17:05:19							Pork Sinigang	10054	1	290						
+5	73951153351	09/17/2024	19:29:07							The Negra	10051	1	200						
+6	73951153351	09/17/2024	19:29:16							Cheese Sticks	10068	1	80						
+7	73951153351	09/17/2024	19:29:27							Cheese Sticks	10068	1	80						
+8	73951153351														350				

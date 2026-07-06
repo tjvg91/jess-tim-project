@@ -1,0 +1,36 @@
+<h3>Background</h3>
+
+
+
+[listfiles path=[fldr]/img/bg/]
+[showif "[filename]"!"thumbs.db"]
+[showif "[filename]"!"thumbs"]
+
+[!]===thumbs===	
+<a href="[thispage]?[security]&bg=on&filename=[filename]&thedoc=[thedoc]">[!]
+[/!]<img src=[fldr]/img/bg/thumbs/[GetChars start=1&end=[FindString source=[filename]&find=.]][filename][/GetChars]png [!]
+[/!]height=110[showif "[include [fldr]/inc/background.txt]"="[filename]"] border=10[/showif] alt="[filename]" title="[filename]"></a>
+====[/!]
+
+
+
+[hideif [isfolder]=t]
+<a href="[thispage]?[security]&bg=on&filename=[filename]&thedoc=[thedoc]">[!]
+[/!]<img src="[fldr]/img/bg/thumb/[getchars start=1&end=[findstring source=[filename]&find=.]][filename][/getchars]png" height=110 [!]
+[/!]style="border:10px solid [if "[include [fldr]/inc/background.txt]"="[filename]"][then]blue[/then][else]#f2f2f2[/else][/if];" [!]
+[/!]alt="[filename]" title="[filename]" border=0></a>
+
+
+[/hideif]
+
+[/showif]
+[/showif]
+[/listfiles] 
+	
+[showif "[bg]"="on"]
+[writefile [fldr]/inc/background.txt][filename][/writefile]
+[flushcache]
+[redirect url=[url][thispage]?[security]&thedoc=[thedoc][/url]]
+[/showif]
+<br>
+background = [include [fldr]/inc/background.txt]

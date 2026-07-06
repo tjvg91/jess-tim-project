@@ -1,0 +1,155 @@
+seq	entry_date	cash_flow_acct	doc	doc_no	indirect	until	amount	section	fund_column
+1	01/03/2024	Payment of Cash Operating Expenses	dv	2024100001			58750	oper_minus	unrestricted
+2	01/01/2024	beginning balance	jv	2024300001			5672124.99	beg_bal	unrestricted
+3	01/01/2024	beginning balance	jv	2024300001			818340.89	beg_bal	restricted
+4	01/06/2024	Purchase of Aircon Unit	dv	2024100003			50000	invest_minus	unrestricted
+5	01/06/2024	Payment of Cash Operating Expenses	dv	2024100003			3300	oper_minus	unrestricted
+6	01/17/2024	Payment of Cash Operating Expenses	dv	2024100005			(8097.22-380)	oper_minus	unrestricted
+7	01/17/2024	Payment of Accrued Expenses	dv	2024100005	yes		380	oper_minus	unrestricted
+8	01/22/2024	Payment of Cash Operating Expenses	dv	2024100006			13852	oper_minus	unrestricted
+9	01/26/2024	Payment of Cash Operating Expenses	dv	2024100007			9239.75	oper_minus	unrestricted
+10	01/26/2024	Payment of Cash Operating Expenses	dv	2024100008			76186.51	oper_minus	unrestricted
+11	02/05/2024	Payment of Accrued Expenses	dv	2024100010	yes		1000	oper_minus	unrestricted
+12	02/05/2024	Payment of Cash Operating Expenses	dv	2024100010			7022	oper_minus	unrestricted
+13	01/11/2024	Cash Receipts from Tithes & Offerings	rv	2024200001			60502.25	oper_plus	unrestricted
+14	01/17/2024	Cash Receipts from Tithes & Offerings	rv	2024200002			46433	oper_plus	unrestricted
+15	01/22/2024	Cash Receipts from Tithes & Offerings	rv	2024200003			25968	oper_plus	unrestricted
+16	01/29/2024	Cash Receipts from Tithes & Offerings	rv	2024200004			56875	oper_plus	unrestricted
+17	01/31/2024	Decrease in Loan Receivables	rv	2024200005	yes		2000	oper_plus	unrestricted
+18	02/07/2024	Cash Receipts from Tithes & Offerings	rv	2024200006			54233	oper_plus	unrestricted
+19	02/13/2024	Decrease in accounts payable	dv	2024100011			15000	finance_minus	restricted
+20	02/13/2024	Cash Receipts from Tithes & Offerings	rv	2024200007			28480	oper_plus	unrestricted
+21	02/15/2024	Payment of Cash Operating Expenses	dv	2024100012			4933.09	oper_minus	unrestricted
+22	02/21/2024	Payment of Cash Operating Expenses	dv	2024100015			6715.66	oper_minus	unrestricted
+23	02/21/2024	Purchase of Aircon Unit	dv	2024100014			36500	invest_minus	unrestricted
+24	02/28/2024	Payment of Cash Operating Expenses	dv	2024100017			14295.19	oper_minus	unrestricted
+25	02/19/2024	Cash Receipts from Tithes & Offerings	rv	2024200008			67574.25	oper_plus	unrestricted
+26	02/27/2024	Cash Receipts from Tithes & Offerings	rv	2024200009			45311	oper_plus	unrestricted
+27	01/19/2024	Payment of Cash Operating Expenses	jv	2024300004			1000+2500	oper_minus	unrestricted
+28	02/29/2024	Payment of Cash Operating Expenses	dv	2024100018			4862.4	oper_minus	unrestricted
+29	03/09/2024	Payment of Cash Operating Expenses	dv	2024100020			69583.65	oper_minus	unrestricted
+30	03/08/2024	Cash Receipts from Tithes & Offerings	rv	2024200010			58800.5	oper_plus	unrestricted
+31	03/11/2024	Cash Receipts from Tithes & Offerings	rv	2024200011			22563	oper_plus	unrestricted
+32	03/16/2024	Payment of Cash Operating Expenses	dv	2024100021			6019	oper_minus	unrestricted
+33	03/16/2024	Payment of Cash Operating Expenses	dv	2024100022			12200	oper_minus	unrestricted
+34	03/18/2024	Cash Receipts from Tithes & Offerings	rv	2024200012			31494	oper_plus	unrestricted
+35	03/23/2024	Payment of Cash Operating Expenses	dv	2024100023			5036.49	oper_minus	unrestricted
+36	04/01/2024	Payment of Cash Operating Expenses	dv	2024100025			30000	oper_minus	unrestricted
+37	04/02/2024	Payment of Cash Operating Expenses	dv	2024100026			62200	oper_minus	unrestricted
+38	03/26/2024	Payment of Cash Operating Expenses	dv	2024100024			17137.32	oper_minus	unrestricted
+39	03/25/2024	Cash Receipts from Tithes & Offerings	rv	2024200013			57896	oper_plus	unrestricted
+40	03/31/2024	Cash Receipts from Tithes & Offerings	rv	2024200014			22930.5	oper_plus	unrestricted
+41	04/08/2024	Cash Receipts from Tithes & Offerings	rv	2024200015			39902.25	oper_plus	unrestricted
+42	03/29/2024	Interest from bank deposits, net of tax	jv	2024300006			489.13	finance_plus	unrestricted
+43	03/29/2024	Interest from banks, reclassed as Financing Activity	jv	2024300006	yes		489.13	minus_from	unrestricted
+44	04/25/2024	Payment of Cash Operating Expenses	dv	2024100027			9560	oper_minus	unrestricted
+45	04/14/2024	Cash Receipts from Tithes & Offerings	rv	2024200016			34361	oper_plus	unrestricted
+47	03/29/2024	Decrease in Loan Receivables	jv	2024300006	yes		1000	oper_plus	unrestricted
+48	04/29/2024	Decrease in Loan Receivables	rv	2024200019	yes		1500	oper_plus	unrestricted
+49	04/24/2024	Cash Receipts from Tithes & Offerings	rv	2024200017			12813	oper_plus	unrestricted
+50	04/29/2024	Payment of Cash Operating Expenses	dv	2024100028			16148.74	oper_minus	unrestricted
+51	05/03/2024	Payment of Cash Operating Expenses	dv	2024100029			62100	oper_minus	unrestricted
+52	05/09/2024	Payment of Cash Operating Expenses	dv	2024100031			6612	oper_minus	unrestricted
+53	05/09/2024	Parking Lot Expansion Project	dv	2024100031			785	invest_minus	unrestricted
+54	04/29/2024	Cash Receipts from Tithes & Offerings	rv	2024200018			52017	oper_plus	unrestricted
+55	05/15/2024	Payment of Cash Operating Expenses	dv	2024100032			14804.68	oper_minus	unrestricted
+56	05/07/2024	Cash Receipts from Tithes & Offerings	rv	2024200020			46598	oper_plus	unrestricted
+57	05/21/2024	Payment of Cash Operating Expenses	dv	2024100033			1395.23	oper_minus	unrestricted
+58	05/21/2024	Parking Lot Expansion Project	dv	2024100033			1500	invest_minus	unrestricted
+59	05/29/2024	Payment of Cash Operating Expenses	dv	2024100035			21260.6	oper_minus	unrestricted
+60	05/30/2024	Payment of Cash Operating Expenses	dv	2024100036			12010	oper_minus	unrestricted
+61	06/01/2024	Payment of Cash Operating Expenses	dv	2024100037			57500	oper_minus	unrestricted
+62	05/12/2024	Cash Receipts from Tithes & Offerings	rv	2024200021			32223	oper_plus	unrestricted
+63	05/21/2024	Cash Receipts from Tithes & Offerings	rv	2024200022			29222	oper_plus	unrestricted
+64	05/21/2024	Decrease in Loan Receivables	rv	2024200022	yes		1500	oper_plus	unrestricted
+65	05/27/2024	Cash Receipts from Tithes & Offerings	rv	2024200023			46300	oper_plus	unrestricted
+66	06/04/2024	Cash Receipts from Tithes & Offerings	rv	2024200024			40977	oper_plus	unrestricted
+67	06/10/2024	Payment of Cash Operating Expenses	dv	2024100038			11819.07	oper_minus	unrestricted
+68	06/10/2024	Cash Receipts from Tithes & Offerings	rv	2024200025			25885	oper_plus	unrestricted
+69	06/21/2024	Parking Lot Expansion Project	dv	2024100039			540	invest_minus	unrestricted
+70	06/21/2024	Payment of Cash Operating Expenses	dv	2024100039			3700	oper_minus	unrestricted
+71	06/24/2024	Payment of Cash Operating Expenses	dv	2024100040			14939.99	oper_minus	unrestricted
+72	06/30/2024	Interest from bank deposits, net of tax	jv	2024300008			504.52	finance_plus	unrestricted
+73	06/30/2024	Interest from banks, reclassed as Financing Activity	jv	2024300008	yes		504.52	minus_from	unrestricted
+74	06/21/2024	Cash Receipts from Tithes & Offerings	rv	2024200026			42943.25+2000	oper_plus	unrestricted
+75	06/24/2024	Cash Receipts from Tithes & Offerings	rv	2024200027			23400	oper_plus	unrestricted
+76	06/27/2024	Payment of Cash Operating Expenses	dv	2024100042			60129	oper_minus	unrestricted
+77	06/27/2024	Payment of Cash Operating Expenses	dv	2024100041			5339.75	oper_minus	unrestricted
+79	07/01/2024	Cash Receipts from Tithes & Offerings	rv	2024200028			34058	oper_plus	unrestricted
+80	07/16/2024	Payment of Cash Operating Expenses	dv	2024100044			4970.9	oper_minus	unrestricted
+83	07/08/2024	Cash Receipts from Tithes & Offerings	rv	2024200029			51226	oper_plus	unrestricted
+87	07/16/2024	Cash Receipts from Tithes & Offerings	rv	2024200030			46730	oper_plus	unrestricted
+88	07/24/2024	Cash Receipts from Tithes & Offerings	rv	2024200031			25520	oper_plus	unrestricted
+89	07/16/2024	Benevolence expense for uncollectible prior year loan	jv	2024300009	yes		7000	add_to	unrestricted
+90	07/09/2024	Payment of Cash Operating Expenses	dv	2024100043			12362.83	oper_minus	unrestricted
+91	07/22/2024	Parking Lot Expansion Project	dv	2024100045			34000.9	invest_minus	unrestricted
+92	07/22/2024	Payment of Cash Operating Expenses	dv	2024100045			50767.56-34000.9	oper_minus	unrestricted
+93	07/29/2024	Parking Lot Expansion Project	dv	2024100046			6900	invest_minus	unrestricted
+94	07/29/2024	Payment of Cash Operating Expenses	dv	2024100046			22443.64-6900	oper_minus	unrestricted
+95	07/31/2024	Parking Lot Expansion Project	dv	2024100047			29344.04+18000	invest_minus	unrestricted
+97	07/31/2024	Payment of Cash Operating Expenses	dv	2024100047			54300.49-47344.04	oper_minus	unrestricted
+98	07/31/2024	Payment of Cash Operating Expenses	dv	2024100048			57500	oper_minus	unrestricted
+99	08/12/2024	Parking Lot Expansion Project	dv	2024100053			47413.82	invest_minus	unrestricted
+100	08/12/2024	Payment of Cash Operating Expenses	dv	2024100053			53971.02-47413.82	oper_minus	unrestricted
+101	07/29/2024	Cash Receipts from Tithes & Offerings	rv	2024200032			118775	oper_plus	unrestricted
+102	08/30/2024	Parking Lot Expansion Project	dv	2024100054			76106.4	invest_minus	unrestricted
+103	09/07/2024	Payment of Cash Operating Expenses	dv	2024100055			4000+2500+1411.29+10	oper_minus	unrestricted
+104	09/07/2024	Parking Lot Expansion Project	dv	2024100055			24041.5	invest_minus	unrestricted
+105	09/07/2024	Payment of Cash Operating Expenses	dv	2024100056			10552.42	oper_minus	unrestricted
+106	09/07/2024	Parking Lot Expansion Project	dv	2024100057			14600	invest_minus	unrestricted
+107	09/07/2024	Payment of Cash Operating Expenses	dv	2024100057			31938.09-14600	oper_minus	unrestricted
+108	09/19/2024	Parking Lot Expansion Project	dv	2024100058			62506	invest_minus	unrestricted
+109	09/19/2024	Payment of Cash Operating Expenses	dv	2024100058			69996.18-62506	oper_minus	unrestricted
+110	08/05/2024	Cash Receipts from Tithes & Offerings	rv	2024200033			26610	oper_plus	unrestricted
+111	08/15/2024	Cash Receipts from Tithes & Offerings	rv	2024200034			18260	oper_plus	unrestricted
+112	08/19/2024	Cash Receipts from Tithes & Offerings	rv	2024200035			33153	oper_plus	unrestricted
+113	08/31/2024	Cash Receipts from Tithes & Offerings	rv	2024200036			72525	oper_plus	unrestricted
+114	09/20/2024	Payment of Cash Operating Expenses	dv	2024100060			61575	oper_minus	unrestricted
+115	09/30/2024	Parking Lot Expansion Project	dv	2024100061			33250	invest_minus	unrestricted
+116	09/30/2024	Payment of Cash Operating Expenses	dv	2024100061			42756.86-33250	oper_minus	unrestricted
+117	10/02/2024	Payment of Cash Operating Expenses	dv	2024100063			57500	oper_minus	unrestricted
+118	10/02/2024	Payment of Cash Operating Expenses	dv	2024100062			27796.7	oper_minus	unrestricted
+119	09/02/2024	Cash Receipts from Tithes & Offerings	rv	2024200037			37754	oper_plus	unrestricted
+120	09/10/2024	Cash Receipts from Tithes & Offerings	rv	2024200038			39915	oper_plus	unrestricted
+121	10/08/2024	Parking Lot Expansion Project	dv	2024100064			41107.75	invest_minus	unrestricted
+122	10/08/2024	Payment of Cash Operating Expenses	dv	2024100064			45551.5-41107.75	oper_minus	unrestricted
+123	09/23/2024	Cash Receipts from Tithes & Offerings	rv	2024200040			9868	oper_plus	unrestricted
+124	09/17/2024	Cash Receipts from Tithes & Offerings	rv	2024200039			76131	oper_plus	unrestricted
+125	09/30/2024	Cash Receipts from Tithes & Offerings	rv	2024200041			68835	oper_plus	unrestricted
+126	10/08/2024	Cash Receipts from Tithes & Offerings	rv	2024200042			64167	oper_plus	unrestricted
+127	10/25/2024	Payment of Cash Operating Expenses	dv	2024100066			5005.75	oper_minus	unrestricted
+128	10/25/2024	Parking Lot Expansion Project	dv	2024100066			9900	invest_minus	unrestricted
+129	10/25/2024	Payment of Cash Operating Expenses	dv	2024100069			22944.85	oper_minus	unrestricted
+130	10/25/2024	Increase in Receivables	dv	2024100069	yes		50000	oper_minus	unrestricted
+131	10/13/2024	Cash Receipts from Tithes & Offerings	rv	2024200043			25397	oper_plus	unrestricted
+132	10/25/2024	Cash Receipts from Tithes & Offerings	rv	2024200044			23995	oper_plus	unrestricted
+133	11/16/2024	Payment of Cash Operating Expenses	dv	2024100070			64500	oper_minus	unrestricted
+134	11/19/2024	Parking Lot Expansion Project	dv	2024100071			9900	invest_minus	unrestricted
+135	11/19/2024	Payment of Cash Operating Expenses	dv	2024100071			16620-9900	oper_minus	unrestricted
+136	11/21/2024	Payment of Cash Operating Expenses	dv	2024100072			3915.61	oper_minus	unrestricted
+137	11/25/2024	Payment of Cash Operating Expenses	dv	2024100073			26164.67	oper_minus	unrestricted
+138	10/28/2024	Cash Receipts from Tithes & Offerings	rv	2024200045			55268.5	oper_plus	unrestricted
+139	11/04/2024	Cash Receipts from Tithes & Offerings	rv	2024200046			43534	oper_plus	unrestricted
+140	09/30/2024	Interest from bank deposits, net of tax	jv	2024300010			516.65	finance_plus	unrestricted
+141	09/30/2024	Interest from banks, reclassed as Financing Activity	jv	2024300010	yes		516.65	minus_from	unrestricted
+142	12/09/2024	Decrease in Loan Receivables	jv	2024300005	yes		20000	oper_plus	unrestricted
+143	11/13/2024	Cash Receipts from Tithes & Offerings	rv	2024200047			40240	oper_plus	unrestricted
+144	11/19/2024	Cash Receipts from Tithes & Offerings	rv	2024200048			33260	oper_plus	unrestricted
+145	12/11/2024	Payment of Cash Operating Expenses	dv	2024100074			8909.57	oper_minus	unrestricted
+146	11/25/2024	Cash Receipts from Tithes & Offerings	rv	2024200049			55635	oper_plus	unrestricted
+147	12/01/2024	Cash Receipts from Tithes & Offerings	rv	2024200050			40247	oper_plus	unrestricted
+148	12/11/2024	Payment of Cash Operating Expenses	dv	2024100075			61500	oper_minus	unrestricted
+149	12/11/2024	Payment of Cash Operating Expenses	dv	2024100076			61000	oper_minus	unrestricted
+150	04/24/2024	Decrease in Loan Receivables	jv	2024300007	yes		10000	oper_plus	unrestricted
+151	12/08/2024	Cash Receipts from Tithes & Offerings	rv	2024200051			64972	oper_plus	unrestricted
+152	12/16/2024	Cash Receipts from Tithes & Offerings	rv	2024200052			43657	oper_plus	unrestricted
+153	12/22/2024	Cash Receipts from Tithes & Offerings	rv	2024200053			42720	oper_plus	unrestricted
+154	12/26/2024	Payment of Cash Operating Expenses	dv	2024100078			5363.96	oper_minus	unrestricted
+155	12/31/2024	Payment of Cash Operating Expenses	dv	2024100079			19110.56	oper_minus	unrestricted
+156	12/31/2024	Payment of Cash Operating Expenses	dv	2024100080			7668.45	oper_minus	unrestricted
+157	12/30/2024	Cash Receipts from Tithes & Offerings	rv	2024200054			69970	oper_plus	unrestricted
+158	12/31/2024	Interest from bank deposits, net of tax	jv	2024300012			510.51	finance_plus	unrestricted
+159	12/31/2024	Interest from banks, reclassed as Financing Activity	jv	2024300012	yes		510.51	minus_from	unrestricted
+160	12/19/2024	Decrease in Loan Receivables	jv	2024300011	yes		10000	oper_plus	unrestricted
+161	12/31/2024	Increase in accrued expenses	jv	2024300013	yes		9017.55	add_to	unrestricted
+162	12/31/2024	Depreciation	jv	2024300014	yes		85656.22	add_to	unrestricted

@@ -1,0 +1,78 @@
+[!]=========extracted from embedded in Note 2024001.txt as [fldr]/inc/fs/cash_flow_specs.txt (table=cash_flow)=========[/!]
+[!]==
+capex=[search table=cash_flow&eqsectiondata=invest_minus&ranksort=1&ranktype=number][math][founditems][!]
+[/!]+[unrest][hideif [countchars][rest][/countchars]=0]+[rest][/hideif][!]
+[/!][/founditems][/math][/search]
+===[/!]
+
+
+
+<table cellpadding=7 cellspacing=0 class="content" width=500 border=0>
+[search table=cash_flow&eqsectiondata=invest_minus&ranksort=1&ranktype=number]
+
+[founditems]
+<tr><td>[unurl][cash_flow_acct][/unurl]</td><td align=right>[format thousands .2f][unrest][/format]</td></tr>
+[/founditems]
+
+<tr><td class="top thick">Total</td><td align=right class="top thick">[format thousands .2f][math][founditems]+[unrest][/founditems][/math][/format]</td></tr>
+
+[/search]
+</table>
+
+
+
+[!]====[math][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqcoldatarq=trn&eqacct_iddatarq=100154&sidedatarq=dr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!]-[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqcoldatarq=trn&eqacct_iddatarq=100154&sidedatarq=cr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!][/math]====[/!]
+
+
+<h3>Parking Area Construction (status/<strike>progress</strike>)</h3>
+
+<table cellpadding=7 cellspacing=0 class="content" border=0>
+
+
+<tr><td class="top bottom" align=center>ITEM / SECTION</td><td align=center class="top bottom">Materials</td><td align=center class="top bottom">Direct
+Labor</td><td align=center class="top bottom">Indirect
+Costs</td><td align=center class="top bottom">TOTAL</td><td align=center class="top bottom">%age</td></tr>
+<tr><td>Steel Canopy</td><td align=right>26,592.60</td><td align=right>15,950.00</td><td align=right><i class="zero">&#151;</i></td><td align=right>42,542.60</td><td align=right>10%</td></tr>
+<tr><td>Men's Room, relocation</td><td align=right>76,555.52</td><td align=right>92,482.50</td><td align=right><i class="zero">&#151;</i></td><td align=right>169,038.02</td><td align=right>41%</td></tr>
+<tr><td>Exterior Steel Staircase, reconstruction</td><td align=right>32,725.54</td><td align=right>10,105.00</td><td align=right><i class="zero">&#151;</i></td><td align=right>42,830.54</td><td align=right>10%</td></tr>
+<tr><td>Parking Area</td><td align=right>78,149.25</td><td align=right>73,250.00</td><td align=right><i class="zero">&#151;</i></td><td align=right>151,399.25</td><td align=right>37%</td></tr>
+<tr><td>General Overhead</td><td align=right><i class="zero">&#151;</i></td><td align=right><i class="zero">&#151;</i></td><td align=right>4,085.00</td><td align=right>4,085.00</td><td align=right>1%</td></tr>
+<tr><td class="top thick">TOTAL</td><td align=right class="top thick">214,022.91</td><td align=right class="top thick">191,787.50</td><td align=right class="top thick">4,085.00</td><td align=right class="top thick">409,895.41</td><td align=center class="top thick">
+[if 409895.41=[!][/!][math][!][/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqcoldatarq=trn&eqacct_iddatarq=100154&sidedatarq=dr][!][/!][math][founditems]+[amount][/founditems][/math][/search][!][/!]-[!][/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqcoldatarq=trn&eqacct_iddatarq=100154&sidedatarq=cr][!][/!][math][founditems]+[amount][/founditems][/math][/search][!][/!][/math]][then]<i class="fa" style="color:#4ed040;">&#xf00c;</i>[/then][else][!][/!]<i class="fa" style="color:#d32f2f;">&#xf00d;</i>[/else][/if]</td></tr>
+
+<tr><td class="thick">Donated resources*</td><td align=right class="thick">40,308.80</td><td align=right class="thick">60,000.00</td><td align=right class="thick">81,162.08</td><td align=right class="thick">181,470.88</td><td align=right class="thick">&nbsp;</td></tr>
+
+
+</table>
+
+<p>
+* Additional donated essential resources consist of the following:<p>
+<table cellpadding=7 cellspacing=0 class="content" border=0>
+
+ <tr><td>Color Roofing materials</td><td align=right>40,308.80</td></tr> 
+ <tr><td>Welder</td><td align=right>60,000.00</td></tr> 
+ <tr><td>Supervision, 20%</td><td align=right>81,162.08</td></tr> 
+ <tr><td class="top bottom">Total</td><td align=right class="top bottom">181,470.88</td></tr> 
+
+
+</table>
+<p>
+Combined project cost [409,895.41 + 181,470.88] = <b> 591,366.29</b>.
+<p>
+Parking space spent around 8.2% of the 5M reserve, 
+or an equivalent of 1 year & 2 months to 1 year & 8 months worth of average annual growth, which is at 10-15%, based on a 10-year span experience.
+
+
+
+
+
+
+<p>
+
+

@@ -1,0 +1,90 @@
+
+<span style="font-size:14px;">
+
+
+<p>
+
+[text]q=[q1][q2][/text]
+
+
+
+[search table=school_profile&waquerydata=[q]]
+
+
+
+
+
+
+[if [numfound]=0][then]
+Sorry, no matching result found for "<b>[q]</b>". 
+<a href="student.tpl?[security]&theyear=[theyear]&school_action=enroll&lastname=[q]"><button style="cursor:pointer;padding:0px 7px;">Enroll</button></a>?
+[/then][else]
+Your search for <b>"[capitalize][q][/capitalize]"</b> found [numfound] matching result[showif [numfound]>1]s[/showif]<p>
+
+[showif [numfound]>10]
+[showif [countchars][q][/countchars]<4]
+
+	
+	
+	[search db=[fldr]/client/[theclient]/school_profile.db&eqlastnamedata=[q]&lastnameword=ss]
+	[hideif [numfound]=0]
+	[hideif [numfound]>1]
+	<div class="left top right bottom" style="padding:14px;border-radius:7px;">
+	Did you mean, 
+		<ul>
+		[founditems]
+		<a href="student.tpl?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile" [!]
+		[/!]style="color:[if "[t]"="d"][then]#bb86fc[/then][else]#3700b3[/else][/if];">[!]
+		[/!][boldwords words=[q]][capitalize][firstname] [mdlname] [lastname][/capitalize][/boldwords]</a><p>
+		[/founditems]
+		</ul>
+	</div>
+	[/hideif]
+	[/hideif]
+	[/search]
+	
+
+[/showif]
+[/showif]
+
+
+
+
+[/else][/if]
+
+
+<p></p>
+
+
+
+[if [numfound]=1][then]
+[redirect url=[url]student.tpl?[security]&theyear=[theyear]&idno=[founditems][idno][/founditems]&school_action=getprofile[/url]]
+[/then][else]
+
+
+
+[founditems]
+
+[showif [search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]][!]
+[/!][founditems][lastname][/founditems][/search]=[q]]
+<i class="fa">&#xf05d;</i>
+[/showif]
+
+<a href="student.tpl?[security]&theyear=[theyear]&idno=[idno]&school_action=getprofile" [!]
+[/!]style="color:[if "[t]"="d"][then]#bb86fc[/then][else]#3700b3[/else][/if];">[boldwords words=[q]][query][/boldwords]</a> (ID [idno])
+<p>
+
+[/founditems]
+
+
+[/else][/if]
+
+
+
+
+
+
+
+[/search]
+</span>
+

@@ -1,0 +1,434 @@
+<!--HAS_WEBDNA_TAGS-->
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+
+<head>
+	<meta HTTP-EQUIV="Content-Type" CONTENT="text/html;CHARSET=iso-8859-1">
+	<meta name="GENERATOR" Content="Symantec Visual Page 1.0.3">
+	<title>WebDNA Help</title>
+
+
+<script src="lib/clmenu.js" type="text/javascript"></script>
+<link href="lib/clmenu.css" type="text/css" rel="stylesheet" />
+</head>
+
+<body>
+
+<p><h3>Help</h3></p>
+
+<div class="rule"></div>
+<a name="RequireTag"><p><h3>Require Tag:</h3></p></a>Many WebMasters want to set up [product] so that it processes
+<span style="font-weight:700;">all</span> files (.htm, .html, etc.) instead of just processing .tpl files. If you
+have a large site that contains thousands of .html files which <I>might</I> contain
+some text that looks like WebDNA (but isn't meant to be interpreted), you should
+set this preference to require HAS_WEBDNA_TAGS. This means pages won't be 'interpreted'
+by WebDNA unless they contain the special tag. 
+<div class="rule"></div>
+
+<a name="MaxFound"><p><h3>Max Found Items:</h3></p></a>Maximum Found Items limits the number of returned items from
+a search. This helps prevent accidental huge search results when visitors search
+for very common words in a database, like the letter "a", for instance.
+
+<div class="rule"></div>
+
+<a name="TemplateCaching"><p><h3>Template Caching:</h3></p></a>Reduces the number of slow disk accesses whenever an
+incoming URL requests a template file. You should normally cache templates. 
+<div class="rule"></div>
+
+<a name="CheckCache"><p><h3>Check for Modifications:</h3></p></a>Smart Caching: even when you cache templates, you may want
+to modify them on disk as you develop your site. If you set this to 2 seconds, then
+the maximum time between saving a file to disk and the web server displaying the
+new version is 2 seconds. Setting a higher number will increase performace by reducing
+disk hits. 
+<div class="rule"></div>
+
+<a name="Commit"><p><h3>Commit Databases:</h3></p></a>Causes database files to be written to disk immediately after
+modification, rather than waiting until they are closed. Can improve reliability
+if your server ever crashes before writing databases to disk, but slows down the
+server overall if you have lots of database modifications. 
+<div class="rule"></div>
+
+<a name="BusyDB"><p><h3>Seconds to wait for DB:</h3></p></a>Prevents database deadlock by only waiting a certain amount
+of time before "giving up" on an exclusive lock of a database. 
+<div class="rule"></div>
+
+<a name="SafeWriteDatabase"><p><h3>Safe Write DB:</h3></p></a>Enabled by default.  Sets the WebDNA engine to create a
+ temporary file when writing the contents of a database to disk.  The temporary file 
+ contents are then moved to the original database file after the entire database is completely 
+ flushed to disk.  This helps to eliminate corruption of the original database file if there 
+ is an interruption during the database write process.
+<div class="rule"></div>
+
+<a name="ThreadSwitch"><p><h3>Thread Switch:</h3></p></a>Thread switching overhead is very slow on Macintosh; this
+preference lets you tune performance by reducing the number of switches. 300 ticks
+is 5 seconds, which means a single web hit which contains more than 5 seconds of
+WebDNA processing will allow other web hits to go through. 
+<div class="rule"></div>
+
+<a name="CommandSecurity"><p><h3>Command Security:</h3></p></a>URLs can contain certain WebDNA commands, such as "xx.tpl?command=<span style="font-weight:700;">Replace</span>&db=xx".
+You can restrict the commands which non-administrators (browsers logged in with username/password
+from the ADMIN group) can execute. 
+<div class="rule"></div>
+
+<a name="TemplateExtensions"><p><h3>Template Extensions:</h3></p></a>Prevents outsiders from coaxing [product] into displaying
+files that might contain secret information. For instance, displaying the raw contents
+of a .db file that contains passwords or credit cards is easily prevented. 
+<div class="rule"></div>
+
+<a name="DatabaseExtensions"><p><h3>Database Extensions:</h3></p></a>Prevents outsiders from coaxing [product] into using
+non-database files as though they were databases, either accidentally or by malicious
+intent. 
+<div class="rule"></div>
+
+<a name="PricePassword"><p><h3>Price Password:</h3></p></a>Normally visitors cannot change the price of a product
+as they add it to their cart (by home-brewing a URL which contains price information)
+because the price always comes from a product database. If you need to override this
+feature, you can include a password in the Add command which will let you specify
+a price for the item. 
+<div class="rule"></div>
+
+<a name="WebServerFolder"><p><h3>WebServer Directory:</h3></p></a>Almost never needs changing, but some webmasters want
+to put [product]'s folder into a different place than the normal install. This allows
+[product] to find its files if its folder has been moved for a custom installation.
+
+<div class="rule"></div>
+
+<a name="ShoppingCartFolder"><p><h3>'ShoppingCarts' Dir:</h3></p></a>Name of the shopping cart folder (local to the store
+folder, so each store has its own cart folder) 
+<div class="rule"></div>
+
+<a name="OrdersFolder"><p><h3>'Orders' dir:</h3></p></a>Name of the orders folder (local to the store folder,
+so each store has its own) 
+<div class="rule"></div>
+
+<a name="CompletedOrdersFolder"><p><h3>'CompletedOrders' dir:</h3></p></a>Name of the completed orders folder (local to
+the store folder, so each store has its own) 
+<div class="rule"></div>
+
+<a name="ProblemsFolder"><p><h3>'Problems' dir:</h3></p></a>Name of the problem orders folder (local to the store
+folder, so each store has its own) 
+<div class="rule"></div>
+
+<a name="TechSupport"><p><h3>Technical Support File:</h3></p></a>Choose Debug when you need to debug a site that is bombing
+or otherwise misbehaving. Support information will write information to
+a file called "[product].debug" <I>before</I> processing any WebDNA on
+that template. 
+<div class="rule"></div>
+
+[ShowIf [platform]~unix-]
+<a name="CatchSignal"><p><h3>Catch Signal:</h3></p></a> Causes the [product] engine to output debug information 
+when [product] stops running due to a bus error. Information will be written into
+a file called "SignalCatcher.debug"
+<div class="rule"></div>
+
+[/showif]
+<a name="LogError"><p><h3>ErrorLog.txt file:</h3></p></a> Causes [product] to write all WebDNA error messages
+into a file called "ErrorLog.txt".  The format of the messages and the location of the 
+ErrorLog.txt file can be changed by modifying the "ErrorTemplate" file.
+<div class="rule"></div>
+
+<a name="DisplayError"><p><h3>Display Errors:</h3></p></a>Causes [product] to display all WebDNA error messages on browser.
+<div class="rule"></div>
+
+<a name="MIMEHeader"><p><h3>Mime Header:</h3></p></a>Some web servers require extra MIME header information to
+be sent with every page. 
+<div class="rule"></div>
+
+<a name="ThreadMem"><p><h3>ThreadMem:</h3></p></a>Some WebDNA is so complex that it uses up a lot of a special
+kind of memory called "Stack Space". The number of WebDNA contexts which
+are nested deep inside of each other causes the stack space to be used more. Increasing
+ThreadMem will solve problems where the error "too many nested [xxx] contexts"
+is displayed. 
+<div class="rule"></div>
+
+<a name="SSI"><p><h3>SSI:</h3></p></a>Allows embedded server-side includes (SSI) to be processed either
+<span style="font-weight:700;">never</span>, <span style="font-weight:700;">before</span>, or <span style="font-weight:700;">after</span> the WebDNA on a page is processed. This
+features only works with the plugin version of [product]. 
+<div class="rule"></div>
+
+<a name="ReadDate"><p><h3>Read Date:</h3></p></a>Defines how WebDNA interprets dates when performing sorting
+and comparisons, and math functions. If your dates are stored in European format
+in a database, you should choose the European popup.
+<div class="rule"></div>
+
+<a name="MathUseDateFormat"><p><h3>Math Use Date Format:</h3></p></a>When set to 'Yes', [raw][math date][/raw] will use the 'Date Display Format'.
+<div class="rule"></div>
+
+<a name="CenturyBreak"><p><h3>Century Break</h3></p></a>Defines how WebDNA will interpret two digit years when performing
+'date' math.  <span style="font-weight:700;">It is strongly recommended that you always specify a four digit year for any date
+calculations.</span>  But, in the event that WebDNA is given a two digit year, this preference will allow
+you to control how WebDNA will calculate the century.  By default, the 'Century Break' is set to '00'.
+  This means that '00' will be interpreted as '2000', and '01' - '99' as '1901' - '1999'.  If, for example, 
+you set the 'Century Break' to '30', WebDNA will interpret '00' - '30' as '2000' - '2030' and '31' - '99' 
+as '1931' -  '1999'.
+<div class="rule"></div>
+
+<a name="SynchThreads"><p><h3>Synch Threads:</h3></p></a>Advanced feature: turning on "Intertwined Threads"
+will allow multiple simultaneous hits to your server that access different databases.
+ For performance of WebDNA execution, the default is Intertwined Threads".
+ You must be careful when using Intertwined Threads, because it is possible to write
+WebDNA that creates a database deadlock situation that may require you to use the
+[raw][ExclusiveLock][/raw] context to protect portions of your WebDNA templates that
+could access the same database for both reading and writing purposes. Should you be concerned about this, set it to  "Standard Threads ".
+<div class="rule"></div>
+
+<a name="LimitThreads"><p><h3>Max Number of Concurrent Threads:</h3></p></a>Advanced feature: Sets the maximum number of concurrent connections 
+that the WebDNA engine will handle at any given instance.  If the limit is reached, additional connections will be 
+queued.  Setting the limit to zero will turn the limit code off.  A large value does not necessarily mean better performance.
+Setting the thread limit to high may result in poor performance, as it increases the frequency of 'thread switches'.  
+Mac OS 9 users are encouraged to set this to a value no higher than 10.  Faster CPUs will handle a larger value.
+<b>Note: This does not apply to the WebDNA - Developer Edition.</b>
+<div class="rule"></div>
+
+<a name="ZapNulls"><p><h3>Zap Nulls:</h3></p></a>When set to "Yes", WebDNA will replace NULL characters with spaces.  
+NULL characters are sometimes inserted into text files by third party HTML editors.  Templates containing NULL
+characters will cause WebDNA to stop processing the template.  You should "Flush Templates" after changing
+this setting.
+<div class="rule"></div>
+
+[ShowIf [platform]~unix-]
+<a name="InsecureFileMode"><p><h3>Insecure File Mode:</h3></p></a> Sets the file permissions that the WebDNA engine will use when creating a new 'insecure' file, i,e, [CreateFile secure=F]. 
+[/showif]
+<div class="rule"></div>
+
+[ShowIf [platform]~unix-]
+<a name="SecureFileMode"><p><h3>Secure File Mode:</h3></p></a> Sets the file permissions that the WebDNA engine will use when creating a new 'secure' file, i,e, [CreateFile secure=T]. 
+[/showif]
+<div class="rule"></div>
+
+<a name="AbsolutePath"><p><h3>Absolute Path:</h3></p></a>Prefixing a file or database path with an "*&quot will force WebCatatog
+to treat the path as "absolute", and not relative to the virtual root.  This is useful on platforms
+ where using an alias in not an option.  This feature is disabled by default, but can be enable by selecting &quotYes".
+<div class="rule"></div>
+
+<a name="PreParse"><p><h3>PreParse Script:</h3></p></a>  Any WebDNA code that exists in the Pre-Parse Script will be processed at the start of every
+  template request. The default script, once enabled, loads any .inc file within you /WebCatalogEngine/Globals/FunctionDefs/ directory automatically.
+  To add code to be preparsed, the preferred method is to simply turn on the PreParse function in the admin, then add a text file of any name ('yourfile.inc')
+  to that directory. This file will then automatically be included to be parsed on any page request, before any other WebDNA code on that page has been parsed.
+  
+  <p>This is an ideal place for the use of loading frequently used functions. Once configured as described, those functions will always be at your finger tips
+  for development. </p>
+  
+  To learn more, we suggest to build a WebDNA IDE, where inside, one can go through the PreParse and PostParse, and Function Definition tutorials.
+  
+
+<div class="rule"></div>
+
+<a name="PostParse"><p><h3>PostParse Script:</h3></p></a>Any WebDNA code that exists in the Post-Parse Script will be processed at the 'end' of every WebDNA page request.
+If the post-parse script feature is enabled, then you will need to include, at a minimum, the
+[raw][WEBDNA_TEMPLATE_RESULTS][/raw] tag, as it contains the entire results of the requested template.
+<p>
+The [raw][WENDNA_TEMPLATE_RESULTS][/raw] tag allows you to 'wrap' WebDNA code around the template results.
+</p>
+See "PreParse" script directly above for more information.
+<div class="rule"></div>
+
+<a name="CartMode"><p><h3>Cart Mode:</h3></p></a>When set to "Use cart_hook.inc", WebDNA will execute the cart_hook.inc file
+to evaluate a [raw][cart][/raw] tag.  The cart_hook.inc file is loaded from the 'WebCatalogEngine' folder for non-sandbox web sites,
+and is loaded from the sandbox system folder for templates running inside a WebDNA Sandbox.  The 'stock' version 
+of this file implements a 'cookie' based cart system, which eliminates the need to pass the cart value from page to page 
+in the URL or form post data.<p>
+WebDNA programmers are free to edit this file to suite their needs.<p>
+Note: If this mode is selected, it is strongly recomended that you also enable the 'Order File Time Stamp' preference.
+The WebDNA process will only call the cart_hook.inc file when it encounters a [cart] tag that can not be resolve by any other means.<p>
+A few example of when the engine will NOT call the cart_hook.inc:
+<p>
+- The [raw][cart][/raw] tag is inside of a founditems loop where the containing search was performed with a database that contains a 'cart' fieldname.<br />
+- The [raw][cart][/raw] tag is inside of an orderfile context.<br />
+- The [raw][cart][/raw] tag in inside an include file that was called with a 'cart' parameter.  For example: [raw][Include file=^WebMerchant/OrderSplit.inc&cart='some value'...][/raw]<br />
+- A 'cart' text ot math variable was defined earlier in the template.<br />
+</p><p>
+When set to "Use Original Code", WebDNA will revert to the 'old' behavior for generating [raw][cart][/raw] values.
+</p>
+<div class="rule"></div>
+
+<a name="PurchaseTimeStamp"><p><h3>Purchase Time Stamp:</h3></p></a>When enabled, WebDNA will append a time stamp to the order filename, when a 'purchse' is made and the WebDNA process moves the order file
+to the 'Orders' folder.  This allows a customer to re-enter the store, and make another purchase using the same shopping cart value.<p>
+Note: It is recommended that this feature be enabled when the 'Cart Mode' preference is set to 'Use cart_hook.inc'.
+<div class="rule"></div>
+
+<a name="DomainList"><p><h3>Domain List:</h3></p></a>Most installs of WebDNA 5.0+ will have a built-in limit to the number of URL hosts that the 
+WebDNA engine will respond to.  The host limit should be display in the WebDNA Admin
+'Statistics' page.  If your version of WebDNA has a host limit, then enter the complete host names of all your WebDNA hosts running on your server, one per line, in the text area above.  The WebDNA engine will
+automatically append host names to this list as they are encountered, up to the host limit.
+<p>
+The 'host limit' does not include 'localhost' or '127.0.0.1', or sub Hosts.. such as 'secure'.yourdomain.com, or 'host1'.yourdomain.com.
+</p><p>
+WebDNA - Enterprise edition does not have a host limit.
+</p><p>
+If you do own a license that has limited hosts, and find that you need to add more hosts, you can always go to <a href="http://store.webdna.us">store.webdna.us</a>
+to upgrade your license. All product editions are upgradable to unlimited domains.
+</p>
+<div class="rule"></div>
+
+<a name="SecurityAdmin"><p><h3>Security</h3></p></a>
+Use the Security Template to administer the list of users who are allowed to access your site.  
+By putting the tag <b>[raw][protect <b>groups=</b><i>group1,group2,group3</i>][/raw]</b> at the top of your template files, 
+you can prevent users who do not belong to those groups from seeing those pages. 
+Putting <b>[raw][protect <b>groups=</b>Admin][/raw]</b> at the top of a page will only let administrators see that page.<br />
+<br />
+You may create any Group names you like, only the "Admin" group is treated as a special group that allows people who are 
+administrators to make changes to WebDNA's preferences.
+<p>
+<h3>New for WebDNA 6.1+</h3>
+Users that belong to the <b>'_WDNA_SANDBOX_ROOT_'</b> group will have access to any 'ADMIN' protected template that resides 
+in a WebDNA sandbox. It is recomended that you do not add existing admin users to the <b>'_WDNA_SANDBOX_ROOT_'</b> group, 
+and instead create a temporary user account for the purpose of gaining access to 'ADMIN' protected sandbox templates.  Then 
+delete that user account when it is no longer needed.
+</p>
+<div class="rule"></div>
+
+<a name="OrderfileSecurity"><p><h3>Orderfile Security</h3></p></a>
+<h3>New for WebDNA 6.1+</h3>
+Server Admin's now have the option of automatically encrypting certain orderfile headers. 
+Though WebDNA's orderfile fields are not encrypted by default, it is recommended that encryption
+is used, whether via this utitility or manually using the [raw][encrypt..][/encrypt][/raw] contexts. 
+
+<p>Though WSC strives to provide the website owner with capable tools for security, it is ultimately
+the responsibility of the site developer to make sure sensitive information is secure.<br /><br />
+The following headers will be encrypted if this option is used:
+</p>
+<h3>
+ACCOUNTNUM<br />
+BANKROUTINGNUMBER<br />
+BANKACCOUNTNUMBER<br />
+CCID<br />
+CUSTOMERTAXID<br />
+DRIVERSLICENSENUMBER<br />
+RESELLERNUMBER<br />
+</h3>
+<div class="rule"></div>
+
+<a name="ISPSiteBuilder"><p><h3>ISP HOST Store Builder</h3></p></a>
+<h3>New for WebDNA 6.1+</h3>
+The idea here is for an ISP to quickly build a store that sells hosting plans/sites based off of WebDNA's SiteBuilder Product.
+
+<span class="error">Note, consider this feature in Beta Status for now (May '09)</span>
+<div class="rule"></div>
+
+
+
+<a name="ISPHosts"><p><h3>ISP Hosts</h3></p></a>
+<h3>New for WebDNA 6.1+</h3>
+These records are created when you create an ISP Host Stor, or SiteBuilder store that uses the ISP options. 
+If you delete your store, you will have to delete the host
+record manually here as well (for now). This database (and the ISP Plans database) are adminable in the
+ISP Host Store that is created as well.
+
+<span class="error">Note, consider this feature in Beta Status for now (May '09)</span>
+<div class="rule"></div>
+
+
+<a name="ISPPlans"><p><h3>ISP Plans</h3></p></a>
+<h3>New for WebDNA 6.1+</h3>
+Create and manage 'Plans' for your ISP SiteBuilder offerings. These plans are then availabe for quick choosing 
+upon creating an ISP SiteBuilder site.
+
+<span class="error">Note, consider this feature in Beta Status for now (May '09)</span>
+<div class="rule"></div>
+
+
+<a name="IDEBuilder"><p><h3>WebDNA IDE Builder</h3></p></a>
+'IDE' stands for "Integrated Development Environment" and is typically a portal that includes many usefull tools, all in one place,
+for the development of your applications... in this case, WebDNA applications.
+This IDE is available with all editions of WebDNA and is a great tool for quickly becoming familiar with how WebDNA works.
+<p>
+Once your IDE is created, you find Tutorials, Javascript Hot Links to WebDNA syntax, and much more.
+</p>
+<span class="mssg">
+	Note, the Java Applet version does not work well on some browsers.
+</span>
+<div class="rule"></div>
+
+<a name="IDEBuilderLOCAL"><p><h3>Local IDE's</h3></p></a>
+If you install an IDE in the default path, it will be visible here.
+<div class="rule"></div>
+
+<a name="SiteBuilder"><p><h3>SiteBuilder®</h3></p></a>
+The SiteBuilder Wizzard is a great tool to get a website or portal up quickly. The resulting templates are all open
+source, so they are free to be modified as you wish. See the <a href="http://dev.webdna.us/whitepapers.html" target="_new_">Users Guide</a> for
+in depth information about SiteBuilder.
+<div class="rule"></div>
+
+<a name="SiteBuilderLOCAL"><p><h3>SiteBulder Default Path.</h3></p></a>
+If you install a SiteBuilder store using the SiteBuilder Wizzard, it will be visible here. However, you are free to move that
+directory wherever you please. It just won't appear in this list if you move your store. (hint: you could add a link in the 
+default directory to point to your new site home to keep the site appearing in this list if you wish)
+
+<p>
+Also, if you chose the "SandBox"
+option, you would have to edit the SandBox Root Location using the 'ISP SandBox' administration to re-establish your SandBox
+root.
+</p>
+
+<span class="mssg">
+	Note: If you chose the "SandBox" option when creating your store, AND, if you delete that SandBox in the admin pages, 
+	this doesn't actually delete the files on the drive. (You have to delete your files manually to get rid of all traces of
+	the store)
+</span>
+<div class="rule"></div>
+
+
+<a name="ISPSandBox"><p><h3>ISP SandBox</h3></p></a>
+WebDNA SandBoxes are a great way for a server administrator to organize sites. The basic idea is to allow administrative
+access to an admin in charge of a group of sites. This could work in the form of a Host Provider giving SandBox Admin 
+access to his/her customer that owns a site or a group of sites. Or, the use of SandBoxes could be a more simple form
+of organization by a single server administrator.
+
+<p>
+The general idea is that a Sand Box has much of the same preferences that the core WebDNA administration pages offer, only it
+acts as a semi-permiable membrane, allowing the server admin to restrict the access to some of the more powerful features
+of WebDNA.. such as using the [raw][shell][/shell][/raw] context to get to sensitive parts of the server.
+</p>
+
+<p>
+To learn more about SandBoxes, you can download the <a href="http://dev.webdna.us/whitepapers.html">WebDNA Security</a> white
+paper, or even better, <span style="font-weight:700">create a WebDNA IDE</span> and go through the 
+<span style="font-weight:700">tutorial</span> that is included.
+</p>
+
+<span class="error">Note: SandBoxes do not replace Virtual Machine technologies. If there is 'Bad Code' or a problem with
+one SandBox, it could effect the entire WebDNA installation. If you want process level protection, We suggest to create
+virtual machines, (or Zones etc..), then purchase additional WebDNA licenses to install on each virtual machine.</span>
+<div class="rule"></div>
+
+
+<a name="ISPSandBoxScripts"><p><h3>ISP SandBox Scripts</h3></p></a>
+This more advanced admin section is to allow/disallow scripts for SandBoxes for the sake of security.
+
+A great way to learn all about SandBox Scripts is by creating a WebDNA IDE, then visiting that IDE and going
+through the SandBox Tutorial.
+<div class="rule"></div>
+
+
+<a name="CMSBuilder"><p><h3>CMS Builder</h3></p></a>
+Think of this app as a Content Management System, Subversion, and/or Source Revision Control all in one for the Web.
+<span class="error">
+	Note, you need an Enterprise (EE) license to see the resulting CMS templates.
+</span>
+<div class="rule"></div>
+
+<a name="CMSBuilderLOCAL"><p><h3>Local CMS's</h3></p></a>
+CMS directories can be moved, but they will disappear from this list if that is done. To keep them in this list, use
+a link/alias in the /WebCatalog/CMSBuilder/ directory to point to your new CMS home. 
+
+<p>
+Also, if you chose the "SandBox"
+option, you would have to edit the SandBox Root Location using the 'ISP SandBox' administration to re-establish your SandBox
+root.
+</p>
+
+<span class="mssg">
+	Note: If you chose the "SandBox" option when creating your store, AND, if you delete that SandBox in the admin pages, 
+	this doesn't actually delete the files on the drive. (You have to delete your files manually to get rid of all traces of
+	the store)
+</span>
+<div class="rule"></div>
+
+
+
+<br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
+
+</body>
+
+</html>

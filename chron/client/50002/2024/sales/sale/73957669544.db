@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957669544	11/21/2024	19:19:04	T10			walk-in												
+2	73957669544	11/21/2024	19:19:33							Burger Steak	10048	1	180						
+3	73957669544	11/21/2024	19:19:41							Bintana Roast Beef, with rice or mash	10058	1	200						
+4	73957669544	11/21/2024	19:19:48							Binagoongang Pork	10052	1	210						
+5	73957669544														42				

@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"
+        "http://www.w3.org/MarkUp/Wilbur/HTML32.dtd">
+<!--
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+        "http://www.w3.org/TR/html4/loose.dtd">
+-->
+<!--HAS_WEBDNA_TAGS-->
+<!--[protect admin]-->
+<!--
+[showif |[raw][WebDNA_Not_Configured][/raw]||^|[WebDNA_Not_Configured]|]
+	[text]WebDNA_Not_Configured=Welcome[/text]
+[/showif]
+-->
+[include file=incs/admn_head.inc&WebDNA_Not_Configured=Statistics]
+
+[ShowIf [lookup db=../Users.db&value=UPDATEDONE&lookInField=user&returnField=user&notFound=]!UPDATEDONE]
+[!]
+
+<h3>If you can see this text, then your web server is not configured properly, or you are not viewing this page through your web server.  You can solve this problem yourself right now.</h3>
+<OL>
+<LI>Make sure your web server has a suffix mapping set up for ".dna" files to use WebDNA.  Refer to your web server documentation for details on how to set up a suffix mapping
+<LI>On a Windows web server, make sure you shut down and then restart your web server software after installing WebDNA, and make sure either WebDNA Standalone program is running (DBServer.exe) or the WebCat Service is installed and running in the Services Control Panel
+<LI>In your web browser window, look at the "Location" textbox and make sure that the URL begins with "http://".  If it begins with "file://" then you are <span style="font-weight:700;">not</span> using your web server, and you should proceed to step 4.
+<LI>Use your web browser to go to the URL http://www.<span style="font-weight:700;">&lt;your server&gt;</span>.com/WebCatalog
+</OL>
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+[/!]
+
+WebDNA encrypts passwords in the Users.db database.  You are seeing this message because WebDNA has determined that the passwords in Users.db have not been encrypted yet.  In order to ensure that your administration pages and [raw][Protect][/raw] tags work, it is necessary to encrypt the passwords now, by clicking the link below.  Only the passwords will be encrypted -- the other fields will remain unchanged.<br /><br />
+If you want to make a backup copy of your original Users.db file, you should do that now before clicking this link.<br />
+<h3><a href="update_users.dna[showif [passthru]=T]?username=[url][username][/url]&password=[url][password][/url][/showif]">Encrypt Passwords in Users.db Now</a></h3>
+[/ShowIf]
+
+[ShowIf [lookup db=../Users.db&value=UPDATEDONE&lookInField=user&returnField=user&notFound=]=UPDATEDONE]
+	[!] ** Statistics ** [/!]
+[!] Decide if we need to pass username/password through every link [/!]
+[text]passthru=[FileInfo file=^../AuthenticateChecker][Exists][/FileInfo][/text]
+
+<table border="0" cellpadding="3" cellspacing="0" width="100%">
+      <col width="40%">
+      <col width="60%">
+<tr class="pageHead">
+	<td colspan="2"><h3>
+WebDNA Statistics
+</h3>
+	</td>
+</tr>
+
+<tr><td bgcolor="#FFFFEE" align="right">Server date is</td><td><B>[date]</B></td></tr>
+<tr><td bgcolor="#FFFFEE" align="right">Server time is</td><td><B>[time]</B></td></tr>
+<tr><td bgcolor="#FFFFEE" align="right">WebDNA is currently in</td><td>[ShowIf [islicensed]=T]<B>accelerated</B>[/ShowIf]
+[ShowIf [islicensed]=F]<B>freeware</B>[/ShowIf] mode</td></tr>
+<tr><td bgcolor="#FFFFEE" align="right">BioType is </td><td>[ShowIf [isbtlicensed]=T]<B>activated</B>[/ShowIf]
+[ShowIf [isbtlicensed]=F]<B>in demo mode (one single user)</B>[/ShowIf]</td></tr>
+<tr><td bgcolor="#FFFFEE" align="right">WebDNA is running as</td><td><B>[Platform] FastCGI version [VERSION]</B></td></tr>
+[HideIf [platform]~Unix]
+	<tr><td bgcolor="#FFFFEE" align="right">Memory available to [Product]</td><td><B>[Format thousands .0d][math]floor([FREEMEMORY]/1024)[/math][/Format] K</B></td></tr>
+[/HideIf]
+<tr><td bgcolor="#FFFFEE" align="right">You are accessing this page from ip address</td><td><B>[realip]</B></td></tr>
+<tr><td bgcolor="#FFFFEE" align="right">Your browser is</td><td><B>[BrowserName]</B></td BGCOLOR="#CCCCFF"></tr>
+<tr><td bgcolor="#FFFFEE" align="right">Your current username is</td><td><B>[UserName]</B></td></tr>
+<tr><td bgcolor="#FFFFEE" align="right">You came to this page from</td><td><B>[Referrer]</B></td></tr>
+<tr>
+	<td colspan="2">
+
+<table border="0" cellpadding="3" cellspacing="0" width="100%">
+      <col width="40%">
+      <col width="60%">
+	<tr class="pageSubHead">
+		<td colspan="2"><h3>Your browser is sending the following MIME headers with each request:</h3></td>
+	</tr>
+[ListMimeHeaders]
+	<tr>
+		<td bgcolor="#FFFFEE" align="RIGHT"><b>[name]</b></td>
+		<td>
+			[listchars chars=[url][value][url]][unurl][char][/unurl][showif [index]\40]<br />[/showif][/listchars]
+		</td>
+	</tr>
+[/ListMimeHeaders]
+</table>
+</td></tr>
+</table>
+
+
+
+[/ShowIf] [!] ** UPDATE DONE ** [/!]
+
+[include file=incs/admn_foot.inc]

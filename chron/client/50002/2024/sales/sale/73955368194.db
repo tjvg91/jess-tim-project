@@ -1,0 +1,13 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73955368194	10/29/2024	18:56:34	T5			walk-in												
+2	73955368194	10/29/2024	18:56:52							The Negra	10051	4	200						
+3	73955368194	10/29/2024	18:57:01							The Basic Porkchop	10049	2	190						
+4	73955368194	10/29/2024	18:57:09							Binagoongang Pork	10052	2	210						
+5	73955368194	10/29/2024	18:57:18							Paksiw na Liempo	10053	1	210						
+6	73955368194	10/29/2024	18:57:27							Cheese Sticks	10068	2	80						
+7	73955368194	10/29/2024	18:57:34							Bintana Roast Beef, with rice or mash	10058	1	200						
+8	73955368194	10/29/2024	18:57:43							Egg	10043	1	25						
+9	73955368194	10/29/2024	18:57:53							Vietnamese	10005	1	150						
+10	73955368194	10/29/2024	18:58:00							Yakult - Lemon Shake	10020	1	120						
+11	73955368194	10/29/2024	18:58:07							Watermelon Shake	10021	1	120						
+12	73955368194	10/29/2024	18:58:14							Bottled Water	10028	1	50						

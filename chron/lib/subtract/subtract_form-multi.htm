@@ -1,0 +1,52 @@
+
+<script src="jquery-3.7.0.min.js"></script>
+
+
+<p id='answer_1'> 100 </p>
+<input type='number' max='10' min='0' name='num1' id=num1 class=sub>-
+<input type='number' max='5' min='0' name='num2' id=num2 class=sub>
+
+<p id='answer_2'> 100 </p>
+<input type='number' max='10' min='0' name='num3' id=num3 class=sub>-
+<input type='number' max='5' min='0' name='num4' id=num4 class=sub>
+
+
+<p id='answer_3'>0</p>
+<input type='number' name='num5' id=num5 class=sub>x
+<input type='number' name='num6' id=num6 class=sub>
+
+
+<p id='answer_4'>0</p> not addition
+<input type='number' name='num7' id=num7 class=sub>+
+<input type='number' name='num8' id=num8 class=sub>
+
+
+<script>
+$(".sub").focusout(function() {
+    $("#answer_1").html('');
+    var num1 = $("#num1").val();
+    var num2 = $("#num2").val();
+    var answer_1 = num1 - num2;
+    $("#answer_1").html(answer_1);
+    
+    
+    $("#answer_2").html('');
+    var num3 = $("#num3").val();
+    var num4 = $("#num4").val();
+    var answer_2 = num3 - num4;
+    $("#answer_2").html(answer_2);
+    
+    $("#answer_3").html('');
+    var num5 = $("#num5").val();
+    var num6 = $("#num6").val();
+    var answer_3 = num5 * num6;
+    $("#answer_3").html(answer_3);
+
+    $("#answer_4").html('');
+    var num7 = $("#num7").val();
+    var num8 = $("#num8").val();
+    var answer_4 = num7 + num8;
+    $("#answer_4").html(answer_4);
+    
+});
+</script>

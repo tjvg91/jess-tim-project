@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952462225	09/30/2024	17:17:05	G5 123			walk-in												
+2	73952462225	09/30/2024	17:17:26							Vietnamese	10005	1	150						
+3	73952462225	09/30/2024	17:17:35							Cold Brew - Itom	10004	2	120						
+4									y	Cappuccino 		1	150						

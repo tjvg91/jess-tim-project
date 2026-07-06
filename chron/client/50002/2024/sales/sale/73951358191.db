@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951358191	09/19/2024	16:09:51	T4  211			walk-in												
+2	73951358191	09/19/2024	16:10:15							Thick Fries	10069	1	120						
+3	73951358191	09/19/2024	16:10:26							Grilled Cheese Sandwich, with Tomato	10071	1	90						

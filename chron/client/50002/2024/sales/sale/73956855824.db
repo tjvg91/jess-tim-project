@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956855824	11/13/2024	15:30:24	T4			walk-in												
+2	73956855824	11/13/2024	15:30:37							Banana Cue ala Mode	10032	1	120						
+3	73956855824	11/13/2024	15:30:58							Iced Calamansi	10019	1	120						

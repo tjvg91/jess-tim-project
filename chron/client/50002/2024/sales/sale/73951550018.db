@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951550018	09/21/2024	13:53:38	T7 33			walk-in												
+2	73951550018	09/21/2024	13:53:56							Grilled Cheese Sandwich, Original	10070	1	80						
+3	73951550018	09/21/2024	13:54:21							Hot Calamasi	10018	1	120						
+4	73951550018	09/21/2024	13:54:38							Cold Brew - Itom	10004	1	120						

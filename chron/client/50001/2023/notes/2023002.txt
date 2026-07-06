@@ -1,0 +1,40 @@
+	This includes interest-free loans extended to church members or non-member entities, among others. 
+	<p>
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" width=600 class="content" border=0>
+<tr><td class="thick">Account</td><td align=right class="thick">Beginning Balance</td><td align=right class="thick">Payments</td><td align=right class="thick">Ending Balance</td></tr>
+
+
+<tr><td>Mabua (10/10/2022)</td><td align=right>150,000.00</td><td align=right>40,000.00</td><td align=right>110,000.00</td></tr>
+<tr><td><a href='acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=100011' class='printable'>Church Member</a>
+([if [search table=class_info&eqauth_iddata=[uid]][numfound][/search]=1][then]
+ Nemar Hamile,  11/30/2020[/then][else][hidden][/else][/if])</td><td align=right>7,000.00</td><td align=right>1,000.00</td><td align=right>6,000.00</td></tr>
+<tr><td>Loan to Jayross (03/08/2023)</td><td align=right>7,000.00</td><td align=right>&nbsp;</td><td align=right>7,000.00</td></tr>
+<tr><td>Covid Test Kit</td><td align=right>4,200.00</td><td align=right>4,200.00</td><td align=right>-</td></tr>
+<tr><td class="top thick">TOTAL</td><td align=right class="top thick">168,200.00</td><td align=right class="top thick">45,200.00</td><td align=right class="top thick">123,000.00</td></tr>
+
+
+</table>
+
+<p>
+The <b>Mabua Covenant Baptist Church</b> Loan of 150k was granted on 5 October 2022 and  will mature sometime in October 2037.  
+This was based on their payment plan of 10,200 pesos per year. Such loan is for their church building construction.
+<p>
+
+
+<div style="padding-left:25px;padding-top:25px;">
+Mabua church remitances:
+<table cellpadding=7 cellspacing=0 border=0>
+
+
+
+<tr><td>01/18/2023</td><td align=right>10,000.00</td></tr>
+<tr><td>04/18/2023</td><td align=right>10,000.00</td></tr>
+<tr><td>07/06/2023</td><td align=right>10,000.00</td></tr>
+<tr><td>10/21/2023</td><td align=right>10,000.00</td></tr>
+<tr><td class="top thick">TOTAL</td><td align=right class="top thick">40,000.00</td></tr>
+
+</table>
+</div>
+
+<p>
+<img src=[fldr]/client/[theclient]/[theyear]/mabua.png width=600>

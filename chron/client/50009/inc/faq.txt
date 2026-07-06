@@ -1,0 +1,39 @@
+
+
+<h1>Frequently Asks Questions</h1>
+
+
+[!]===
+rehab
+
+hi-consumption
+
+Is a sudden high-consumption water bill caused by a faulty meter?
+
+water leakages that passes after the meter, is contrued to be the consumer's account.
+Arad metal meters (1/2) installed have a life-span of 7 to 10 years
+normally, (unless vandalized) a meter's wear and tear is to slow down or will totally stop working.
+since meters only moves/function if there is a physical movement (air or water), it is best to roll-out first any leaks in the water system
+a "trace-up" plumber can help sort out of finding the leak.
+
+====[/!]
+
+
+
+<ol type=1>
+
+<li> Is a meter that reverses its reading damaged?</li>
+<p>
+No. Mechanical meters (and usually the meters in our case) have dials that turn depending on the direction of water flow. This means that the dial can turn backwards if the water flow reverses, which can happen during low pressure. To prevent this, you can install a check valve.
+<p>
+A multi-directional model however have this built-in feature.  But this is disadvantagoues to the user since, the meter conitnues to increase its reading whether  the water is drained out (negative) or supplied into.
+<p>
+A check valve is a safety device that allows water to flow in one direction but prevents it from flowing back in the other direction.
+<p>
+
+<li>Why is a meter stuck (semantically, stuck-up) on site, but not anymore when removed?</li>
+<p>
+A meter may become stuck on site due to a temporary or permanent obstruction. When the meter is removed and then tested, the obstruction (dirt, debris, corrosion, damaged parts) is cleared, and the meter appears to work fine.
+<p>
+
+</ol>

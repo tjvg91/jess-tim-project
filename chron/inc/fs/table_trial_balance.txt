@@ -1,0 +1,279 @@
+[include [fldr]/inc/calendar_table.txt]
+
+
+
+
+
+[text]lastdate=[search table=calendar&eqbuwandata=[themonth]][founditems][cal_end][/founditems][/search][/text]
+ 
+
+
+
+[table name=last_entry_date&fields=doc_no,entry_date]
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&neentrydata=[blank]][founditems]
+[doc_no]	[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]][founditems][math]{[entry_date]}[/math][/founditems][/search]
+[/founditems][/search]
+[/table]
+
+[search table=last_entry_date&nedoc_nodata=[blank]]
+
+[text]last_entry_date=[!]
+[/!][if [numfound]=0][then][date][/then][else][!]
+[/!][math date][max field=entry_date][/math][!]
+[/!][/else][/if][/text]
+[/search]
+
+
+
+
+[!]=======================
+
+
+
+01/01/[theyear] [lastdate]
+[!]===============for tabling==============[/!]
+[search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]&linesort=1&linetype=number]
+<table border=1>
+[founditems]
+<tr><td>[line] [acct_id] [default_bal] [tag]</td><td>
+
+<a href="acctg_t_account.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]">
+[acct_title][showif [countchars][sub_ledger][/countchars]>0], [sub_ledger][/showif]</a>
+
+</td>
+<td>[classification]</td>
+<td label="#debit">
+
+[showif "[default_bal]"="dr"][math][!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodatarq=[doc_no]&rnentry_datedatarq=01/01/[theyear] [lastdate]&entry_datetype=date][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][/founditems][!]
+[/!][/search][/math]-[!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+[/!][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodatarq=[doc_no]&rnentry_datedatarq=01/01/[theyear] [lastdate]&entry_datetype=date][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][/founditems][!]
+[/!][/search][/math][!]
+[/!][/math][/showif]
+</td><td label="#credit">
+[showif "[default_bal]"="cr"][math][!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+[/!][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodatarq=[doc_no]&rnentry_datedatarq=01/01/[theyear] [lastdate]&entry_datetype=date][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][/founditems][!]
+[/!][/search][/math]-[!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodatarq=[doc_no]&rnentry_datedatarq=01/01/[theyear] [lastdate]&entry_datetype=date][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][/founditems][!]
+[/!][/search][/math][!]
+[/!][!]
+[/!][/math][/showif]
+</td><td bgcolor=pink>
+[showif "[default_bal]"="dr"][!][math][/math]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr&eqcoldatarq=utb][!]
+[/!][founditems][amount][/founditems][/search][!]
+[/!]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr&eqcoldatarq=utb][!]
+[/!][founditems]-[amount][/founditems][/search][!]
+[/!][/showif]
+</td><td>
+[showif "[default_bal]"="cr"][!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr&eqcoldatarq=utb][!]
+[/!][founditems][amount][/founditems][/search][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr&eqcoldatarq=utb][!]
+[/!][founditems]-[amount][/founditems][/search][/math][!]
+[/!][/showif]
+</td></tr>
+[/founditems]
+</table>
+[/search]
+
+====================[/!]
+
+
+
+
+
+
+
+
+
+
+[table name=trial_balance&fields=line,acct_id,default_bal,tag,exp_monit,classification,amount,utb][!]
+[/!][search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]][founditems]
+[line]	[acct_id]	[default_bal]	[tag]	[exp_monit]	[classification]	[!]
+[/!][showif "[default_bal]"="dr"][math][!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodatarq=[doc_no]&rnentry_datedatarq=01/01/[theyear] [lastdate]&entry_datetype=date][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][/founditems][!]
+[/!][/search][/math]-[!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+[/!][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodatarq=[doc_no]&rnentry_datedatarq=01/01/[theyear] [lastdate]&entry_datetype=date][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][/founditems][!]
+[/!][/search][/math][!]
+[/!][/math][/showif][!]
+[/!][showif "[default_bal]"="cr"][math][!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+[/!][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodatarq=[doc_no]&rnentry_datedatarq=01/01/[theyear] [lastdate]&entry_datetype=date][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][/founditems][!]
+[/!][/search][/math]-[!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodatarq=[doc_no]&rnentry_datedatarq=01/01/[theyear] [lastdate]&entry_datetype=date][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][/founditems][!]
+[/!][/search][/math][!]
+[/!][!]
+[/!][/math][/showif]	[showif "[default_bal]"="dr"][!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr&eqcoldatarq=utb][!]
+[/!][founditems][amount][/founditems][/search][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr&eqcoldatarq=utb][!]
+[/!][founditems]-[amount][/founditems][/search][/math][!]
+[/!][/showif][!]
+[/!][showif "[default_bal]"="cr"][!]
+[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr&eqcoldatarq=utb][!]
+[/!][founditems][amount][/founditems][/search][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr&eqcoldatarq=utb][!]
+[/!][founditems]-[amount][/founditems][/search][/math][!]
+[/!][/showif][!]
+[/!][/founditems][/search]
+[/table]
+
+
+
+
+
+[!]================net assets===============[/!]
+[table name=net_asset&fields=acct_id,amount,acct_title][!]
+[/!][search table=trial_balance&eqclassificationdata=net asset][founditems]
+[acct_id]	[amount]	[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems][!]
+[/!][url][acct_title][/url][!]
+[/!][/founditems][/search]
+[/founditems][/search][!]
+[/!][/table]
+
+[text]unrest_beg=[!]
+[/!][search table=net_asset&bwacct_titledata=un&acct_titlesumm=t][founditems][!]
+[/!][search table=net_asset&eqacct_titledata=[url][acct_title][/url]][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!][/founditems][/search][!]
+[/!][/text]
+
+[text]rest_beg=[!]
+[/!][search table=net_asset&bwacct_titledata=re&acct_titlesumm=t][founditems][!]
+[/!][search table=net_asset&eqacct_titledata=[url][acct_title][/url]][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!][/founditems][/search][!]
+[/!][/text]
+
+
+[table name=proformabs&fields=line,acct_id,default_bal,classification,acct_title,sub_ledger,amount,utb]
+[search table=trial_balance&nelinedatarq=0&eqtagdatarq=bs&linesort=1&linetype=number][founditems]
+[line]	[acct_id]	[default_bal]	[classification]	[!]
+[/!][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems][!]
+[/!][url][acct_title][/url]	[url][sub_ledger][/url][!]
+[/!][/founditems][/search][!]
+[/!]	[amount]	[utb][/founditems][/search]
+[/table]
+
+
+
+
+[!]
+===show to debug====
+[search table=proformabs&eqclassificationdata=[url]non-current asset[/url]&linesort=1&linetype=number&acct_titlesumm=t]
+([numfound])
+<table border=1>
+[founditems]
+<tr><td>[acct_title]</td><td>
+[search table=proformabs&eqacct_titledata=[url][acct_title][/url]&linesort=1&linetype=number]
+[numfound]
+[math][founditems]+[amount][/founditems][/math]
+[/search]
+</td><td>[default_bal]
+</td><td>[amount]</td><td>[utb]xx</td><</tr>
+[/founditems]
+</table>
+[/search]
+
+[search table=trial_balance&neLineDataRQ=0&eqTAGdatarq=BS&LineSort=1&LineType=number]
+<table>
+[founditems]
+<tr><td>
+[line]	[acct_id]</td><td>[default_bal]</td><td>[Classification]</td><td>[!]
+[/!][search db=[fldr]/client/[theclient]/acct_chart.db&eqAcct_idData=[acct_id]][founditems][!]
+[/!][url][acct_title][/url]	[url][sub_ledger][/url][!]
+[/!][/founditems][/search][!]
+[/!]</td><td>[amount]</td><td>[UTB]
+</td></tr>
+[/founditems]
+</table>
+[/search]
+
+========[/!]
+
+
+[!]==========profit & loss=====[/!]
+[search table=trial_balance&neamountdatarq=0&eqtagdatarq=bs&linesort=1&linetype=number]
+[text]bs_dr=[math][founditems][showif "[default_bal]"="dr"]+[amount][/showif][/founditems][/math][/text]
+[text]bs_cr=[math][founditems][showif "[default_bal]"="cr"]+[amount][/showif][/founditems][/math][/text]
+
+[text]pl_gf=[search table=trial_balance&neamountdatarq=0&eqtagdatarq=gf&linesort=1&linetype=number][math][!]
+[/!][math][founditems][showif "[default_bal]"="cr"]+[amount][/showif][/founditems][/math]-[!]
+[/!][math][founditems][showif "[default_bal]"="dr"]+[amount][/showif][/founditems][/math][!]
+[/!][/math][/search][/text]
+[text]pl_bf=[search table=trial_balance&neamountdatarq=0&eqtagdatarq=bf&linesort=1&linetype=number][math][!]
+[/!][math][founditems][showif "[default_bal]"="cr"]+[amount][/showif][/founditems][/math]-[!]
+[/!][math][founditems][showif "[default_bal]"="dr"]+[amount][/showif][/founditems][/math][!]
+[/!][/math][/search][/text]
+[text]pl_tf=[search table=trial_balance&neamountdatarq=0&eqtagdatarq=tf&linesort=1&linetype=number][math][!]
+[/!][math][founditems][showif "[default_bal]"="cr"]+[amount][/showif][/founditems][/math]-[!]
+[/!][math][founditems][showif "[default_bal]"="dr"]+[amount][/showif][/founditems][/math][!]
+[/!][/math][/search][/text]
+[text]pl_cf=[search table=trial_balance&neamountdatarq=0&eqtagdatarq=cf&linesort=1&linetype=number][math][!]
+[/!][math][founditems][showif "[default_bal]"="cr"]+[amount][/showif][/founditems][/math]-[!]
+[/!][math][founditems][showif "[default_bal]"="dr"]+[amount][/showif][/founditems][/math][!]
+[/!][/math][/search][/text]
+[/search]
+
+[table name=alldisbursement&fields=series,acct_title]
+[search table=trial_balance&neamountdatarq=0&eqclassificationdatarq=disbursement&linesort=1&linetype=number][founditems]
+[index]	[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems][!]
+[/!][url][acct_title][/url][/founditems][/search][!]
+[/!][/founditems][/search]
+[/table]
+
+
+
+[!]=======================
+Condenced
+<pre>[search table=proformabs&neclassificationdata=[blank]&linesort=1&linetype=number&acct_titlesumm=t][founditems]
+[index]	[unurl][acct_title][/unurl][!]
+[/!][/founditems][text]last_bsline=[numfound][/text][/search][!]
+
+[/!][search table=trial_balance&neamountdatarq=0&eqclassificationdatarq=receipt&linesort=1&linetype=number][founditems]
+[index]	[unurl][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][founditems][!]
+[/!][acct_title][/founditems][/search][/unurl][!]
+[/!][/founditems][text]last_rec_line=[numfound][/text][/search][!]
+
+[/!][search table=alldisbursement&neseriesdata=[blank]&seriessort=1&seriestype=number&acct_titlesumm=t][founditems]
+[index]	[acct_title][!]
+[/!][/founditems][/search]</pre>
+
+
+===================[/!]
+
+
+
+
+
+

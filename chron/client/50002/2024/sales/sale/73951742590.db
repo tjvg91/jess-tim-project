@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951742590	09/23/2024	11:49:50	T2 46			walk-in												
+2	73951742590	09/23/2024	11:50:16							Chicken Curry	10055	1	190						
+3	73951742590	09/23/2024	11:50:28							Spicy Beef Caldereta	10062	1	230						

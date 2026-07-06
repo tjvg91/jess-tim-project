@@ -1,0 +1,237 @@
+<h1>Please wait....</h1>
+[flushcache]
+[flushdatabases]
+ 
+[!]========CREATE SESSION ID<br>=====[/!]
+[text]session=[math]{[date]}[/math][math]{[time]}[/math][/text]
+[text]thissession=[session][/text]
+
+
+
+[!]========CREATE SESSION<br>=====[/!]
+[writefile [fldr]/tala/[session].dna]uid	role	the_ip	log_time	mykey	the_os	screen
+[uid]	[myrole]	[ipaddress]	[math]{[time]}[/math]	[keyid]	[os_name]	[t1]x[t2]
+[/writefile]
+
+[!]========CREATE RECORD HISTORY (Loggin session)<br>=====[/!]
+[append db=[fldr]/data/logger.db][!]
+[/!]seq=[search db=[fldr]/data/logger.db&neseqdata=[blank]][!]
+[/!][if [numfound]=0][then]1[/then][else][math][max field=seq]+1[/math][/else][/if][!]
+[/!][/search][!]
+[/!]&uid=[uid]&role=[myrole]&ip_address=[ipaddress]&petsa=[date]&oras=[math]{[time]}[/math][!]
+[/!]&o_s=[os_name]&screen_ht=[t1]&screen_wd=[t2]&allow=[allow][!]
+[/!][/append] 
+
+[!]=========Check if allowed===========[/!]
+[if "[allow]"="no"][then]NO 
+[redirect url=error.tpl?e=500]
+[/then][else]
+
+
+[!]===================GET ALL SESSION================[/!]
+[table name=allsessions&fields=filename,moddate,thiskey,uid,role,the_ip,the_os,screen,log_time,signal][listfiles path=[fldr]/tala/]
+[filename]	[moddate]	[search db=[fldr]/tala/[filename]&neuiddata=0][founditems][mykey]	[uid]	[role]	[the_ip]	[the_os]	[screen]	[log_time]	[!]
+[/!][!]
+[/!][if [if [math]{[date]}-{[moddate]}[/math]>0][then][!]
+[/!][math](86400-[log_time])+{[time]}[/math][!]
+[/!][/then][else][math]{[time]}-[log_time][/math][!]
+[/!][/else][/if]>14400][then][!]
+[/!]OFFLINE[!]
+[/!][/then][else][!]
+[/!][showif [if [math]{[date]}-{[moddate]}[/math]>0][then][!]
+[/!][math](86400-[log_time])+{[time]}[/math][!]
+[/!][/then][else][math]{[time]}-[log_time][/math][!]
+[/!][/else][/if]>3600][!]
+[/!]ONLINE[/showif][!]
+[/!][showif [if [math]{[date]}-{[moddate]}[/math]>0][then][!]
+[/!][math](86400-[log_time])+{[time]}[/math][!]
+[/!][/then][else][math]{[time]}-[log_time][/math][!]
+[/!][/else][/if]<3600][!]
+[/!]ACTIVE[/showif][!]
+[/!][/else][/if][/founditems][/search]
+[/listfiles][/table]
+
+[!]====================
+ALL SESSION
+[search table=allsessions&nefilenamedata=[blank]]
+<table border=1>
+[founditems]
+<tr[showif "[thissession].dna"="[filename]"] style="background:orange;"[/showif]><td>
+[uid]</td><td>[role]</td><td>[filename]</td><td>[moddate]</td><td>[the_os]</td><td>[screen]</td><td>[log_time]</td><td>[signal]</td></tr>
+[/founditems]
+</table>
+[/search]
+================[/!]
+
+
+[!]===================WHOIS THISREF / Identify this session================[/!]
+[search db=[fldr]/tala/[session].dna&neuiddata=0]
+[founditems]
+[text]thisuid=[uid][/text]
+
+								[!]=======profile====
+								I AM UID =[thisuid]<br>
+								[mykey] - mykey<br>[keyid] - keyid
+								<br>U ID = [uid]<br>
+								
+								[search db=data/members.db&eqentryiddata=[format .3d][entryid][/format]]
+								[founditems]
+								[text]thisnick=[if [countchars][nick][/countchars]>0][then][nick][/then][else][firstname][/else][/if][/text]
+								[text]thisentryid=[entryid][/text]
+								[/founditems][/search]
+								===[/!]
+[/founditems]
+[/search]
+
+
+[!]Session management<br> Delete dormant session of this ID...<br>[/!]
+[!]====<li> Delete duplicate ID #[thisentryid] OK ======[/!]
+[search table=allsessions&equiddata=[thisuid]&demoddatesort=1&moddatetype=date&delog_timesort=2]
+[founditems]
+[showif [index]!1]
+[deletefile file=[fldr]/tala/[filename]]
+[/showif]
+[/founditems]
+[/search]
+
+
+[!]<img src="[fldr]/img/loading.gif"><p>[/!]
+<span style="color:#000;font-family:sans-serif;">Loading...<span>
+[!]===========loader=============[/!]
+<style>
+.loader {
+  border: 16px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 16px solid #3498db;
+  width: 120px;
+  height: 120px;
+  -webkit-animation: spin 2s linear infinite; /* Safari */
+  animation: spin 2s linear infinite;
+}
+/* Safari */
+@-webkit-keyframes spin {
+  0% { -webkit-transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); }
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+</style>
+<div class="loader"></div>
+[!]===========loader=============[/!]
+
+
+
+
+
+[table name=client_role&fields=roles]
+author
+dev
+agent
+[/table]
+
+
+[!]=========Identify landing page...=================[/!]
+
+
+
+
+
+[if [search table=client_role&eqrolesdata=[myrole]][numfound][/search]=0][then]
+
+		[!]====check if log from client page========[/!]
+		[if "[q]"="[raw][q][/raw]"][then]
+
+			[search db=[fldr]/data/client_u.db&equiddata=[uid]]
+				[if [numfound]>1][then]
+				<a href="toc.tpl?keyid=[keyid]&session=[session]">TOC</a>"[numfound]" clients
+				[redirect url=[url]toc.tpl?keyid=[keyid]&session=[session][/url]]		
+				[/then][else]
+					[if [numfound]=0][then]
+					[!]blank/no client assigned[/!][redirect url=error.tpl?e=8]
+					[/then][else]
+						[founditems]
+						[if "off"="[!]
+							[/!][search db=[fldr]/data/client.db&eqclient_iddata=[client_id]][!]
+							[/!][founditems][status][/founditems][/search]"]
+						[then]
+						<h1>Halted</h1>
+						[/then][else]
+							[redirect url=[url]main.tpl?keyid=[keyid]&session=[session]&c=[!]
+							[/!][search db=[fldr]/data/client.db&eqclient_iddata=[!]
+							[/!][founditems][client_id][/founditems]][founditems][!]
+							[/!][public_id][/founditems][/search][!]
+							[/!][/url]]
+						[/else][/if]
+						[/founditems]
+					[/else][/if]		
+				[/else][/if]
+			[/search]
+
+		[/then][else]
+
+			[search db=[fldr]/data/client.db&equrl_folddata=[q]]
+			[if [numfound]=0][then]
+			Cannot load, No Destination Folder.[/then][else]
+			[founditems]
+			[redirect url=[url]main.tpl?keyid=[keyid]&session=[session]&c=[public_id][/url]]
+			[/founditems]
+			[/else][/if]
+			[/search]
+		
+		[/else][/if]
+
+
+
+
+
+[/then][else]
+
+
+[if "[q]"="[raw][q][/raw]"][then]
+[redirect url=[url]toc.tpl?keyid=[keyid]&session=[session][/url]]
+[/then][else]
+
+
+
+
+[text]security=keyid=[keyid]&session=[session]&c=[search db=[fldr]/data/client.db&eqlogodata=[q]][founditems][public_id][/founditems][/search][/text]
+
+[redirect url=[url]main.tpl?[security][/url]]
+
+<a href="main.tpl?[security]">load</a>
+
+[/else][/if]
+					[!]========
+					<a href="toc.tpl?keyid=[keyid]&session=[session]">TOC</a> [numfound] [search db=[fldr]/data/client_u.db&equiddata=[uid]][numfound][/search] clients
+					===========[/!]
+[/else][/if]
+
+
+
+
+
+					[!]========================
+						<hr>
+						redirect url=
+						main.tpl?keyid=[keyid]&session=[session]&pp=[page][showif "[page]"="sp"]&c=[client_id][/showif]
+						<a href="main.tpl?keyid=[keyid]&session=[session]&pp=[page][showif "[page]"="sp"]&c=[client_id][/showif]">go</a>
+						<hr>
+						<pre>
+						<a href="logout.tpl?session=[session]">Logout</a>
+						this UID = [thisuid]
+						this_role = [myrole] get from keyid
+						this_session = [thissession]
+						keyid=[keyid]
+						user_defaultclient (for profile files
+						user_profile
+						client_id/s
+						</pre>
+						<a href="template.tpl">Template</a>
+					
+					===========================[/!]
+
+
+
+[/else][/if]

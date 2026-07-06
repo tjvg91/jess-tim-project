@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949468753	08/31/2024	19:05:53	T1 114			walk-in												
+2	73949468753	08/31/2024	19:06:17							The Basic Porkchop	10049	1	190						
+3	73949468753	08/31/2024	19:06:26							Thick Bestek	10050	1	190						
+4	73949468753	08/31/2024	19:06:34							Canned Soda	10029	1	80						

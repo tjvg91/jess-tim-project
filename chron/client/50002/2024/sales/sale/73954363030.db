@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954363030	10/19/2024	17:30:30	T2			walk-in												
+2	73954363030	10/19/2024	17:30:50							Thick Bestek	10050	1	190						
+3	73954363030	10/19/2024	17:31:00							Burger Steak	10048	1	180						
+4	73954363030	10/19/2024	17:31:12							Cheese Sticks	10068	1	80						
+5	73954363030	10/19/2024	17:31:22							Four Seasons Pitcher	10015	1	160						
+6	73954363030	10/19/2024	17:31:39							Ice Cream	10030	2	80						
+7	73954363030														32				

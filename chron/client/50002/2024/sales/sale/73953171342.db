@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73953171342	10/07/2024	19:49:02	G3 174			walk-in												
+2	73953171342	10/07/2024	19:49:56							Bintana Burger	10046	1	130						
+3	73953171342	10/07/2024	19:50:11							Bintana Roast Beef, with mash 	10060	1	220						
+4	73953171342	10/07/2024	19:50:18							Yakult - Lemon Shake	10020	1	120						

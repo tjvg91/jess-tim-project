@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957346439	11/18/2024	12:53:59	G2			walk-in												
+2	73957346439	11/18/2024	12:54:18							Bintana Roast Beef, with rice or mash	10058	1	200						
+3	73957346439	11/18/2024	12:54:39							Grilled Cheese Sandwich, with Tomato	10071	1	90						
+4	73957346439	11/18/2024	12:55:18							Iced Calamansi	10019	1	120						
+5	73957346439	11/18/2024	12:55:30							Mango-Banana Shake	10024	1	120						
+6	73957346439	11/18/2024	12:55:40							Corn 	10040	1	20						
+7	73957346439	11/18/2024	12:56:00							Cucumber	10038	1	20						

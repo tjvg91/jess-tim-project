@@ -1,0 +1,405 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"
+        "http://www.w3.org/MarkUp/Wilbur/HTML32.dtd">
+<!--
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+        "http://www.w3.org/TR/html4/loose.dtd">
+-->
+<!--HAS_WEBDNA_TAGS-->
+<!--[protect admin]-->
+<!--
+[showif |[raw][WebDNA_Not_Configured][/raw]||^|[WebDNA_Not_Configured]|]
+	[text]WebDNA_Not_Configured=Welcome[/text]
+[/showif]
+-->
+
+[include file=incs/admn_head.inc&WebDNA_Not_Configured=Config - Preferences]
+
+[ShowIf [lookup db=../Users.db&value=UPDATEDONE&lookInField=user&returnField=user&notFound=]!UPDATEDONE]
+[!]
+<h3>If you can see this text, then your web server is not configured properly, or you are not viewing this page through your web server.  You can solve this problem yourself right now.</h3>
+<OL>
+  <LI>Make sure your web server has a suffix mapping set up for ".tpl" and ".dna" files to use WebDNA.  Refer to your web server documentation for details on how to set up a suffix mapping
+  <LI>On a Windows web server, make sure you shut down and then restart your web server software after installing WebDNA, and make sure either WebDNA Standalone program is running (DBServer.exe) or the WebCat Service is installed and running in the Services Control Panel
+  <LI>In your web browser window, look at the "Location" textbox and make sure that the URL begins with "http://".  If it begins with "file://" then you are <b>not</b> using your web server, and you should proceed to step 4.
+  <LI>Use your web browser to go to the URL http://www.<b><your server></b>.com/WebCatalog
+</OL>
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+[/!]
+	
+WebDNA encrypts passwords in the Users.db database.  You are seeing this message because WebDNA has determined that the passwords in Users.db have not been encrypted yet.  In order to ensure that your administration pages and [raw][Protect][/raw] tags work, it is necessary to encrypt the passwords now, by clicking the link below.  Only the passwords will be encrypted -- the other fields will remain unchanged.<br />
+<br />
+If you want to make a backup copy of your original Users.db file, you should do that now before clicking this link.<br />
+<h3><a href="update_users.dna[showif [passthru]=T]?username=[url][username][/url]&password=[url][password][/url][/showif]">Encrypt Passwords in Users.db Now</a></h3>
+[/ShowIf]
+
+[ShowIf [lookup db=Users.db&value=UPDATEDONE&lookInField=user&returnField=user&notFound=]=UPDATEDONE]
+	[!] ** Admin Prefs ** [/!]
+[!] Decide if we need to pass username/password through every link [/!]
+[text]passthru=[FileInfo file=^../AuthenticateChecker][Exists][/FileInfo][/text]
+
+[ShowIf [command]=AdminPut]
+[Replace db=[prefsDB]&eqPreferencedata=ReadDateFormat&append=T]preference=ReadDateFormat&value=[ReadDateFormat][/Replace]
+[/ShowIf]
+<form action="AdminPrefs.dna" method="POST" enctype="application/x-www-form-urlencoded">
+  <input type="hidden" name="command" value="AdminPut">
+  <table border="0" cellpadding="2" cellspacing="0" width="100%">
+    <tr>
+      <td width="100%" align="center"><table cellpadding="5" cellspacing="0" border="0" width="100%" class="pagehead" align="center">
+          <tr>
+            <td width="25%"><span class="mssg">Updated [FileInfo file=^../[PrefsDB]][moddate], [modtime][/FileInfo]</span> </td>
+            <th width="50%">WebDNA Preferences</th>
+            <td width="25%" align="right"><input type="submit" value="Save Changes"></td>
+          </tr>
+        </table></td>
+    </tr>
+    <tr>
+      <td align="center"><div class="pageSubHead"> General </div></td>
+    </tr>
+    <tr valign="top">
+      <td><table border="0" cellpadding="3" cellspacing="0" width="100%">
+      <col width="10%">
+      <col width="30%">
+      <col width="60%">
+
+          <tr>
+            <td valign=top><a href="javascript:popUp('Help.dna#RequireTag')"><img src="imgs/question.gif" border="0"></a></td>
+            <td valign=top><p align="RIGHT">Require tag on every page?</p></td>
+            <td><input type="radio" name="InterpretAll" value="F" [showif F=[lookup db=[PrefsDB]&lookInField=preference&value=InterpretAll&returnField=value]]checked[/showif]>
+              <!--HAS_WEBDNA_TAGS--> tag required<br />
+              <input type="radio" name="InterpretAll" value="T" [showif T=[lookup db=[PrefsDB]&lookInField=preference&value=InterpretAll&returnField=value]]checked[/showif]>
+              Always interpret WebDNA [xxx] tags on all pages </td>
+          </tr>
+          [hideif [sandboxid]>]
+          <tr>
+            <td></td>
+            <td><p align="RIGHT">WebDNA Certificate</p></td>
+            <td><input type="TEXT" name="SerialNumber" size="35" value="[ShowIf [IsDeveloper]=F][lookup db=[PrefsDB]&lookInField=preference&value=SerialNumber&returnField=value&notFound=demo][/ShowIf]"></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td><p align="RIGHT">BioType Certificate</p></td>
+            <td><input type="TEXT" name="BioTypeSerial" size="35" value="[ShowIf [IsDeveloper]=F][lookup db=[PrefsDB]&lookInField=preference&value=BioTypeSerial&returnField=value&notFound=demo][/ShowIf]"></td>
+          </tr>
+          [/hideif]
+          <tr>
+            <td><a href="http://www.webdna.us/date.dna" target="_blank"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Date Display Format </td>
+            <td><input type="TEXT" name="DateFormat" size="10" value="[lookup db=[PrefsDB]&lookInField=preference&value=DateFormat&returnField=value&notFound=%m/%d/%Y]">
+            </td>
+          </tr>
+          <tr>
+            <td><a href="https://www.webdna.us/time.dna" target="_blank"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Time Display Format </td>
+            <td><input type="TEXT" name="TimeFormat" size="10" value="[lookup db=[PrefsDB]&lookInField=preference&value=TimeFormat&returnField=value&notFound=%H:%M:%S]">
+            </td>
+          </tr>
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#ReadDate')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Read Date Format </td>
+            <td><select name="ReadDateFormat">
+                <option value="mdy" [ShowIf mdy=[lookup db=[PrefsDB]&lookInField=preference&value=ReadDateFormat&returnField=value&notFound=mdy]]selected[/ShowIf]>Month/Day/Year (American)
+                <option value="dmy" [ShowIf dmy=[lookup db=[PrefsDB]&lookInField=preference&value=ReadDateFormat&returnField=value&notFound=mdy]]selected[/ShowIf]>Day/Month/Year (European)
+                <option value="ymd" [ShowIf ymd=[lookup db=[PrefsDB]&lookInField=preference&value=ReadDateFormat&returnField=value&notFound=mdy]]selected[/ShowIf]>Year/Month/Day (Text-Sortable)
+              </select></td>
+          </tr>
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#MathUseDateFormat')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Math to use Date Display Format? </td>
+            <td><select name="MathUseDateFormat">
+                <option value="1" [ShowIf 1=[lookup db=[PrefsDB]&lookInField=preference&value=MathUseDateFormat&returnField=value&notFound=0]]selected[/ShowIf]>Yes
+                <option value="0" [ShowIf 0=[lookup db=[PrefsDB]&lookInField=preference&value=MathUseDateFormat&returnField=value&notFound=0]]selected[/ShowIf]>No
+              </select></td>
+          </tr>
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#MaxFound')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Maximum Found Items </td>
+            <td><input type="TEXT" name="MaxFound" size="4" value="[lookup db=[PrefsDB]&lookInField=preference&value=MaxFound&returnField=value&notFound=500]"></td>
+          </tr>
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#CenturyBreak')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Century Break </td>
+            <td><input type="TEXT" name="CenturyBreak" size="2" value="[lookup db=[PrefsDB]&lookInField=preference&value=CenturyBreak&returnField=value&notFound=0]"></td>
+          </tr>
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#LimitThreads')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Maximum Number of Concurrent Threads </td>
+            <td><input type=text size=3 name="LimitThreads" value=[lookup db=[PrefsDB]&lookInField=preference&value=LimitThreads&returnField=value&notFound=0]>
+              0 = No Limit (Default = [ShowIf [platform]=Macintosh]10[/Showif][HideIf [platform]=Macintosh]0[/Hideif])</td>
+          </tr>
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#ZapNulls')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Filter Null Characters (Zap Gremlins) </td>
+            <td><select name="ZapNulls">
+                <option value="1" [ShowIf 1=[lookup db=[PrefsDB]&lookInField=preference&value=ZapNulls&returnField=value&notFound=0]]selected[/ShowIf]>Yes
+                <option value="0" [ShowIf 0=[lookup db=[PrefsDB]&lookInField=preference&value=ZapNulls&returnField=value&notFound=0]]selected[/ShowIf]>No
+              </select></td>
+          </tr>
+        </table></td>
+    </tr>
+    <tr>
+      <td align="center"><div class="pageSubHead"> Performance </div></td>
+    </tr>
+    <tr>
+      <td valign="top"><table border="0" cellpadding="3" cellspacing="0" width="100%">
+      <col width="10%">
+      <col width="30%">
+      <col width="60%">
+          <tr>
+            <td valign=top><a href="javascript:popUp('Help.dna#TemplateCaching')"><img src="imgs/question.gif" border="0"></a></td>
+            <td valign=top align=right>Template Caching </td>
+            <td><input type="radio" name="CacheTemplates" value="F" [showif F=[lookup db=[PrefsDB]&lookInField=preference&value=CacheTemplates&returnField=value]]checked[/showif]>
+              Don't Cache Templates<br />
+              <input type="radio" name="CacheTemplates" value="T" [showif T=[lookup db=[PrefsDB]&lookInField=preference&value=CacheTemplates&returnField=value]]checked[/showif]>
+              Cache Templates</td>
+          </tr>
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#CheckCache')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Check for template modifications every </td>
+            <td><input type="TEXT" name="CheckTemplateInterval" size="3" value="[lookup db=[PrefsDB]&lookInField=preference&value=CheckTemplateInterval&returnField=value&notFound=]">
+              seconds</td>
+          </tr>
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#Commit')"><img src="imgs/question.gif" border="0"></a></td>
+            <td valign=top><p align="RIGHT">Commit Databases </td>
+            <td><input type="radio" name="AutoCommit" value="F" [showif F=[lookup db=[PrefsDB]&lookInField=preference&value=AutoCommit&returnField=value]]checked[/showif]>
+              Only commit databases to disk when
+              instructed<br />
+              <input type="radio" name="AutoCommit" value="T" [showif T=[lookup db=[PrefsDB]&lookInField=preference&value=AutoCommit&returnField=value]]checked[/showif]>
+              Automatically commit databases to
+              disk after modification</td>
+          </tr>
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#BusyDB')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Seconds to wait for busy database </td>
+            <td><input name="DeadlockSeconds" size=3 value="[lookup db=[PrefsDB]&lookInField=preference&value=DeadlockSeconds&returnField=value&notFound=]"></td>
+          </tr>
+          [ShowIf [platform]=Macintosh]
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#ThreadSwitch')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Ticks between thread switches</p></td>
+            <td><input name="ThreadSwitchTicks" size=3 value="[lookup db=[PrefsDB]&lookInField=preference&value=ThreadSwitchTicks&returnField=value&notFound=]"></td>
+          </tr>
+          [/ShowIf]
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#SafeWriteDatabase')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Safe Write for database</p></td>
+            <td width="50%"><select name="SafeWriteDatabase">
+                <option value="0" [showif [lookup db=[PrefsDB]&lookInField=preference&value=SafeWriteDatabase&returnField=value&notFound=0]=0]selected[/showif]>No</option>
+                <option value="1" [showif [lookup db=[PrefsDB]&lookInField=preference&value=SafeWriteDatabase&returnField=value&notFound=]=1]selected[/showif]>Yes</option>
+              </select>
+            </td>
+          </tr>
+        </table></td>
+    </tr>
+    <tr>
+      <td align="center"><div class="pageSubHead"> Security </div></td>
+    </tr>
+    <tr>
+      <td><table border="0" cellpadding="3" cellspacing="0" width="100%">
+      <col width="10%">
+      <col width="30%">
+      <col width="60%">
+          <tr>
+            <td valign=top><a href="javascript:popUp('Help.dna#TemplateExtensions')"><img src="imgs/question.gif" border="0"></a></td>
+            <td valign=top><p align=RIGHT>Allowed Template Extensions: </td>
+            <td><input type="radio" name="CheckTemplateExtensions" value="F" [showif F=[lookup db=[PrefsDB]&lookInField=preference&value=CheckTemplateExtensions&returnField=value]]checked[/showif]>
+              Display Any Template Extensions<br />
+              <input type="radio" name="CheckTemplateExtensions" value="T" [showif T=[lookup db=[PrefsDB]&lookInField=preference&value=CheckTemplateExtensions&returnField=value]]checked[/showif]>
+              Only the following file extensions may be displayed:<br />
+              <input type="TEXT" name="ValidTemplateExtensions" value="[lookup db=[PrefsDB]&lookInField=preference&value=ValidTemplateExtensions&returnField=value]">
+              <br />
+            </td>
+          </tr>
+          <tr>
+            <td valign=top><a href="javascript:popUp('Help.dna#DatabaseExtensions')"><img src="imgs/question.gif" border="0"></a></td>
+            <td valign=top><p align=RIGHT>Allowed Database Extensions: </td>
+            <td><input type="radio" name="CheckDatabaseExtensions" value="F" [showif F=[lookup db=[PrefsDB]&lookInField=preference&value=CheckDatabaseExtensions&returnField=value]]checked[/showif]>
+              Allow Any Database Extensions<br />
+              <input type="radio" name="CheckDatabaseExtensions" value="T" [showif T=[lookup db=[PrefsDB]&lookInField=preference&value=CheckDatabaseExtensions&returnField=value]]checked[/showif]>
+              Only the following file extensions may be used as databases:<br />
+              <input type="TEXT" name="ValidDatabaseExtensions" value="[lookup db=[PrefsDB]&lookInField=preference&value=ValidDatabaseExtensions&returnField=value]">
+              <br />
+            </td>
+          </tr>
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#AbsolutePath')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Allow 'Absolute Path' Prefix </td>
+            <td><select name="AbsolutePath">
+                <option value="1" [ShowIf 1=[lookup db=[PrefsDB]&lookInField=preference&value=AbsolutePath&returnField=value&notFound=0]]selected[/ShowIf]>Yes
+                <option value="0" [ShowIf 0=[lookup db=[PrefsDB]&lookInField=preference&value=AbsolutePath&returnField=value&notFound=0]]selected[/ShowIf]>No
+              </select></td>
+          </tr>
+          [ShowIf [platform]~unix-]
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#InsecureFileMode')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Insecure File Mode </td>
+            <td><input type="TEXT" name="InsecureFileMode" size="10" value="[lookup db=[PrefsDB]&lookInField=preference&value=InsecureFileMode&returnField=value&notFound=666]">
+            </td>
+          </tr>
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#SecureFileMode')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Secure File Mode </td>
+            <td><input type="TEXT" name="SecureFileMode" size="10" value="[lookup db=[PrefsDB]&lookInField=preference&value=SecureFileMode&returnField=value&notFound=644]">
+            </td>
+          </tr>
+          [/ShowIf]
+        </table></td>
+    </tr>
+    [ShowIf [platform]=Macintosh]
+    <tr>
+      <td bgcolor="#FFFFCC" align="center"><font size="4">Folders</font></td>
+    </tr>
+    <tr>
+      <td><table border="0" cellpadding="0" cellspacing="0" width="100%">
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#WebServerFolder')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Web Server Folder </td>
+            <td><input type="TEXT" name="WebServerFolder" size="30" value="[lookup db=[PrefsDB]&lookInField=preference&value=WebServerFolder&returnField=value&notFound=../]"></td>
+          </tr>
+        </table></td>
+    </tr>
+    [/ShowIf]
+    [!]Hidden to reduce confusion - jv 5-10-2000
+    <tr>
+      <td><a href="javascript:popUp('Help.dna#ShoppingCartFolder')"><img src="imgs/question.gif" border="0"></a></td>
+      <td><p align="RIGHT">Shopping Cart Folder </td>
+      <td><input type="TEXT" name="ShoppingCartFolder" size="30" value="[lookup db=[PrefsDB]&lookInField=preference&value=ShoppingCartFolder&returnField=value&notFound=ShoppingCarts/]"></td>
+    </tr>
+    <tr>
+      <td><a href="javascript:popUp('Help.dna#OrdersFolder')"><img src="imgs/question.gif" border="0"></a></td>
+      <td><p align="RIGHT">Orders Folder </td>
+      <td><input type="TEXT" name="OrdersFolder" size="30" value="[lookup db=[PrefsDB]&lookInField=preference&value=OrdersFolder&returnField=value&notFound=Orders/]">
+    </tr>
+    <tr>
+      <td><a href="javascript:popUp('Help.dna#CompletedOrdersFolder')"><img src="imgs/question.gif" border="0"></a></td>
+      <td><p align="RIGHT">Completed Orders Folder </td>
+      <td><input type="TEXT" name="CompletedFolder" size="30" value="[lookup db=[PrefsDB]&lookInField=preference&value=CompletedFolder&returnField=value&notFound=WebMerchant/CompletedOrders/]">
+    </tr>
+    <tr>
+      <td><a href="javascript:popUp('Help.dna#ProblemsFolder')"><img src="imgs/question.gif" border="0"></a></td>
+      <td><p align="RIGHT">Problem Orders Folder </td>
+      <td><input type="TEXT" name="ProblemsFolder" size="30" value="[lookup db=[PrefsDB]&lookInField=preference&value=ProblemsFolder&returnField=value&notFound=WebMerchant/Problems/]">
+    </tr>
+    [/!]
+    <tr>
+      <td align="center"><div class="pageSubHead"> Technical </div></td>
+    </tr>
+    <tr>
+      <td valign="top"><table border="0" cellpadding="3" cellspacing="0" width="100%">
+      <col width="10%">
+      <col width="30%">
+      <col width="60%">          <tr>
+            <td><a href="javascript:popUp('Help.dna#TechSupport')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Technical Support Information </td>
+            <td width="50%"><select name="DebugLevel">
+                <option value="0" [showif [lookup db=[PrefsDB]&lookInField=preference&value=DebugLevel&returnField=value&notFound=0]=0]selected[/showif]>No
+                <option value="1" [showif [lookup db=[PrefsDB]&lookInField=preference&value=DebugLevel&returnField=value&notFound=]=1]selected[/showif]>Yes
+              </select>
+            </td>
+          </tr>
+          [ShowIf [platform]~unix-]
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#CatchSignal')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Catching Terminate signal </td>
+            <td width="50%"><select name="CatchSignal">
+                <option value="0" [showif [lookup db=[PrefsDB]&lookInField=preference&value=CatchSignal&returnField=value&notFound=0]=0]selected[/showif]>No
+                <option value="1" [showif [lookup db=[PrefsDB]&lookInField=preference&value=CatchSignal&returnField=value&notFound=]=1]selected[/showif]>Yes
+              </select>
+            </td>
+          </tr>
+          [/ShowIf]
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#LogError')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Log Error Messages </td>
+            <td width="50%"><select name="LogError">
+                <option value="1" [showif [lookup db=[PrefsDB]&lookInField=preference&value=LogError&returnField=value&notFound=]=1]selected[/showif]>Yes
+                <option value="0" [showif [lookup db=[PrefsDB]&lookInField=preference&value=LogError&returnField=value&notFound=0]=0]selected[/showif]>No
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#DisplayError')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Display Error Messages </td>
+            <td width="50%"><select name="DisplayError">
+                <option value="1" [showif [lookup db=[PrefsDB]&lookInField=preference&value=DisplayError&returnField=value&notFound=]=1]selected[/showif]>Yes
+                <option value="0" [showif [lookup db=[PrefsDB]&lookInField=preference&value=DisplayError&returnField=value&notFound=0]=0]selected[/showif]>No
+              </select>
+            </td>
+          </tr>
+          [ShowIf [platform]=Windows]
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#MIMEHeader')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">First MIME Header </td>
+            <td width="50%"><input type="TEXT" name="FirstMimeHeader" size="30" value="[lookup db=[PrefsDB]&lookInField=preference&value=FirstMimeHeader&returnField=value&notFound=]"></td>
+          </tr>
+          [/ShowIf]
+          [ShowIf [platform]=Macintosh]
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#ThreadMem')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Memory for Threads </td>
+            <td width="50%"><select name="ThreadMem">
+                <option value="0" [ShowIf 0=[lookup db=[PrefsDB]&lookInField=preference&value=ThreadMem&returnField=value&notFound=0]]selected[/ShowIf]>Default
+                <option [ShowIf 16=[lookup db=[PrefsDB]&lookInField=preference&value=ThreadMem&returnField=value&notFound=0]]selected[/ShowIf]>16
+                <option [ShowIf 32=[lookup db=[PrefsDB]&lookInField=preference&value=ThreadMem&returnField=value&notFound=0]]selected[/ShowIf]>32
+                <option [ShowIf 48=[lookup db=[PrefsDB]&lookInField=preference&value=ThreadMem&returnField=value&notFound=0]]selected[/ShowIf]>48
+                <option [ShowIf 64=[lookup db=[PrefsDB]&lookInField=preference&value=ThreadMem&returnField=value&notFound=0]]selected[/ShowIf]>64
+                <option [ShowIf 96=[lookup db=[PrefsDB]&lookInField=preference&value=ThreadMem&returnField=value&notFound=0]]selected[/ShowIf]>96
+                <option [ShowIf 128=[lookup db=[PrefsDB]&lookInField=preference&value=ThreadMem&returnField=value&notFound=0]]selected[/ShowIf]>128
+                <option [ShowIf 200=[lookup db=[PrefsDB]&lookInField=preference&value=ThreadMem&returnField=value&notFound=0]]selected[/ShowIf]>200
+              </select>
+              Kilobytes per thread</td>
+          </tr>
+          <tr>
+            <td><a href="javascript:popUp('Help.dna#SSI')"><img src="imgs/question.gif" border="0"></a></td>
+            <td><p align="RIGHT">Server Side Includes </td>
+            <td width="50%"><select name="ProcessSSI">
+                <option value="None" [showif [lookup db=[PrefsDB]&lookInField=preference&value=ProcessSSI&returnField=value&notFound=notFound]=notFound]selected[/showif]>None
+                <option value="Before" [showif [lookup db=[PrefsDB]&lookInField=preference&value=ProcessSSI&returnField=value&notFound=]=Before]selected[/showif]>Before
+                <option value="After" [showif [lookup db=[PrefsDB]&lookInField=preference&value=ProcessSSI&returnField=value&notFound=]=After]selected[/showif]>After
+                <option value="Before+After" [showif [lookup db=[PrefsDB]&lookInField=preference&value=ProcessSSI&returnField=value&notFound=]=Before+After]selected[/showif]>Before+After
+              </select>
+          </tr>
+          [/ShowIf]
+        </table></td>
+    </tr>
+    <tr>
+      <td align="center"><div class="pageHead">
+          <input type=submit value="Save Changes">
+        </div></td>
+    </tr>
+  </table>
+</FORM>
+[/ShowIf] [!] ** UPDATE DONE ** [/!]
+
+[include file=incs/admn_foot.inc]

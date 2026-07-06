@@ -1,0 +1,698 @@
+
+<style>
+.content {font-weight: normal}
+</style>
+
+
+<div align=left>
+<h2>Notes & Disclosures:</h2>
+<hr>
+
+
+<ol type=01 style="font-weight: bold;">
+
+<li><b>Corporate Information</b>
+
+<p class="content">
+The Redeemer's Covenant Baptist Church of Cebu, Inc. was incorporated on January 22, 2019 in Cebu City, Philippines, 
+as a religious non-stock corporation, duly registered under the Securities & Exchange Commission with Certificate No. CN201961116.
+</p><p class="content">
+Furthermore, the church organization is an independent, non-denominational local church, and has no affiliated entities, religious or otherwise.
+</p><p class="content">
+It's principal place of business is at &nbsp;<span class="fa">&#xf041;</span>&nbsp; Pablo U. Abella Street, Labangon, Cebu City, Cebu, Philippines, 6000.
+</p>
+
+
+
+<li><b>Composition of Cash:</b>
+
+[table name=cib&fields=acct_id]
+100002
+100001
+100004
+100003
+100005
+100109
+100076
+100095
+100093
+100094
+100077
+100097
+100006
+100007
+100008
+100009
+100010
+[/table]
+
+[table name=cash_end&fields=acct_id,line,default_bal,acct_title,sub_ledger]
+[search table=cib&neacct_iddata=[blank]][founditems][acct_id]	[!]
+[/!][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][!]
+[/!][founditems][!]
+[/!][line]	[default_bal]	[acct_title]	[url][sub_ledger][/url]
+[/founditems][/search][!]
+[/!][/founditems][/search]
+[/table]
+
+[table name=dated_journal&fields=acct_id,side,amount,entry_date]
+[search db=[fldr]/client/[theclient]/2020/journal_entry.db&neacct_iddata=[blank]][founditems]
+[acct_id]	[side]	[amount]	[math date]{[search db=[fldr]/client/[theclient]/2020/voucher.db&eqdoc_nodatarq=[doc_no]][founditems][entry_date][/founditems][/search]}[/math]
+[/founditems][/search]
+[/table]
+
+[text]cash_end=[math][!]
+[/!][search table=cib&neacct_iddata=[blank]][!]
+[/!][founditems][!]
+[/!]+[search table=dated_journal&eqacct_iddatarq=[acct_id]&rnentry_datedatarq=01/01/2020 [date_end]&entrydatetype=date][!]
+[/!][math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][!]
+[/!][founditems][showif "[side]"="cr"]-[amount][/showif][/founditems][/math][!]
+[/!][/search][!]
+[/!][/founditems][!]
+[/!][/search][!]
+[/!][/math][/text]
+
+
+<p class="content">
+[search table=cash_end&neLineData=[blank]&LineSort=1&linetype=number]
+<table border=0 cellpadding=7 cellspacing=0 width=90% style="padding-left:25px;" class="content">
+<tr><th class="top bottom">&nbsp;</th><th class="top bottom" align=right style="padding-right:28px;">Amount</th></tr>
+[founditems]
+[hideif [search table=dated_journal&eqacct_iddatarq=[acct_id]&rnentry_datedatarq=01/01/2020 [date_end]&entrydatetype=date][!]
+[/!][math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][!]
+[/!][founditems][showif "[side]"="cr"]-[amount][/showif][/founditems][/math][!]
+[/!][/search]=0]
+<tr [showif [math]([index]/2)-((floor(([math][index]/2[/math])*1))/1)[/math]=0]bgcolor=#eee[/showif]><td style="padding-left:25px;">
+		[if "[acctg_t_account.tpl]"=""][then]
+		[acct_title][hideif [countchars][sub_ledger][/countchars]=0],[/hideif] [unurl][sub_ledger][/unurl]
+		[/then][else]
+		<a href="acctg_t_account.tpl?[security]&theyear=2020&acct_id=[acct_id]" style="text-decoration:none;">
+		[acct_title][hideif [countchars][sub_ledger][/countchars]=0],[/hideif] [unurl][sub_ledger][/unurl]</a>
+		[/else][/if]
+</td><td align=right style="padding-right:25px;">
+[format thousands .2f][!]
+[/!][search table=dated_journal&eqacct_iddatarq=[acct_id]&rnentry_datedatarq=01/01/2020 [date_end]&entrydatetype=date][!]
+[/!][math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][!]
+[/!][founditems][showif "[side]"="cr"]-[amount][/showif][/founditems][/math][!]
+[/!][/search][!]
+[/!][/format]
+</td></tr>
+[/hideif]
+[/founditems]
+<tr><td class="top" style="border-bottom:2px solid #000;padding-left:25px;">TOTAL</td>
+<td align=right class="top" style="border-bottom:2px solid #000;padding-right:25px;">
+[format thousands .2f][cash_end][/format]
+</td></tr>
+</table>
+[/search]
+
+</p>
+
+<p style="page-break-before: always"></p>
+[text]continue=
+<div style="font-size:14px;padding-top:25px;border-bottom:1px solid #000;" class="dontdisplay"><b>Continuation...</b></div>
+<div style="padding-bottom:25px;" class="dontdisplay"></div>
+[/text]
+[continue]
+
+<li><b>US-Dollar Account</b>
+<script src="https://coinmill.com/frame.js"></script>
+<script>
+var currency_round=true;
+var currency_decimalSeparator='.';
+var currency_thousandsSeparator=',';
+var currency_thousandsSeparatorMin=3;
+</script>
+
+<p class="content">
+The US Dollar currency is recorded in pesos based on the rate of Forty (40.00) Pesos per US Dollar:
+
+
+</p><p class="content">
+
+<div style="padding-left:25px;">USD 13,235.77 x 40.00 = PHP 529,430.80</div>
+
+</p><p class="content">
+Updated peso value of the same dollar amount is at PHP 
+
+<script>currency_show_conversion(13235.77,"USD","PHP");</script> 
+(<small>Source: <a href="http://coinmill.com" target=_blank>coinmill.com</a></small>)
+
+</p><p class="content">
+
+Since August 2020, Metrobank has suspended their payment of interest for its Corporate US Dollar Savings Account Deposit.
+</p><p class="content">
+<img src=[fldr]/client/[theclient]/2020/usd_mbtc.png width=400 style="padding:4px; border:1px solid #000;">
+</p>
+
+<li><b>Revolving Fund</b>
+
+<p class="content">
+This represents a replenishable cash on hand used as working cash held by the following persons:
+<table cellpadding=4 cellspacing=0 style="padding-left:25px;" width=300 class="content">
+<tr><td class="top">Jose Francis Martinez</td><td align=right class="top">10,000.00</td></tr>
+<tr><td>Juan Antonio Martinez</td><td align=right>10,000.00</td></tr>
+<tr><td>Paul Cuevas</td><td align=right>10,000.00</td></tr>
+<tr><td>David Martinez</td><td align=right>10,000.00</td></tr>
+<tr><td>Jess Villamor</td><td align=right>10,000.00</td></tr>
+<tr><td class="top thick"><b>Total</b></td><td class="top thick" align=right>50,000.00</td></tr>
+</table>
+</p>
+
+<p style="page-break-before: always"></p>
+[continue]
+
+<li><b>Bank Reconciliation</b>
+<p></p>
+<table border=0 cellpadding=4 cellspacing=0 style="padding-left:25px;" class="content">
+[search db=[fldr]/client/[theclient]/2020/bank_bal.db&neSeqData=[blank]&SeqSort=1&seqtype=number]
+[founditems]
+<tr><td colspan=2>
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqAcct_iddata=[acct_id]][!]
+[/!][founditems][!]
+[/!][Acct_Title][hideif [countchars][Sub_Ledger][/countchars]=0], [Sub_Ledger][/hideif] &nbsp;
+
+[!]====
+<div class="drop_img">
+  <i class='fa'><a href="[fldr]/client/[theclient]/2020/bank_img/[acct_id].jpg" target=_blank" style=text-decoration:none;border:none;">&#xf030;</a></i>
+  <div class="drop_img-content">
+<img src=[fldr]/client/[theclient]/2020/bank_img/[acct_id].jpg width=300>
+  </div>
+</div>
+====[/!]
+
+[/founditems][/search]
+</td><td align=right>[format thousands .2f][bank_bal][/format]&nbsp;
+</td></tr>
+[/founditems]
+<tr><td colspan=2 class="top"><b>Unadjusted bank balance</b></td><td align=right class="top">
+[text]bank_bal=[math][founditems]+[bank_bal][/founditems][/math][/text]
+[format thousands .2f][bank_bal][/format]&nbsp;
+</td></tr>
+[/search]
+
+<tr><td><b>LESS: Outstanding checks:</b></td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td class="indent">Chk #3301224467, VECO - Dec</td><td align=right>[format thousands .2f]7472.27[/format]</td><td>&nbsp;</td></tr>
+<tr><td class="indent">Chk #3301224465, Revolving Fund Replenishment</td><td align=right>[format thousands .2f]5445.26[/format]</td><td>&nbsp;</td></tr>
+<tr><td class="indent">Chk #3301224466, Revolving Fund Replenishment</td><td align=right>[format thousands .2f]25482.63[/format]</td><td align=right>(38,400.16)</td></tr>
+
+<tr><td colspan=2 class="top"><b>Adjusted bank balance</b></td><td align=right class="top">
+[text]adjusted_bank_bal=[math][bank_bal]-38400.16[/math][/text]
+[format thousands .2f][adjusted_bank_bal][/format]&nbsp;
+</td></tr>
+
+<tr><td colspan=2><b>ADD: Revolving Fund</b></td><td align=right>
+[format thousands .2f]50000[/format]&nbsp;
+</td></tr>
+
+
+<tr><td colspan=2 class="top thick"><b>Adjusted cash balance</b> (<small>compare with Composition of Cash, above</small>)</td><td align=right class="top thick">
+[text]adjusted_bank_bal=[math][bank_bal]-38400.16[/math][/text]
+[format thousands .2f][math][adjusted_bank_bal]+50000[/math][/format]&nbsp;
+</td></tr>
+</table>
+
+
+
+<p></p>
+
+<li><b>Loan / Account Receivable & Advances</b>
+
+<p class="content">
+This represents interest-free loans extended to church members or non-member entities, including temporary advances (if any) subject to liquidation.
+</p>
+
+
+<li><b>Prepayments</b>
+
+<p class="content">
+This account is composed of the following:
+</p>
+
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" class="content" width=400>
+<tr><td class="top">Shopee Credits</td><td class="top" align=right>2,002.33</td></tr>
+<tr><td>Prepaid Internet, PLDT</td><td align=right>189.82</td></tr>
+<tr><td class="top thick">TOTAL</td><td class="top thick" align=right>2,192.15</td></tr>
+</table>
+
+
+
+<p style="page-break-before: always"></p>
+[continue]
+
+<li><b>Property & Equipment</b>
+
+<p class="content">
+
+Land, building, improvement & equipment are recorded based on its original cost when acquired, either through direct purchase or when contracted.
+</p><p class="content">
+Capitalization of expenditures is recognized when the amount exceeds <strike>3,000</strike> 50,000 Pesos and will provide economic benefit to Two (2) or more years; otherwise such 
+will be charged directly to operation.
+</p><p class="content">
+
+<table cellpadding=4 cellspacing=0 style="padding-left:25px;" class="content" width=600>
+<tr><th class="top bottom">&nbsp;</th><th class="top bottom">Acquisition<br>Cost</th><th class="top bottom">Accumulated<br>Depreciation</th>
+<th class="top bottom">Book<br>Value</th>
+</tr>
+
+
+<tr><td>Land, Lot # 6519A (440 sq.m.)&#185;</td><td align=right>660,000.00</td><td align=center><i>none</i></td><td align=right>660,000.00</td></tr>
+<tr><td>Land, Lot # 6529 (226 sq.m.)&#185</td><td align=right>2,367,029.98</td><td align=center><i>none</i></td><td align=right>2,367,029.98</td></tr>
+<tr><td>Land, Lot # 6530 (226 sq.m.)</td><td align=right>1,683,405.91</td><td align=center><i>none</i></td><td align=right>1,683,405.91</td></tr>
+<tr><td>Building</td><td align=right><span class="zero">&#151;</span></td><td align=right><span class="zero">&#151;</span></td><td align=right><span class="zero">&#151;</span></td></tr>
+<tr><td>Improvements</td><td align=right>239,573.75</td><td align=right>20,811.72</td><td align=right>218,762.03</td></tr>
+<tr><td>HD Camera</td><td align=right>33,699.00</td><td align=right>10,109.70</td><td align=right>23,589.30</td></tr>
+<tr><td>Water Purifier</td><td align=right>11,714.00</td><td align=right>7,028.40</td><td align=right>4,685.60</td></tr>
+<tr><td>Stove w/ LPG</td><td align=right>26,183.00</td><td align=right>15,709.80</td><td align=right>10,473.20</td></tr>
+<tr><td>Projector (Feb 2019)</td><td align=right>19,850.00</td><td align=right>3,152.65</td><td align=right>16,697.35</td></tr>
+<tr><td>Aircon</td><td align=right>84,000.00</td><td align=right>50,166.67</td><td align=right>33,833.33</td></tr>
+<tr><td>Vault box (12/2019)</td><td align=right>5,608.00</td><td align=right>887.93</td><td align=right>4,720.07</td></tr>
+<tr><td>Water Dispensers (2) (Oct 2019)</td><td align=right>14,740.00</td><td align=right>5,732.23</td><td align=right>9,007.77</td></tr>
+<tr><td>Thermal Scan</td><td align=right>3,484.00</td><td align=right>809.71</td><td align=right>2,674.29</td></tr>
+<tr><td>Keyboard</td><td align=right>35,100.00</td><td align=right>7,020.00</td><td align=right>28,080.00</td></tr>
+<tr><td>Convection oven</td><td align=right>6,837.00</td><td align=right>1,040.25</td><td align=right>5,796.75</td></tr>
+<tr><td>Plastc Wht Folding Tables</td><td align=right>7,020.00</td><td align=right>1,648.07</td><td align=right>5,371.93</td></tr>
+<tr><td>Sound Mixer</td><td align=right>4,359.00</td><td align=right>598.47</td><td align=right>3,760.53</td></tr>
+<tr><td>HDMI Connectors</td><td align=right>17,803.00</td><td align=right>894.08</td><td align=right>16,908.92</td></tr>
+<tr><td>Olivetree Ebooks</td><td align=right>16,664.60</td><td align=right>1,234.72</td><td align=right>15,429.88</td></tr>
+<tr><td class="top thick">TOTAL</td><td align=right class="top thick">5,237,071.24</td><td align=right class="top thick">126,844.40</td><td align=right class="top thick">5,110,226.84</td></tr>
+</table>
+
+
+
+
+</p><p class="content">
+&#185; Two (2) of the land titles, refered to as: Lot No. 6519A & Lot No. 6529 are under the name of Sps. Jose Francis & Ophelia (*) Martinez 
+as the registered owner.
+</p><p class="content">
+Depreciation is computed by the straight-line method over its estimated useful life.
+</p><p class="content">
+All Two (2) buildings (house & worship building) are fully depreciated, and have zero value.
+</p><p class="content">
+The building that houses the worship hall lacks a Tax Declaration No. from the Local Assessor's Office. 
+Also, a plan for a new building construction project is currently underway.
+</p>
+
+<p style="page-break-before: always"></p>
+[continue]
+
+<li><b>Contributed Assets or Services</b>
+
+<p class="content">
+There are no recorded value for contributed asset or services to be reflected in this report.
+[!]
+The Church receives services donated by its members in carrying out the Church’s ministry.  No 
+amounts have been reflected  in  the  financial statements  for  those services 
+[/!]
+</p>
+
+<li><b>Changes in Fund Balance</b>
+
+
+[text]ufb2019=[math][search table=proformaBS&eqAcct_titleData=[url]Unrestricted%20Fund%20Balance[/url]][founditems]+[utb][/founditems][/search][/math][/text]
+[text]rfb2019=[math][search table=proformaBS&eqAcct_titleData=[url]restricted%20Fund%20Balance[/url]][founditems]+[utb][/founditems][/search][/math][/text]
+[text]ufb2020=[math][search table=proformaBS&eqAcct_titleData=[url]Unrestricted%20Fund%20Balance[/url]][founditems]+[amount][/founditems][/search][!]
+[/!]+[PL_GF][/math][/text]
+[text]rfb2020=[math][search table=proformaBS&eqAcct_titleData=[url]restricted%20Fund%20Balance[/url]][founditems]+[amount][/founditems][/search][!]
+[/!]+[PL_cF][/math][/text]
+
+<p class="content">
+<table border=0 width=90% style="padding-left:25px;" cellpadding=7 cellspacing=0 class="content">
+<tr><th class="top bottom">&nbsp;</th><th class="top bottom" align=right>Unrestricted<br>Fund Balance</th><th class="top bottom" align=right>Restricted<br>Fund Balance</th></tr>
+
+
+<tr><td>Fund Balance, beginning of year</td><td align=right>[format thousands .2f][ufb2019][/format]</td>
+<td align=right>[format thousands .2f][rfb2019][/format]</td></tr>
+
+<tr><td>Increase in Fund Balance</td><td align=right>
+[format thousands .2f][math][ufb2020]-[ufb2019][/math][/format]
+</td><td align=right>
+[format thousands .2f][math][rfb2020]-[rfb2019][/math][/format]</td></tr>
+
+<tr><td class="top thick">Fund Balance, end of year</td><td align=right class="top thick">[format thousands .2f][ufb2020][/format]</td>
+<td align=right class="top thick">[format thousands .2f][rfb2020][/format]</td></tr>
+
+</table>
+
+</p>
+
+<li><b>Composition of Operating Reserve as Expendable Fund Balance / Working Cash</b>
+
+<p></p>
+<table border=0 cellpadding=7 cellspacing=0 style="padding-left:25px;" class="content">
+
+<tr><td><b>Unrestricted Fund Balance</b></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td class="indent">Undesignated</td><td align=right>[format thousands .2f]3936066.71[/format]</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td class="indent">Designated for Book Fund</td><td align=right class="bottom">[format thousands .2f]19376.95[/format]</td><td>&nbsp;</td><td align=right>[format thousands .2f]3955443.66[/format]</td></tr>
+<tr><td><b>Restricted Fund Balance</b></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td class="indent">Undesignated</td><td align=right>[format thousands .2f]248084.43[/format]</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td class="indent">Designated for Accomodation Purposes</td><td align=right>[format thousands .2f]276018.3[/format]</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td class="indent">Designated for Travel Purposes</td><td align=right>[format thousands .2f]39588.16[/format]</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td class="indent">Designated as Discretionary Fund</td><td align=right>[format thousands .2f]25000[/format]</td><td>&nbsp;</td><td align=right>[format thousands .2f]588690.89[/format]</td></tr>
+<tr><td class="top thick"><b>Cash Balance, end</b></td><td class="top thick">&nbsp;</td><td class="top thick">&nbsp;</td><td align=right class="top thick">[format thousands .2f]4544134.55[/format]</td></tr>
+
+</table>
+
+<p class="content">Every year, there is an allocation of 18,000 Pesos to the <b>Designated for Book Fund</b> Account. 
+Todate, the available balance of [format thousands .2f]19376.95[/format] is broken down as follows:
+
+</p>
+
+<table border=0 cellpadding=7 cellspacing=0 style="padding-left:25px;" class="content">
+<tr><th class="top bottom" width=200 align=left>Book Allowance for</th><th class="top bottom">Available<br>Amount</th></tr>
+<tr><td>Pastor Nene</td><td align=right>6,000.00</td></tr>
+<tr><td>Pastor Edo</td><td align=right>2,832.95</td></tr>
+<tr><td>Pastor Paul</td><td align=right>10,544.00</td></tr>
+<tr><td class="top thick">TOTAL</td><td align=right class="top thick">19,376.95</td></tr>
+
+</table>
+
+<p class="content">
+The <b>Undesignated</b> & <b>Designated for Accomodation Purposes, Restricted Funds</b> are both intended for the church's task in the 
+Advocacy of the Word - related activities.
+</p>
+
+<p style="page-break-before: always"></p>
+[continue]
+
+<li><b>Tithes & Offerings</b>
+
+
+[text]actual_tithes=[search db=[fldr]/client/[theclient]/2020/journal_entry.db&eqacct_iddatarq=100022][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/search][/text]
+
+[text]budget_tithes=[math][search db=[fldr]/client/[theclient]/2020/budget.db&eqSideData=CR][founditems][!]
+[/!][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][!]
+[/!][/founditems][/search][/math][/text]
+
+<p class="content">
+
+<table cellpadding=7 cellspacing=0 border=0 class="indent content" width=400>
+<tr><td>Actual Tithes & Offerings</td><td align=right>[format thousands .2f][actual_tithes][/format]&nbsp;</td></tr>
+<tr><td>Projected Tithes & Offerings</td><td align=right>[format thousands .2f][budget_tithes][/format]&nbsp;</td></tr>
+<tr><td class="top thick">Negative Variance</td><td align=right class="top thick" style="color:red;">
+([format thousands .2f][math]([actual_tithes]-[budget_tithes])*-1[/math][/format])
+</td></tr></table>
+</p><p class="content">
+The Projected Tithes & Receipts were based on the actual figures of the year 2019.
+</p>
+
+<br>
+[!]========================MONTHLY TITHES GRAPH=====================[/!]
+[table name=weeklytithe&fields=buwan,amount]
+[search db=[fldr]/client/[theclient]/2020/journal_entry.db&eqacct_iddata=100022][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/2020/voucher.db&eqdoc_nodata=[doc_no]][!]
+[/!][founditems][format days_to_date %m][math]{[entry_date]}[/math][/format][/founditems][/search][!]
+[/!]	[amount]
+[/founditems][/search]
+[/table]
+
+[table name=monthlytithe&fields=buwan,amount][!]
+[/!][search table=weeklytithe&nebuwandata=[blank]&buwansort=1&buwantype=number&buwansumm=t][founditems]
+[math][buwan][/math]	[math][search table=weeklytithe&eqbuwandata=[buwan]][founditems]+[amount][/founditems][/search][/math]
+[/founditems][/search][!]
+[/!][/table]
+
+[table name=alltithe&fields=year,1,2,3,4,5,6,7,8,9,10,11,12]
+2020	[!]
+[/!][loop start=1&end=12][!]
+[/!][search table=monthlytithe&eqbuwandata=[index]][showif [numfound]=0]0[/showif][founditems][amount][/founditems][/search]	[/loop][!]
+[/!][search db=[fldr]/client/[theclient]/2020/tithes.db&lsYearData=2020&deYearSort=1&YearType=number][founditems]
+[year]	[1]	[2]	[3]	[4]	[5]	[6]	[7]	[8]	[9]	[10]	[11]	[12][/founditems][/search]
+[/table]
+
+
+
+<script>
+window.onload = function () {
+var chart = new CanvasJS.Chart("Monthly_tithes", {
+animationEnabled: true,
+theme: "light2", // "light1", "light2", "dark1", "dark2"
+title:{
+	text: "Monthly Tithes & Offerings"
+},
+axisY: {
+	title: "Commulative Tithes"
+	},
+data: [
+
+
+
+	{        
+		type: "area",  
+		showInLegend: false, 
+		legendText: "Months",
+
+[search table=alltithe&eQYearData=2020&deYearSort=1&YearType=number][founditems]
+dataPoints: [
+{ y: [math][1][/math], label: "Jan" },
+{ y: [math][1]+[2][/math], label: "Feb" },
+{ y: [math][1]+[2]+[3][/math], label: "Mar" },
+{ y: [math][1]+[2]+[3]+[4][/math], label: "Apr" },
+{ y: [math][1]+[2]+[3]+[4]+[5][/math], label: "May" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6][/math], label: "Jun" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7][/math], label: "Jul" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8][/math], label: "Aug" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9][/math], label: "Sep" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10][/math], label: "Oct" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11][/math], label: "Nov" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11]+[12][/math], label: "Dec" },
+]
+[/founditems][/search]
+
+	},{
+		type: "line",  
+
+[search table=alltithe&eQYearData=[math]2020-1[/math]&deYearSort=1&YearType=number][founditems]
+dataPoints: [
+{ y: [math][1][/math], label: "Jan" },
+{ y: [math][1]+[2][/math], label: "Feb" },
+{ y: [math][1]+[2]+[3][/math], label: "Mar" },
+{ y: [math][1]+[2]+[3]+[4][/math], label: "Apr" },
+{ y: [math][1]+[2]+[3]+[4]+[5][/math], label: "May" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6][/math], label: "Jun" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7][/math], label: "Jul" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8][/math], label: "Aug" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9][/math], label: "Sep" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10][/math], label: "Oct" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11][/math], label: "Nov" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11]+[12][/math], label: "Dec" },
+]
+[/founditems][/search]
+
+	}
+
+]});
+chart.render();
+}
+</script>
+
+
+
+
+
+
+<img src="[fldr]/client/[theclient]/2020/graph_tithe.png" width=670 style="border:1px solid #000;" class="dontdisplay">
+
+
+
+<a href="[fldr]/graph/canvasjs/canvasjs.min.js">[fldr]/graph/canvasjs/canvasjs.min.js</a>
+
+
+<div id="Monthly_tithes" style="height: 280px; width: 670px;" class="noprint"></div>
+<script src="webdna/graph/canvasjs/canvasjs.min.js"></script>
+
+end
+
+[!]========================MONTHLY TITHES GRAPH=====================[/!]
+
+<br>
+
+<p class="content">
+
+
+<img src="[fldr]/client/[theclient]/2020/graph_history.png" width=670 style="border:1px solid #000;" class="dontdisplay">
+
+
+    <script src="[fldr]/graph/rgraph/RGraph.common.core.js" ></script>
+    <script src="[fldr]/graph/rgraph/RGraph.bar.js" ></script>
+<div class="noprint">
+    <div style="padding: 15px; display: inline-block" class="noprint">
+	<canvas id="cvs" width="670" height="250" >[No canvas support]</canvas>
+    </div>
+</DIV>
+    <script>
+        var bar = new RGraph.Bar({
+            id: 'cvs',
+data: [[search table=alltithe&neYearData=[blank]&YearSort=1&YearType=number][founditems]
+[math]([1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11]+[12])/1000[/math][hideif [index]=[numfound]],[/hideif]
+[/founditems][/search]],
+            options: {
+labels: [[search table=alltithe&neYearData=[blank]&YearSort=1&YearType=number][founditems]
+'[year]'[hideif [index]=[numfound]],[/hideif]
+[/founditems][/search]],
+                unitsPost: 'k',
+                shadow: false,
+                colors: ['#98A0C5'],
+                strokestyle: 'rgba(0,0,0,0)',
+                textSize: 10,
+                title: 'Yearly Tithes & Offerings',
+                numyticks: 5,
+                noxaxis: true,
+                gutterLeft: 30
+            }
+        }).draw();
+    </script>
+
+
+</p>
+
+
+
+
+
+
+
+
+
+
+
+<p style="page-break-before: always"></p>
+[continue]
+
+<li><b>Budget Performance</b>
+
+[!]==================
+[table name=proformadisbursement&fields=line,tag,acct_id,default_bal,classification,acct_title,sub_ledger,amount]
+[search table=trial_balance&neamountdatarq=0&eqclassificationdatarq=disbursement&linesort=1&linetype=number][founditems]
+[line]	[tag]	[acct_id]	[default_bal]	[classification]	[!]
+[/!][search db=acctg/data/2020/acct_chart.db&eqacct_iddata=[acct_id]][founditems][!]
+[/!][url][acct_title][/url]	[url][sub_ledger][/url][!]
+[/!][/founditems][/search][!]
+[/!]	[amount][/founditems][/search]
+[/table]
+[text]actual_opex=[search table=proformadisbursement&eqclassificationdatarq=disbursement&eqtagdatarq=gf][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/text]
+[text]budget_opex=[math][search db=acctg/data/2020/budget.db&eqsidedatarq=dr&eqexpdatarq=opex][!]
+[/!][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/search][!]
+[/!][/math][/text]
+[text]actual_capex=[!]
+[/!][math][search db=acctg/data/2020/cashflow_12.db&eqfund_columndatarq=unrestricted&eqsectiondatarq=invest_minus][!]
+[/!][founditems]+[amount][/founditems][!]
+[/!][/search][/math][/text]
+[text]budget_capex=[math][search db=acctg/data/2020/budget.db&eqsidedatarq=dr&eqexpdatarq=capex][!]
+[/!][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/search][!]
+[/!][/math][/text]
+=====================[/!]
+
+<p class="content">
+
+<table cellpadding=7 cellspacing=0 border=0 width=600 class="content">
+<tr><th class="top bottom" colspan=2>&nbsp;</th><th class="top bottom" align=right>Actual</th><th class="top bottom" align=right>Budget</th>
+<th class="top bottom" align=right>Variance</th></tr>
+
+
+
+<tr><td>Receipts</td><td>(a)</td><td align=right>2,207,450.87</td><td align=right>2,542,314.79&nbsp;</td><td align=right>(334,863.92)</td></tr>
+<tr><td class=bottom>Operating Expenses</td><td class="bottom">(b)</td><td class="bottom" align=right>(1,361,847.44)</td><td class="bottom" align=right>(1,517,019.75)</td><td class="bottom" align=right>155,172.31&nbsp;</td></tr>
+<tr><td>Excess after Operation</td><td>(c)</td><td align=right>845,603.43</td><td align=right>1,025,295.04&nbsp;</td><td align=right>(179,691.61)</td></tr>
+<tr><td>Adjustment for cash-basis</td><td>&nbsp;</td><td align=right>156,466.61</td><td align=right><span class="zero">&#151;</span></td><td align=right>156,466.61&nbsp;</td></tr>
+<tr><td class=bottom>Capitalized Expenses</td><td class="bottom">(d)</td><td class="bottom" align=right>(289,932.60)</td><td class="bottom" align=right>(1,236,000.00)</td><td class="bottom" align=right>946,067.40&nbsp;</td></tr>
+<tr><td class=thick>Net Receipts</td><td class="thick">(e)</td><td class="thick" align=right>712,137.44</td><td class="thick" align=right>(210,704.96)</td><td class="thick" align=right>922,842.40&nbsp;</td></tr>
+
+
+
+
+</table>
+<p>
+
+[!]=====================
+<table cellpadding=7 cellspacing=0 border=0 width=600 class="content">
+<tr><th class="top bottom" colspan=2>&nbsp;</th><th class="top bottom" align=right>Actual</th><th class="top bottom" align=right>Budget</th>
+<th class="top bottom" align=right>Variance</th><th class="top bottom">&nbsp;</th></tr>
+<tr><td>Receipts</td><td align=center>(a)</td>
+<td align=right>[format thousands .2f][actual_tithes][/format]</td>
+<td align=right>[format thousands .2f][budget_tithes][/format]</td>
+<td align=right>
+([format thousands .2f][math]([actual_tithes]-[budget_tithes])*-1[/math][/format])
+</td><td class="fa" style="color:red;font-size:24px;">&#xf0d7;
+</td></tr>
+
+
+<tr><td>Operating Expenses</td><td align=center>(b)</td>
+<td align=right>[format thousands .2f][actual_opex][/format]</td>
+<td align=right>[format thousands .2f][budget_opex][/format]</td>
+<td align=right>([format thousands .2f][math][actual_opex]-[budget_opex][/math][/format])
+</td><td class="fa" style="color:#50cca0;font-size:24px;">&#xf0d8;</td></tr>
+
+
+<tr><td class="top">Excess</td><td class="top">&nbsp;</td>
+<td align=right class="top">[format thousands .2f][math][actual_tithes]-[actual_opex][/math][/format]</td>
+<td align=right class="top">[format thousands .2f][math][budget_tithes]-[budget_opex][/math][/format]</td>
+<td align=right class="top">
+xx
+</td><td class="fa top" style="color:#50cca0;font-size:24px;">&#xf0d8;</td></tr>
+
+<tr><td>Adjustment</td><td>&nbsp;</td>
+<td align=right>xx</td>
+<td align=right>xxx</td>
+<td align=right>xx</td><td class="fa" style="color:#50cca0;font-size:24px;">&#xf0d8;</td></tr>
+
+
+<tr><td>Capital Expenditures</td><td align=center>(c)</td>
+<td align=right>
+[format thousands .2f][actual_capex][/format]</td>
+<td align=right>[format thousands .2f][budget_capex][/format]</td>
+<td align=right>([format thousands .2f][math][actual_capex]-[budget_capex][/math][/format])
+</td><td class="fa" style="color:#50cca0;font-size:24px;">&#xf0d8;</td></tr>
+
+</table>
+==============[/!]
+
+</p><p class="content">
+
+
+
+<table cellpadding=4 cellspacing=0 border=0 style="padding-left:5px;" class="content">
+<tr><td colspan=4><u>Comments on the variances:</u><p></td></tr>
+
+<tr><td valign=top>a.)</td><td valign=top width=150>Receipts</td><td valign=top>-</td><td>
+The 335k reduction of tithes & offerings may be attributed to the reduced visitor attendance during the (2020) pandemic, which would comprise to about 13%.
+<p></td></tr>
+<tr><td valign=top>b.)</td><td valign=top>Operating Expenses</td><td valign=top>-</td><td>
+The drop of the operating expense by 155k is due to unutilized expenses.
+Significant of which are: travels, conference & the modular class.<p>
+</td></tr>
+
+<tr><td valign=top>c.)</td><td valign=top>Excess after operation</td><td valign=top>-</td><td valign=top>
+Comparatively, the actual Excess of Receipts over the Operating Expenses - which is 38% of its corresponding receipts - 
+is lesser than what was projected of 40%, by 180k.<p>
+</td></tr>
+
+
+<tr><td valign=top>d.)</td><td valign=top>Capital Expenses</td><td valign=top>-</td><td valign=top>
+Capital expenditures likewise have unrealized projects / plans amounting to 946k.<p>
+</td></tr>
+
+<tr><td valign=top>e.)</td><td valign=top>Net Receipts</td><td valign=top>-</td><td valign=top>
+Instead for the Budget to end a balance with a negative (210k) - implying that the old reserves will be utilized; the actual outcome was a positive 712k. 
+Hence, a gap/difference of 922k between the actual & the budget has resulted.
+
+</td></tr>
+
+</table>
+
+</p>
+
+[!]
+<li><b>Year 2021 Projections</b>
+[/!]
+
+<div style="padding:25px;"></div>
+
+</ol>
+
+
+
+

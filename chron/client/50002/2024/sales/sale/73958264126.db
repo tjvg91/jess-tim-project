@@ -1,0 +1,9 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958264126	11/27/2024	17:48:46	T5			walk-in												
+2	73958264126	11/27/2024	17:49:00							Saba	10039	4	20						
+3	73958264126	11/27/2024	17:49:09							Vietnamese	10005	1	150						
+4	73958264126	11/27/2024	17:49:20							Cheese Sticks	10068	1	80						
+5	73958264126	11/27/2024	18:54:12							Chicken Curry	10055	1	190						
+6	73958264126	11/27/2024	18:59:01							Binagoongang Pork	10052	1	210						
+7	73958264126	11/27/2024	18:59:11							Spicy Beef Caldereta	10062	2	230						
+8	73958264126	11/27/2024	18:59:20							Banana Shake	10023	1	120						

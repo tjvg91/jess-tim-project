@@ -1,0 +1,18 @@
+Every year an amount of 6,000.00 pesos is allocated, for each serving pastor/elder for the purchase of books. 
+Any balance afterwards will be forwarded to the year that follows.<p>
+In 2022, a total of 18,000.00 (6,000 x 3) was allocated for the existing Three (3) elders.<p>
+The current balance for this account is as follows:<p>
+
+<table border=0 cellpadding=7 cellspacing=0 style="padding-left:25px;" class="content">
+
+<tr><th align=center class="top bottom">&nbsp;</th><th align=center class="top bottom">12/31/2021<br>Balance</th>
+<th align=center class="top bottom">2022<br>Allocation</th><th align=center class="top bottom">Available<br>Balance</th>
+<th align=center class="top bottom">2022<br>Purchases</th><th align=center class="top bottom left">Ending Balance<br>12/31/2022</th></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Pastor Nene</td><td align=right>(5,885.00)</td><td align=right>6,000.00</td><td align=right>115.00</td><td align=right>0.00</td><td align=right class="left">115.00</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Pastor Paul</td><td align=right>15,344.00</td><td align=right>6,000.00</td><td align=right>21,344.00</td><td align=right>3,300.00</td><td align=right class="left">18,044.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Pastor David</td><td align=right>6,000.00</td><td align=right>6,000.00</td><td align=right>12,000.00</td><td align=right>2,640.51</td><td align=right class="left">9,359.49</td></tr>
+
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top thick">TOTAL</td><td align=right class="top thick">14,441.95</td><td align=right class="top thick">18,000.00</td>
+<td align=right class="top thick">33,459.00</td><td align=right class="top thick">5,940.51</td><td align=right class="top thick left">27,518.49</td></tr>
+</table>

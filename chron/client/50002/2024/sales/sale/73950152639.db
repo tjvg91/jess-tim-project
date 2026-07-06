@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950152639	09/07/2024	14:37:19	Food panda			walk-in												
+2	73950152639	09/07/2024	14:37:38							The Basic Porkchop	10049	2	190						
+3	73950152639	09/07/2024	14:37:51							Pork Sinigang	10054	1	290						
+4	73950152639	09/07/2024	15:43:52							Binagoongang Pork	10052	2	210						
+5									y	Coke 		1	80						
+6	73950152639														292.5				

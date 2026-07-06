@@ -1,0 +1,8 @@
+Bank Deposits
+
+Schedule Bank Accounts:<p>
+<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;">
+<tr><th>Bank</th><th>Currency</th><th>Account Name</th><th>Account Number</th><th>SWIFT</th></tr>
+
+<tr><td>MBTC</td><td>Peso</td><td>Redeemer's Covenant Baptist Church of Cebu, Inc.</td><td>####</td><td>###</td></tr>
+</table>

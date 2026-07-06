@@ -1,0 +1,10 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950747815	09/13/2024	13:16:55	T5 201			walk-in												
+2	73950747815	09/13/2024	13:17:19							Burger Steak	10048	1	180						
+3	73950747815	09/13/2024	13:17:31							Spicy Beef Caldereta	10062	1	230						
+4	73950747815	09/13/2024	13:17:49							Spicy Chicken	10056	1	190						
+5	73950747815	09/13/2024	13:18:03							Bintana Roast Beef, with mash 	10060	1	220						
+6	73950747815	09/13/2024	13:18:12							Avocado Shake	10025	1	120						
+7	73950747815	09/13/2024	13:18:30							Iced Coffee	10002	1	100						
+8	73950747815	09/13/2024	13:18:38							Four Seasons Glass	10013	1	60						
+9	73950747815	09/13/2024	13:18:47							Mango Shake	10022	1	120						

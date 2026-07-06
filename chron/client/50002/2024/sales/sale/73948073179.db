@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948073179	08/17/2024	20:19:39	T2 144	cash		walk-in												
+2	73948073179	08/17/2024	20:20:16							The Negra	10051	1	200						
+3	73948073179	08/17/2024	20:20:33							Binagoongang Pork	10052	1	210						
+4	73948073179	08/17/2024	20:20:45							Chicken Curry	10055	1	190						
+5	73948073179	08/17/2024	20:21:03							Iced Tea Pitcher	10014	1	160						
+6	73948073179	08/17/2024	20:21:19							Plain Rice	10041	2	25						
+7	73948073179	08/17/2024	20:31:39							Thick Bestek	10050	1	190						

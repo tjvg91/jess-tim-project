@@ -1,0 +1,43 @@
+[!] check for user in Users.db[/!]
+[showif NotFound=[lookup db=Users.db&lookinField=user&value=[uppercase][username][/uppercase]&returnField=user&notFound=NotFound]]
+[authenticate Unauthorized User]
+[/showif]
+
+[!] Check password of user in Users.db[/!]
+[showif [url][encrypt][uppercase][password][/uppercase][/encrypt][/url]![url][lookup db=Users.db&lookinField=user&value=[uppercase][username][/uppercase]&returnField=pass&notFound=NotFound][/url]]
+[authenticate Unauthorized User]
+[/showif]
+
+[!] Check if user is in the group[/!]
+[search db=Users.db&groupsword=ww&wogroupsdatarq=[uppercase][groups][/uppercase]&equserdatarq=[uppercase][username][/uppercase]&eqpassdatarq=[url][encrypt][uppercase][password][/uppercase][/encrypt][/url]]
+  [showif [numFound]=0]
+    [authenticate Unauthorized User]
+  [/showif]
+[/search]
+
+[!] Check if user is expired[/!]
+
+
+[search db=Users.db&eqUSERdatarq=[uppercase][username][/uppercase]&leEXPIRE_DATEdatarq=[DATE]&EXPIRE_DATEtype=date]
+  [founditems]
+    [hideif [EXPIRE_DATE]=[raw][EXPIRE_DATE][/raw]]
+    [hideif [EXPIRE_DATE]=]
+     [authenticate Unauthorized User - Expired]
+    [/hideif]
+    [/hideif]
+  [/founditems]
+[/search]
+
+
+[!] In order for the new PROTECT "query" mode to work, the following string must be returned for a successfull authentication [/!]
+[showif [query_mode]=T]_WDNA_USER_AUTHENTICATED_[/showif]
+
+
+[!]
+Users.hdr fields
+
+user	pass	groups	expire_date	expire_del
+
+expire_date: 01/01/2001
+expire_del: T or F -  Removes the acount if expired
+[/!]

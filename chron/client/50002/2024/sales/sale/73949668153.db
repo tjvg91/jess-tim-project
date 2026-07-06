@@ -1,0 +1,10 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949668153	09/02/2024	18:55:53	G4 122			walk-in												
+2	73949668153	09/02/2024	18:56:17							The Negra	10051	1	200						
+3	73949668153	09/02/2024	18:56:26							Bintana Roast Beef, with rice or mash	10058	1	200						
+4	73949668153	09/02/2024	18:56:37							Spicy Beef Caldereta	10062	1	230						
+5	73949668153	09/02/2024	18:56:45							Thick Fries	10069	1	120						
+6	73949668153	09/02/2024	18:56:53							Mango-Banana Shake	10024	1	120						
+7	73949668153	09/02/2024	18:57:01							Hot Chocolate	10026	1	120						
+8	73949668153	09/02/2024	18:57:10							Hot Calamasi	10018	1	120						
+9	73949668153	09/02/2024	19:08:54							Plain Rice	10041	1	25						

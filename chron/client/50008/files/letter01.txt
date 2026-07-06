@@ -1,0 +1,173 @@
+
+[search db=[fldr]/client/[theclient]/form137_req.db&eqrefdata=[thisref]]
+[founditems]
+
+[!]===
+[idno]
+[syear]
+[grade_id]
+[teacher]
+[req_date]
+[school_name]
+[school_id]
+[school_addr]
+====[/!]
+
+
+
+<table border=0 cellpadding=0 cellspacing=0 style="width:650px;">
+<tr><td style="font-family:courier;font-size:14px;font-weight:bold; padding:14px;">
+
+<div style="padding-top:5px;"></div>
+
+<table cellpadding=0 cellspacing=0 border=0><tr><td>
+<img src="[fldr]/client/[theclient]/files/logo.png"  width=70 height=84>
+</td><td>&nbsp;</td><td style="font-family:sans-serif;font-size:14px;">
+Child Learning Foundation, Inc.<br>
+2nd Street Happy Valley Road, V. Rama Avenue,<br>
+Cebu City, Cebu Philippines 6000<br>
+Tel. No. 255-0523
+
+</td></tr></table>
+<hr>
+
+<div style="padding-top:50px;"></div>
+
+<table border=0 cellpadding=0 cellspacing=0><tr><td style="width:350px;">	
+&nbsp;
+</td><td valign=top>
+[format days_to_date %d %B %Y][math]{[req_date]}[/math][/format] 
+</td></tr></table>
+
+
+<div style="padding-top:50px;"></div>
+The Principal/Registrar<br>
+[capitalize][school_name]<br>
+[school_addr]<br>
+[/capitalize]
+
+[if [countchars][s_email][/countchars]=0]
+[then]
+<div style="padding-top:50px;"></div>
+[/then][else]
+<div style="padding-top:20px;"></div>
+Email Address: [s_email]
+<div style="padding-top:40px;"></div>
+[/else][/if]
+
+<div style="text-align:center;font-weight:bold;">REQUEST FOR SF10/FORM 137</div>
+<div style="padding-top:50px;"></div>
+
+
+	Sir / Madam:<br>
+	<p></p>
+	<p></p>
+	<div style="line-height:1.8;text-align:justify;text-justify:inter-word;">
+	<p style="text-indent:50px;">
+	Greetings!
+	</p>
+	<p style="text-indent:50px;">
+	Kindly furnish us a certified copy of SF 10 or Form 137 of 
+	<u>[uppercase][firstname] [mdlname] [lastname][hideif [countchars][extn][/countchars]=0] [extn][/hideif][/uppercase]</u> (LRN-[lrn])
+	who is temporarily enrolled
+	in our school upon presentation of 
+	[if "[sex]"="m"][then]his[/then][else][if "[sex]"="f"][then]her[/then][else]his/her[/else][/if][/else][/if] Form 138.
+	</p>
+
+	<p style="text-indent:50px;">
+	For reference, 
+	[if "[sex]"="m"][then]his[/then][else][if "[sex]"="f"][then]her[/then][else]his/her[/else][/if][/else][/if] 
+	last enrollment at your school 
+	was <u>[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[grade_id]][founditems][k12][/founditems][/search]</u> 
+	of School Year [syear]-[math][syear]+1[/math].
+
+	</p>
+	<p style="text-indent:50px;">
+	Your immediate response on this matter is highly appreciated.</p>
+	<p style="text-indent:50px;">
+	If however, [!]the afore-mentioned [/!] such form cannot be duly released, please let us know.
+	[!]thru email at registrar.clfinc@gmail.com[/!]
+	</p>
+
+	<p style="text-indent:50px;">
+	Thank you.
+	</p>
+
+</div>
+
+
+[table name=myrequests&fields=req_ref,the_req_date]
+[search db=[fldr]/client/[theclient]/form137_req.db&eqidnodata=[idno]&req_datesort=1&req_datetype=date][founditems]
+[index]	[req_date]
+[/founditems][/search]
+[/table]
+
+
+
+<table border=0 cellpadding=0 cellspacing=0><tr><td style="width:350px;" valign=top>
+	<div style="padding-left:1px;">
+	<div style="width:300px;border:1px solid #000;padding:5px;">
+	
+
+
+
+	[loop start=1&end=3]
+	[showif [index]=1][!]
+	[/!][search table=myrequests&eqreq_refdatarq=[index]][!]
+	[/!][[if [numfound]=1][then]x[/then][else]&nbsp;[/else][/if]][!]
+	[/!] First Request[hideif [numfound]=0][founditems][!]
+	[/!][hideif "[req_date]"="[the_req_date]"], [the_req_date][/hideif][!]
+	[/!][/founditems][/hideif][/search][!]
+	[/!][/showif][!]
+	
+	[/!][showif [index]=2] [!]
+	[/!][search table=myrequests&eqreq_refdatarq=[index]][!]
+	[/!][[if [numfound]=1][then]x[/then][else]&nbsp;[/else][/if]][!]
+	[/!] Second Request[hideif [numfound]=0][founditems][!]
+	[/!][hideif "[req_date]"="[the_req_date]"], [the_req_date][/hideif][!]
+	[/!][/founditems][/hideif][/search][!]
+	[/!][/showif][!]
+	
+	[/!][showif [index]=3][!]
+	[/!][search table=myrequests&eqreq_refdatarq=[index]][!]
+	[/!][[if [numfound]=1][then]x[/then][else]&nbsp;[/else][/if]][!]
+	[/!] Urgent Request[hideif [numfound]=0][founditems][!]
+	[/!][hideif "[req_date]"="[the_req_date]"], [the_req_date][/hideif][!]
+	[/!][/founditems][/hideif][/search][!]
+	[/!][/showif][!]
+	[/!]<br>
+	[/loop]
+	</div>
+	</div>
+	
+
+	
+
+</td><td valign=top>
+Sincerely,<br>
+<div style="background-image: url([fldr]/client/[theclient]/files/teena.png); background-repeat:no-repeat; width: 200px; height: 89px;padding-top:56px;">
+Cristina B. Villamor<br>
+School Registrar<br>
+registrar.clfinc@gmail.com</div>
+</td></tr></table>
+
+
+
+[/founditems]
+[/search]
+
+
+
+
+
+
+
+
+<i>Note: Please allow the bearer to hand carry the said form. Thank you.</i>
+
+<div style="padding-top:50px;"></div>
+
+</td></tr>
+</table>
+
+

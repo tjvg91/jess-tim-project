@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954267341	10/18/2024	18:42:21	T3			walk-in												
+2	73954267341	10/18/2024	18:42:44							Thick Bestek	10050	1	190						
+3	73954267341	10/18/2024	18:42:52							Canned Soda	10029	1	80						

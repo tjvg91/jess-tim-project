@@ -1,0 +1,44 @@
+<table border=0 cellpadding=0 cellspacing=0 width=728 style="border: 1px solid #000;[showif [temp]=6]height:100px;[/showif]">
+<tr><td valign=center width=100 align=center>
+<img src="[fldr]/client/[theclient]/files/logo.png" height=70 width=59 border=0 style="padding:2px;">
+</td><td  style="text-align: center; padding-top: 2px; padding-bottom: 5px;">
+<span style="font-family: times roman; font-size: 28px;">
+[search db=[fldr]/data/client.db&eqclient_iddata=[theclient]]
+[founditems][title][/founditems][/search]
+</span><br>
+School ID No. 404488<br>
+
+
+[!]
+<p><b>[deped]</b>
+[/!]
+</td><td width=220 align=center>
+
+<div style="padding-top:4px;padding-bottom:2px;border-left:1px solid #000;text-align:center;"><i class="fa">&#xf003;</i>
+[search db=[fldr]/client/[theclient]/pref.db&eqsectiondata=voucher_addr&seqsort=1&seqtype=number]
+[founditems]
+[section_value]<br>
+[/founditems]
+[/search]
+
+[search db=[fldr]/client/[theclient]/pref.db&eqsectiondata=voucher_tel&seqsort=1&seqtype=number]
+[hideif [numfound]=0]<i class="fa">&#xf095;</i> Tel. No. [founditems]
+[section_value]<br>
+[/founditems][/hideif]
+[/search]
+
+[search db=[fldr]/client/[theclient]/pref.db&eqsectiondata=facebook&seqsort=1&seqtype=number]
+[hideif [numfound]=0]<i class="fa">&#xf230;</i> [founditems]
+[section_value]<br>
+[/founditems][/hideif]
+[/search]
+
+</div>
+</td></tr></table>
+
+
+<div style="padding: 2px;"></div>
+
+<table width=728 border=0 cellpadding=0 cellspacing=0 style="border: 1px solid #000;"><tr>
+<td style="padding:[showif [temp]=4]4[/showif][showif [temp]=6]20[/showif][showif [temp]=9]2[/showif]px; text-align: center; font-weight: bold; font-size: 14px;">
+Form 137 - Learner’s Permanent Academic Record</td></tr></table>

@@ -1,0 +1,59 @@
+[!]===INC LIBRARY.txt====[/!]
+
+
+[search table=book_allowance&neacct_iddata=[blank]]
+<table cellpadding=12 cellspacing=0 style="padding-left:25px;" border=0>
+
+<tr><td class="thick">&nbsp;</td><td align=right class="thick">Beginning<br>Balance</td>
+<td align=right class="thick">Allocation</td><td align=right class="thick">Puchases</td><td align=right class="thick">Ending<br>Balance</td>
+<td width=150 class="thick">&nbsp;</td></tr>
+
+[founditems]
+<tr><td>
+[if "[notes_to_fs]"="edit"][then]
+<a href="acctg_ledger.tpl?[security]&theyear=2024&acct_id=[acct_id]" class="printable">[label]</a>[/then][else][label][/else][/if]
+</td>
+<td align=right>[format thousands .2f][beg_bal][/format]</td>
+<td align=right>[format thousands .2f][alloc][/format]</td>
+<td align=right>[format thousands .2f][purch][/format]</td>
+<td align=right>
+[format thousands .2f][math][beg_bal]+[alloc]-[purch][/math][/format]
+</td><td>
+
+
+
+<div style="background: #333;width:100%; border-radius:15px;">
+<div style="background-color: #69669f;color:#fff;border-radius:15px;text-align:right;padding:2px 5px;font-size:10px;[!]
+[/!]width:[math]([purch]/([beg_bal]+[alloc]))*100[/math]%;">
+[format .2f][math]([purch]/([beg_bal]+[alloc]))*100[/math][/format]%</div>
+</div>
+
+</td>
+[/founditems]
+
+
+<tr><td class="top thick">TOTAL</td>
+<td align=right class="top thick">
+[format thousands .2f][math][founditems]+[beg_bal][/founditems][/math][/format]
+
+</td><td align=right class="top thick">
+[format thousands .2f][math][founditems]+[alloc][/founditems][/math][/format]
+
+</td><td align=right class="top thick">
+[format thousands .2f][math][founditems]+[purch][/founditems][/math][/format]
+
+</td><td align=right class="top thick">
+
+
+
+[format thousands .2f][book_fund_bal][/format]
+
+
+</td>
+<td class="top thick">&nbsp;</td>
+</tr>
+
+
+</table>
+[/search]
+

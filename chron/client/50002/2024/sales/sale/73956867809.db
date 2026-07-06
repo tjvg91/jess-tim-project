@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956867809	11/13/2024	18:50:09	T5			walk-in												
+2	73956867809	11/13/2024	18:50:43							Kare-kare Bowl	10063	1	320						
+3	73956867809	11/13/2024	18:50:57							Paksiw na Liempo	10053	1	210						
+4	73956867809	11/13/2024	18:51:05							Plain Rice	10041	2	25						
+5	73956867809	11/13/2024	18:51:19							Mashed Potato	10042	1	25						
+6	73956867809	11/13/2024	18:51:29							Atchara	10035	1	20						
+7	73956867809	11/13/2024	18:51:39							Canned Soda	10029	1	80						

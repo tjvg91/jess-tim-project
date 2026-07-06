@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958054378	11/25/2024	15:06:18	T7			walk-in												
+2	73958054378	11/25/2024	15:06:35							Yakult - Lemon Shake	10020	1	120						
+3	73958054378	11/25/2024	15:06:49							Sagada Beans via V60	10007	1	120						
+4	73958054378	11/25/2024	15:06:58							Banana Cue ala Mode	10032	1	120						

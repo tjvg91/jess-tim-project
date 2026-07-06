@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73950158181	09/07/2024	16:09:41	T1 169			walk-in												
+2	73950158181	09/07/2024	16:09:58							Tuna Omelette	10064	1	150						
+3	73950158181	09/07/2024	16:10:07							Bintana Roast Beef, with rice or mash	10058	1	200						
+4	73950158181	09/07/2024	16:10:15							Mango Shake	10022	1	120						
+5	73950158181	09/07/2024	16:10:25							Canned Soda	10029	1	80						

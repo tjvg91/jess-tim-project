@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957458122	11/19/2024	16:08:42	T5			walk-in												
+2	73957458122	11/19/2024	16:08:59							Grilled Cheese Sandwich, Original	10070	3	80						
+3	73957458122	11/19/2024	16:09:08							Mango Shake	10022	1	120						
+4	73957458122	11/19/2024	16:09:16							Iced Tea Glass	10012	1	60						
+5	73957458122	11/19/2024	16:09:23							Iced Mocha	10001	1	100						
+6	73957458122	11/19/2024	16:09:36							Watermelon Shake	10021	1	120						

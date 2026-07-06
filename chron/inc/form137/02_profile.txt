@@ -1,0 +1,103 @@
+[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]]
+[founditems]
+
+
+
+<table width=728 border=0 cellpadding=5 cellspacing=0 style="border-top: 1px solid #000; border-right: 1px solid #000;"><tr>
+<td width=72 class="wrap">Name</td>
+<td width=326 class="wrap">
+	[if [findstring source=[lastname]&find=-]=0][!]
+	[/!][then][capitalize][lastname][/capitalize][/then][else][!]
+	[/!][getchars start=1&end=[findstring source=[lastname]&find=-]][capitalize][lastname][/capitalize][/getchars][!]
+	[/!][getchars start=[math][findstring source=[lastname]&find=-]+1[/math]&end=[countchars][lastname][/countchars]][!]
+	[/!][lowercase][lastname][/lowercase][/getchars][!]
+	[/!][/else][/if], [firstname] [extn] [mdlname][showif [countchars][mdlname][/countchars]<2].[/showif]
+
+</td>
+<td width=80 class="wrap">Sex</td>
+<td width=100 class="wrap">[showif "[sex]"="m"]Male[/showif][showif "[sex]"="f"]Female[/showif]</td>
+<td rowspan=5 width=150 style="border-left: 1px solid #000; border-bottom: 1px solid #000;background:#fff;">
+
+[!]
+[table name=photo&fields=picture][listfiles path=[clientid]/archive/photo/students/]
+[filename]
+[/listfiles][/table]
+[/!]
+
+<div style="position: relative;">
+
+[search table=photos&eqphotoiddata=[idno].jpg]
+[if [numfound]=0][then]
+	[showif "[sex]"="m"]<img src=[fldr]/img/male.png width=150 height=150>[/showif]
+	[showif "[sex]"="f"]<img src=[fldr]/img/female.png width=150 height=150>[/showif]
+[/then][else]
+	<img src=[fldr]/client/[theclient]/files/photo_stud/[myphoto]/[idno].jpg width=150 height=150>
+[/else][/if]
+[/search]
+
+
+[!]===omit by deped===[/!]
+<div style="position: absolute; top: 132px; padding-left: 40px;">
+<span style="background: white; padding-left: 5px; padding-right: 5px; font-size:10px;">
+ID No. [idno]</span></div>
+
+
+</div>
+		
+
+</td>
+</tr><tr>
+<td class="wrap">LRN</td>
+<td class="wrap">
+
+
+[if "[framework]"="bec"][then]
+
+	[if [countchars][lrn][/countchars]=0][then]
+	
+	<div style="padding:4px 0px;" contenteditable="true">Not Applicable</div>
+	[/then][else]
+	<span style="font-family: courier; font-size: 14px;"><b>
+	<a href="https://lis.deped.gov.ph/learner/search/dialog?lrn=[lrn]" title="Get Deped LIS" target=_blank style="color:#000;" class="printable">[lrn]</a>
+	</b></span>
+	[/else][/if]
+[/then][else]
+	<span style="font-family: courier; font-size: 14px;"><b>
+	<a href="https://lis.deped.gov.ph/learner/search/dialog?lrn=[lrn]" title="Get Deped LIS" target=_blank style="color:#000;" class="printable">[lrn]</a>
+	</b></span>
+[/else][/if]
+	
+
+
+
+</td>
+<td class="wrap">Citizenship</td>
+<td class="wrap">[citz]</td>
+</tr><tr>
+<td class="wrap">Father</td>
+<td class="wrap">[if [countchars][father][/countchars]=0][then] &nbsp; &#151;[/then][else][father][/else][/if]</td>
+<td class="wrap">Date of Birth</td>
+<td class="wrap">
+[!][format .2d][bmn][/format].[format .2d][bdy][/format].[byr][/!]
+	[showif [math][if [countchars][bmn][/countchars]=0][then]+0[/then][else]+1[/else][/if][!]
+	[/!][if [countchars][bdy][/countchars]=0][then]+0[/then][else]+1[/else][/if][!]
+	[/!][if [countchars][byr][/countchars]=0][then]+0[/then][else]+1[/else][/if][/math]=3]
+	[format days_to_date %b. %d, %Y][math]{[bmn]/[bdy]/[byr]}[/math][/format] 
+	[/showif]
+
+</td>
+</tr><tr>
+<td class="wrap">Mother</td>
+<td class="wrap">[if [countchars][mother][/countchars]=0][then] &nbsp; &#151;[/then][else][mother][/else][/if]</td>
+<td class="wrap">Place of Birth</td>
+<td class="wrap">[bplace]</td>
+</tr><tr>
+<td class="wrap">Address</td>
+<td colspan=3 class="wrap">[capitalize][address][!]
+[/!][showif [countchars][address][/countchars]>0], [/showif][bgy][!]
+[/!][showif [countchars][bgy][/countchars]>0],	[/showif][!]
+[/!][city],	[prov][/capitalize]
+</td>
+</tr></table>
+[/founditems]
+[/search]

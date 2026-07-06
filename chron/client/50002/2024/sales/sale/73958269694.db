@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958269694	11/27/2024	19:21:34	G4			walk-in												
+2	73958269694	11/27/2024	19:22:15							Spicy Chicken	10056	1	190						
+3	73958269694	11/27/2024	19:22:25							Plain Rice	10041	1	25						
+4	73958269694	11/27/2024	19:22:34							Mango Shake	10022	1	120						
+5	73958269694	11/27/2024	19:22:48							Iced Mocha	10001	1	100						

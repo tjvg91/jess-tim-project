@@ -1,0 +1,3 @@
+line	acct_id	tag	acct_title	sub_ledger	default_bal	classification
+1	10001	bs	Cash in Bank		dr	Current Asset
+2	10002	bs	Cash on hand		dr	Current Asset

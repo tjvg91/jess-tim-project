@@ -1,0 +1,715 @@
+[showif "[tab]"="[raw][tab][/raw]"]
+[text]tab=new[/text]
+[/showif]
+
+
+[!]======================
+Loyalty Policy
+======================[/!]
+[table name=loyalty_policy&fields=level,from,to]
+level	from	to
+110	103	110
+114	107	114
+[/table]
+
+
+
+
+[include [fldr]/inc/school/table_awards.txt]
+
+
+
+
+[!]==========	TESTING===
+[text]thegrade=94[/text]
+
+[if ([math]([thegrade])[/math]>94.99) & ([math]([thegrade])[/math]<100.1)][then]Gold[/then][else]
+	[if ([math]([thegrade])[/math]>92.99) & ([math]([thegrade])[/math]<95))][then]Silver[/then][else]
+	
+		[if ([math]([thegrade])[/math]>89.99) & ([math]([thegrade])[/math]<93)][then]Bronze[/then][else]
+		xx
+	
+		[/else][/if]
+	[/else][/if]
+[/else][/if]
+===========[/!]
+
+
+<table border=0 cellpadding="10" cellspacing=0 width=100%>
+
+
+<tr><td style="width:100px;padding:4px;text-align:center;border-top-left-radius:8px;;border-top-right-radius:8px;" [!]
+[/!]class="[if "[tab]"="new"][then]left top right[/then][else]bottom[/else][/if]" [!]
+[/!]onmouseover="this.style.backgroundColor='[if "[t]"="d"][then]#111[/then][else]#ddd[/else][/if]';" onmouseout="this.style.backgroundColor='';">
+
+
+
+	[!]===
+	<a href="[thispage]?[security]&tab=all" class="printable" style="text-decoration:none;">Active Students</a>
+	<button style="border:none;width:40px;padding:2px;border-radius:10px;;background:red;">
+	[search table=all_studs&eqlatest_sydatarq=[theyear]][numfound][/search]</button>====[/!]
+
+
+<a href="[thispage]?[security]&tab=new" class="printable" style="text-decoration:none;">New Students</a>
+
+
+</td>
+
+[search db=[fldr]/client/[theclient]/school_levels.db&neseqdata=[blank]&seqsort=1&seqtype=number][founditems]
+	[search table=all_studs&eqlatest_sydatarq=[theyear]&eqlatest_grdatarq=[seq]]
+	[hideif [numfound]=0]
+		<td style="width:60px;text-align:center;border-top-left-radius:8px;;border-top-right-radius:8px;" [!]
+		[/!]class="[if [subtab]=[seq]][then]left top right[/then][else]bottom[/else][/if]" [!]
+		[/!]onmouseover="this.style.backgroundColor='[if "[t]"="d"][then]#111[/then][else]#ddd[/else][/if]';" onmouseout="this.style.backgroundColor='';">
+		
+		<a href="[thispage]?[security]&tab=grade&subtab=[seq]&theyear=[theyear]" class="printable noprint" style="text-decoration:none;">[k12]</a> 
+		[showif "[grad]"="yes"]<i class="fa">&#xf19d;</i>[/showif]<span class="printthis">[grade]</span>
+		
+		
+		</td>
+	[/hideif]
+	[/search]
+[/founditems][/search]
+</tr>
+
+
+
+
+
+<tr><td colspan="17" class="left right bottom" style="padding:17px;">
+
+[showif "[tab]"="grade"]
+
+[search table=all_studs&eqlatest_sydatarq=[theyear]&eqlatest_grdatarq=[subtab][!]
+[/!]&desexsort=1&lastnamesort=2&firstnamesort=3]
+
+
+
+<div style="padding-bottom:15px;">
+	<table border=0><tr><td>
+	<span class="remarks"><span class="left top right bottom" style="border-radius:17px;padding:7px;">[numfound] student[hideif [numfound]<2]s[/hideif]</span></span>
+	</td><td>
+	
+	<button onclick="exportTableToExcel('tblData')" class="noprint">Export Table Data To Excel File</button>
+	</td><td>&nbsp;</td><td>
+	
+	SY: [theyear]-[math][theyear]+1[/math] 
+		[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[subtab]]
+		[founditems]
+		[k12]
+		[/founditems]
+		[/search]
+
+
+[!]========Section to delete partially accomplished cards STARTS==============[/!]	
+
+[showif "[role]"="author"]
+[hideif "[showdeletablecards]"="yes"]
+<a href="[thispage]?[security]&tab=[tab]&subtab=[subtab]&showdeletablecards=yes"><button>Reset all 
+[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[subtab]][founditems][k12][/founditems][/search] 
+generated class Cards (grades will be deleted)</button></a>
+[/hideif]
+[/showif]
+
+[showif "[showdeletablecards]"="yes"]
+[!]======
+deletable existing class cards to replace
+this is useful during an update of partial, meaning not yet 4-quarter
+interim cards
+<pre>*table name=deletable_cards&fields=seq,cards_exist][founditems]
+[index]	[search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodatarq=[idno]&eqsyeardatarq=[theyear]][!]
+[/!][founditems][!]
+[/!][hideif [search table=card&eqcarddata=[class].db][numfound][/search]=0][!]
+[/!][class][/hideif][/founditems][/search][/founditems]
+[/table*</pre>
+=====[/!]
+[table name=deletable_cards&fields=seq,cards_exist][founditems]
+[index]	[search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodatarq=[idno]&eqsyeardatarq=[theyear]][!]
+[/!][founditems][!]
+[/!][showif "[school]"="clf"][hideif [search table=card&eqcarddata=[class].db][numfound][/search]=0][!]
+[/!][class][/hideif][/showif][/founditems][/search][/founditems]
+[/table]
+
+[search table=deletable_cards&necards_existdata=[blank]]
+<span style="background:red;">WARNING: All <span class="blink">[numfound]</span> (blinking) 
+[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[subtab]]
+[founditems][k12][/founditems][/search] filled cards will be deleted! Are you sure?</span>
+<a href="[thispage]?[security]&tab=[tab]&subtab=[subtab]&showdeletablecards=yes&confirmdeletethesecards=yes"><button>YES</button></a> 
+<a href="[thispage]?[security]&tab=[tab]&subtab=[subtab]"><button>NO</button></a>
+
+[showif "[confirmdeletethesecards]"="yes"]
+[founditems]
+[deletefile file=[fldr]/client/[theclient]/files/card/[cards_exist].db]
+[/founditems]
+[redirect url=[url][thispage]?[security]&tab=[tab]&subtab=[subtab]&alert=yes[/url]]
+[wait][flushcache][flushdatabases]
+reload....
+[/showif]
+
+[/search]
+[/showif]
+
+[showif "[alert]"="yes"]Deleted[/showif]
+[!]========Section to delete partially accomplished cards ENDS==============[/!]
+
+
+[table name=grade_files&fields=year_files]
+[listfiles path=[fldr]/client/[theclient]/grades/][filename]
+[/listfiles]
+[/table]
+
+
+
+
+[if [search table=grade_files&eqyear_filesdata=[theyear].db][numfound][/search]=0][then]
+No Grades File[/then][else]
+[search db=[fldr]/client/[theclient]/grades/[theyear].db&eqgradedata=[!]
+[/!][search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[subtab]][!]
+[/!][founditems][grade][/founditems][/search]&seqsort=1&seqtype=number]
+<a href="school_set.tpl?[security]&display_set=school_grades&totit_spreadsheet=[theyear]" class="printable">[numfound]</a>[/search]=[numfound]
+[/else][/if]
+
+
+
+
+
+
+
+
+</td></tr></table>
+</div>
+
+
+
+
+
+
+          
+
+<div>
+
+<script type="text/javascript" src="[fldr]/lib/sort-table.js"></script>
+
+	<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;" class="js-sort-table" id="tblData">
+		<tr><th>Seq</th><td>ID No.</th><td>LRN</th><th>Name</th><td>Sex</th>
+	<th width=50 class="noprint">&nbsp;</th>
+	<th>Custom</th>
+	<th style="border:none;" class="noprint">&nbsp;</th><th align=center>
+	[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[subtab]][founditems][k12][/founditems][/search]<br>
+	<b>FG</b>
+	
+	</th><th align=center 
+	title="SY 2022-2023 honorary awards only apply for Grades 5 thru 10">
+	Award
+	</th><th>
+		
+		<table cellpadding=0 cellspacing=0 border=0 width=100%><td><td>Enrollment</td><td class="noprint">
+		<div style="white-space:nowrap;padding-left:10px;">
+		<span style="padding:0px 3px;border-radius:5px;" class="top right bottom left">w/ grades</span> &nbsp;
+		<span style="padding:0px 3px;border-radius:5px;background-color:red;" class="top right bottom left">no card</span> &nbsp; 
+		<span style="padding:0px 3px;border-radius:5px;background-color:blue;" class="top right bottom left">no FG</span> &nbsp; 
+		<span style="padding:0px 3px;border-radius:5px;background-color:green;" class="top right bottom left">Non-CLF</span> 
+		</div>
+		</td><td class="noprint" align=right style="padding-left:10px;white-space:nowrap;">
+		
+		
+		[if [subtab]=114][then]
+		Loyalty <span class="fa" title="Loyalty award" style="color:#0EBAC5;">&#xf004;</span>
+		[/then][else]
+		[showif [subtab]=110]
+		Loyalty <span class="fa" title="Loyalty award" style="color:#0EBAC5;">&#xf004;</span>
+		[/showif]
+		[/else][/if]
+		
+		
+		</td></tr></table>
+		
+
+	</th></tr>
+
+[!]===this table is found in student.tpl (thispage) & list_current.TXT====[/!]
+[table name=diploma&fields=diploma_grade,ang_grado,papel,canva_cert]
+104	K2	pre-elementary education	pre_elem.png
+110	G6	elementary	elem.png
+114	G10	junior high school	junior_high.png
+[/table]
+
+
+
+
+
+
+	[founditems]
+	<tr class="[!]
+	[/!][if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td>[index]
+	
+	
+			
+	</td><td>
+	<div style="cursor:pointer;width:50px;" class="optiondown">
+	[idno]	<i class="fa noprint">&#xf0d7;</i>
+		<div class="optiondown-content top right bottom left" style="text-align:left;left:0;min-width: 170px;">
+			<a href="student.tpl?[security]&idno=[idno]&school_action=getprofile"><i class="fa">&#xf2c0;</i> &nbsp; Profile</a>
+			<a href="student.tpl?[security]&idno=[idno]&school_action=form137"><i class="fa">&#xf016;</i> &nbsp; Form 137</a>
+			
+			[showif "[search db=[fldr]/client/[theclient]/local_right.db&equiddata=[uid]][founditems][deped][/founditems][/search]"="y"]
+	
+			[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[subtab]][founditems]
+			<a href="https://lis.deped.gov.ph/learner/search/dialog?lrn=[lrn][!]
+			[/!]&school_id=404488&term_id=[term_id]&cancel=%2Fenrolment%2Fformal%2F10437536&callback=%2Fenrolment%2Fk10%3Fschool_class_id%3D104375[term_id][!]
+			[/!]" title="Enroll LIS" target=_blank><i class="fa">&#xf19c;</i> &nbsp; Enroll [grade] LIS</a>
+			[/founditems][/search]
+			
+			[/showif]
+
+			
+			[if [search table=diploma&eqdiploma_gradedata=[subtab]][numfound][/search]=0][then]
+			<a href="" style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];cursor:not-allowed;">[!]
+			[/!]<i class="fa">&#xf006;</i> &nbsp; Diploma / Loyalty</a>
+			[/then][else]
+			<a href="student.tpl?[security]&idno=[idno]&theyear=[theyear]&school_action=diploma&get_diploma_id=[idno]">[!]
+			[/!]<i class="fa">&#xf006;</i> &nbsp; Diploma / Loyalty</a>
+			[/else][/if]
+			
+
+		
+		</div> 
+	</div>
+	
+
+	</td><td>
+	
+
+
+	[if [countchars][lrn][/countchars]=0][then]
+		
+		[if [subtab]<104][then]Not Applicable[/then][else]
+			<div style="text-align:center;"><span class="top right bottom left" style="padding:2px 6px;border-radius:15px;background: #f0ad4e;">
+			<a href="https://lis.deped.gov.ph/learner/search/dialog/searchName?search%5Blast_name%5D=[lastname][!]
+			[/!]&search%5Bfirst_name%5D=[listwords words=[firstname]][hideif [index]=1]+[/hideif][word][/listwords][!]
+			[/!]&submit=" target=_blank style="text-decoration:none;color:#fff;" title="Find LRN">Lookup</a></span></div>
+		[/else][/if]
+	[/then][else]
+	<a href="https://lis.deped.gov.ph/learner/search/dialog?lrn=[lrn]" title="Deped LIS" target=_blank class="printable">[lrn]</a>
+	[/else][/if]
+
+	
+	</td>
+	
+	<td>
+	
+	[if [findstring source=[lastname]&find=-]=0]
+	[then][capitalize][lastname][/capitalize][/then][else]
+	[getchars start=1&end=[findstring source=[lastname]&find=-]][capitalize][lastname][/capitalize][/getchars][!]
+	[/!][getchars start=[math][findstring source=[lastname]&find=-]+1[/math]&end=[countchars][lastname][/countchars]][!]
+	[/!][lowercase][lastname][/lowercase][/getchars]
+	[/else][/if], [firstname] [hideif [countchars][extn][/countchars]=0][extn][/hideif]
+	
+	[hideif [countchars][mdlname][/countchars]=0][getchars start=1&end=1][mdlname][/getchars].[/hideif]
+	[hideif [countchars][new][/countchars]=0]
+	<span style="font-size:8px;border-radius:5px;padding:1px 4px;vertical-align:text-top;" class="top right bottom left" title="New">[!]
+	[/!]<a href="student.tpl?[security]&theyear=[theyear]&idno=[idno]&school_action=req_ltr" class="printable" style="text-decoration:none;">[!]
+	[/!][new]</a></span>
+	[/hideif]
+	
+	</td><td align=center>
+	[uppercase][sex][/uppercase]</td><td align=center class="noprint"> &nbsp;</td>
+	<td>
+	
+	
+	
+	
+	[hideif [countchars][bmn][bdy][byr][/countchars]<5]
+	[math date]{[bmn]/[bdy]/[byr]}[/math]
+	[/hideif]
+	
+	
+	
+	</td>
+	<td style="border:none;" class="noprint">&nbsp;</td><td align=center>
+	
+
+	
+	
+	[search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodatarq=[idno]&eqsyeardatarq=[theyear]]
+	[founditems]
+		
+		[!]<a href="[thispage]?[security]&school_subaction=edit_card&tab=[tab]&subtab=[subtab]&class=[class]&theyear=[theyear]&idno=[idno]">[/!]
+
+
+	
+		<a href="student.tpl?[security]&idno=[idno]&school_action=form137&class=[class]&school_subaction=edit_card&level=[level]" style="text-decoration:none;" class="printable">
+		
+		[if [countchars][listfiles path=[fldr]/client/[theclient]/files/card/&name=[class]&exact=f][filename][/listfiles][/countchars]=0][then]
+		<i class="fa noprint" title="Get grades">&#xf0f6;</i>
+		
+		[!]===pax [theyear]  ===[/!]
+		[/then][else]
+		
+		
+		[search db=[fldr]/client/[theclient]/files/card/[class].db&eqseriesdata=99][founditems]
+			[if [countchars][fg][/countchars]=0][then]<i class="fa">&#xf016;</i>[/then][else]
+			[format .2f][fg][/format]
+			[/else][/if]
+		[/founditems][/search]
+		
+		
+
+		
+		[/else][/if]
+		</a>
+
+	[/founditems]
+	
+
+	
+	[/search]
+	</td><td align=center>
+
+
+	[if [theyear]=[currentyear]][then]
+
+		[if [subtab]>108][then]
+		
+	[!]=======award detect begin===========[/!]
+
+	[search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodatarq=[idno]&eqsyeardatarq=[theyear]]
+	[founditems]
+	[hideif [countchars][listfiles path=[fldr]/client/[theclient]/files/card/&name=[class]&exact=f][filename][/listfiles][/countchars]=0]
+	[text]grade_[idno]=[search db=[fldr]/client/[theclient]/files/card/[class].db&eqseriesdata=99][founditems][fg][/founditems][/search][/text]
+	
+	//
+	[search db=[fldr]/client/[theclient]/files/card/[class].db&rnq1datarq=40 79.999&neq1datarq=0&seriessort=1&q1type=number][numfound][/search]+[!]
+		[/!][search db=[fldr]/client/[theclient]/files/card/[class].db&rnq2datarq=40 79.999&neq2datarq=0&seriessort=1&q2type=number][numfound][/search]+[!]
+		[/!][search db=[fldr]/client/[theclient]/files/card/[class].db&rnq3datarq=40 79.999&neq3datarq=0&seriessort=1&q3type=number][numfound][/search]+[!]
+		[/!][search db=[fldr]/client/[theclient]/files/card/[class].db&rnq4datarq=40 79.999&neq4datarq=0&seriessort=1&q4type=number][numfound][/search]
+		//
+		[showif [math][search db=[fldr]/client/[theclient]/files/card/[class].db&rnq1datarq=40 79.999&neq1datarq=0&seriessort=1&q1type=number][numfound][/search]+[!]
+		[/!][search db=[fldr]/client/[theclient]/files/card/[class].db&rnq2datarq=40 79.999&neq2datarq=0&seriessort=1&q2type=number][numfound][/search]+[!]
+		[/!][search db=[fldr]/client/[theclient]/files/card/[class].db&rnq3datarq=40 79.999&neq3datarq=0&seriessort=1&q3type=number][numfound][/search]+[!]
+		[/!][search db=[fldr]/client/[theclient]/files/card/[class].db&rnq4datarq=40 79.999&neq4datarq=0&seriessort=1&q4type=number][numfound][/search][/math]=0]
+	
+				[if ([math]([interpret][grade_[idno]][/interpret])[/math]>96) & ([math]([interpret][grade_[idno]][/interpret])[/math]<100.1)]
+							[then]Gold[/then][else][!]
+						[/!][if ([math]([interpret][grade_[idno]][/interpret])[/math]>93.09) & ([math]([interpret][grade_[idno]][/interpret])[/math]<96.1)]
+						[then]Silver[/then][else][!]
+							[/!][if ([math]([interpret][grade_[idno]][/interpret])[/math]>89.99) & ([math]([interpret][grade_[idno]][/interpret])[/math]<93.1)]
+							[then]Bronze[/then][else][!]
+							[/!]&nbsp;[/else][/if][!]
+						[/!][/else][/if][!]
+				[/!][/else][/if]
+		[/showif]
+	
+	
+	[/hideif]
+	[/founditems]
+	[/search]
+	
+	[!]=======award detect end===========[/!]
+
+		
+		[/then][else]
+		
+		
+		
+		[search db=[fldr]/client/[theclient]/awards.db&eqclassdata=[!]
+		[/!][search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodatarq=[idno]&eqsyeardatarq=[theyear]][!]
+		[/!][founditems][class][/founditems][/search]][!]
+		[/!][hideif [numfound]=0]
+		[showif [numfound]=1]<i class="fa">&#xf005;</i>[/showif]
+		[/hideif]
+		[showif [numfound]>1]
+		[loop start=1&end=[numfound]]<i class="fa">&#xf005;</i>[/loop]
+		[/showif]
+		[/search]
+		
+	
+		
+		[/else][/if]
+
+	[/then][else]
+	
+award section	
+	
+	[/else][/if]
+	
+	
+	</td><td>
+	
+
+		
+		<div class="printthis">
+		<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td valign=top>
+		[search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodatarq=[idno]&levelsort=1&leveltype=number]
+		[founditems]
+			[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[level]][founditems][grade][/founditems][/search]
+		[/founditems]
+		[/search]
+		</td><td align=right valign=top>
+		[search table=loyalty_policy&eqleveldata=[subtab]]
+		[hideif [numfound]=0]
+			[showif 8=[!]
+				[/!][search db=[fldr]/client/[theclient]/school_enroll.db&eqschooldatarq=clf&eqidnodatarq=[idno]&rnleveldatarq=[!]
+				[/!][founditems][from] [to][/founditems]&levelsort=1&leveltype=number&levelsumm=t][!]
+				[/!][numfound][/search]]<span class="fa">&#xf08a;</span>[!]
+			[/!][/showif]
+		[/hideif]
+		[/search]
+		</td></tr></table>
+		</div>
+		
+
+		<div class="noprint">
+		<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td valign=top>
+		
+		[search db=[fldr]/client/[theclient]/school_enroll.db&eqidnodatarq=[idno]&levelsort=1&leveltype=number]
+		[founditems]
+			<a href="student.tpl?[security]&idno=[idno]&school_action=form137&class=[class]&school_subaction=edit_card&level=[level]" style="text-decoration:none;" class="printable">[!]
+			[/!]<span title="[syear]" style="white-space: nowrap;"><span style="padding:0px 3px;border-radius:5px;line-height: 210%;[!]
+			
+			[/!][showif [search table=card&eqcarddata=[class].db][numfound][/search]=0]background-color:red;[/showif][!]
+			
+			[/!][showif [hideif [search table=card&eqcarddata=[class].db][numfound][/search]=0][!]
+			[/!][countchars][search db=[fldr]/client/[theclient]/files/card/[class].db&eqseriesdata=99][founditems][fg][/founditems][/search][/countchars][!]
+			[/!][/hideif]=0]background:blue;[/showif][!]
+			[/!][hideif "[school]"="clf"]background:green;[/hideif][!]
+			[/!]" class="top right bottom left[!]
+			
+			[/!][showif "[showdeletablecards]"="yes"][showif [search table=deletable_cards&eqcards_existdata=[class]][numfound][/search]=1] blink[/showif][/showif]">[!]
+			[/!][!]
+			[/!][search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[level]][founditems][grade][/founditems][/search][!]
+			[/!]</span></a></span>&nbsp;
+		[/founditems]
+		[/search]
+		</td><td>&nbsp;</td><td align=right valign=top>
+		
+[!]==============EXPANDED==========		
+		[showif [subtab]=110]
+			[showif 8=[!]
+			[/!][search db=[fldr]/client/[theclient]/school_enroll.db&eqschooldatarq=clf&eqidnodatarq=[idno]&rnleveldatarq=[!]
+			[/!][search table=loyalty_policy&eqleveldata=[subtab]][founditems][from] [to][/founditems][/search]&levelsort=1&leveltype=number&levelsumm=t][!]
+			[/!][numfound][/search]]<span class="fa">&#xf004;</span>[!]
+			[/!][/showif]
+		[/showif]
+		[showif [subtab]=114]
+			[showif 8=[!]
+			[/!][search db=[fldr]/client/[theclient]/school_enroll.db&eqschooldatarq=clf&eqidnodatarq=[idno]&rnleveldatarq=[!]
+			[/!][search table=loyalty_policy&eqleveldata=[subtab]][founditems][from] [to][/founditems][/search]&levelsort=1&leveltype=number&levelsumm=t][!]
+			[/!][numfound][/search]]<span class="fa">&#xf004;</span>[!]
+			[/!][/showif]
+		[/showif]
+==================================[/!]
+
+		[search table=loyalty_policy&eqleveldata=[subtab]]
+		[hideif [numfound]=0]
+			[showif 8=[!]
+				[/!][search db=[fldr]/client/[theclient]/school_enroll.db&eqschooldatarq=clf&eqidnodatarq=[idno]&rnleveldatarq=[!]
+				[/!][founditems][from] [to][/founditems]&levelsort=1&leveltype=number&levelsumm=t][!]
+				[/!][numfound][/search]]<span class="fa" title="Loyalty award" style="color:#0EBAC5;padding:6px 2px;">&#xf004;</span>[!]
+			[/!][/showif]
+		[/hideif]
+		[/search]
+
+		</td></tr></table>
+
+		
+		</div>
+
+	
+	
+	
+	</td></tr>
+	[/founditems]
+	</table>
+	
+</div>
+[/search]
+[/showif]
+
+[showif "[tab]"="new"]
+
+[table name=count_new&fields=idno,level,new][search db=[fldr]/client/[theclient]/school_enroll.db&eqsyeardata=[theyear]][founditems]
+[idno]	[level]	[search db=[fldr]/client/[theclient]/school_enroll.db&eqsyeardatarq=[math][syear]-1[/math]&eqidnodatarq=[idno]][showif [numfound]=0]new[/showif][/search]
+[/founditems][/search][/table]
+
+[search table=count_new&eqnewdata=new&levelsort=1&leveltype=number]
+
+New Student[showif [numfound]>1]s[/showif]: [numfound]
+<table cellpadding=7 cellspacing=0 border=1 style="border-collapse: collapse;">
+[founditems]
+<tr class="[!]
+	[/!][if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td>[index]</td><td>
+
+<span class="remarks">[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[level]][founditems][k12][/founditems][/search]</span>
+
+</td><td align=center>
+
+[search db=[fldr]/client/[theclient]/school_profile.db&eqidnodata=[idno]][founditems]
+	
+	[if [countchars][lrn][/countchars]=0][then]
+		[if [level]<104][then]N/A[/then][else]
+			<div style="text-align:center;"><span class="top right bottom left" style="padding:1px 6px;border-radius:15px;background: #f0ad4e;">
+			<a href="https://lis.deped.gov.ph/learner/search/dialog/searchName?search%5Blast_name%5D=[lastname][!]
+			[/!]&search%5Bfirst_name%5D=[listwords words=[firstname]][hideif [index]=1]+[/hideif][word][/listwords][!]
+			[/!]&submit=" target=_blank style="text-decoration:none;color:#fff;" title="Find LRN">Lookup</a></span></div>
+		[/else][/if]
+	[/then][else]
+			<a href="https://lis.deped.gov.ph/learner/search/dialog?lrn=[lrn]" title="Deped LIS" target=_blank class="printable">[lrn]</a>
+	[/else][/if]
+	
+	</td><td>
+
+<a href="main.tpl?[security]&theyear=[theyear]&school_action=search&q=[idno]" class="printable">
+[lastname], [firstname] [hideif [countchars][extn][/countchars]=0][extn][/hideif] [mdlname]</a>
+	</td><td>[uppercase][sex][/uppercase]
+	</td><td>
+	
+	[showif [math]+[if [countchars][bmn][/countchars]=0][then]0[/then][else]1[/else][/if][!]
+	[/!]+[if [countchars][bdy][/countchars]=0][then]0[/then][else]1[/else][/if][!]
+	[/!]+[if [countchars][byr][/countchars]=0][then]0[/then][else]1[/else][/if][!]
+	[/!][/math]=3][math date]{[bmn]/[bdy]/[byr]}[/math][/showif]
+	
+[/founditems][/search]
+</td><td>
+
+
+
+[search db=[fldr]/client/[theclient]/form137_req.db&eqidnodata=[idno]]
+
+<a href="student.tpl?[security]&theyear=[theyear]&idno=[idno]&school_action=req_ltr" class="printable">
+[if [numfound]=0][then]No Request[/then][else][founditems][school_id] - 
+[search db=[fldr]/client/[theclient]/school_names.db&eqschool_iddata=[school_id]][founditems]
+[school_name] ([req_date])[/founditems][/search]
+[/founditems]
+[/else][/if]</a>
+
+[/search]
+</td>
+</tr>
+[/founditems]
+</table>
+[/search]
+
+
+
+
+[/showif]
+
+[showif "[tab]"="all"]
+
+[text]max_display=30[/text]
+
+[search table=all_studs&eqlatest_sydatarq=[theyear]&latest_grsort=1&latest_grtype=number[!]
+[/!]&desexsort=2&lastnamesort=3firstnamesort=4&max=[max_display]&startat=[starthere]]
+
+<div style="padding-bottom:15px;">
+<span class="left top right bottom" style="border-radius:17px;padding:7px;">[numfound] student[hideif [numfound]<2]s[/hideif]</span>
+
+
+[shownext position=begin&max=1]
+<a href="[thispage]?[security]&tab=all&starthere=[start]" style="padding:8px;text-decoration:none;" class="printable">
+<i class="fa">&#xf053;</i></a>
+[/shownext]
+
+[shownext position=begin]
+<a href="[thispage]?[security]&tab=all&starthere=[start]" style="padding:8px;12px;text-decoration:none;" class="printable" [!]
+[/!]onmouseover="this.style.color='#red';" onmouseout="this.style.color='';">
+[math]ceil([end]/[max_display])[/math]</a>
+[/shownext]
+
+[shownext position=middle]
+[showif [math]ceil([end]/[max_display])[/math]=1]&nbsp; &nbsp;[/showif]
+<b style="background-color:#0078D4;padding:8px 12px;color:#fff;">[math]ceil([end]/[max_display])[/math]</b>
+[/shownext]
+
+[shownext position=end]
+<a href="[thispage]?[security]&tab=all&starthere=[start]" style="padding:8px;text-decoration:none;" class="printable" [!]
+[/!]onmouseover="this.style.color='red';" onmouseout="this.style.color='';">[math]ceil([end]/[max_display])[/math]</a>
+[/shownext]
+
+[shownext position=end&max=1]
+<a href="[thispage]?[security]&tab=all&starthere=[start]" style="padding:8px;text-decoration:none;" class="printable"><i class="fa">&#xf054;</i></a>
+
+[/shownext]
+</div>
+<div>
+	<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;" class="js-sort-table">
+	<tr><th class="js-sort-none">Seq</th><td class="js-sort-none">ID No.</th><td class="js-sort-none">LRN</th><th class="js-sort-string">Name</th><td>Sex</th>
+	[!]<th class="js-sort-none">School Year</th>[/!]
+	<th>Grade</th>
+	<th class="js-sort-none">History</th><th>Pic 2022</th><th width=180>Mother</th>
+	</tr>
+	[founditems]
+	<tr><td>[index]</td><td>
+	<a href="main.tpl?[security]&theyear=[theyear]&school_action=search&q=[idno]" class="printable">[idno]</a>
+	</td><td>[lrn]</td><td>[lastname], [firstname]</td><td align=center>
+	[uppercase][sex][/uppercase]</td>
+	[!]<td>[latest_sy]-[math][latest_sy]+1[/math]</td>[/!]
+	<td>
+	[search db=[fldr]/client/[theclient]/school_levels.db&eqseqdata=[latest_gr]]
+	[founditems]
+	[k12]
+	[/founditems]
+	[/search]
+	</td><td>[new]</td>
+	<td>
+
+	
+	
+	<img src=[fldr]/client/[theclient]/files/photo_stud/2022/[idno].jpg height=45 style="border-radius:50%;">
+	
+	</td><td>&nbsp;</td>
+	</tr>
+	[/founditems]
+	
+	</table>
+</div>
+<div>&nbsp;</div>
+
+<div style="padding-bottom:15px;">
+<span class="left top right bottom" style="border-radius:17px;padding:7px;">[numfound] students</span>
+
+
+[shownext position=begin&max=1]
+<a href="[thispage]?[security]&tab=all&starthere=[start]" style="padding:8px;text-decoration:none;" class="printable">
+<i class="fa">&#xf053;</i></a>
+[/shownext]
+
+[shownext position=begin]
+<a href="[thispage]?[security]&tab=all&starthere=[start]" style="padding:8px;12px;text-decoration:none;" class="printable" [!]
+[/!]onmouseover="this.style.color='#red';" onmouseout="this.style.color='';">
+[math]ceil([end]/[max_display])[/math]</a>
+[/shownext]
+
+[shownext position=middle]
+[showif [math]ceil([end]/[max_display])[/math]=1]&nbsp; &nbsp;[/showif]
+<b style="background-color:#0078D4;padding:8px 12px;color:#fff;">[math]ceil([end]/[max_display])[/math]</b>
+[/shownext]
+
+[shownext position=end]
+<a href="[thispage]?[security]&tab=all&starthere=[start]" style="padding:8px;text-decoration:none;" class="printable" [!]
+[/!]onmouseover="this.style.color='red';" onmouseout="this.style.color='';">[math]ceil([end]/[max_display])[/math]</a>
+[/shownext]
+
+[shownext position=end&max=1]
+<a href="[thispage]?[security]&tab=all&starthere=[start]" style="padding:8px;text-decoration:none;" class="printable"><i class="fa">&#xf054;</i></a>
+
+[/shownext]
+</div>
+
+
+
+[/search]
+[/showif]
+
+
+
+
+
+
+</td></tr>
+</table>
+
+
+* SY 2022-2023 honorary awards only apply for Grades 5 thru 10
+

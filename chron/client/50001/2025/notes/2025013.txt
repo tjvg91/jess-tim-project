@@ -1,0 +1,141 @@
+[table name=travel_accts&fields=rank,acct_ids]
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100082][founditems][line][/founditems][/search]	100082
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100172][founditems][line][/founditems][/search]	100172
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100058][founditems][line][/founditems][/search]	100058
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100059][founditems][line][/founditems][/search]	100059
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100060][founditems][line][/founditems][/search]	100060
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100061][founditems][line][/founditems][/search]	100061
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100062][founditems][line][/founditems][/search]	100062
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100063][founditems][line][/founditems][/search]	100063
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100064][founditems][line][/founditems][/search]	100064
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100065][founditems][line][/founditems][/search]	100065
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100066][founditems][line][/founditems][/search]	100066
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100067][founditems][line][/founditems][/search]	100067
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100068][founditems][line][/founditems][/search]	100068
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100069][founditems][line][/founditems][/search]	100069
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=100177][founditems][line][/founditems][/search]	100177
+[/table]
+
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word;">
+In helping other churches in the reformation work, 
+the church provides an elder to visit churches or groups in response to invitations/requests.
+This covers not only within Cebu and neighboring islands, 
+but even throughout the whole Philippines when needed & appropriate.
+<p>
+These scheduled trips are arranged to ensure that the elder is not absent for more than two Sundays / Lord's Days per month. 
+Visits that incur no expenses are typically due to a direct invitation from the church or group being visited, 
+like for an anniversary celebration, or when a grantor sponsors a visit.
+<p>
+On certain occasions and for edifying experience, other church members also join at their own expense.
+And to maximize efficiency, side trips to other groups in the same area are also included.
+<p>
+
+The theoretical budget set for these travels this year is 60 thousand pesos, 
+This amount is intended as a flexible guide, reflecting the variable nature of the ministry's travel requirements 
+and the possibility of unplanned trips or emergencies.
+
+For the most part, reimbursements are reflected to tickets only. 
+This is not because other expenses are non-existent, 
+but rather due to the traveler's initiative to minimize costs and reduce the financial burden on the church.
+
+
+</div>
+<p>
+
+
+These travels & visits consists of the following:<p>
+
+<button id="toggleButton">Show All Visits <i class="fa">&#xf0d7;</i> </button>
+
+
+
+<table cellpadding=7 cellspacing=0 border=0 id="fareTable">
+
+
+[!]====paste here starts=======[/!]
+
+
+<tr><td align=right>Jan 25, 2025<br>Talibon, Bohol</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td>Supreme God Community Fellowship</td><td align=right>0.00</td><td>&nbsp;</td></tr>
+<tr id="no_fare"><td align=right>Feb 08, 2025<br>Barili</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf1b9;</i></td><td>Barili Reformed Baptist Church<br><i>Monthly Visit</i></td><td align=right>&#151;&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td align=right>Mar 08, 2025<br>Cagayan de Oro</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td>Gethsemane Independent Baptist Fellowship</td><td align=right>0.00</td><td>&nbsp;</td></tr>
+<tr><td align=right>Mar 28, 2025<br>Inopakan, Kanangga</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td><a href="https://web.facebook.com/kanangacbc.com.ph" class="printable" target=blank>Inopakan Grace Bible Church</a>&nbsp; &nbsp;<a href="" class="printable" target=blank><I class="fa">&#xf230;</i></a><br><i>Re-evaluation of Ptr Rey (Kanangga)</i></td><td align=right>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2025100016" class="printable" style="text-decoration:none;">[/showif]2,503.00[showif '[notes_to_fs]'='edit']</a>[/showif]</td><td> &nbsp; <i class="fa">&#xf0f6;</i></td></tr>
+<tr><td align=right>Apr 18, 2025<br>Libho</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td><a href="https://web.facebook.com/profile.php?id=100005306387637" class="printable" target=blank>Libho Covenant Baptist Church</a>&nbsp; &nbsp;<a href="" class="printable" target=blank><I class="fa">&#xf230;</i></a><br><i>Sept visit moved to (Apr) singles' camp</i></td><td align=right>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2025100021" class="printable" style="text-decoration:none;">[/showif]6,069.00[showif '[notes_to_fs]'='edit']</a>[/showif]</td><td> &nbsp; <i class="fa">&#xf0f6;</i></td></tr>
+<tr id="no_fare"><td align=right>May 10, 2025<br>Barili</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf1b9;</i></td><td>Barili Reformed Baptist Church<br><i>Monthly Visit, evangelistic</i></td><td align=right>&#151;&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td align=right>May 16, 2025<br>Dinagat</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td>Tubajon Covenant Baptist Church<br><i>Church 7th Anniversary</i></td><td align=right>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2025100027" class="printable" style="text-decoration:none;">[/showif]6,240.00[showif '[notes_to_fs]'='edit'][/showif]</td><td> &nbsp; <i class="fa">&#xf0f6;</i></td></tr>
+<tr id="no_fare"><td align=right>May 25, 2025<br>Naga</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf1b9;</i></td><td>https://web.facebook.com/profile.php?id=100089106071881Naga Christian Church<br><i>1689</i></td><td align=right>&#151;&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td align=right>Jun 18, 2025<br>Siargao</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td>Tigasao Covenant Baptist Church, Siargao</td><td align=right>0.00</td><td>&nbsp;</td></tr>
+<tr><td align=right>Jun 22, 2025<br>Surigao</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td>Mabua Covenant Baptist Church<br><i>wedding, anniv, evaluation</i></td><td align=right>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2025100035" class="printable" style="text-decoration:none;">[/showif]2,674.00[showif '[notes_to_fs]'='edit'][/showif]</td><td> &nbsp; <i class="fa">&#xf0f6;</i></td></tr>
+<tr><td align=right>Jun 26, 2025<br>Bacolod</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf072;</i></td><td><a href="https://www.facebook.com/profile.php?id=61569486063258" class="printable" target=blank>Gospel Community Church</a>&nbsp; &nbsp;<a href="" class="printable" target=blank><I class="fa">&#xf230;</i></a><br><i>June 27-28 Conference</i></td><td align=right>0.00</td><td>&nbsp;</td></tr>
+<tr><td align=right>Jul 18, 2025<br>Surigao</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td>Tigasao Covenant Baptist Church, Siargao<br><i>18th Anniv & Dinagat visit</i></td><td align=right>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2025100040" class="printable" style="text-decoration:none;">[/showif]5,485.86[showif '[notes_to_fs]'='edit'][/showif]</td><td> &nbsp; <i class="fa">&#xf0f6;</i></td></tr>
+<tr id="no_fare"><td align=right>Jul 18, 2025<br>Barili</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10115.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf1b9;</i></td><td>Barili Reformed Baptist Church</td><td align=right>&#151;&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td align=right>Aug 08, 2025<br>Ozamis</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td>Ozamis Reformed Baptist Church<br><i>Ptr Cristy, evaluation</i></td><td align=right>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2025100047" class="printable" style="text-decoration:none;">[/showif]6,440.00[showif '[notes_to_fs]'='edit'][/showif]</td><td> &nbsp; <i class="fa">&#xf0f6;</i></td></tr>
+<tr id="no_fare"><td align=right>Aug 31, 2025<br>Naga</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf1b9;</i></td><td><a href="https://web.facebook.com/profile.php?id=100089106071881" class="printable" target=blank>Naga Christian Church</a>&nbsp; &nbsp;<a href="" class="printable" target=blank><I class="fa">&#xf230;</i></a></td><td align=right>&#151;&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td align=right>Sep 12, 2025<br>Libho</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td>Libjo Covenant Baptist Church (9/12 anniv, 9/14, couples topic Sunday</td><td align=right>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2025100049" class="printable" style="text-decoration:none;">[/showif]5,485.86[showif '[notes_to_fs]'='edit'][/showif]</td><td> &nbsp; <i class="fa">&#xf0f6;</i></td></tr>
+<tr id="no_fare"><td align=right>Sep 20, 2025<br>Barili</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf1b9;</i></td><td>Barili Reformed Baptist Church (9/20 sat)<br><i>Monthly visit</i></td><td align=right>&#151;&nbsp;</td><td>&nbsp;</td></tr>
+<tr id="no_fare"><td align=right>Sep 27, 2025<br>Bohol</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf1b9;</i></td><td>San Miguel, Bohol, <br><i>Justice & Due Process</i></td><td align=right>&#151;&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td align=right>Oct 31, 2025<br>Bacolod</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf072;</i></td><td><a href="https://www.facebook.com/p/RefCon-Bacolod-61559370851421/" class="printable" target=blank>Reformed Conference</a>&nbsp; &nbsp;<a href="" class="printable" target=blank><I class="fa">&#xf230;</i></a></td><td align=right>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2025100057" class="printable" style="text-decoration:none;">[/showif]4,701.00[showif '[notes_to_fs]'='edit']</a>[/showif]</td><td> &nbsp; <i class="fa">&#xf0f6;</i></td></tr>
+<tr><td align=right>Oct 31, 2025<br>Bacolod</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10004.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf072;</i></td><td><a href="https://web.facebook.com/scfbacolod" class="printable" target=blank>Summit Christian Fellowship</a>&nbsp; &nbsp;<a href="" class="printable" target=blank><I class="fa">&#xf230;</i></a><br><i>Reformed Conference</i></td><td align=right>0.00</td><td>&nbsp;</td></tr>
+
+<tr><td align=right>Nov 22, 2025<br>Talibon, Bohol</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td>Supreme God Community Fellowship<br><i>Thanksgiving</i></td><td align=right>0.00</td><td>&nbsp;</td></tr>
+<tr><td align=right>Nov 28, 2025<br>Kanangga</td><td><img src='[fldr]/client/[theclient]/files/id_photo/10046.jpg' style='width: 32px; height: 32px; border-radius: 50%;'></td><td style="font-size:18px; text-align: center;"><i class="fa">&#xf21a;</i></td><td><a href="https://web.facebook.com/kanangacbc.com.ph" class="printable" target=blank>Kananga Community Bible Church</a>&nbsp; &nbsp;<a href="" class="printable" target=blank><I class="fa">&#xf230;</i></a><br><i>Church Anniversary</i></td><td align=right>[showif "[notes_to_fs]"="edit"]<a href="acctg_form.tpl?[security]&theyear=2024&doc=dv&doc_no=2025100062" class="printable" style="text-decoration:none;">[/showif]2,994.50[showif '[notes_to_fs]'='edit']</a>[/showif]</td><td> &nbsp; <i class="fa">&#xf0f6;</i></td></tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr><td colspan=3 class="top thick">&nbsp;</td><td class="top thick">TOTAL</td><td align=right class="top thick">
+[search table=travel_accts&neacct_idsdata=[blank]&ranksort=1&ranktype=number]
+[format thousands .2f][math][founditems]+[math][!]
+[/!]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_ids]&eqsidedatarq=dr][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!]-[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_ids]&eqsidedatarq=cr][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!][/math][/founditems][/math][/format]
+[/search]
+</td><td>
+[if [math][search table=travel_accts&neacct_idsdata=[blank]&ranksort=1&ranktype=number][!]
+[/!][math][founditems]+[math][!]
+[/!]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_ids]&eqsidedatarq=dr][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!]-[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_ids]&eqsidedatarq=cr][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!][/math][/founditems][/math][/search]-42593.22[/math]=0]
+[then]<span style="border-radius: 15px; padding: 1px 4px; white-space: nowrap;font-size:9px;" class="top right bottom left">[!]
+[/!]<i class="fa">&#xf00c;</i> autoconfirmed</span>[/then][else]<span class="blink">
+<span style="padding:0px 4px;background:red;">Error</span></span>[/else][/if]
+</td></tr>
+
+
+[!]====paste here ends=======[/!]
+
+</table>
+
+<script>
+document.getElementById("toggleButton").addEventListener("click", function() {
+  const fareTable = document.getElementById("fareTable");
+  const noFareRows = fareTable.querySelectorAll("tr[id='no_fare']");
+
+  if (noFareRows[0].style.display === "none") {
+    for (const row of noFareRows) {
+      row.style.display = ""; // Reset display to default
+    }
+    this.textContent = "Hide Local Visits";
+  } else {
+    for (const row of noFareRows) {
+      row.style.display = "none";
+    }
+    this.textContent = "Show All Visits";
+  }
+});
+
+// Hide no_fare rows initially by default
+document.querySelectorAll("tr[id='no_fare']").forEach(row => row.style.display = "none");
+</script>

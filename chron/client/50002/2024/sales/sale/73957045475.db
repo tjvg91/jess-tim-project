@@ -1,0 +1,10 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957045475	11/15/2024	12:37:55	T1			walk-in												
+3	73957045475	11/15/2024	12:38:43							Binagoongang Pork	10052	1	210						
+5	73957045475	11/15/2024	12:39:10							Cheese Sticks	10068	1	80						
+7	73957045475	11/15/2024	12:39:43							Egg	10043	1	25						
+10	73957045475	11/15/2024	12:40:12							Iced Chocolate	10027	1	120						
+12	73957045475	11/15/2024	12:40:29							Iced Calamansi	10019	1	120						
+13	73957045475	11/15/2024	12:40:52							Cold Brew - Puti	10003	1	120						
+14	73957045475	11/15/2024	14:06:54							Thick Bestek	10050	2	190						
+15	73957045475	11/15/2024	14:07:21							Bintana Roast Beef, with rice or mash	10058	1	200						

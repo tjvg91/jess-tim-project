@@ -1,0 +1,360 @@
+[!]==========================TITHES SECTION====================
+=============================USED IN NOTES003.TXT==============
+=============================USED IN NOTES006.TXT==============
+=============================COMBINED GRAPH SCRIPT=========[/!]
+
+
+[showif "[tithe_year]"="[raw][tithe_year][/raw]"][text]tithe_year=projected[/text][/showif]
+[!]
+use for choosing year trend
+tithe_year=[tithe_year][/!]
+
+
+
+[!]========================MONTHLY TITHES GRAPH=====================[/!]
+[table name=weeklytithe&fields=buwan,amount]
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100022][founditems][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]][!]
+[/!][founditems][format days_to_date %m][math]{[entry_date]}[/math][/format][/founditems][/search][!]
+[/!]	[amount]
+[/founditems][/search]
+[/table]
+
+
+
+
+
+[table name=monthlytithe&fields=buwan,amount][!]
+[/!][search table=weeklytithe&nebuwandata=[blank]&buwansort=1&buwantype=number&buwansumm=t][founditems]
+[math][buwan][/math]	[math][search table=weeklytithe&eqbuwandata=[buwan]][founditems]+[amount][/founditems][/search][/math]
+[/founditems][/search][!]
+[/!][/table]
+
+[table name=alltithe&fields=year,1,2,3,4,5,6,7,8,9,10,11,12]
+[theyear]	[!]
+[/!][loop start=1&end=12][!]
+[/!][search table=monthlytithe&eqbuwandata=[index]][showif [numfound]=0]0[/showif][founditems][amount][/founditems][/search]	[/loop][!]
+[/!][search db=[fldr]/client/[theclient]/custom/tithes.db&lsyeardata=[theyear]&deyearsort=1&yeartype=number][founditems]
+[year]	[1]	[2]	[3]	[4]	[5]	[6]	[7]	[8]	[9]	[10]	[11]	[12][/founditems][/search]
+[/table]
+
+
+
+
+[!]=====
+<div style="background:red;width:700px;overflow-x: scroll;">
+[search table=alltithe&neyeardata=[blank]&yearsort=1&yeartype=number]
+<table border=1>
+[founditems]
+<tr>
+<td>[year]</td>
+<td>[hideif [1]=0][math][1][/math][/hideif]</td>
+<td>[hideif [2]=0][math][1]+[2][/math][/hideif]</td>
+<td>[hideif [3]=0][math][1]+[2]+[3][/math][/hideif]</td>
+<td>[hideif [4]=0][math][1]+[2]+[3]+[4][/math][/hideif]</td>
+<td>[hideif [5]=0][math][1]+[2]+[3]+[4]+[5][/math][/hideif]</td>
+<td>[hideif [6]=0][math][1]+[2]+[3]+[4]+[5]+[6][/math][/hideif]</td>
+<td>[hideif [7]=0][math][1]+[2]+[3]+[4]+[5]+[6]+[7][/math][/hideif]</td>
+<td>[hideif [8]=0][math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8][/math][/hideif]</td>
+<td>[hideif [9]=0][math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9][/math][/hideif]</td>
+<td>[hideif [10]=0][math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10][/math][/hideif]</td>
+<td>[hideif [11]=0][math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11][/math][/hideif]</td>
+<td>
+[if [12]=0][then]0[/then][else][math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11]+[12][/math][/else][/if]
+</td>
+</tr>
+[/founditems]
+</table>
+[/search]
+</div>
+=====[/!]
+
+
+[table name=commulative_tithe&fields=year,1,2,3,4,5,6,7,8,9,10,11,12]
+[search table=alltithe&neyeardata=[blank]&yearsort=1&yeartype=number][founditems]
+[year]	[hideif [1]=0][math][1][/math][/hideif]	[hideif [2]=0][math][1]+[2][/math][/hideif]	[hideif [3]=0][math][1]+[2]+[3][/math][/hideif]	[!]
+[/!][hideif [4]=0][math][1]+[2]+[3]+[4][/math][/hideif]	[!]
+[/!][hideif [5]=0][math][1]+[2]+[3]+[4]+[5][/math][/hideif]	[hideif [6]=0][math][1]+[2]+[3]+[4]+[5]+[6][/math][/hideif]	[!]
+[/!][hideif [7]=0][math][1]+[2]+[3]+[4]+[5]+[6]+[7][/math][/hideif]	[hideif [8]=0][math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8][/math][/hideif]	[!]
+[/!][hideif [9]=0][math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9][/math][/hideif]	[!]
+[/!][hideif [10]=0][math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10][/math][/hideif]	[!]
+[/!][if [11]=0][then]0[/then][else][math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11][/math][/else][/if]	[!]
+[/!][if [12]=0][then]0[/then][else][math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11]+[12][/math][/else][/if][/founditems][/search]
+[/table]
+
+
+
+
+
+
+
+[!]===========================BUDGET SECTION====================[/!]
+
+[text]remuneration=[math][search db=[fldr]/client/[theclient]/acct_chart.db&eqexp_monitdata=renum][!]
+[/!][math][founditems]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/founditems][/math][!]
+[/!]-[!]
+[/!][math][founditems]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/founditems][/math][!]
+[/!][/search][/math][/text]
+
+[text]facility=[math][search db=[fldr]/client/[theclient]/acct_chart.db&eqexp_monitdata=facil][!]
+[/!][math][founditems]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/founditems][/math][!]
+[/!]-[!]
+[/!][math][founditems]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/founditems][/math][!]
+[/!][/search][/math][/text]
+
+[text]ministry=[math][search db=[fldr]/client/[theclient]/acct_chart.db&eqexp_monitdata=minis][!]
+[/!][math][founditems]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/founditems][/math][!]
+[/!]-[!]
+[/!][math][founditems]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][/founditems][/math][!]
+[/!][/search][/math][/text]
+
+
+[!]=========extracted from embedded in Note 2024001.txt as [fldr]/inc/fs/cash_flow_specs.txt (table=cash_flow)=========[/!]
+[text]capex=[search table=cash_flow&eqsectiondata=invest_minus&ranksort=1&ranktype=number][math][founditems][!]
+[/!]+[unrest][hideif [countchars][rest][/countchars]=0]+[rest][/hideif][!]
+[/!][/founditems][/math][/search][/text]
+
+
+
+
+
+
+
+[!]==============COMBINED DATA FOR CHARTS: (1) Budget & (2) Tithes================[/!]
+
+<script>
+window.onload = function () { 
+var chart3 = new CanvasJS.Chart("chartContainer3", {
+	animationEnabled: true,
+	theme: "[if "[t]"="d"][then]dark1[/then][else]light1[/else][/if]", // "light1", "light2", "dark1", "dark2"
+	data: [{
+		type: "pie",
+		startAngle: 180,
+		yValueFormatString: "##0.00'%'",
+		indexLabel: "{label} {y}",
+		dataPoints: [
+
+
+{y: 2.21,label: "Dishwashing essentials"},
+{y: 4.35,label: "Sanitation & Disinfectant"},
+{y: 6.49,label: "Detergents"},
+{y: 10.09,label: "Insecticide / Repellents"},
+{y: 16.57,label: "Garbage bags"},
+{y: 29.09,label: "Cleaning Tools"},
+{y: 31.20,label: "Tissue Paper"}
+
+
+
+		]
+	}]
+});
+chart3.render();
+var chart2 = new CanvasJS.Chart("chartContainer2", {
+	animationEnabled: true,
+	theme: "[if "[t]"="d"][then]dark1[/then][else]light1[/else][/if]", // "light1", "light2", "dark1", "dark2"
+	data: [{
+		type: "pie",
+		startAngle: 60,
+		yValueFormatString: "##0.00'%'",
+		indexLabel: "{label} {y}",
+		dataPoints: [
+			{y: [format .2f][math]([remuneration]/([remuneration]+[facility]+[ministry]+[capex]))*100[/math][/format], label: "Remuneration"},
+			{y: [format .2f][math]([facility]/([remuneration]+[facility]+[ministry]+[capex]))*100[/math][/format], label: "Facility"},
+			{y: [format .2f][math]([capex]/([remuneration]+[facility]+[ministry]+[capex]))*100[/math][/format], label: "CAPEX"},
+			{y: [format .2f][math]([ministry]/([remuneration]+[facility]+[ministry]+[capex]))*100[/math][/format], label: "Ministry"}
+		]
+	}]
+});
+chart2.render();
+
+
+
+var chart = new CanvasJS.Chart("Monthly_tithes", {
+animationEnabled: true,
+theme: "[if "[t]"="d"][then]dark1[/then][else]light1[/else][/if]", // "light1", "light2", "dark1", "dark2"
+title:{
+	text: ""
+},
+axisY: {
+	title: "Commulative Tithes"
+	},
+data: [
+	{        
+		type: "line",  
+		showInLegend: false, 
+		legendText: "Months",
+[search table=alltithe&eqyeardata=[theyear]&deyearsort=1&yeartype=number][founditems]
+dataPoints: [
+{ y: [math][1][/math], label: "Jan" },
+{ y: [math][1]+[2][/math], label: "Feb" },
+{ y: [math][1]+[2]+[3][/math], label: "Mar" },
+{ y: [math][1]+[2]+[3]+[4][/math], label: "Apr" },
+{ y: [math][1]+[2]+[3]+[4]+[5][/math], label: "May" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6][/math], label: "Jun" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7][/math], label: "Jul" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8][/math], label: "Aug" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9][/math], label: "Sep" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10][/math], label: "Oct" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11][/math], label: "Nov" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11]+[12][/math], label: "Dec" },
+]
+[/founditems][/search]
+	},{
+		type: "line",  
+[if "[tithe_year]"="projected"][then][!]
+[/!]dataPoints: [
+{ y: 157752.74, label: "Jan" },
+{ y: 299941.15, label: "Feb" },
+{ y: 468364.89, label: "Mar" },
+{ y: 638254.04, label: "Apr" },
+{ y: 792921.60, label: "May" },
+{ y: 932329.24, label: "Jun" },
+{ y: 1132202.64, label: "Jul" },
+{ y: 1304521.37, label: "Aug" },
+{ y: 1455686.65, label: "Sep" },
+{ y: 1642812.80, label: "Oct" },
+{ y: 1800074.87, label: "Nov" },
+{ y: 2000000.00, label: "Dec" },
+][/then][else][!]
+[/!][search table=alltithe&eqyeardata=[tithe_year]&deyearsort=1&yeartype=number][founditems]
+dataPoints: [
+{ y: [math][1][/math], label: "Jan" },
+{ y: [math][1]+[2][/math], label: "Feb" },
+{ y: [math][1]+[2]+[3][/math], label: "Mar" },
+{ y: [math][1]+[2]+[3]+[4][/math], label: "Apr" },
+{ y: [math][1]+[2]+[3]+[4]+[5][/math], label: "May" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6][/math], label: "Jun" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7][/math], label: "Jul" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8][/math], label: "Aug" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9][/math], label: "Sep" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10][/math], label: "Oct" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11][/math], label: "Nov" },
+{ y: [math][1]+[2]+[3]+[4]+[5]+[6]+[7]+[8]+[9]+[10]+[11]+[12][/math], label: "Dec" },
+]
+[/founditems][/search][/else][/if]
+	}
+]});
+chart.render();
+}
+</script>
+
+
+
+
+
+
+[!]================
+
+<div style="padding:2px;width:600px;overflow-x:scroll;font-size:10px;">
+<table border=1 cellpadding=7 cellspacing=0>
+[search table=commulative_tithe&neyeardata=[blank]&yearsort=1&yeartype=number]
+<tr><td>Month</td>[founditems]<td>[year]</td>[/founditems]</tr>
+
+<tr><td>Jan</td>
+[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][1][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Feb</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][2][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Mar</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][3][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+
+<tr><td>Apr</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][4][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>May</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][5][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Jun</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][6][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Jul</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][7][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Aug</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][8][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Sep</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][9][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Oct</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][10][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Nov</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][11][/founditems][/format][/search]
+</td>[/founditems]</tr>
+
+<tr><td>Dec</td>[founditems]<td align=right>
+[search table=commulative_tithe&eqyeardata=[year]][format thousands .2f][founditems][12][/founditems][/format][/search]
+</td>[/founditems]</tr>
+[/search]
+</table>
+</div>
+
+==================[/!]
+
+
+[!]==================
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100022&eqsidedata=cr&doc_nosort=1&doc_notype=number]
+<table border=1>
+[founditems]
+<tr><td>[index]</td><td>[doc_no]</td><td>[amount]</td><td>
+	[math][!]
+	[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100022&eqsidedata=cr&doc_nosort=1&doc_notype=number&max=[index]][!]
+	[/!][founditems]+[amount][/founditems][/search][/math]
+</td><td>
+[math](2000000/52)*[index][/math]
+</td><td>
+	[math]([math][!]
+	[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100022&eqsidedata=cr&doc_nosort=1&doc_notype=number&max=[index]][!]
+	[/!][founditems]+[amount][/founditems][/search][/math][!]
+	[/!]/[!]
+	[/!][math](2000000/52)*[index][/math][!]
+	[/!]-1)*100[/math]
+</td></tr>
+[/founditems]
+</table>
+[/search]
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100022&eqsidedata=cr&doc_nosort=1&doc_notype=number][!]
+[/!][founditems][format 0.f][math]([math][!]
+	[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100022&eqsidedata=cr&doc_nosort=1&doc_notype=number&max=[index]][!]
+	[/!][founditems]+[amount][/founditems][/search][/math][!]
+	[/!]/[!]
+	[/!][math](2000000/52)*[index][/math][!]
+	[/!]-1)*100[/math][/format][hideif [index]=[numfound]],[/hideif][/founditems][/search]
+==================[/!]
+
+
+
+[!]======================BOOK FUND====================[/!]
+[table name=book_fwd&fields=acct_id,beg_bal,book_name]
+100032	6115	JFM
+100034	4912	PGC
+[/table]
+[table name=book_allowance&fields=acct_id,label,beg_bal,alloc,purch]
+[search table=book_fwd&neacct_iddata=[blank]&acct_idsort=1&acct_idtype=number][founditems]
+[acct_id]	[search table=book_fwd&eqacct_iddata=[acct_id]][founditems][book_name][/founditems][/search]	[beg_bal]	6000	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search]
+[/founditems][/search][/table]
+[search table=book_allowance&neacct_iddata=[blank]]
+[text]book_fund_bal=[math]([founditems]+[beg_bal][/founditems])+([founditems]+[alloc][/founditems])-([founditems]+[purch][/founditems])[/math][/text]
+[/search]

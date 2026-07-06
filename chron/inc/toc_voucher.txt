@@ -1,0 +1,54 @@
+
+<table border=1><tr>
+<td valign=top>
+Vouchers avaiable:<p>
+</td><td valign=top>
+
+	[search db=[fldr]/data/client.db&neclient_iddata=[blank]&client_idsort=1&client_idtype=number]
+	<table>
+	[founditems]
+	<tr[showif [thisclient_id]=[client_id]] bgcolor=orange[/showif]><td>
+	
+	<a href="[thispage]?[security]&thedoc=[thedoc]&action=client_vouchers&thisclient_id=[client_id]">[client_id]</a> - [logo]</td></tr>
+	[/founditems]
+	</table>
+	[/search]
+
+</td><td valign=top>
+
+
+[showif "[action]"="client_vouchers"]
+
+client_id=[thisclient_id]
+<p>
+
+
+[if "voucher_form.db"="[listfiles path=[fldr]/client/[thisclient_id]/&name=voucher_form&exact=f][filename][/listfiles]"]
+[then]
+	[search db=[fldr]/client/[thisclient_id]/voucher_form.db&neseqdata=[blank]]
+	<table border=1 style="collapse:collpase;">
+	[founditems]
+	<tr><td>[seq]</td><td>[doc]</td><td>[doc_form]</td></tr>
+	[/founditems]
+	</table>
+	[/search]
+[/then][else]
+
+
+
+[writefile [fldr]/client/[thisclient_id]/voucher_form.db][!]
+[/!]seq	doc	doc_form
+1	dv	form_dv.txt
+2	rv	form_rv.txt
+3	jv	form_jv.txt
+[/writefile]
+
+[redirect url=[url][thispage]?[security]&action=client_vouchers&thisclient_id=[thisclient_id][/url]]
+[/else][/if]
+[/showif]
+
+
+
+</td></tr>
+</table>
+

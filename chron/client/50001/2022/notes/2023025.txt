@@ -1,0 +1,7 @@
+<a href="https://docs.google.com/spreadsheets/d/11tuqwIfG9weQHtnswD3oAEVqaRxO2jfA/edit?usp=sharing&ouid=100328222726912646150&rtpof=true&sd=true" target=_blank>
+<button style="cursor:pointer;background:#178038;border:none;padding:7px;color:#fff;border-radius:5px;">Google Spreadsheet</button></a>
+<div style="padding:5px;"></div>
+
+<div style="padding-left:25px;" class="noprint">
+<iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTEmZQWm3E0vcJaJel3vJ4VEJOgVTnAX27otgHmckpDT9UmFjsc6BY2SkMIYvKxug/pubhtml?widget=true&headers=false" width="600" height="400"></iframe>
+</div>

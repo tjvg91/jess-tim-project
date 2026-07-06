@@ -1,0 +1,9 @@
+DatabasesCacheSize	100
+TemplatesCacheSize	100
+
+
+Valid values are 100 and larger.
+
+You must be carefull when increasing the default cache sizes.
+Setting the database, or template, cache to a size that will require more memory than is
+available on the system, will result in database (or template) load errors.

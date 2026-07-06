@@ -1,0 +1,24 @@
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" class="content" width=600 border=0>
+
+<tr><th class="bottom">Names</th><th class="bottom">Designation</th><th class="bottom">TIN</th></tr>
+<tr><td valign=top>Martinez, Jose Francis Jimenez</td><td valign=top>President, Chairman,<br>Chief Executive Officer (CEO)</td><td valign=top>284-093-264-000</td></tr>
+<tr><td valign=top>Cuevas, Paul Gabaca</td><td valign=top>Treasurer, Chief Financial Officer (CFO)</td><td valign=top>492-773-445-000</td></tr>
+<tr><td valign=top>Martinez, David Yano</td><td valign=top>Secretary</td><td valign=top>308-007-790-000</td></tr>
+<tr><td valign=top>Villamor, Jess</td><td valign=top>Member </td><td valign=top>145-677-845-000</td></tr>
+<tr><td valign=top>Diores, Daniel M.</td><td valign=top>Member </td><td valign=top>278-623-191-000</td></tr>
+</table>
+
+
+<div style="padding:25px;">
+
+<table cellpadding=7 cellspacing=0 border=1 style="border-collapse:collapse;">
+<tr><td colspan=2>
+2023 Deaconal Meetings Schedule:
+</td></tr>
+<tr><td>(Tue) March. 28, 2023</td><td>&nbsp;</td></tr>
+<tr><td>(Tue) June. 20, 2023</td><td>Moved to June 27, 2023</td></tr>
+<tr><td>(Tue) September. 19, 2023</td><td>&nbsp;</td></tr>
+<tr><td>(Tue) December. 12, 2023</td><td>&nbsp;</td></tr>
+</table>
+
+</div>

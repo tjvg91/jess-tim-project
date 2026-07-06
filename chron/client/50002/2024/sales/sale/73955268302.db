@@ -1,0 +1,11 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73955268302	10/28/2024	18:58:22	T10			walk-in												
+2	73955268302	10/28/2024	18:58:45							The Basic Porkchop	10049	1	190						
+3	73955268302	10/28/2024	18:58:52							Burger Steak	10048	1	180						
+4	73955268302	10/28/2024	18:59:00							Thick Bestek	10050	1	190						
+5	73955268302	10/28/2024	18:59:08							Spicy Beef Caldereta	10062	1	230						
+6	73955268302	10/28/2024	18:59:17							Chicken Curry	10055	2	190						
+8	73955268302	10/28/2024	19:02:37							Pork Sinigang	10054	2	290						
+9	73955268302	10/28/2024	19:02:51							Bintana Roast Beef, with rice, mash 	10061	1	230						
+10	73955268302	10/28/2024	19:03:21							Plain Rice	10041	7	25						
+11	73955268302	10/28/2024	19:10:22							All-day Breakfast Bangus, small cut	10065	2	190						

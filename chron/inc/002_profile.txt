@@ -1,0 +1,428 @@
+[search db=[fldr]/tala/[session].dna&neuiddata=[blank]]
+[founditems]
+[showif [numfound]=1]
+[text]uid=[uid][/text]
+[text]myuid=[uid][/text]
+
+[text]mykey=[mykey][/text]
+[/showif]
+[/founditems]
+[/search]
+
+
+
+
+
+
+
+[search db=[fldr]/data/client.db&eqpublic_iddata=[c]]
+[founditems]
+[text]thesite=[site][/text]
+[text]theclient=[client_id][/text]
+[text]industry=[industry][/text]
+[text]url_fold=[url_fold][/text]
+[!][text]thisclient_id=[client_id][/text]---used in TOC table/ dont use in main[/!]
+[text]landing=[landing][/text]
+[/founditems]
+[/search]
+
+
+
+
+
+
+
+
+
+[!]====Get role==========[/!]
+[search db=[fldr]/tala/[session].dna&neroledata=[blank]]
+[if [numfound]=0][then]
+	[search db=[fldr]/data/client_u.db&equiddatarq=[uid]&eqclient_iddatarq=[theclient]]
+	[text]role=[founditems][assign_role][/founditems][/text]
+	[/search]
+[/then][else]
+[text]role=[founditems][role][/founditems][/text]
+[/else][/if]
+[/search]
+
+
+
+
+
+
+[table name=id_photo&fields=seq,photo][listfiles path=[fldr]/id_photo/&name=[uid]&exact=f]
+[index]	[filename]
+[/listfiles][/table]
+
+[!]======
+<h1>Profiles</h1>
+[countchars][search db=[fldr]/data/role.db&eqsectiondata=client_mgt][!]
+[/!][founditems][interpret][[role]][/interpret][/founditems][/search][/countchars]
+ROLES [role]<p>
+<table border=1 cellpadding=4 cellspacing=0>
+<tr>[listfields db=[fldr]/data/role.db]
+<th[showif "[role]"="[fieldname]"] bgcolor=orange[/showif]>[fieldname]</th>
+[/listfields]</tr>
+[search db=[fldr]/data/role.db&ne[role]data=[blank]][founditems]
+<tr>[listfields db=[fldr]/data/role.db]
+<td>[interpret][[fieldname]][/interpret]</td>
+[/listfields]</tr>
+[/founditems][/search]
+</table>
+=======[/!]
+
+
+
+[if "[role]"="custom"][then]
+[table name=myright&fields=seq,section,permission]
+[search db=[fldr]/data/role.db&nesectiondata=[blank]&seqsort=1&seqtype=number][founditems]
+[seq]	[section]	[search db=[fldr]/client/[theclient]/role_local.db&equiddatarq=[uid]&eqclient_iddatarq=[theclient]&eqsectiondatarq=[section]][!]
+[/!][founditems][right][/founditems][/search][!]
+[/!][/founditems][/search]
+[/table]
+[/then][else]
+[table name=myright&fields=seq,section,permission]
+[search db=[fldr]/data/role.db&nesectiondata=[blank]&seqsort=1&seqtype=number][founditems]
+[seq]	[section]	[search db=[fldr]/data/role.db&eqsectiondata=[section]][!]
+[/!][founditems][interpret][[role]][/interpret][/founditems][/search][!]
+[/!][/founditems][/search]
+[/table]
+[/else][/if]
+
+
+
+
+
+
+
+
+
+
+
+[!]====SHOW TO DEBUG======[/!]
+[search table=myright&neseqdata=[blank]]
+[founditems][text]myrights_[section]=[permission][/text][/founditems]
+[/search]
+
+
+[!]==========NOT USE====role_local.db=========
+acctg_link=[acctg_link]
+
+[table name=myright&fields=seq,section,permission]
+[search db=[fldr]/data/role.db&nesectiondata=[blank]&seqsort=1&seqtype=number][founditems]
+[seq]	[section]	[search db=[fldr]/data/role.db&eqsectiondata=[section]][!]
+[/!][founditems][interpret][[role]][/interpret][/founditems][/search][!]
+[/!][/founditems][/search]
+[/table]
+============[/!]
+
+[!]------------hide
+my right as <code>[role]</code> for <code>[thispage]</code><br>
+[search table=myright&neseqdata=[blank]&seqsort=1&seqtype=number]
+<table border=1>
+[founditems]
+<tr><td>[seq]</td><td>[section]</td><td>[permission]</td></tr>
+[/founditems]
+</table>
+[/search]
+------------------[/!]
+
+
+[!]=====My Rights=====[/!]
+[search table=myright&neseqdata=[blank]&seqsort=1&seqtype=number]
+[founditems]
+[text][section]=[if [countchars][permission][/countchars]=0][then]no[/then][else][!]
+[/!][permission][/else][/if][/text]
+[/founditems][/search]
+
+
+
+
+[!]======DELETE	
+
+=====My Rights=====replaced when implemented custom user
+[search db=[fldr]/data/role.db&nesectiondata=[blank]][founditems]
+[text][section]=[if [countchars][interpret][[role]][/interpret][/countchars]=0][then]no[/then][else][!]
+[/!][interpret][[role]][/interpret][/else][/if][/text][/founditems][/search]
+	
+		[search db=[fldr]/data/role.db&nesectiondata=[blank]]
+		<table border=1>
+		[founditems]
+		<tr><td>[section]</td><td>
+		[if [countchars][interpret][[role]][/interpret][/countchars]=0][then]No[/then][else]
+		[interpret][[role]][/interpret][/else][/if]
+		</td></tr>
+		[/founditems]
+		</table>
+		[/search]
+		Linkage = [showif "[coa]"!"no"]Link to COA [/showif]
+		<br>
+		Editor = [showif "[coa]"="edit"]Edit COA [/showif]
+		<br>
+		[showif "[client_mgt]"="edit"]Edit cLIENT [/showif]
+
+
+		
+		SETUP.TXT
+			[if "[search table=myright&eqsectiondata=set_up][founditems][permission][/founditems][/search]"="edit"][then]
+			Create for year edit
+			<a href="[thispage]?[security]&c=[c]&client_action=create_yearfolder&tuig_folder=[format days_to_date %Y][math]{[date]}[/math][/format]" [!]
+			[/!]style="text-decoration:none;color:#fff;">[!]
+			[/!]<b style="border:1px solid #fff;padding-left:7px;padding-right:7px;border-radius:10px;">[theyear]</b></a>
+			[/then][else]
+			[showif "[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][site][/founditems][/search]"="demo"]
+			Create for year 
+			<a href="[thispage]?[security]&c=[c]&client_action=create_yearfolder&tuig_folder=[format days_to_date %Y][math]{[date]}[/math][/format]" [!]
+			[/!]style="text-decoration:none;color:#fff;">[!]
+			[/!]<b style="border:1px solid #fff;padding-left:7px;padding-right:7px;border-radius:10px;">[theyear]</b></a>
+			[/showif]
+			[/else][/if]
+	
+=====[/!]
+
+
+
+
+
+[table name=client_role&fields=roles]
+author
+dev
+[/table]
+[!]
+[search table=client_role&eqrolesdata=[role]][numfound][/search]
+[/!]
+
+
+
+
+
+
+
+[!]==check if Key of uid is = active Key=====[/!]
+[showif [mykey]![keyid]]
+[mykey]![keyid]
+
+[redirect url=error.tpl?e=key_altered]
+[/showif]
+
+[!]==check if Key of session ID exist=====[/!]
+[table name=allsessions&fields=filename,moddate,thiskey,entryid,the_ip,the_os,screen,log_time,signal][listfiles [fldr]/tala/]
+[filename]
+[/listfiles][/table]
+
+
+
+[showif [search table=allsessions&eqfilenamedata=[session].dna][numfound][/search]!1]
+[redirect url=error.tpl?e=sessionid_altered]
+[/showif]
+
+
+[!]=====check if public id exist & if allowed:====[/!]
+[if [search table=client_role&eqrolesdata=[role]][numfound][/search]=0][then]
+	[hideif [search db=[fldr]/data/client.db&eqpublic_iddata=[c]][!]
+	[/!][founditems][!]
+	[/!][search db=[fldr]/data/client_u.db&eqclient_iddatarq=[client_id]&equiddatarq=[uid]][!]
+	[/!][numfound][/search][!]
+	[/!][/founditems][!]
+	[/!][/search]=1]
+		[hideif "[thispage]"="toc.tpl"]
+		publci id altered?
+	[redirect url=error.tpl?e=my public_ids altered]
+		[/hideif]
+	[/hideif]
+[/then][else]
+	[search db=[fldr]/data/client.db&eqpublic_iddata=[c]]
+	[hideif [numfound]=1]
+		[hideif [search table=client_role&eqrolesdata=[role]][numfound][/search]=1][redirect url=error.tpl?e=public_id_altered][/hideif]
+	[/hideif]
+	[/search]
+[/else][/if]
+
+[text]security=keyid=[keyid]&session=[session][hideif [raw][c][/raw]=[c]]&c=[c][/hideif][/text]
+
+[!]=====
+ALL SESSION
+[search table=allsessions&nefilenamedata=[blank]]
+<table>
+[founditems]
+<tr><td>[filename]</td><td>[moddate]</td><td>[the_os]</td><td>[screen]</td></tr>
+[/founditems]
+</table>
+[/search]
+
+====[/!]
+
+[text]thislogo=[!]
+[/!][search db=[fldr]/data/client.db&eqpublic_iddata=[c]][!]
+[/!][if [numfound]=1][then][founditems][logo][/founditems][!]
+[/!][/then][else]Church Vouchers[/else][/if][!]
+[/!][/search][!]
+[/!][/text]
+
+
+[table name=page_title&fields=page_file,page_label]
+main.tpl	Dashboard
+coa.tpl	Chart of Accounts
+voucher.tpl	Vouchers
+acctg_form.tpl	[uppercase][doc][/uppercase] - [doc_no]
+[/table]
+
+
+[!]
+[search table=page_title&eqpage_filedata=[thispage]]
+[hideif [numfound]=0] - [founditems][page_label][/founditems][/hideif]
+[/search]
+simpleBooks
+easyVoucher
+[/!]
+
+
+
+
+
+[!]=============client databases=====================[/!]
+[table name=client_databases&fields=client_dbs]
+[hideif "[theclient]"="[raw][theclient][/raw]"][listfiles path=[fldr]/client/[theclient]/][hideif "[isfolder]"="t"][filename]
+[/hideif][/listfiles][/hideif]
+[/table]
+[!]==============
+
+[search table=client_databases&neclient_dbsdata=[blank]]"[numfound]" database/s<br>
+[founditems]
+[client_dbs]<br>
+[/founditems]
+[/search]
+===============[/!]
+
+
+
+
+[!]====Get sub role==========[/!]
+[hideif "[theclient]"="[raw][theclient][/raw]"][!]
+[/!][hideif [search table=client_databases&eqclient_dbsdata=local_right.db][numfound][/search]=0]
+[search db=[fldr]/client/[theclient]/local_right.db&equiddata=[myuid]]
+
+[!][founditems]
+clf_enroll=[enroll]<br>
+clf_profile=[profile]<br>
+clf_request=[request]<br>
+clf_upload=[upload]<br>
+clf_late_enroll=[late_enroll]<br>
+clf_class=[class]<br>
+clf_update=[update]<br>
+clf_homeroom=[homeroom]<br>
+clf_school_days=[school_days]<br>
+clf_bill_view=[bill_view]<br>
+clf_bill_post=[bill_post]<br>
+[/founditems][/!]
+
+[founditems][text]clf_enroll=[enroll][/text]
+[text]clf_profile=[profile][/text]
+[text]clf_request=[request][/text]
+[text]clf_upload=[upload][/text]
+[text]clf_late_enroll=[late_enroll][/text]
+[text]clf_class=[class][/text]
+[text]clf_update=[update][/text]
+[text]clf_homeroom=[homeroom][/text]
+[text]clf_school_days=[school_days][/text]
+[text]clf_bill_view=[bill_view][/text]
+[text]clf_bill_post=[bill_post][/text]
+[text]hymn_editor=[hymn_editor][/text]
+[text]hymn_add_more=[hymn_add_more][/text]
+[text]edit=[edit][/text]
+
+[/founditems]
+[/search]
+[/hideif][/hideif]
+
+
+
+[if "[role]"="author"][then]
+[text]record_entry=yes[/text]
+[/then][else]
+	[if "[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][site][/founditems][/search]"="demo"]
+	[then][text]record_entry=yes[/text][/then][else]
+		[showif [search db=[fldr]/data/client.db&eqrecorderdata=[uid]][numfound][/search]=1][text]record_entry=yes[/text][/showif]
+	[/else][/if]
+[/else][/if]
+
+[search db=[fldr]/data/uid.db&equiddata=[uid]]
+[showif [numfound]=1]
+[founditems][text]t=[showif "[dark_mode]"="y"]d[/showif][/text][/founditems]
+[/showif]
+[/search]
+
+
+
+
+
+
+
+
+
+
+
+
+
+[!]====check data client_ID folder ======[/!]
+[table name=client_datafolder&fields=folders]
+[listfiles path=[fldr]/client/][showif "[isfolder]"="t"][filename][/showif]
+[/listfiles][/table]
+
+[!]======================hide from TOC starts=============[/!]
+[hideif "[thispage]"="toc.tpl"]
+
+
+[table name=myyearfolder&fields=yr_folder]
+[listfiles path=[fldr]/client/[search db=[fldr]/data/client.db&eqpublic_iddata=[c]][founditems][client_id][/founditems][/search]/]
+[showif "[isfolder]"="t"][hideif "[filename]"="files"][filename][/hideif][/showif]
+[/listfiles][/table]
+
+
+
+
+
+
+
+
+[text]currentyear=[format days_to_date %Y][math]{[date]}[/math][/format][/text]
+
+[if "[acctgyear_limit]"="y"][then]
+[!]==Limited access==[/!]
+	[if [search db=[fldr]/client/[theclient]/tuig.db&eqtuigdata=[theyear]][numfound][/search]=0][then]
+	
+	[!]==year not specified, so default year is [search db=[fldr]/client/[theclient]/tuig.db&netuigdata=[blank]][max field=tuig][/search]==[/!]
+	[text]theyear=[search db=[fldr]/client/[theclient]/tuig.db&netuigdata=[blank]][max field=tuig][/search][/text]
+	[/then][else]
+	[!]==Variable is EMPTY year is specified, theyear=[theyear]==[/!]
+	[/else][/if]
+[/then][else]
+[!]==Not Limted, get whatever Year==[/!]
+	[showif "[theyear]"="[raw][theyear][/raw]"]
+	[text]theyear=[!]
+	[/!][search table=myyearfolder&neyr_folderdata=[blank]][!]
+	[/!][if [numfound]=0][then][!]
+	[/!][format days_to_date %Y][math]{[date]}[/math][/format][!]
+	[/!][/then][else][!]
+	[/!][if "[acctgyear_limit]"="y"][then][!]
+		[/!][search db=[fldr]/client/[theclient]/tuig.db&netuigdata=[blank]][!]
+		[/!][max field=tuig][/search][/then][else][!]
+		[/!][max field=yr_folder][!]
+		[/!][/else][/if][!]
+	[/!][/else][/if][!]
+	[/!][/search][!]
+	[/!][/text]
+	[/showif]
+[/else][/if]
+
+
+
+[showif [themonth]=[raw][themonth][/raw]][!]
+[/!][text]themonth=[!]
+[/!][showif [theyear]=[format days_to_date %Y][math]{[date]}[/math][/format]][format days_to_date %m][math]{[date]}[/math][/format][/showif][!]
+[/!][showif [theyear]<[format days_to_date %Y][math]{[date]}[/math][/format]]12[/showif][!]
+[/!][/text][/showif]
+
+[/hideif]
+[!]======================hide from TOC ends=============[/!]
+

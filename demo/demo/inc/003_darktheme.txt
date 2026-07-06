@@ -1,0 +1,34 @@
+
+
+[showif "[theme]"="toggle"]
+[replace db=[fldr]/data/uid.db&equiddata=[uid]]dark_mode=[hideif "[t]"="d"]y[/hideif][/replace]
+[redirect url=[url][thispage]?[security][!]
+[/!][hideif "[acct_id]"="[raw][acct_id][/raw]"]&acct_id=[acct_id][/hideif][!]
+[/!][hideif "[theyear]"="[raw][theyear][/raw]"]&theyear=[theyear][/hideif][!]
+[/!][hideif "[doc]"="[raw][doc][/raw]"]&doc=[doc][/hideif][!]
+[/!][hideif "[doc_no]"="[raw][doc_no][/raw]"]&doc_no=[doc_no][/hideif][!]
+[/!][hideif "[display]"="[raw][display][/raw]"]&display=[display][/hideif][!]
+[/!][hideif "[themonth]"="[raw][themonth][/raw]"]&themonth=[themonth][/hideif][!]
+	[/!][hideif "[idno]"="[raw][idno][/raw]"]&idno=[idno][/hideif][!]
+	[/!][hideif "[school_action]"="[raw][school_action][/raw]"]&school_action=[school_action][/hideif][!]
+	[/!][hideif "[q]"="[raw][q][/raw]"]&q=[q][/hideif][/url]]
+[/showif]
+
+[text]theme_link=[if "[t]"="d"][then]#ccc[/then][else]blue[/else][/if][/text]
+[text]button_link=[if "[t]"="d"][then]#fff[/then][else]#000[/else][/if][/text]
+[!]---<span style="color:[theme_link];">Link</span><br--[/!]
+
+[text]del_icon=[if "[t]"="d"][then]#f62d51[/then][else]#ff0000[/else][/if][/text]
+
+[!]#f62d51 / #B00931x [/!]
+
+[text]toc_active=background-color:[if "[t]"="d"][then]#222[/then][else]#f2f2f2[/else][/if][/text]
+[!]--<div style="[toc_active];">Active Background</div>---[/!]
+
+[text]tabselect=[if "[t]"="d"][then]#238636[/then][else]#007BFF[/else][/if][/text]
+
+[!]===BLUE
+#1991D1
+#16A1E7
+#007BFF
+===[/!]

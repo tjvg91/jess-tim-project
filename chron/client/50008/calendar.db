@@ -1,0 +1,26 @@
+syears	sdays	detect_d	enrolled	en_count	start	end
+2001		manual	52	manual	1/1/2001	1/2/2001
+2002		manual	82	Manual	3/2/2002	3/10/2002
+2003	204	manual	97	Manual		
+2004	205	manual	106	Manual	1/1/2004	1/5/2004
+2005	205	manual	106	Manual		
+2006	206	manual	104	Manual		
+2007	205	manual	152	Manual		
+2008	203	manual	176	Manual		
+2009	203	manual	186	Manual		
+2010	203	manual	0	manual		
+2011	202	manual	0	manual		
+2012	201	manual	0	manual		
+2013	196	manual	249	Auto	6/10/2013	4/5/2014
+2014	201	manual	219	Auto		
+2015	201	Auto	242	Auto		
+2016	196	Auto	279	Auto	7/4/2016	5/6/2017
+2017	202	Auto		Auto	07/17/2017	05/25/2018
+2018	201					
+2019	196					
+2020	201					
+2021	203					
+2022	203					
+2023	205				08/01/2023	05/25/2024
+2024	208				07/27/2024	05/31/2025
+2025	202					

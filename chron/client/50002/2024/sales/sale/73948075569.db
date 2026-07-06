@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948075569	08/17/2024	20:59:29	Fp nv2i	foodpanda		walk-in												
+2	73948075569	08/17/2024	21:00:09							Kare-kare Bowl	10063	1	320						
+3	73948075569	08/17/2024	21:00:23							Paksiw na Liempo	10053	1	210						
+4	73948075569	08/17/2024	21:01:07							Cheese Sticks	10068	1	80						
+5	73948075569	08/17/2024	21:01:21							Thick Bestek	10050	1	190						
+6	73948075569	08/17/2024	21:01:36							Binagoongang Pork	10052	1	210						
+7	73948075569														252.50				

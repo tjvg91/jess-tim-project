@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73956167988	11/06/2024	18:53:08	T10			walk-in												
+2	73956167988	11/06/2024	18:53:22							Wings 	10057	1	280						
+3	73956167988	11/06/2024	18:53:33							Burger Steak	10048	1	180						
+4	73956167988	11/06/2024	18:53:41							Bottled Water	10028	2	50						

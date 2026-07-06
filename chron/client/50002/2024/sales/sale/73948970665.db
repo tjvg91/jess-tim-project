@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948970665	08/26/2024	19:37:45	Foodpanda 152			walk-in												
+2	73948970665	08/26/2024	19:38:26							The Negra	10051	1	200						
+3	73948970665	08/26/2024	19:39:09							All-day Breakfast Bangus, small cut	10065	1	190						
+4	73948970665	08/26/2024	19:39:18							Chicken Curry	10055	1	190						
+5	73948970665	08/26/2024	19:39:30							Spicy Beef Caldereta	10062	1	230						
+6									y	Garlic Fried		2	90						
+7	73948970665														247.50				

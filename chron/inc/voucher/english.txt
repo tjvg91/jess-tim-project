@@ -1,0 +1,83 @@
+[table name=1_9&fields=numero,in_words]
+1	one
+2	two
+3	three
+4	four
+5	five
+6	six
+7	seven
+8	eight
+9	nine
+[/table]
+
+
+[table name=10_19&fields=numero,in_words]
+10	ten
+11	eleven
+12	twelve
+13	thirteen
+14	fourteen
+15	fifteen
+16	sixteen
+17	seventeen
+18	eighteen
+19	nineteen
+[/table]
+
+
+[table name=20_90&fields=numero,in_words]
+20	twenty
+30	thirty
+40	forty
+50	fifty
+60	sixty
+70	seventy
+80	eighty
+90	ninety
+[/table]
+
+
+[text]digits=[CountChars][spell][/CountChars][/text]
+
+
+
+[text]Hundreds=[GetChars start=3&end=1&from=end][spell][/GetChars][/text]
+[text]Thousands=[GetChars start=6&end=4&from=end][spell][/GetChars][/text]
+[text]Millions=[GetChars start=9&end=7&from=end][spell][/GetChars][/text]
+[text]Billions=[GetChars start=12&end=10&from=end][spell][/GetChars][/text]
+[text]Trillions=[GetChars start=15&end=13&from=end][spell][/GetChars][/text]
+
+
+
+[text]spelled=[math]((floor([wholeamt]*10))/10)[/math][/text]
+
+
+[text]english=[if [spell]=0][then]zero[/then][else][!]
+[/!][if [digits]>12][then][!]
+[/!][text]numberset=[trillions][/text][include [fldr]/inc/voucher/speller.txt] trillion [!]
+[/!][text]numberset=[billions][/text][include [fldr]/inc/voucher/speller.txt][showif [billions]>0] billion [/showif][!]
+[/!][text]numberset=[millions][/text][include [fldr]/inc/voucher/speller.txt][showif [millions]>0] million [/showif][!]
+[/!][text]numberset=[thousands][/text][include [fldr]/inc/voucher/speller.txt][showif [thousands]>0] thousand [/showif][!]
+[/!][text]numberset=[hundreds][/text][include [fldr]/inc/voucher/speller.txt][!]
+[/!][/then][else][!]
+	[/!][if [digits]>9][then][!]
+	[/!][text]numberset=[billions][/text][include [fldr]/inc/voucher/speller.txt] billion [!]
+	[/!][text]numberset=[millions][/text][include [fldr]/inc/voucher/speller.txt][showif [millions]>0] million [/showif][!]
+	[/!][text]numberset=[thousands][/text][include [fldr]/inc/voucher/speller.txt][showif [thousands]>0] thousand [/showif][!]
+	[/!][text]numberset=[hundreds][/text][include [fldr]/inc/voucher/speller.txt][!]
+	[/!][/then][else][!]
+		[/!][if [digits]>6][then][!]
+		[/!][text]numberset=[millions][/text][include [fldr]/inc/voucher/speller.txt] million [!]
+		[/!][text]numberset=[thousands][/text][include [fldr]/inc/voucher/speller.txt][showif [thousands]>0] thousand [/showif][!]
+		[/!][text]numberset=[hundreds][/text][include [fldr]/inc/voucher/speller.txt][!]
+		[/!][/then][else][!]
+			[/!][if [digits]>3][then][!]
+			[/!][text]numberset=[thousands][/text][include [fldr]/inc/voucher/speller.txt] thousand [!]
+			[/!][text]numberset=[hundreds][/text][include [fldr]/inc/voucher/speller.txt][!]
+			[/!][/then][else][!]
+			[/!][text]numberset=[hundreds][/text][include [fldr]/inc/voucher/speller.txt][!]
+			[/!][/else][/if][!]
+		[/!][/else][/if][!]
+	[/!][/else][/if][!]
+[/!][/else][/if][!]
+[/!][/else][/if][/text]

@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73953146672	10/07/2024	12:57:52	Shang			walk-in												
+2	73953146672	10/07/2024	12:58:22							Iced Mocha	10001	1	100						
+3	73953146672	10/07/2024	14:12:40							All-day Breakfast Bangus, whole	10067	1	300						
+4	73953146672	10/07/2024	16:54:15							Hot Chocolate	10026	1	120						
+5									y	Lola P.		1	100						
+6	73953146672	10/07/2024	18:34:20							Egg Fried Rice	10045	3	65						

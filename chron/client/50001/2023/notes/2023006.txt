@@ -1,0 +1,143 @@
+
+[table name=rep_maint&fields=acct_id,acct_name,budget,dr,cr]
+100040	Cleaning Supplies	40000	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100040&eqsidedatarq=dr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100040&eqsidedatarq=cr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]
+100042	Janitorial	20000	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100042&eqsidedatarq=dr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100042&eqsidedatarq=cr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]
+100041	Repairs	50000	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100041&eqsidedatarq=dr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100041&eqsidedatarq=cr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]
+100043	Aircon Maintenance	18000	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100043&eqsidedatarq=dr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100043&eqsidedatarq=cr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]
+100166	Audio-Visual Support	0	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100166&eqsidedatarq=dr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100166&eqsidedatarq=cr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]
+100167	Janitorial Contract	0	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100167&eqsidedatarq=dr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100167&eqsidedatarq=cr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]
+100168	Garbage Truck	1000	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100168&eqsidedatarq=dr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]	[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=100168&eqsidedatarq=cr][math][founditems][hideif [countchars][amount][/countchars]=0]+[amount][/hideif][/founditems][/math][/search]
+[/table]
+
+
+[search table=rep_maint&neacct_iddata=[blank]]
+[text]rep_maint_budget=[math][founditems]+[budget][/founditems][/math][/text]
+[text]rep_maint_incurred=[math][founditems]+[dr]-[cr][/founditems][/math][/text]
+[/search]
+
+
+
+
+
+
+
+
+<table width=100%><tr><td valign=bottom style="width:200px;font-size:18px;">
+Repairs & Maintenance<br>Budget
+</td><td>
+<div style="position:relative;width:100%;height:15px;text-align:right;">
+	<div style="position: absolute;width:[!]
+	[/!][math][rep_maint_incurred]/[rep_maint_budget]*100[/math]%[!]
+	[/!];height:15px;text-align:right;">
+	[format thousands .2f][rep_maint_incurred][/format]&nbsp;
+	</div><span style="padding-right:10px;">[format thousands .2f][rep_maint_budget][/format]&nbsp;</span>
+</div>
+<div style="background: rgb(192,192,192);width:100%; border-radius:15px;">
+<div style="width:[math][rep_maint_incurred]/[rep_maint_budget]*100[/math]%;[!]
+[/!]background-color: green;color:#fff;border-radius:15px;text-align:right;padding:2px 5px;font-size:20px;">[!]
+[/!][format .0f][math][rep_maint_incurred]/[rep_maint_budget]*100[/math][/format]%</div>
+</div>
+</td></tr></table>
+
+
+<div>&nbsp;</div>
+
+<div id="close_repmaint">
+<a href="javascript:ReverseContentDisplay('close_repmaint'); ReverseContentDisplay('open_repmaint');"><button>Show <i class="fa">&#xf078;</i></button></a></div>
+<div id="open_repmaint" style="display:none;">
+<a href="javascript:ReverseContentDisplay('close_repmaint'); ReverseContentDisplay('open_repmaint');"><button>Hide <i class="fa">&#xf077;</i></button></a><br>
+
+	[search table=rep_maint&neacct_iddata=[blank]]
+	<table border=1 cellpadding=7 cellspacing=0 style="border-collapse:collapse;">
+	<tr><td>Account</td><td>Amount</td><td>Budget</td></tr>
+	[founditems]
+	<tr><td>[acct_name]</td><td align=right>
+	[format thousands .2f][math][!]
+	[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][founditems]+[amount][/founditems][/search][/math][!]
+	[/!]-[!]
+	[/!][math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][founditems]+[amount][/founditems][/search][/math][!]
+	[/!][/math][/format]
+	</td><td align=right>
+	[format thousands .2f][budget][/format]
+	</td></tr>
+	[/founditems]
+	<tr><td>TOTAL</td><td>
+	[format thousands .2f][math][founditems][!]
+	[/!]+[math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr][founditems]+[amount][/founditems][/search][/math][!]
+	[/!]-[math][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr][founditems]+[amount][/founditems][/search][/math][!]
+	[/!][/founditems][/math][/format]
+	</td><td align=right>
+	[format thousands .2f][math][founditems]+[budget][/founditems][/math][/format]
+	</td></tr>
+	</table>
+	[/search]
+
+</div>
+
+
+<p></p>
+
+
+
+
+
+<table border=0 cellspacing=0 cellpadding=4 width=600>
+
+<tr><td align=center>01/31/2023</td><td align=center>12</td><td align=center>Rolls</td><td>Tissue</td><td align=right>13.83</td><td align=right>166.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>03/08/2023</td><td align=center>24</td><td align=center>Rolls</td><td>Tissue</td><td align=right>9.38</td><td align=right>225.12</td><td>&nbsp;</td></tr>
+<tr><td align=center>03/08/2023</td><td align=center>1</td><td align=center>Gal</td><td>Lysol, 450ml</td><td align=right>&nbsp;</td><td align=right>415.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>03/08/2023</td><td align=center>3</td><td align=center>bottles</td><td>Bleach</td><td align=right>36.67</td><td align=right>110.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>03/08/2023</td><td align=center>&nbsp;</td><td align=center>&nbsp;</td><td>brooms, rags, wipes</td><td align=right>&nbsp;</td><td align=right>308.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>03/31/2023</td><td align=center>24</td><td align=center>Rolls</td><td>Tissue</td><td align=right>17.67</td><td align=right>424.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>03/31/2023</td><td align=center>&nbsp;</td><td align=center>&nbsp;</td><td>garbage bags</td><td align=right>&nbsp;</td><td align=right>200.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>04/28/2023</td><td align=center>24</td><td align=center>Rolls</td><td>Tissue</td><td align=right>17.67</td><td align=right>424.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>05/31/2023</td><td align=center>1</td><td align=center>Gal</td><td>Alcohol</td><td align=right>&nbsp;</td><td align=right>450.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>06/30/2023</td><td align=center>24</td><td align=center>Rolls</td><td>Tissue</td><td align=right>17.67</td><td align=right>424.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>07/29/2023</td><td align=center>&nbsp;</td><td align=center>&nbsp;</td><td>fraternal meeting</td><td align=right>&nbsp;</td><td align=right>781.45</td><td>&nbsp;</td></tr>
+<tr><td align=center>08/31/2023</td><td align=center>12</td><td align=center>Rolls</td><td>Tissue</td><td align=right>17.17</td><td align=right>206.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>09/27/2023</td><td align=center>&nbsp;</td><td align=center>&nbsp;</td><td>garbage bags</td><td align=right>&nbsp;</td><td align=right>300.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>09/27/2023</td><td align=center>24</td><td align=center>Rolls</td><td>Tissue</td><td align=right>17.67</td><td align=right>424.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>10/07/2023</td><td align=center>4</td><td align=center>Rolls</td><td>Tissue</td><td align=right>32.50</td><td align=right>130.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>10/07/2023</td><td align=center>2</td><td align=center>packs</td><td>Dishwash 2x900ml</td><td align=right>99.00</td><td align=right>198.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>10/07/2023</td><td align=center>2</td><td align=center>pcs</td><td>Sponge</td><td align=right>20.15</td><td align=right>40.30</td><td>&nbsp;</td></tr>
+<tr><td align=center>10/28/2023</td><td align=center>24</td><td align=center>Rolls</td><td>Tissue</td><td align=right>8.58</td><td align=right>206.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>11/21/2023</td><td align=center>4</td><td align=center>Rolls</td><td>Tissue</td><td align=right>18.88</td><td align=right>75.50</td><td>&nbsp;</td></tr>
+<tr><td align=center>11/29/2023</td><td align=center>24</td><td align=center>Rolls</td><td>Tissue Sanicare</td><td align=right>15.00</td><td align=right>360.00</td><td>&nbsp;</td></tr>
+
+
+
+<tr><td align=center>12/30/2023</td><td align=center>&nbsp;</td><td align=center>&nbsp;</td><td>Tissue</td><td align=right>&nbsp;</td><td align=right class="bottom">472.06</td><td align=right>6,904.43</td></tr>
+<tr><td colspan=7>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td><b>Cleaning charges</b></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td align=center>01/31/2023</td><td align=center>6</td><td align=center>days</td><td>Jan. 2,9,16,21,23,30</td><td align=right>500.00</td><td align=right>3,000.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>03/08/2023</td><td align=center>5</td><td align=center>days</td><td>Feb 6, 13, 20, 25, 27</td><td align=right>500.00</td><td align=right>2,500.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>03/31/2023</td><td align=center>4</td><td align=center>days</td><td>March 6, 13, 20 & 27</td><td align=right>500.00</td><td align=right>2,000.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>04/28/2023</td><td align=center>5</td><td align=center>days</td><td>Apr 1, 3, 10, 17, 24</td><td align=right>500.00</td><td align=right>2,500.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>05/31/2023</td><td align=center>6</td><td align=center>days</td><td>May 1,6,8,15,22,29</td><td align=right>500.00</td><td align=right>3,000.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>05/31/2023</td><td align=center>5</td><td align=center>days</td><td>June 3,5,12,19,26</td><td align=right>500.00</td><td align=right>2,500.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>08/02/2023</td><td align=center>6</td><td align=center>days</td><td>July 3,10,14,15,24,31</td><td align=right>500.00</td><td align=right>3,000.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>08/31/2023</td><td align=center>6</td><td align=center>days</td><td>Jul 29, Aug 7,14,19,21,28</td><td align=right>500.00</td><td align=right>3,000.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>09/27/2023</td><td align=center>5</td><td align=center>days</td><td>Sep 4, 11, 18, 23, 25</td><td align=right>500.00</td><td align=right>2,500.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>10/28/2023</td><td align=center>8</td><td align=center>days</td><td>+ Jesmar</td><td align=right>500.00</td><td align=right>4,000.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>11/29/2023</td><td align=center>8</td><td align=center>days</td><td>Nov 4,6,11,13,18,20,25,27</td><td align=right>500.00</td><td align=right>4,000.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>12/27/2023</td><td align=center>2</td><td align=center>days</td><td>Dec 2 & 4</td><td align=right>500.00</td><td align=right>1,000.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>12/30/2023</td><td align=center>3</td><td align=center>days</td><td>Dec 11,18, 25</td><td align=right>500.00</td><td align=right class="bottom">1,500.00</td><td align=right>34,500.00</td></tr>
+<tr><td colspan=7>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td><b>General Repairs</b></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td align=center>07/29/2023</td><td align=center>&nbsp;</td><td align=center>&nbsp;</td><td>CR repairs</td><td align=right>&nbsp;</td><td align=right>1,723.80</td><td>&nbsp;</td></tr>
+<tr><td align=center>08/24/2023</td><td align=center>&nbsp;</td><td align=center>&nbsp;</td><td>septage, indian trees</td><td align=right>&nbsp;</td><td align=right>4,000.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>12/20/2023</td><td align=center>&nbsp;</td><td align=center>&nbsp;</td><td>clock, rags</td><td align=right>&nbsp;</td><td align=right>834.00</td><td>&nbsp;</td></tr>
+<tr><td align=center>12/30/2023</td><td align=center>&nbsp;</td><td align=center>&nbsp;</td><td>toliet flush valve, red lead paint</td><td align=right>&nbsp;</td><td align=right class="bottom">1,040.00</td><td align=right>7,597.80</td></tr>
+<tr><td colspan=7>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td><b>Others</b></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td align=center>02/11/2023</td><td align=center>&nbsp;</td><td align=center>&nbsp;</td><td>Audio Cables</td><td>&nbsp;</td><td>&nbsp;</td><td align=right>2,250.00</td></tr>
+<tr><td align=center>07/26/2023</td><td align=center>&nbsp;</td><td align=center>&nbsp;</td><td>Tripod stand, camera</td><td>&nbsp;</td><td>&nbsp;</td><td align=right>917.15</td></tr>
+<tr><td align=center>05/31/2023</td><td align=center>&nbsp;</td><td align=center>&nbsp;</td><td>Aircon, cleaning</td><td>&nbsp;</td><td>&nbsp;</td><td align=right>1,538.00</td></tr>
+<tr><td align=center>12/30/2023</td><td align=center>&nbsp;</td><td align=center>&nbsp;</td><td>Aircon, cleaning</td><td>&nbsp;</td><td>&nbsp;</td><td align=right>4,500.00</td></tr>
+
+<tr><td class="top thick">&nbsp;</td><td class="top thick">&nbsp;</td><td class="top thick">&nbsp;</td><td class="top thick"><b>TOTAL</b></td><td class="top thick">&nbsp;</td><td class="top thick">&nbsp;</td><td align=right class="top thick">58,207.38</td></tr>
+
+</table>
+
+
+

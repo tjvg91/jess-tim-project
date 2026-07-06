@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958061695	11/25/2024	17:08:15	T3			walk-in												
+2	73958061695	11/25/2024	17:08:28							Grilled Cheese Sandwich, Original	10070	2	80						
+3	73958061695	11/25/2024	17:08:42							Chicken Curry	10055	1	190						
+4	73958061695	11/25/2024	17:08:55							Bintana Burger	10046	1	130						
+5	73958061695	11/25/2024	17:09:07							Iced Mocha	10001	1	100						
+6	73958061695	11/25/2024	17:09:17							Iced Chocolate	10027	1	120						
+7	73958061695	11/25/2024	17:09:36							Yakult - Lemon Shake	10020	1	120						

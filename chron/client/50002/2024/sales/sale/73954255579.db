@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73954255579	10/18/2024	15:26:19	Shang 			walk-in												
+2	73954255579	10/18/2024	15:26:36							The Negra	10051	1	200						
+3	73954255579	10/18/2024	15:26:44							Thick Bestek	10050	1	190						
+4	73954255579	10/18/2024	15:26:53							Cheese Sticks	10068	1	80						
+5	73954255579	10/18/2024	15:27:03							Mango Shake	10022	1	120						
+6	73954255579	10/18/2024	18:08:04							Tuna Omelette	10064	3	150						
+7	73954255579	10/18/2024	18:08:14							Plain Rice	10041	1	25						

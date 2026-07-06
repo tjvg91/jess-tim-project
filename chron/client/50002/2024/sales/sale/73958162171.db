@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958162171	11/26/2024	17:16:11	T5			walk-in												
+2									y	Korikohi		1	190						
+3	73958162171	11/26/2024	17:16:42							Iced Mocha	10001	1	100						
+4	73958162171	11/26/2024	17:16:49							Iced Chocolate	10027	1	120						

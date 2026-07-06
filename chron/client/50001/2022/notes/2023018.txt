@@ -1,0 +1,7 @@
+This account consist of:<p>
+<table cellpadding=7 cellspacing=0 style="padding-left:25px;" width=350 class="content">
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top bottom">&nbsp;</td><td align=right class="top bottom"><b>Amount</b></td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Barili preaching visit</td><td align=center>&#151;</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>Snacks for visiting pastors (Manila)</td><td align=right>1,593.00</td></tr>
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td class="top thick">TOTAL</td><td align=right class="top thick">1,593.00</td></tr>
+</table>

@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948647954	08/23/2024	13:19:14	T10 174			walk-in												
+2	73948647954	08/23/2024	13:20:57							Burger Steak	10048	1	180						
+4	73948647954	08/23/2024	13:21:27							Tuna Omelette	10064	1	150						
+5	73948647954	08/23/2024	13:21:36							Plain Rice	10041	1	25						
+6	73948647954	08/23/2024	13:38:38							Thick Bestek	10050	1	190						
+7	73948647954														30				

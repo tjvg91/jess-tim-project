@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957740466	11/22/2024	11:14:26	T2			walk-in												
+2	73957740466	11/22/2024	11:14:43							Burger Steak	10048	1	180						
+3	73957740466	11/22/2024	11:15:02							Chicken Curry	10055	1	190						
+4	73957740466	11/22/2024	11:15:11							Iced Tea Glass	10012	1	60						
+5	73957740466	11/22/2024	11:15:18							Four Seasons Glass	10013	1	60						
+6	73957740466														19				

@@ -1,0 +1,554 @@
+
+
+
+[text]what_sales_date=[if "[raw][what_sales_date][/raw]"="[what_sales_date]"][then][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/sales.db&nesales_datedata=[blank]&sales_datesumm=t&desales_datesort=1&sales_datetype=date&max=1][!]
+[/!][founditems][sales_date][/founditems][/search][!]
+[/!][/then][else][what_sales_date][/else][/if][/text]
+
+
+
+
+
+<table border=1 cellpadding=14 cellspacing=0>
+<tr><td align=center>Daily Sales</td><td align=center>
+
+
+
+[showif "[edit]"="y"]
+[search db=[fldr]/client/[theclient]/[theyear]/sales.db&lssales_datedata=[what_sales_date]&sales_datetype=date&sales_datesumm=t&desales_datesort=1&sales_datetype=date&max=1]
+[if [numfound]=0][then]<i class="fa"  style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];cursor:not-allowed;">&#xf060;</i>[/then][else]
+[founditems]<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[sales_date]" class="printable"><i class="fa">&#xf060;</i></a>
+[/founditems][/else][/if]
+[/search]&nbsp;
+[/showif]
+
+Sales Order
+
+
+[showif "[edit]"="y"]&nbsp;
+[search db=[fldr]/client/[theclient]/[theyear]/sales.db&grsales_datedata=[what_sales_date]&sales_datetype=date&sales_datesumm=t&sales_datesort=1&sales_datetype=date&max=1]
+[if [numfound]=0][then]<i class="fa"  style="color:[if "[t]"="d"][then]#555[/then][else]#ddd[/else][/if];cursor:not-allowed;">&#xf061;</i>[/then][else]
+[founditems]<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[sales_date]" class="printable"><i class="fa">&#xf061;</i></a>
+[/founditems][/else][/if]
+[/search]
+[/showif]
+
+
+</td><td align=center>Sales Summary
+
+</td></tr>
+
+
+
+<tr><td valign=top>
+
+
+[text]howmany=7[/text]
+
+
+	[search db=[fldr]/client/[theclient]/[theyear]/sales.db&neseqdatarq=[blank]&sales_datesumm=t&desales_datesort=1&sales_datetype=date&max=[howmany]&startat=[starthere]]
+	
+
+
+	<table border=1 cellpadding=7 cellspacing=0 width=100%>
+	<tr><td align=center>Date</td><td align=center>Amount</td></tr>
+	[founditems]
+	<tr class="[if "[what_sales_date]"="[sales_date]"][then]selected_bg[/then][!]
+	[/!][else][if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if][!]
+	[/!][/else][/if]">
+	<td align=center>
+		<table border=0 cellpadding=0 cellspacing=0 width=100%><tr>
+		<td align=center><a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[sales_date]" class="printable">[sales_date]</a></td>
+		
+		[showif "[edit]"="y"]
+		<td align=right width=20%>
+		[if [search db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_datedata=[sales_date]][numfound][/search]=[!]
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_datedatarq=[sales_date]&eqp_ledgerdatarq=y][numfound][/search]]
+		[then]<i class="fa" style="color:#017cff;">&#xf111;</i>[/then]
+		[else]
+			[if [search db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_datedatarq=[sales_date]&eqp_ledgerdatarq=y][numfound][/search]=0]
+			[then]<i class="fa" style="color:gray;">&#xf1db;</i>
+			[/then][else]<i class="fa" style="color:#017cff;">&#xf10c;</i>[/else][/if]
+		[/else][/if]
+		</td>
+		[/showif]
+		
+		</tr></table>
+	
+	
+	</td><td align=right>
+			[search db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_datedata=[sales_date]]
+
+			[format thousands .2f][math][founditems]+[sales_amount][/founditems][/math][/format]
+
+			[/search]
+	</td></tr>
+	[/founditems]
+
+
+		
+	[showif "[edit]"="y"]
+	[showif [numfound]>7]
+		<tr><td colspan=2>
+		Page: 
+			[shownext position=begin&max=1]
+			<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&starthere=[start]" title="Page [math]ceil([end]/[howmany])[/math]" [!]
+			[/!]class="printable" style="text-decoration:none;">&#9668;</a> 
+			[/shownext]
+			
+			[shownext position=begin]
+			<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&starthere=[start]" class="printable" [!]
+			[/!]style="text-decoration:none;">
+			[math]ceil([end]/[howmany])[/math]</a> |
+			[/shownext]
+			
+			[shownext position=middle]
+			<b>[math]ceil([end]/[howmany])[/math]</b> [hideif [math]ceil([end]/[howmany])[/math]=[howmany]] | [/hideif]
+			[/shownext]
+			
+			[shownext position=end]
+			<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&starthere=[start]" class="printable" [!]
+			[/!]style="text-decoration:none;">[math]ceil([end]/[howmany])[/math]</a>
+			[hideif [math]ceil([end]/[howmany])[/math]=[howmany]] | [/hideif]
+			[/shownext]
+			
+			[shownext position=end&max=1]
+			<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&starthere=[start]" title="Page [math]ceil([end]/[howmany])[/math]" [!]
+			[/!]class="printable" style="text-decoration:none;">&#9658;</a>
+			[/shownext]
+		
+		</td></tr>
+	[/showif]
+	[/showif]
+	
+	[/search]
+	</table>
+
+
+[showif "[the_year]"="[raw][the_year][/raw]"][text]the_year=[format days_to_date %Y][math]{[what_sales_date]}[/math][/format][/text][/showif]
+[showif "[the_month]"="[raw][the_month][/raw]"][text]the_month=[format days_to_date %m][math]{[what_sales_date]}[/math][/format][/text][/showif]
+
+
+<p>
+
+[include file=[fldr]/inc/resta/cal/calendar.inc&the_contents=[fldr]/inc/resta/cal/c_cell.inc&the_month=[the_month]&the_year=[the_year]]
+
+
+</td><td valign=top>
+
+	[search db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_datedata=[what_sales_date]&desales_timesort=1&sales_timetype=time]
+
+	<table border=1 cellpadding=7 cellspacing=0>
+	<tr><td align=center>#</td><td align=center>Order[showif [numfound]>1]s[/showif]</td><td align=center style="background-color: #555;"><b>[what_sales_date]</b></td>
+	<td align=center>Pay Mode</td><td align=center>Amount</td><td align=center>Actions</td></tr>
+	[founditems]
+	<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td>[index]</td>
+	<td[showif [search db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_orderdata=[sales_order]][numfound][/search]>1] id="error"[/showif]>
+	[sales_order]</td>
+	<td align=center>
+	
+	[if "[role]"="author"][then]
+		[if [countchars][sales_time][/countchars]=0][then]
+			<form method="post" action="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&save_time=yes&what_sales_date=[what_sales_date]">
+			<input type="hidden" name="sales_order" value="[sales_order]">
+			<input type="text" name="sales_time" style="width:70px;" [!]
+			[/!]value="[search db=[fldr]/client/[theclient]/[theyear]/sales/sale/[sales_order].db&eqseqdata=1][founditems][order_time][/founditems][/search]">
+			<button  style="display:none;">Save</button>
+			</form>
+		[/then][else][format seconds_to_time %I:%M:%S %p][math]{[sales_time]}[/math][/format][/else][/if]	
+	[/then][else]
+	[format seconds_to_time %I:%M:%S %p][math]{[sales_time]}[/math][/format]
+	[/else][/if]
+	
+	
+	
+	</td><td>[capitalize][pay_mode][/capitalize] [pay_ref]</td>
+	
+	<td align=right>[format thousands .2f][sales_amount][/format]</td><td align=center>
+
+	[if "[edit]"="y"][then]
+
+		
+		<span style="font-size:14px;">[if "[p_ledger]"="y"][then]
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date]&unpost_this_sale=yes&this_sales_seq=[seq]" [!]
+		[/!]class="printable" title="Unpost this sale">
+		<i class="fa" style="color:#007bff;">&#xf205;</i></a>
+		[/then][else]
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date]&post_this_sale=yes&this_sales_seq=[seq]" [!]
+		[/!]class="printable" title="Post this sale"><i class="fa">&#xf204;</i></a>
+		[/else][/if]</span>
+
+		
+	
+		
+	<div style="cursor:pointer;" class="optiondown">&nbsp;<i class="fa">&#xf078;</i>
+		<div class="optiondown-content top right bottom left" style="text-align:left;right: 0;min-width: 135px;">
+
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&invoice=yes&this_customer_order=[sales_order][!]
+		[/!]&sales_order=[sales_order]&reprint=yes&what_sales_date=[what_sales_date]" class="printable"><i class="fa">&#xf02f;</i> &nbsp; Reprint</a>
+		
+		
+		[if "[p_ledger]"="y"][then]
+		<a href="" class="printable disallow" style="color:#bbb;"><i class="fa">&#xf00d;</i> &nbsp; Delete</a>
+		[/then][else]
+		
+		[if [search db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_orderdata=[sales_order]][numfound][/search]=1][then]
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&delete_this_sale_order=yes&this_sales_order=[sales_order]&what_sales_date=[what_sales_date]" class="printable">[!]
+		[/!]<i class="fa">&#xf00d;</i> &nbsp; Delete</a>
+		[/then][else]
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&delete_this_seq=yes&this_seq_rem=[seq]&this_sales_order=[sales_order]&what_sales_date=[what_sales_date]" class="printable">[!]
+		[/!]<i class="fa">&#xf00d;</i> &nbsp; Delete</a>[/else][/if]
+		
+		[/else][/if]
+		</div> 
+	</div>
+	
+	[/then][else]
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&invoice=yes&this_customer_order=[sales_order][!]
+		[/!]&sales_order=[sales_order]&reprint=yes&what_sales_date=[what_sales_date]" class="printable">Reprint</a>
+	[/else][/if]
+	
+	</td></tr>
+	[/founditems]
+	<tr><td align=right colspan=4>TOTAL</td><td align=right>
+	[format thousands .2f][math][founditems]+[sales_amount][/founditems][/math][/format]</td><td>
+	[if "[edit]"="y"][then]
+		<table cellpadding=0 cellspacing=0 border=0 width=100% style="font-size:14px;"><tr><td width=50%>
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date]&post_day_sale=yes" [!]
+		[/!]class="printable" title="Post all"><i class="fa" style="color:#007bff;">&#xf14a;</i></a></td><td width=50% align=right>
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date]&unpost_day_sale=yes" [!]
+		[/!]class="printable" title="Unpost all"><i class="fa" style="color: #d32f2f;">&#xf2d3;</i></a></td></tr>
+		</table>
+	[/then][else]&nbsp;[/else][/if]
+	</td></tr>
+	</table>
+
+
+
+
+[showif "[save_time]"="yes"]
+[replace db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_orderdata=[sales_order]]sales_time=[sales_time][/replace]
+[redirect url=[url][thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date][/url]]
+[/showif]
+
+
+
+
+
+[table name=prod_sold&fields=qty,sku,amount][founditems][search db=[fldr]/client/[theclient]/[theyear]/sales/sale/[sales_order].db&neskudata=[blank]][founditems]
+[qty]	[sku]	[search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]][founditems][price][/founditems][/search]
+[/founditems][/search][/founditems]
+[/table]
+
+	[/search]
+
+[showif "[post_day_sale]"="yes"]
+[search db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_datedata=[what_sales_date]]
+[replacefounditems]p_ledger=y[/replacefounditems][/search]
+[redirect url=[url][thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date][/url]]
+[/showif]
+[showif "[unpost_day_sale]"="yes"]
+[search db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_datedata=[what_sales_date]]
+[replacefounditems]p_ledger=[/replacefounditems][/search]
+[redirect url=[url][thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date][/url]]
+[/showif]
+
+
+[showif "[post_this_sale]"="yes"]
+[replace db=[fldr]/client/[theclient]/[theyear]/sales.db&eqseqdata=[this_sales_seq]]p_ledger=y[/replace]
+[redirect url=[url][thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date][/url]]
+[/showif]
+[showif "[unpost_this_sale]"="yes"]
+[replace db=[fldr]/client/[theclient]/[theyear]/sales.db&eqseqdata=[this_sales_seq]]p_ledger=[/replace]
+[redirect url=[url][thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date][/url]]
+[/showif]
+
+	
+</td><td valign=top>
+	
+	
+	<table border=1 cellpadding=4 cellspacing=0 style="border-collapse:collapse;" width=100%>
+	<tr><td colspan=2>
+		<table border=0 cellpadding=0 cellspacing=0 width=100%><tr><td>Receipts:</td><td align=right>
+		<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date]&print_report=yes">[!]
+		[/!]<button class="b3d blue" style="cursor:pointer;padding: 2px 8px;font-size:12px;">Print</button></a>
+		</td></tr></table>
+	
+	</td></tr>
+	[search db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_datedata=[what_sales_date]&pay_modesumm=t&pay_modesort=1]
+	[founditems]
+	<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td>[capitalize][pay_mode][/capitalize]</tyd><td align=right>
+		[search db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_datedatarq=[what_sales_date]&eqpay_modedatarq=[pay_mode]]
+		[format thousands .2f][math][founditems]+[sales_amount][/founditems][/math][/format]
+		[/search]
+	</td></tr>
+	[/founditems]
+	[/search]
+	
+	<tr><td>Total</td><td align=right>
+	[search db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_datedata=[what_sales_date]]
+	[format thousands .2f][math][founditems]+[sales_amount][/founditems][/math][/format]
+	[/search]
+	</td></tr>
+	</table>
+	
+	<p>
+	
+	[search table=prod_sold&neqtydata=[blank]&skusumm=t&skusort=1]
+	
+	<table border=1 cellpadding=4 cellspacing=0 style="border-collapse:collapse;" width=100%>
+	<tr><td colspan=2>Product[showif [numfound]>1]s[/showif] Sold</td><td align=center>Qty</td><td align=center>Price</td><td align=center>Amount</td></tr>
+	[founditems]
+	<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td>[index]</td><td>
+		[search db=[fldr]/client/[theclient]/files/products.db&eqskudata=[sku]]
+		[if [numfound]=0][then]<span style="background: #ddd; padding:0 10px;color:#000;"">Damaged Order Details</span>[/then][else][founditems][product_item][/founditems][/else][/if]
+		
+		[/search]
+	</td><td align=center>
+		[search table=prod_sold&eqskudata=[sku]]
+		[math][founditems]+[qty][/founditems][/math]
+		[/search]
+	</td><td align=right>
+		[format thousands .2f][amount][/format]
+	</td><td align=right>[format thousands .2f][!]
+	[/!][math][amount]*[search table=prod_sold&eqskudata=[sku]][math][founditems]+[qty][/founditems][/math][/search][/math][!]
+	[/!][/format]</td>
+	</tr>
+	[/founditems]
+	<tr><td colspan=4>Total</td><td align=right>
+	
+	
+	[format thousands .2f][math][founditems][!]
+	[/!][search table=prod_sold&eqskudata=[sku]][!]
+	[/!][hideif [numfound]=0]+[math]([math][founditems]+[qty][/founditems][/math]*[amount])[/math][/hideif][/search][!]
+	[/!][/founditems][/math][/format]
+	
+	
+	
+	</td></tr>
+	</table>
+	[/search]
+
+
+	
+		
+
+
+
+
+
+</td></tr>
+</table>
+
+
+
+
+
+[showif "[delete_this_seq]"="yes"]
+
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				Are you sure?</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:30px;" class="top">
+				
+				<table cellpadding=7 cellspacing=0 border=0>
+				<tr><td colspan=2 align=center style="font-size:18px;">This order has 
+				[search db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_orderdata=[this_sales_order]][numfound][/search] copies.
+				One will be permanently deleted.<br><br></td></tr>
+				<tr><td align=center>
+				<span style="padding:7px 20px;font-size: 24px;background:red;border-radius:15px;">[!]
+				[/!]<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&confirmed_delete_this_seq=yes[!]
+				[/!]&this_seq_rem=[this_seq_rem]&this_sales_order=[this_sales_order]&what_sales_date=[what_sales_date]" [!]
+				[/!]class="printable" style="text-decoration:none;">Yes</a></span>
+				</td><td align=center>
+				<span style="padding:7px 20px;font-size: 24px;background:blue;border-radius:15px;">[!]
+				[/!]<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date]" class="printable" style="text-decoration:none;">No</a>
+				</td></tr></table>
+
+				<div style="padding:25px;"></div>
+				
+				</td></tr></table>
+				
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+			
+[/showif]
+
+
+[showif "[confirmed_delete_this_seq]"="yes"]
+Deleting...
+[delete db=[fldr]/client/[theclient]/[theyear]/sales.db&eqseqdata=[this_seq_rem]]
+[redirect url=[url][thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date][/url]]
+[/showif]
+
+
+
+
+[showif "[delete_this_sale_order]"="yes"]
+
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				Are you sure?</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:30px;" class="top">
+				
+				<table cellpadding=7 cellspacing=0 border=0>
+				<tr><td colspan=2 align=center style="font-size:18px;">Order #[this_sales_order] will be permanently deleted.<br><br></td></tr>
+				<tr><td align=center>
+				<span style="padding:7px 20px;font-size: 24px;background:red;border-radius:15px;">[!]
+				[/!]<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&confirmed_delete_this_sale_order=yes[!]
+				[/!]&this_sales_order=[this_sales_order]&what_sales_date=[what_sales_date]" class="printable" style="text-decoration:none;">Yes</a></span>
+				</td><td align=center>
+				<span style="padding:7px 20px;font-size: 24px;background:blue;border-radius:15px;">[!]
+				[/!]<a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date]" class="printable" style="text-decoration:none;">No</a>
+				</td></tr></table>
+
+				<div style="padding:25px;"></div>
+				
+				</td></tr></table>
+				
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+			
+[/showif]
+
+[showif "[confirmed_delete_this_sale_order]"="yes"]
+Deleting...
+[deletefile file=[fldr]/client/[theclient]/[theyear]/sales/sale/[this_sales_order].db]
+[delete db=[fldr]/client/[theclient]/[theyear]/sales.db&eqsales_orderdata=[this_sales_order]]
+[redirect url=[url][thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date][/url]]
+[/showif]
+
+
+[showif "[invoice]"="yes"]
+
+
+
+
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				<span onclick="window.print()" style="cursor: pointer; padding: 2px 14px; border-radius: 15px;" class="top right bottom left">[!]
+				[/!]<i class='fa'>&#xf02f;</i> &nbsp;Re-Print Invoice</a></span>
+				
+				<span style="font-size:12px;">
+				[if "[inv_type]"="[raw][inv_type][/raw]"][then]
+				<span style="padding: 2px 6px; border-radius: 15px;" class="top right bottom left">Simple Text</span> &nbsp; 
+				<a href="[thispage]?[security]&this_customer_order=[this_customer_order]&sales_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][!]
+				[/!]&invoice=yes&inv_type=inv_orig&reprint=yes&what_sales_date=[what_sales_date]" class="printable">With Logo</a>
+				[/then][else]
+					[if "[inv_type]"="inv_simple"][then]
+					<span style="padding: 2px 6px; border-radius: 15px;" class="top right bottom left">Simple Text</span> &nbsp; [/then][else]
+					<a href="[thispage]?[security]&this_customer_order=[this_customer_order]&sales_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][!]
+					[/!]&invoice=yes&inv_type=inv_simple&reprint=yes&what_sales_date=[what_sales_date]" class="printable">Simple Text</a>
+					[/else][/if]
+					[if "[inv_type]"="inv_orig"][then]
+					&nbsp; <span style="padding: 2px 6px; border-radius: 15px;" class="top right bottom left">With Logo</span>[/then][else]
+					<a href="[thispage]?[security]&this_customer_order=[this_customer_order]&sales_order=[this_customer_order]&tab=[tab]&this_seq=[this_seq][!]
+					[/!]&invoice=yes&inv_type=inv_orig&reprint=yes&what_sales_date=[what_sales_date]" class="printable">With Logo</a>
+					[/else][/if]
+				[/else][/if]
+				</span>
+				
+				</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+			
+
+				
+				<center>
+				<div style="height: 370px; width: 400px; overflow-x:auto;">
+				<div style="padding: 7px;"></div>
+				<table border=0 cellpadding=0 cellspacing=0 class="top right bottom left"><tr><td>
+				<center>[include [fldr]/inc/resta/invoice.txt]</center></td></tr></table>
+				<div style="padding: 7px;"></div>
+				</div>
+				</center>
+	
+				
+				</td></tr></table>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]
+
+
+
+
+[showif "[print_report]"="yes"]
+
+
+
+
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:600px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				<span onclick="window.print()" style="cursor: pointer; padding: 2px 14px; border-radius: 15px;" class="top right bottom left">[!]
+				[/!]<i class='fa'>&#xf02f;</i> &nbsp;Print</a></span>
+
+				</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&tab=[tab]&this_seq=[this_seq]&what_sales_date=[what_sales_date]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+			
+
+				
+				<center>
+				<div style="height: 370px; width: 400px; overflow-x:auto;">
+				<div style="padding: 7px;"></div>
+				<table border=0 cellpadding=0 cellspacing=0 class="top right bottom left"><tr><td>
+
+				
+
+				
+				[include [fldr]/inc/resta/report.txt]
+				
+				
+				</td></tr></table>
+				<div style="padding: 7px;"></div>
+				</div>
+				</center>
+	
+				
+				</td></tr></table>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+[/showif]

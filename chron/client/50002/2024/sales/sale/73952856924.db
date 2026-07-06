@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73952856924	10/04/2024	15:48:44	T6 163			walk-in												
+2	73952856924	10/04/2024	15:49:05							Avocado Shake	10025	1	120						
+3	73952856924	10/04/2024	15:49:14							Yakult - Lemon Shake	10020	1	120						

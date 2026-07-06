@@ -1,0 +1,71 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+
+
+  <span id="batteryIcon" class="fa"></span>
+  <span id="batteryLevel" style="display:none;"></span>
+  <span id="chargingBoltIcon" class="fa fa-bolt" style="display: none;"></span>
+<span id="chargingStatus" style="display: none;">Loading...</span>
+<span id="chargingTime" style="display: none;">Loading...</span>
+<span id="dischargingTime" style="display: none;">Loading...</span>
+
+<script>
+  if ('getBattery' in navigator) {
+    navigator.getBattery().then(function(battery) {
+      function updateBatteryInfo() {
+        const batteryLevel = battery.level; // 0.0 to 1.0
+        const batteryPercentage = (batteryLevel * 100).toFixed(0);
+        const batteryIconElement = document.getElementById('batteryIcon');
+        const batteryLevelElement = document.getElementById('batteryLevel');
+        const chargingBoltIconElement = document.getElementById('chargingBoltIcon');
+
+        // Update the battery percentage text
+        batteryLevelElement.textContent = batteryPercentage + '%';
+
+        // Set the title attribute for the icon
+        batteryIconElement.setAttribute('title', batteryPercentage + '%');
+
+        // Determine which Font Awesome icon to use for the battery
+        let iconClass = '';
+        if (batteryPercentage >= 95) {
+          iconClass = 'fa-battery-full';
+        } else if (batteryPercentage >= 70) {
+          iconClass = 'fa-battery-three-quarters';
+        } else if (batteryPercentage >= 45) {
+          iconClass = 'fa-battery-half';
+        } else if (batteryPercentage >= 20) {
+          iconClass = 'fa-battery-quarter';
+        } else {
+          iconClass = 'fa-battery-empty';
+        }
+
+        // Clear existing battery icon classes and add the new one
+        batteryIconElement.className = 'fa ' + iconClass;
+
+        // Update other battery information
+        document.getElementById('chargingStatus').textContent = battery.charging ? 'Yes' : 'No';
+        document.getElementById('chargingTime').textContent = battery.chargingTime === Infinity ? 'N/A' : (battery.chargingTime / 60).toFixed(1) + ' minutes';
+        document.getElementById('dischargingTime').textContent = battery.dischargingTime === Infinity ? 'N/A' : (battery.dischargingTime / 3600).toFixed(1) + ' hours';
+
+        // Show or hide the bolt icon based on charging status
+        if (battery.charging) {
+          chargingBoltIconElement.style.display = 'inline'; // Show the bolt icon
+        } else {
+          chargingBoltIconElement.style.display = 'none'; // Hide the bolt icon
+        }
+      }
+
+      // Initial update
+      updateBatteryInfo();
+
+      // Listen for changes
+      battery.addEventListener('chargingchange', updateBatteryInfo);
+      battery.addEventListener('levelchange', updateBatteryInfo);
+      battery.addEventListener('chargingtimechange', updateBatteryInfo);
+      battery.addEventListener('dischargingtimechange', updateBatteryInfo);
+    });
+  } else {
+    document.body.innerHTML = "pax";
+  }
+</script>

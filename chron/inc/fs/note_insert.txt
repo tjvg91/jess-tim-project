@@ -1,0 +1,695 @@
+<style>
+.notes {font-weight: bold;}
+.content {padding-left:50px;padding-right:25px;}
+
+@media screen {
+.note_msg {background-color:#[if "[t]"="d"][then]303030[/then][else]eee[/else][/if];}
+}
+@media print {
+.note_msg {background-color:#eee;}
+}
+
+
+.note_select:hover {background-color:[if "[t]"="d"][then]#2c3034[/then][else]#ddd[/else][/if];}
+.note_option:hover {border:1px solid [if "[t]"="d"][then]#ccc[/then][else]#000[/else][/if];padding:2px 5px;border-radius:15px;
+	background-color:[if "[t]"="d"][then]#2c3034[/then][else]#ddd[/else][/if];
+}
+
+.note_title:hover{background:[if "[t]"="d"][then]#2c3034[/then][else]#ddd[/else][/if];}
+
+.budget_bar	{background: rgb(192,192,192);width:80%; border-radius:15px;}
+.budget_monitor {background-color: green;color:#fff;border-radius:15px;text-align:right;padding:2px 5px;font-size:20px;}
+</style>
+
+<script type="text/javascript" src="[fldr]/lib/textarea-autogrow.js"></script>
+<script type="text/javascript">
+		document.onreadystatechange = function(){
+			if(document.readyState == "complete"){
+				var maxLines = 3,
+					textarea = document.getElementById('note_content');
+
+				var autoGrowTextarea = new Autogrow(textarea, maxLines);
+			}
+		}
+</script>
+	
+
+
+
+[table name=allnotes&fields=filenote][listfiles path=[fldr]/client/[theclient]/[theyear]/notes/]
+[filename]
+[/listfiles][/table]
+
+[!]==========
+[search table=allnotes&nefilenotedata=[blank]]
+[numfound][/search] Notes<br>
+<hr>
+
+<div style="padding:10px 4px;" id="hov_option">
+	<span class="more_option" style="padding:10px 4px;">xxx</span>
+	<span style="padding:10px 4px;">&nbsp;</span>
+</div>
+
+============[/!]
+
+
+<table border=0 width=100% cellpadding=7 cellspacing=0>
+<tr><td colspan=3 class="top" style="font-size:16px;">
+<p>
+
+[search db=[fldr]/data/client.db&eqpublic_iddata=[c]]
+[founditems]
+<div>[uppercase][title][/uppercase]</div>
+[showif "[profit_stat]"="n"]
+<div>(A Non-stock, Non-profit Organization)</div>
+[/showif]
+[/founditems][/search]
+
+[search db=[fldr]/client/[theclient]/pref.db&eqsectiondata=fs_note]
+<div style="font-weight:bold;">
+
+
+
+
+	
+[founditems][section_value][/founditems]</div>
+[/search]
+
+<div>For the Period Ending
+[if [theyear]<[format days_to_date %Y][math]{[date]}[/math][/format]][then]
+	[format days_to_date %B %d, %Y][math]{[lastdate]}[/math][/format]
+[/then][else]
+	[if [themonth]=[format days_to_date %m][math]{[date]}[/math][/format]][then]
+	[format days_to_date %B %d, %Y][math]{[last_entry_date]}[/math][/format]
+	[/then][else][format days_to_date %B %d, %Y][math]{[lastdate]}[/math][/format]
+	[/else][/if]
+[/else][/if]
+</div>
+
+<div>(Amounts expressed in Philippine Pesos)</div>
+<p>
+</td></tr>
+</table>
+
+
+
+
+<div style="padding:5px;"></div>
+
+[!]===<table border=0 cellpadding=0 cellspacing=0 width=100%><tr><td style="font-size:24px;"><b>Notes & Disclosures:</b></td></tr>
+</table>====[/!]
+
+<div style="padding:4px;" class="bottom"></div>
+
+<div style="padding:5px;" class="printthis"></div>
+
+[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&nenote_seqdata=0&note_seqsort=1&note_seqtype=num]
+
+
+<table border=0 cellpadding=0 cellspacing=0 width=100%>
+
+
+
+[founditems]
+<tr><td colspan=4><span id="note_seq_[note_seq]"></span>
+
+[!]==note_no_[file_id]==[/!]
+
+
+</td></tr>
+
+[showif "[note_action]"="insert[note_seq]"]
+<tr><td colspan=4 style="padding:20px 2px;" class="left top right bottom" align=center>
+
+	<form method="post" action="[thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear]&note_action=insert&thenote_seq=[note_seq]">
+	<select name="header_note">
+	<option value="custom">Custom</option>
+	<option value="account">Account</option>
+	</select>
+	<select name="acct_id">
+	[search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]&linesort=1&linetype=number]
+	<option value="">Account Title</option>
+	[founditems]
+	<option value="[acct_id]">[acct_title] [sub_ledger]</option>
+	[/founditems]
+	[/search]
+	</select>
+	
+	<select name="sub_acct">
+	<option value=""></option>
+	<option value="yes"[showif "[sub_acct]"="yes"] selected[/showif]>Yes</option>
+	<option value="no"[showif "[sub_acct]"="no"] selected[/showif]>No</option>
+	</select>
+	<input type="text" name="custom_title" value="" placeholder="Note header or title" required>
+	<button>Insert</button>
+	</form>
+	<div style="padding-top:10px;"><a href="[thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear]#note_seq_[note_seq]">[!]
+	[/!]<button style="cursor:pointer;">Close</button></a></div>
+
+
+	
+</td></tr>
+<tr><td colspan=4>&nbsp;</td></tr>
+[/showif]
+
+
+
+
+[hideif "[note_action]"="insert[note_seq]"]
+<tr class="noprint note_select"><td colspan=2>
+	
+
+
+<div style="padding:10px 4px;" id="hov_option">
+	[!]<span class="no_option"></span>[/!]
+	<span class="more_option" style="padding:10px 4px;">
+		[if "[confidential]"="yes"][then]
+		<span style="padding:2px 7px;border-radius:15px;" class="top right bottom left disallow">+ insert a note here</span>
+		[/then][else]
+		<span style="padding:2px 7px;border-radius:15px;" class="top right bottom left">[!]
+		[/!]<a href="[thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear]&note_action=insert[note_seq]#note_seq_[note_seq]" [!]
+		[/!]class="printable" style="text-decoration:none;"><i class="fa">&#xf067;</i> insert a note here</a></span>
+
+		[/else][/if]
+	</span>
+	<span style="padding:10px 4px;">&nbsp;</span>
+
+</div>
+</td></tr>
+[/hideif]
+
+[!]====
+<tr><td class="printthis_OFF" colspan=2>&nbsp; note_no_[file_id]</td></tr>
+===[/!]
+
+
+<tr><td valign=top colspan=2 class="note_title" style="padding:4px 0px;">
+		<table cellpadding=0 cellspacing=0 border=0 width=100%><tr><td style="font-size:16px;">
+		[format .2d][note_seq][/format] - 
+
+
+		[if [countchars][acct_id][/countchars]=0][then][custom_title][/then][else]
+			[if "[confidential]"="yes"][then]
+			[custom_title]
+			
+			[/then][else]
+			<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" class="printable">[custom_title]</a>[!]
+			[/!]&nbsp; <i class="fa">&#xf178;</i>
+			[/else][/if]
+
+		[/else][/if]
+
+
+		
+
+	&nbsp; 
+	[if "[confidential]"="yes"][then]
+
+	<i class="fa disallow noprint">&#xf040;</i>
+	[showif "[page_break]"="yes"] &nbsp; <i class="fa disallow noprint" title="Pagebreak after note [note_seq]">&#xf097;</i>[/showif]		
+	
+	[/then][else]
+
+	<a href="[thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear]&edit_notetitle=yes&note_seq=[note_seq]#note_seq_[note_seq]" [!]
+	[/!]class="printable noprint"><i class="fa" title="Edit Title">&#xf040;</i></a>
+	[showif "[page_break]"="yes"] &nbsp; 
+	<a href="[thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear]&this_note_seq=[note_seq]&remove_pagebreak=yes" class="printable">[!]
+	[/!]<i class="fa noprint" title="Remove  pagebreak">&#xf097;</i></a>[/showif]	
+
+	&nbsp; 
+	
+	<a href="note_fly.tpl?[security]&file_id=[file_id]&theyear=[theyear]" target=_blank class="printable noprint"><i class="fa">&#xf14c;</i></a>
+
+	[/else][/if]
+	
+
+	
+	[showif "[remove_pagebreak]"="yes"]
+	[replace db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqnote_seqdata=[this_note_seq]]page_break=[/replace]
+	[redirect url=[url][thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear][/url]]
+	[/showif]
+	
+	</td><td align=right style="font-size:16px;" class="noprint">
+
+	<span class="note_option" style="padding:2px 7px;">
+	
+		[if "[confidential]"="yes"][then]
+		<i class="fa disallow">&#xf078;</i> <i class="fa disallow">&#xf077;</i>	
+		[/then][else]
+		[hideif [note_seq]=[max field=note_seq]]
+		<a href="[thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear]&note_action=movedown&downnote_seq=[note_seq][!]
+		[/!]&thisfile_id=[file_id]&thenote_seq=[note_seq]"[!]
+		[/!] class="printable" title="Move Down"><i class="fa">&#xf078;</i></a>
+		[/hideif][showif [note_seq]=[numfound]][/showif]
+		
+		[hideif [note_seq]=1]
+		<a href="[thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear]&note_action=moveup&upnote_seq=[note_seq][!]
+		[/!]&thisfile_id=[file_id]&thenote_seq=[note_seq]"[!]
+		[/!] class="printable" title="Move Up"><i class="fa">&#xf077;</i></a>
+		[/hideif][showif [note_seq]=1]&nbsp; &nbsp;[/showif]
+
+		[/else][/if]
+	
+		
+		&nbsp; 
+		
+		[if "[confidential]"="yes"][then]		
+		<i class="fa disallow">&#xf0f6;</i>
+		[/then][else]
+			[if [search table=allnotes&eqfilenotedata=[file_id].txt][numfound][/search]=0][then]
+			<a href="[thispage]?[security]&display=[display]&file_id=[file_id]&themonth=[themonth]&theyear=[theyear]&note_action=create_note_file[!]
+			[/!]&note_seq=[note_seq]#note_seq_[note_seq]" [!]
+			[/!]class="printable" title="Create File [file_id]"><i class="fa">&#xf067; &#xf016;</i></a>
+			[/then][else]
+			<a href="[thispage]?[security]&display=[display]&themonth=[themonth]&theyear=[theyear]&note_action=edit_note_file&file_id=[file_id][!]
+			[/!]&note_seq=[note_seq]#note_seq_[note_seq]" class="printable" title="Edit [file_id]"><i class="fa">&#xf0f6;</i></a>
+			[/else][/if]
+
+		[/else][/if]	
+		
+	</span>
+	</td></tr></table>
+</td></tr>
+<tr><td colspan=2>&nbsp;</td></tr>
+<tr><td width=60>&nbsp;</td><td style="padding-right:25px;">
+	
+	[hideif [search table=allnotes&eqfilenotedata=[file_id].txt][numfound][/search]=0]
+	
+	
+	[showif "[interpret][reload_[file_id]][/interpret]"="yes"]
+	[redirect url=[url][thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear][/url]]reloading...
+	[/showif]
+	
+	[include [fldr]/client/[theclient]/[theyear]/notes/[file_id].txt]
+	
+	<div style="padding:2px;"></div>
+	[/hideif]
+
+</td></tr>
+
+
+[showif [index]=[numfound]]
+<tr><td colspan=2 align=center style="padding:30px;">
+&#151;&#151;&#151; <i>End of Note. Nothing Follows.</i> &#151;&#151;&#151;
+</td></tr>
+[/showif]
+
+
+<tr><td colspan=2>
+<div style="padding:4px;text-align:center;" class="noprint [if "[page_break]"="yes"][then]thick[/then][else]bottom[/else][/if]" id="hov_option">&nbsp;
+[showif "[page_break]"="yes"]<span class="more_option" style="padding:10px 4px;">
+&#151; &#151; &#151; &#151; &#151; &#151; &#151; &#151; &#151;[!]
+
+[/!][if "[confidential]"="yes"][then]<span class="disallow">Remove Page Break</span>[/then][else][!]
+[/!]<a href="[thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear]&this_note_seq=[note_seq]&remove_pagebreak=yes" [!]
+[/!]class="printable">[!]
+[/!]Remove Page Break</a>
+[/else][/if][!]
+
+[/!]&#151; &#151; &#151; &#151; &#151; &#151; &#151; &#151; &#151;
+</span>[/showif]
+</div>
+
+
+
+
+</td></tr>
+
+
+
+[showif "[page_break]"="yes"]
+<tr style="page-break-before: always;" class="printthis"><td colspan=2 style="padding-top:25px;font-size:16px;">
+<div  class="bottom"><b>Notes & Disclosures</b> <i>continued</i></div>
+<div style="padding:5px;"></div>
+</td></tr>
+[/showif]
+[/founditems]
+
+[hideif "[note_action]"="add_note"]
+<tr><td colspan=2 class="noprint" style="padding-top:20px;">
+
+[if "[notes_to_fs]"="edit"][then]
+<span style="padding:4px 10px;border-radius:15px;" class="top right bottom left note_select">[!]
+[/!]<a href="[thispage]?[security]&display=[display]&themonth=[themonth]&theyear=[theyear]&note_action=add_note" [!]
+[/!]style="text-decoration:none;" class="printable">Add New Note</a></span>
+[/then][else]
+<span style="padding:2px 7px;border-radius:15px;" class="top right bottom left disallow">Add New Note</span>
+[/else][/if]
+
+</td></tr>
+[/hideif]
+
+
+
+[showif "[note_action]"="add_note"]
+<tr><td colspan=2>
+Note # 
+[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&nenote_seqdata=[blank]]
+[if [numfound]=0][then]1[/then][else][math][max field=note_seq]+1[/math][/else][/if]
+[/search]
+
+
+<form method="post" action="[thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear]&note_action=save_new_note">
+<input type="text" name="custom_title" value="" placeholder="Note Title" required>
+
+	<select name="header_note">
+	<option value="custom">Custom</option>
+	<option value="account">Account</option>
+	</select>
+	<select name="acct_id">
+	[search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]&linesort=1&linetype=number]
+	<option value="">Account Title</option>
+	[founditems]
+	<option value="[acct_id]">[acct_title] [sub_ledger]</option>
+	[/founditems]
+	[/search]
+	</select>
+	<select name="sub_acct">
+	<option value=""></option>
+	<option value="yes"[showif "[sub_acct]"="yes"] selected[/showif]>Yes</option>
+	<option value="no"[showif "[sub_acct]"="no"] selected[/showif]>No</option>
+	</select>
+
+<button>Save</button>
+</form>
+</td></tr>
+[/showif]
+
+
+
+</table>
+[/search]
+
+
+
+
+
+
+
+[!]===========end of note table=============[/!]
+
+
+[!]===========modal starts=============[/!]
+
+
+[showif "[note_action]"="edit_note_file"]
+
+			<div style="z-index:3;display:block;padding-top:65px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:900px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqnote_seqdata=[note_seq]]
+				[founditems][note_seq] - [custom_title][/founditems][/search]
+				</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&display=notes_insert&themonth=[themonth][!]
+				[/!]&theyear=[theyear]#note_seq_[note_seq]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+				
+	<div style="height:400px;">
+	
+	<form method="post" action="[thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear]&save_note_content=yes[!]
+	[/!]&file_id=[file_id]&thenote_seq=[note_seq]">
+	
+[!]===
+<iframe width="600" height="380" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" 
+src="[fldr]/client/[theclient]/[theyear]/notes/[file_id].txt" 
+style="border: 1px solid black" name="[ref_id]" title="[ref_id]" id="[ref_id]" alt="[ref_id]"></iframe>
+====[/!]
+
+	<textarea  name="note_content" style="padding:10px;resize: none; height: 300px; width: 850px;">[!]
+	[/!][include [fldr]/client/[theclient]/[theyear]/notes/[file_id].txt][!]
+	[/!]</textarea>
+
+<br>
+<button style="cursor:pointer:">Save</button> Note: HTML is allowed, but any webDNA codes will be processed/interpreted.<br>
+</form>
+</div>
+
+				</td></tr></table>
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+			
+[/showif]
+
+
+
+
+
+[showif "[edit_notetitle]"="yes"]
+			<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+			[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+			<center>
+			<div style="max-width:90%;">
+			 <div style="max-width:650px;padding-left:20px;padding-right:20px;" class="modal_bg">
+			 <div style="overflow-x:auto;">
+			
+			[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqnote_seqdata=[note_seq]]
+			[founditems]
+				<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+				Manage Note Title # [note_seq]</td><td align=right>
+				<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear]#note_seq_[note_seq]" [!]
+				[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+				</td></tr>
+				<tr><td colspan=2 style="padding:10px;" class="top">
+
+	
+				<div style="width:600px;">
+				
+				<table cellpadding=4 cellspacing=0>
+				<form method="post" action="[thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear][!]
+				[/!]&note_action=edit_this_note&thisfile_id=[file_id]&thenote_seq=[note_seq]">
+				<tr><td>Display Mode</td><td><select name="header_note">
+				<option value="custom">Custom</option>
+				<option value="account">Account</option>
+				</select></td></tr>
+				<tr><td>Account Title Link</td><td>
+				<select name="acct_id">
+				[search db=[fldr]/client/[theclient]/acct_chart.db&neacct_iddata=[blank]&linesort=1&linetype=number]
+				<option value="">Account Title</option>
+				[founditems]
+				<option value="[acct_id]" [showif [!]
+				[/!][search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[file_id]][!]
+				[/!][founditems][acct_id][/founditems][/search]=[acct_id]] selected[/showif]>[acct_title] [sub_ledger]</option>
+				[/founditems]
+				[/search]
+				</select></td></tr>
+				<tr><td>include sub-ledger?</td><td><select name="sub_acct">
+				<option value=""></option>
+				<option value="yes"[showif "[sub_acct]"="yes"] selected[/showif]>Yes</option>
+				<option value="no"[showif "[sub_acct]"="no"] selected[/showif]>No</option>
+				</select></td></tr>
+				<tr><td>Note Title</td><td>
+				<input type="text" name="custom_title" value="[custom_title]" size=55 placeholder="Note header or title" required>
+				</td></tr>
+				<tr><td>Pagebreak</td><td><input type="checkbox" name="page_break" value="yes"[showif "[page_break]"="yes"] checked[/showif]> after this Note [note_seq]</td></tr>
+				<tr><td>&nbsp;</td><td>	
+				<button>Save</button></td></tr>
+				</form></table>
+				
+				</div>
+				</td></tr></table>
+
+			[/founditems]
+			[/search]
+
+			</div>
+			</div>
+			</div>
+			</center>
+			</div>
+			
+[/showif]
+
+
+
+[!]============Notes Actions=====[/!]
+
+
+[showif "[save_note_content]"="yes"]
+[writefile  [fldr]/client/[theclient]/[theyear]/notes/[file_id].txt][note_content][/writefile]
+[redirect url=[url][thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear]&reload_[file_id]=yes#note_seq_[thenote_seq][/url]]
+[/showif]
+
+[showif "[note_action]"="create_note_file"]
+
+[!]==
+[writefile [fldr]/client/[theclient]/[theyear]/notes/[!]
+[/!][search table=allnotes&nefilenotedata=[blank]][!]
+[/!][if [numfound]=0][then][theyear]001[/then][else][!]
+[/!][math][max field=filenote]+1[/math][/else][/if][!]
+[/!][/search].txt][raw]<a href="[thispage]?[security]&display=[display]&themonth=[themonth]&theyear=[theyear]&note_action=edit_note_file&file_id=[file_id]&note_seq=[note_seq]" [!]
+[/!]class="printable" title="Edit [file_id]">EDIT</a>[/raw][!]
+[/!][/writefile]
+
+===[/!]
+
+[writefile [fldr]/client/[theclient]/[theyear]/notes/[file_id].txt][raw]<a href="[thispage]?[security]&display=[display]&themonth=[themonth]&theyear=[theyear]&note_action=edit_note_file&file_id=[file_id]&note_seq=[note_seq]" [!]
+[/!]class="printable" title="Edit [file_id]">EDIT</a>[/raw][!]
+[/!][/writefile]
+[redirect url=[url][thispage]?[security]&display=notes&themonth=[themonth]&theyear=[theyear]#note_seq_[thenote_seq][/url]]
+
+[/showif]
+
+[showif "[note_action]"="save_new_note"]
+[append db=[fldr]/client/[theclient]/[theyear]/notes_no.db][!]
+[/!]note_seq=[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&nenote_seqdata=[blank]][!]
+[/!][if [numfound]=0][then]1[/then][else][math][max field=note_seq]+1[/math][/else][/if][!]
+[/!][/search][!]
+[/!]&file_id=[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&nenote_seqdata=[blank]][!]
+[/!][if [numfound]=0][then][theyear]001[/then][else][math][max field=file_id]+1[/math][/else][/if][!]
+[/!][/search][!]
+[/!]&header_note=[header_note]&acct_id=[acct_id]&sub_acct=[sub_acct]&custom_title=[url][custom_title][/url][!]
+[/!][/append]
+
+[redirect url=[url][thispage]?[security]&display=notes&themonth=[themonth]&theyear=[theyear]#note_seq_[thenote_seq][/url]]
+
+
+[/showif]
+
+
+[showif "[note_action]"="edit_this_note"]
+
+[replace db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[thisfile_id]][!]
+[/!]header_note=[header_note]&acct_id=[acct_id]&sub_acct=[sub_acct]&page_break=[showif "[page_break]"="yes"][page_break][/showif]&custom_title=[url][custom_title][/url][!]
+[/!][/replace]
+[redirect url=[url][thispage]?[security]&display=notes&themonth=[themonth]&theyear=[theyear]#note_seq_[thenote_seq][/url]]
+[/showif]
+
+
+
+[showif "[note_action]"="moveup"]
+[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&nenote_seqdata=0&note_seqsort=1]
+[replacefounditems][!]
+[/!]note_seq=[if [note_seq]=[upnote_seq]][then][math][upnote_seq]-1[/math][!]
+[/!][/then][else][!]
+[/!][showif [note_seq]=[math][upnote_seq]-1[/math]][upnote_seq][/showif][!]
+[/!][showif [note_seq]>[upnote_seq]][note_seq][/showif][showif [note_seq]<[math][upnote_seq]-1[/math]][note_seq][/showif][!]
+[/!][/else][/if][!]
+[/!][/replacefounditems] 
+[/search]
+[redirect url=[url][thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear]&thisfile_id=[thisfile_id]#note_seq_[thenote_seq][/url]]
+[/showif]
+
+[showif "[note_action]"="movedown"]
+[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&nenote_seqdata=0&note_seqsort=1]
+[replacefounditems][!]
+[/!]note_seq=[if [note_seq]=[downnote_seq]][then][math][downnote_seq]+1[/math][!]
+[/!][/then][else][!]
+[/!][showif [note_seq]=[math][downnote_seq]+1[/math]][downnote_seq][/showif][!]
+[/!][showif [note_seq]<[downnote_seq]][note_seq][/showif][showif [note_seq]>[math][downnote_seq]+1[/math]][note_seq][/showif][!]
+[/!][/else][/if][!]
+[/!][/replacefounditems]
+[/search]
+[redirect url=[url][thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear]&thisfile_id=[thisfile_id]#note_seq_[thenote_seq][/url]]
+[/showif]
+
+
+
+
+[showif "[note_action]"="insert"]
+[!]====append replace the database file:<br>===[/!]
+	[showif [thenote_seq]>1]
+		[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&nenote_seqdata=0&note_seqsort=1&note_seqtype=num&startat=[thenote_seq]]
+		[founditems]
+		[replace db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[file_id]]note_seq=[math][note_seq]+1[/math][/replace]
+		[/founditems]
+		[/search]
+		[append db=[fldr]/client/[theclient]/[theyear]/notes_no.db]note_seq=[thenote_seq][!]
+		[/!]&file_id=[math][search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&nenote_seqdata=0][max field=file_id][/search]+1[/math][!]
+		[/!]&header_note=[header_note]&acct_id=[acct_id]&sub_acct=[sub_acct]&custom_title=[url][custom_title][/url][!]
+		[/!][/append]
+		[redirect url=[url][thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear]#note_seq_[thenote_seq][/url]]
+	[/showif]
+	[showif [thenote_seq]=1]
+		[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&nenote_seqdata=0&note_seqsort=1&note_seqtype=num&startat=[thenote_seq]]
+		[founditems]
+		[replace db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[file_id]]note_seq=[math][note_seq]+1[/math][/replace]
+		[/founditems]
+		[/search]
+		[append db=[fldr]/client/[theclient]/[theyear]/notes_no.db]note_seq=[thenote_seq][!]
+		[/!]&file_id=[math][search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&nenote_seqdata=0][max field=file_id][/search]+1[/math][!]
+		[/!]&header_note=[header_note]&acct_id=[acct_id]&sub_acct=[sub_acct]&custom_title=[url][custom_title][/url][!]
+		[/!][/append]
+		[redirect url=[url][thispage]?[security]&display=notes_insert&themonth=[themonth]&theyear=[theyear]#note_seq_[thenote_seq][/url]]
+	[/showif]
+[/showif]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[!]=====================
+
+<hr>
+Items can be moved up & down.
+Inserting/adding a note_seq is above or on top, in order to insert even as the first items (that is before note_seq 1)<p>
+
+patentable feature.<P>
+one of the purpose of the chart of accounts  is to control the sequence or order of account titles as it appears especially in the financial statements.
+the most common way is to assign an account number, formatted in a way to determine its groupings and the order within that groupings.
+<p>
+hence, when creating an account,
+(1) first identify it into a group it belongs (asset, liability, caapital, revenue, expense, etc) , then
+(2) fit it where it goes into what order.
+either using a label (aseets, liability...) or a number (1000-00, 2000-00 etc)
+<p>In this software however, is more direct.
+<p>
+Insert a new account to create in what line in the chart of accounts & your're done.
+<p>
+An individual note number can be move up/down, and the numbering of reference to the FS will adjust automatically.
+
+================[/!]
+
+
+
+<div>&nbsp;</div>
+<hr>
+
+
+<table cellpadding=0 cellspacing=0 width=100% border=0><tr><td align=right style="padding-right:10px;">
+	<table cellpadding=0 cellspacing=0 border=0><tr><td>
+
+	[if [theyear]<[format days_to_date %Y][math]{[date]}[/math][/format]][then]
+		[format days_to_date %B %d, %Y][math]{[lastdate]}[/math][/format]
+	[/then][else]
+	Updated up to the Last recorded transaction date: 
+		[if [themonth]=[format days_to_date %m][math]{[date]}[/math][/format]][then]
+		[format days_to_date %B %d, %Y][math]{[last_entry_date]}[/math][/format]
+		[/then][else][format days_to_date %B %d, %Y][math]{[lastdate]}[/math][/format]
+		[/else][/if]
+	[/else][/if]
+	&nbsp;
+	</td><td>
+	<img src=[fldr]/img/write.png height=28 width=28[showif '[t]'='d'] style="filter:invert(100%);"[/showif] class="noprint">
+	
+	<img src=[fldr]/img/write.png height=28 width=28 class="printthis">
+	</td></tr></table>
+</td></tr></table>

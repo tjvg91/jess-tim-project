@@ -1,0 +1,36 @@
+[if "[industry]"="church"][then]
+	<div>
+	<div style="padding:0px;"></div>
+	<center><div style="max-width:1240px;text-align:left;padding-left:12px;padding-right:12px;">
+	[search db=[fldr]/data/client.db&eqpublic_iddata=[c]]
+	[founditems]<h1>[title] <span class="printthis">
+	<span style="border:1px solid #000;padding:4px;border-radius:15px;float:right;">&nbsp;CONFIDENTIAL&nbsp;</span></h1>
+	</span>[/founditems][/search]
+	<hr>
+	</div></center>
+	</div>
+[/then][else]
+	[showif "[industry]"="school"]
+		<div style="padding:7px;">[!]========SPACER===========[/!]</div>
+		<div>
+		<center><div style="max-width:1240px;text-align:left;padding-left:12px;padding-right:12px;">
+			<div class="noprint">
+			[include [fldr]/inc/school/search.txt]
+			</div>
+		</center>
+		</div>
+	[/showif]
+
+	[showif "[industry]"="meter"]
+		<div claSS="noprint">
+		<div style="padding:6px;"></div>
+		<center>
+		<div style="max-width:1240px;text-align:left;padding-left:12px;padding-right:12px;">
+		[include [fldr]/inc/mssd/search.txt]
+		<hr>
+		</div>
+		</center>
+		</div>
+	[/showif]
+	
+[/else][/if]

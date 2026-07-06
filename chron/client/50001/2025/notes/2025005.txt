@@ -1,0 +1,217 @@
+
+
+[text]restricted_fund=[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100021][!]
+[/!][founditems][amount][/founditems][/search][/text]
+
+[text]donation=[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=100107][!]
+[/!][founditems][amount][/founditems][/search][/text]
+
+
+
+
+
+
+
+[!]
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqclassificationdata=Current Asset]
+[founditems]
+[acct_id] - [acct_title]<br>
+[/founditems]
+[/search]
+[/!]
+<p>
+
+[text]liability=[math][search db=[fldr]/client/[theclient]/acct_chart.db&eqclassificationdata=Liability][founditems][!]
+	[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddata=[acct_id]][!]
+	[/!][hideif [countchars][founditems][amount][/founditems][/countchars]=0][!]
+	[/!][math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][founditems][showif "[side]"="dr"]-[amount][/showif][/founditems][/math][!]
+	[/!][/hideif][/search][!]
+[/!][/founditems][/search][/math][/text]
+
+
+
+
+
+
+
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word; width: 90%;">
+
+The following breakdowns represent the designation of working / operating fund balances. 
+To ensure a conservative interpretation of immediate liquidity, these balances are limited to cash in its presentation, 
+excluding any form of receivables (as generally unsecured). 
+
+</div>
+
+
+
+<p>
+
+[table name=designated_funds&fields=sku,the_funds,y_2025,y_2024,ratio]
+1	Unrestricted General Fund	[math][cash_end]-2000000-500000-200000-[donation]-([restricted_fund]+[book_fund_bal]+[liability])[/math]	5597676.42	[math]([cash_end]-2000000-500000-200000-[donation]-([restricted_fund]+[book_fund_bal]+[liability]))/[cash_end][/math]
+2	Current Liabilities	[liability]	9017.55	[math][liability]/[cash_end][/math]
+3	Unrestricted Emergency Fund	200000	0	[math]200000/[cash_end][/math]
+4	Unrestricted Building Fund	2000000	0	[math]2000000/[cash_end][/math]
+5	Unrestricted Book Fund	[book_fund_bal]	8346.19	[math][book_fund_bal]/[cash_end][/math]
+6	Unrestricted Land Transfer Fund	500000	500000	[math]500000/[cash_end][/math]
+7	Restricted Fund	[math][restricted_fund]+[donation][/math]	803340.89	[math]([restricted_fund]+[donation])/[cash_end][/math]
+[/table]
+
+
+
+
+[search table=designated_funds&neskudata=[blank]&skusort=1&skutype=number]
+<table border=0 cellpadding=7 cellspacing=0 width=600>
+<tr><td class="top bottom"><b>Operating Fund Reserves</b></td><td class="top bottom" style="padding-right: 10px;" align=right><b>2024</b></td>
+<td class="top bottom" style="padding-right: 10px;" align=right><b>2025</b></td><td class="top bottom">(2025 Funds size comparison)</td></tr>
+
+[founditems]
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]>
+<td>[the_funds]</td>
+<td align=right valign=top style="padding-right: 10px;">
+[if [y_2024]=0][then]&#151; &nbsp; &nbsp;[/then][else]
+[format thousands .2f][y_2024][/format][/else][/if]
+</td>
+<td align=right valign=top style="padding-right: 10px;">[format thousands .2f][y_2025][/format]</td>
+<td width=200>
+
+
+<div style="display: flex; align-items: center;">
+<div style="width:[math]([ratio]/[max field=ratio])*100[/math]%;background:#76b9ed;">&nbsp;</div>
+
+[hideif [ratio]=0]
+<div>&nbsp;</div><div>[format thousands 0.1f][math][ratio]*100[/math][/format]%</div>
+[/hideif]
+
+</div>
+
+</td></tr>
+
+[/founditems]
+<tr><td class="top thick">Cash in banks & on hand</td><td class="top thick" align=right valign=top style="padding-right: 10px;">
+[format thousands 0.2f][math][founditems]+[y_2024][/founditems][/math][/format]
+</td><td class="top thick" align=right valign=top style="padding-right: 10px;">
+[format thousands 0.2f][math][founditems]+[y_2025][/founditems][/math][/format]
+</td><td class="top thick">
+
+[if [math][founditems]+[y_2025][/founditems][/math]=[cash_end]][then]
+<i class="fa" style="color:#4caf50;font-size:14px;">&#xf00c;</i>[/then][else]
+<span class="blink">
+<span style="border-radius: 15px; padding: 1px 4px; white-space: nowrap;background-color:red;font-size:10px;" class="top right bottom left"><i class="fa">&#xf00d;</i> error &nbsp;</span>
+</span>
+[/else][/if]
+
+
+
+</td></tr>
+</table>
+[/search]
+
+<br><br>
+
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word; width: 90%;">
+<b>Unrestricted General Fund</b>
+<p>
+Funds which are expendable by the church elders at their discretion for the furtherance of the tasks of the church and its operation.
+<p>
+
+<b>Unrestricted Emergency Fund (designated as “Last Resort Fund”)</b>
+<p>
+
+Viewed from a general/external perspective to an internal/specific ministry practice, 
+this fund is internally emphasized as a “Last Resort Fund” to reflect its restrictive nature.
+
+As separate from, and may be in addition to benevolence and other forms of support mechanism (eg fund raising), 
+this emergency fund is designated to serve as a final / last-resort safety net.
+<p>
+ 
+Its primary purpose is to safeguard the well-being of pastors/elders, 
+providing an alternative to salary increase thereby allowing for the maintenance of a conservative or modest salary structure. 
+Consistent with policy for benevolence, this fund will only be used for situations where a pastor or bonafide church member 
+beneficiary lacks family support or other viable options.
+<p>
+The allocated initial balance of 200k is comparable to the common insurance package in the market of 100k per-person per-year. 
+To leverage this amount, an insurance package can be utilized to secure the same benefit, 
+with the premium of 10-30% funded through the annual general operating budget. 
+This safeguards the fund's principal, allowing it to remain intact 
+and to even serve as a secondary guarantee on top of the commercial insurance.
+<p>
+
+[!]
+The current balance being set is 200k, 
+but the ideal balance for this fund to ensure its intended long-term capacity at this point is 345k,
+computed based on a one month salary equivalent per year since 2019.
+[/!]
+
+
+</div>
+
+<div style="page-break-before: always;padding-top:25px;" class="printthis">
+<b>Modified Working Fund Balances</b> (continued)<p>
+</div>
+
+<p>
+<div style="line-height: 1.9;text-align: justify;text-justify: inter-word; width: 90%;">
+<b>Unrestricted Building Fund</b>
+<p>
+
+To address the need for a new and spacious church building, this fund has been 
+initiated by allocating a portion from the general reserves 
+and to strategically utilize any available year-end surplus that may arise. 
+Active participation through controlled donations (as defined by the elders) 
+can also be encouraged, to facilitate its growth.
+
+
+
+<p>
+Estimations suggest that the current replacement cost of the existing old building (valued at 2 million in 1997) has appreciated to 5 million today. 
+A new building then, probably double the size, is projected to require not less than 10 million.
+<p>
+In addition, the church has the option to finance its building project through mortgage, by leveraging its three (3) parcels of land available. 
+<p>
+As the entire land property is under separate Land Titles, the interior portions will have lesser commercial value. 
+Conservatively, a limited estimate based on BIR Zonal valuation 
+(<a href="https://zonalvaluefinderph.com/zonal-values/?city=CEBU+CITY&province=CEBU" target=_blank class="printable">source</a>), 
+these 3 lots can be valued as follows:
+<p>
+
+
+[table name=ch_lot&fields=lot,use,area,acq,cost,zonal]
+1	church building	440	2/27/1991	660000	15000
+2	parsonage	226	12/6/2013	1567029.98	10000
+3	parking	226	8/31/2011	1683405.91	10000
+[/table]
+
+<ul style="line-height: normal;text-align: justify;text-justify: inter-word;">
+
+[search table=ch_lot&nelotdata=0&lotsort=1&lottype=number]
+<table cellpadding=7 cellspacing=0 border=0 width=100%>
+<tr><td class="top bottom">Land Parcels</td><td class="top bottom" align=center>Area</td><td class="top bottom" align=right>Zonal Value</td>
+<td class="top bottom" align=right>Amount</td></tr>
+[founditems]
+<tr class=[if "[t]"="d"][then]"zebra_d"[/then][else]"zebra"[/else][/if]><td>
+Land, [use]<br>
+&nbsp;<small>
+[acq] &nbsp; 
+<span style="padding:0px 3px;border-radius:15px;"  class="top right bottom left">[format thousands .2f][math][cost]/[area][/math][/format]/m&sup2;</span>
+</small>
+
+</td><td valign=top align=center>[area] sq.m.</td><td align=right valign=top>
+[format thousands .2f][zonal][/format]</td><td align=right valign=top>
+[format thousands .2f][math][zonal]*[area][/math][/format]
+</td></tr>
+[/founditems]
+<tr><td class="top thick" colspan=3>Total (BIR) Zonal Value</td><td align=right class="top thick">
+[format thousands .2f][math][founditems]+([zonal]*[area])[/founditems][/math][/format]
+</td></tr>
+</table>
+[/search]
+
+
+</ul>
+<p>
+Moreover, to obtain a more informed estimate for its fair market value,
+current nearby developments & conditions, 
+comparative or recent sales in the area in light of prevailing market conditions,
+among other factors, should be accounted for.
+
+</div>

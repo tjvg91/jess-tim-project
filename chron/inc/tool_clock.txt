@@ -1,0 +1,56 @@
+
+    <style type="text/css">
+        /* Reset and layout */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background: #000000;
+            
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh;
+            width: 85vw;
+        }
+
+        #clocktext {
+            font-family: sans-serif;
+            font-weight: bold;
+            color: #FFFFFF;
+            /* Responsive font size: 18% of the screen width */
+            font-size: 12vw; 
+            font-kerning: none;
+            white-space: nowrap;
+        }
+    </style>
+
+
+    <div class="container">
+        <span id="clocktext"></span>
+    </div>
+    
+    <script type="text/javascript">
+        "use strict";
+        
+        var textElem = document.getElementById("clocktext");
+        
+        function updateClock() {
+            var d = new Date();
+            var hours = d.getHours();
+            var displayHours = ((hours + 11) % 12 + 1);
+            var minutes = d.getMinutes().toString().padStart(2, '0');
+            var seconds = d.getSeconds().toString().padStart(2, '0');
+            var ampm = hours >= 12 ? "pm" : "am";
+
+            textElem.textContent = `${displayHours}:${minutes}:${seconds} ${ampm}`;
+            
+            // Syncs the next update to the start of the next second
+            setTimeout(updateClock, 1000 - (Date.now() % 1000));
+        }
+        
+        updateClock();
+    </script>

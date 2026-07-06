@@ -1,0 +1,485 @@
+[include [fldr]/inc/calendar_table.txt]
+
+[showif [thissort]=[raw][thissort][/raw]][text]thissort=[/text][/showif]
+[showif [thissort]=[raw][thissort][/raw]][text]thissort=[/text][/showif]
+
+
+
+
+[!]========temporary hide,any conflict?=========
+<select size="1" onChange="location=this.options[this.selectedIndex].value" style="padding:2px;">
+<option value="[thispage]?[security]&theyear=[theyear]&doc=[doc]"[showif [the_month]=[raw][the_month][/raw]] selected="selected"[/showif]>All Months</option>
+[search table=calendar&nebuwandata=[blank]&buwansort=1&buwantype=number]
+[if [currentyear]=[theyear]][then]
+[founditems]
+[hideif [buwan]>[format days_to_date %m][math]{[date]}[/math][/format]]
+<option value="[thispage]?[security]&theyear=[theyear]&doc=[doc]&the_month=[buwan]&display=[display]"[showif [the_month]=[buwan]] selected[/showif]>[!]
+[/!][m_full] [theyear]</option>
+[/hideif]
+[/founditems]
+[/then][else]
+[founditems]
+<opton value="[thispage]?[security]&theyear=[theyear]&doc=[doc]&the_month=[buwan]&display=[display]"[showif [the_month]=[buwan]] selected[/showif]>[!]
+[/!][m_full] [theyear]</option>
+[/founditems]
+[/else][/if]
+[/search]
+</select>
+==========[/!]
+
+
+[text]the_range=[hideif [the_month]=[raw][the_month][/raw]][!]
+[/!]&rnentry_datedatarq=[!]
+[/!][the_month]/01/[theyear] [format days_to_date %m/%d/%Y][math]{[math][the_month]+1[/math]/01/[theyear]}-{00/01/0000}[/math][/format][!]
+[/!]&entry_datetype=date[!]
+[/!][/hideif][/text]
+
+
+[text]thissort=de[/text]
+
+
+
+
+
+[!]=====================================[/!]
+
+
+[!]==================
+
+[showif "[ipaddress]"="127.000.000.001"]
+[ipaddress]=127.000.000.001<br>
+
+[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdocdatarq=[doc]&[thissort]doc_nosort=1&doc_notype=number[!]
+[/!]&rnentry_datedatarq=[the_range]&entry_datetype=date]
+
+<textarea rows="4" cols="70">[!]
+[/!][if "[doc]"="jv"][then][!]
+[/!][founditems][doc]-[doc_no]	[!]
+	[/!][search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&eqdoc_nodata=[doc_no]][!]
+	[/!][hideif [numfound]=0][founditems][section][/founditems][/hideif][/search]	[!]
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]][!]
+		[/!][showif [math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][/math][!]
+		[/!]=[math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math]][!]
+		[/!][!]--shown credit side only when Dr=Cr---[/!][!]
+		[/!][math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math][!]
+		[/!][/showif][!]
+		[/!][/search]
+[/founditems]
+[/then][else]
+[founditems][!]
+[/!][index]	[doc_no]	[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&eqdoc_nodata=[doc_no]][!]
+	[/!][hideif [numfound]=0][founditems][section][/founditems][/hideif][!]
+	[/!][/search]	[!]
+		[/!][if [search table=voucher_files&eqfilenamedata=[doc_no].db][numfound][/search]=0][then]0[/then][else][!]
+			[/!][hideif "[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]][founditems][cancel][/founditems][/search]"="yes"][!]
+			[/!][search db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&neseqdata=[blank]][!]
+			[/!][format thousands 0.2f][math][founditems][hideif [countchars][amount][/countchars]=0][hideif [amount]<0]+[/hideif][/hideif][!]
+			[/!][amount][/founditems][/math][/format][!]
+			[/!][/search][/hideif][!]
+		[/!][/else][/if]
+[/founditems][!]
+[/!][/else][/if][!]
+[/!]</textarea>
+[/search]
+[/showif]
+
+next_check_no=[next_check_no]
+====================[/!]
+
+
+
+<table border="1" cellpadding="7" cellspacing="0" style="border-collapse:collapse;">
+<tr><td colspan=12>
+	<table width=100% cellpadding=0 cellspacing=0 border=0><tr><td>
+		[if "[record_entry]"="yes"][then]<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_action=add_voucher">[!]
+		[/!]<button style="cursor:pointer;">Add Voucher</button></a>[/then]
+		[else]<button style="cursor:not-allowed;">Add Voucher</button>[/else][/if] 
+		
+		[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdocdatarq=[doc]&rnentry_datedatarq=[the_range]&entry_datetype=date]
+		[hideif [numfound]=0][numfound] voucher[showif [numfound]>1]s[/showif] found.[/hideif][/search]
+		
+	</td><td align=right>
+	<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&online_biller=yes"><button style="cursor:pointer;">Online Biller</button></a>
+	</td></tr></table>
+</td></tr>
+
+
+[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdocdatarq=[doc]&[thissort]doc_nosort=1&doc_notype=number[!]
+[/!]&rnentry_datedatarq=[the_range]&entry_datetype=date]
+
+<tr><th align="center" class="tdh">&nbsp;</th>
+<th align="center" class="tdh">Voucher No.</th>
+<th align="center" class="tdh" width=70>Date</th>
+<th align="center" class="tdh noprint">CashFlow<br>Item</th>
+<th align="center" class="tdh" width=100>Check No.</th>
+
+<th align="center" colspan=2 class="tdh">Description</th>
+<th align="center" class="tdh">
+[showif "[doc]"="dv"]Payee[/showif]
+[showif "[doc]"="rv"]Depository [<span onclick="document.getElementById('add_bank').style.display='block'" style="text-decoration:none;color:[theme_link];cursor:pointer;">+</span>]
+[/showif]
+</th>
+<th align="center" class="tdh">Amount</th>
+<th align="center" class="tdh noprint" colspan="3">Action</th>
+
+[showif "[doc_action]"="add_voucher"]
+[include [fldr]/inc/doc_add.txt]
+[/showif]
+
+
+[founditems]
+
+[showif "[doc_action]"="edit[doc_no]"]
+[include [fldr]/inc/doc_edit.txt]
+[/showif]
+
+[hideif "[doc_action]"="edit[doc_no]"]
+<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]">
+<td align=center class="tdn">[index]</td>
+<td align=center class="tdn">
+[if [search table=voucher_files&filenamedata=[doc_no].db][numfound][/search]=0][then]
+[doc_no][/then][else]<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" class="printable">[doc_no]</a>[/else][/if]
+
+</td><td align=center class="tdn">[format days_to_date %m/%d/%Y][math]{[entry_date]}[/math][/format]</td>
+<td class="tdn noprint" align=center>
+	<i class="fa">
+	[search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&eqdoc_nodata=[doc_no]]
+	[hideif [numfound]=0]
+	[showif [numfound]>0]&#xf00c;[/showif]
+	[showif [numfound]>1]&#xf067;[/showif]
+	[/hideif]
+	[/search]
+	</i>
+
+</td><td class="tdn" align="center">
+[if "[doc]"="dv"][then]<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" class="printable">[check_no]</a>[/then][else]n/a[/else][/if]
+</td><td class="tdn">[desc]
+
+
+
+
+[showif [search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]][numfound][/search]=0][!]
+[/!]<i class="fa" style="color:red;font-size:12px;float: right;padding-left:25px;" title="no entry">&#xf05a;</i>[/showif]
+
+
+
+
+[showif [math][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodatarq=[doc_no]&eqsidedatarq=dr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!]-[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodatarq=[doc_no]&eqsidedatarq=cr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!][/math]!0]<i class="fa" style="color:red;font-size:12px;float: right;">&#xf00d;</i>[/showif]
+
+
+
+
+
+</td><td class="tdn">
+
+[search table=img_attachment&bwfilenamedata=[doc_no]&filenamesort=1]
+[if [numfound]=0][then]&nbsp;[/then][else]
+	<i class="fa">&#xf0f6;[!]
+	[/!][search table=img_attachment&bwfilenamedata=[doc_no]&filenamesort=1]
+	[showif [numfound]![!]
+	[/!][math][founditems][!]
+	[/!][search db=[fldr]/client/[theclient]/[theyear]/images.db&eqpicturedata=[filename]][!]
+	[/!][founditems][showif [countchars][dimension][/countchars]>0]+1[/showif][/founditems][!]
+	[/!][/search][!]
+	[/!][/founditems][/math]]<span style="position:absolute;top: -4px;right: -4px;[!]
+	[/!]color: red;font-size:10px;" class="fa">&#xf00d;[!]&#xf111;[/!]</span>[!][numfound][/!][/showif][!]
+	[/!][/search][!]
+	[/!]</i>
+[/else][/if]
+[/search]
+
+
+</td><td class="tdn">
+
+[showif "[doc]"="dv"][payee][/showif]
+[showif "[doc]"="rv"]
+	[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[payee]]
+	[founditems]
+	[acct_title][hideif [countchars][sub_ledger][/countchars]=0], [sub_ledger][/hideif]
+	[/founditems]
+	[/search]
+[/showif]
+
+
+</td><td class="tdn" align=right [showif [math][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodatarq=[doc_no]&eqsidedatarq=dr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!]-[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodatarq=[doc_no]&eqsidedatarq=cr][!]
+[/!][math][founditems]+[amount][/founditems][/math][/search][!]
+[/!][/math]!0] id="error"[/showif]>
+
+[if "[doc]"="jv"][then]
+		[format thousands .2f]
+		[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]]
+		[showif [math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][/math][!]
+		[/!]=[math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math]]
+		[!]--shown credit side only when Dr=Cr---[/!]
+		[math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math]
+		[/showif]
+		[/search]
+		[/format]
+[/then][else]
+
+
+		[if [search table=voucher_files&eqfilenamedata=[doc_no].db][numfound][/search]=0][then]<div style="text-align:center;">&#151;</div>[/then][else]
+			[search db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&neseqdata=[blank]]
+
+
+	[if "[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]][founditems][cancel][/founditems][/search]"="yes"][then]
+
+		[if [math][founditems][hideif [countchars][amount][/countchars]=0][hideif [amount]<0]+[/hideif][/hideif][amount][/founditems][/math]=0]
+		[then][format thousands 0.2f]0[/format][/then][else]<i style="padding-right:10px;">&#151;</i>[/else][/if]
+
+	[/then][else]
+
+
+			<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" class="printable" style="text-decoration:none;">[!]
+			[/!][format thousands 0.2f][math][founditems][hideif [countchars][amount][/countchars]=0][hideif [amount]<0]+[/hideif][/hideif][!]
+			[/!][amount][/founditems][/math][/format]</a>
+	[/else][/if]
+
+			[/search]
+		[/else][/if]
+[/else][/if]
+
+</td><td class="tdn noprint">
+
+
+
+[if "[record_entry]"="yes"][then]
+<a href="[thispage]?[security]&modal=del_voucher&doc_no=[doc_no]&theyear=[theyear]&doc=[doc]" class='fa printable[!]
+[/!][hideif [search table=img_attachment&bwfilenamedata=[doc_no]&filenamesort=1][numfound][/search]=0] disallow[/hideif]' [!]
+[/!]style="text-decoration:none;" title="Delete">&#xf1f8;</a>
+[/then][else]<i class="fa disallow">&#xf1f8;</i>[/else][/if]
+</td><td class="tdn noprint">
+
+[if "[record_entry]"="yes"][then]
+<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_action=edit[doc_no]" class='fa printable' style="text-decoration:none;" title="Edit">&#xf040;</a>
+[/then][else]<span class="fa disallow" >&#xf040;</span>[/else][/if]
+</td><td class="tdn noprint">
+
+	[if "[record_entry]"="yes"][then]
+		[if "[cancel]"="yes"][then]
+		<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=uncancel_voucher" [!]
+		[/!]title ="Uncancel" class='fa printable' style="text-decoration:none; color:#d32f2f;"><i class="fa">&#xf165;</i></a>
+		[/then][else]
+		<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&modal=cancel_voucher" [!]
+		[/!]title="Cancel" class='fa printable' style="text-decoration:none;"><i class="fa">&#xf05e;</i></a>
+		[/else][/if]
+	[/then][else]
+		[if "[cancel]"="yes"][then]
+		<i class="fa disallow">&#xf05e;</i>
+		[/then][else]
+		<i class="fa disallow">&#xf087;</i>
+		[/else][/if]
+	
+	[/else][/if]
+	
+</td></tr>
+[/hideif]
+
+[/founditems]
+<tr><td colspan=8 align=right>T O T A L</td><td align=right>
+
+[if "[doc]"="jv"][then]
+	[format thousands 0.2f][math][founditems]+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]][!]
+	[/!][showif [math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][/math][!]
+	[/!]=[math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math]][!]
+	[/!][!]--shown credit side only when Dr=Cr---[/!][!]
+	[/!][math][founditems][showif "[side]"="cr"]+[amount][/showif][/founditems][/math][!]
+	[/!][/showif][!]
+	[/!][/search][/founditems][/math][/format]
+[/then][else]
+
+	[format thousands 0.2f][math][founditems][!]
+		[/!][hideif "[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]][founditems][cancel][/founditems][/search]"="yes"][!]
+		[/!]+[if [search table=voucher_files&eqfilenamedata=[doc_no].db][numfound][/search]=0][then]0[/then][else][!]
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&neseqdata=[blank]][!]
+		[/!][math][founditems][hideif [countchars][amount][/countchars]=0][hideif [amount]<0]+[/hideif][/hideif][!]
+		[/!][amount][/founditems][/math][!]
+		[/!][/search][!]
+		[/!][/else][/if][!]
+		[/!][/hideif][!]
+	[/!][/founditems][/math][/format]
+
+[/else][/if]
+</td><td colspan=3>&nbsp;</td></tr>
+
+<tr><td colspan=12 align=center style="padding:0px;" class="top">End of List</td></tr>
+</table>
+
+
+
+
+[showif [numfound]=0]
+<div style="padding:2px;"></div>
+<div style="padding: 20px;background-color: #f44336;color: white;">
+<span style="margin-left: 15px;color: white;font-weight: bold;float: right;font-size:32px;line-height: 20px;cursor:pointer;transition: 0.3s;"[!]
+[/!] onclick="this.parentElement.style.display='none';">&times;</span> 
+<div style="font-size:18px;padding-left:5px;"><i class="fa">&#xf071;</i> No Voucher Found</div>
+</div>
+<div style="padding:2px;"></div>
+[/showif]
+
+[/search]
+
+
+[showif "[modal]"="cancel_voucher"]
+	<div style="z-index:3;display:block;padding-top:180px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	 <div style="width:800px;;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>Cancel [uppercase][doc][/uppercase]-[doc_no]</td><td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]" style="text-decoration:none;" class="printable">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+
+
+		<p>
+		<div style="border:1px solid #ddd;background-color:#000;border-radius:50px;color:#ccc;padding:14px;">
+		<h1>
+		[if [search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]][numfound][/search]=0]
+		[then]
+			<i class="fa">&#xf071;</i> &nbsp; Are you sure to cancel this document now? 
+			<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&action=cancel_voucher" style="color:#ccc;">Yes</a> | 
+			<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]" style="color:#ccc;">No</a>
+		[/then][else]
+			This voucher cannot be cancelled as it contain journal entries. (<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" style="color:[theme_link];">view</a>)<br>
+		[/else][/if]
+		</h1>
+		</div>
+		<p></p>
+        </td></tr>
+        </table>	
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+[showif "[action]"="cancel_voucher"]
+[flushcache][flushdatabases]
+[replace db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]]cancel=yes[/replace]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&doc=[doc][/url]]
+[/showif]
+
+
+[showif "[modal]"="uncancel_voucher"]
+	<div style="z-index:3;display:block;padding-top:180px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	 <div style="width:800px;;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>Recall [uppercase][doc][/uppercase]-[doc_no]</td><td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]" style="text-decoration:none;" class="printable">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+
+		
+		<p>
+		<div style="border:1px solid #ddd;background-color:#000;border-radius:50px;color:#ccc;padding:14px;">
+		<h1> &nbsp; 
+		
+		
+		[if [search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]][numfound][/search]=0]
+		[then]
+			<i class="fa">&#xf071;</i> &nbsp; Are you going to reinstate this cancelled document now? <br>
+			<center>
+			<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&action=uncancel_voucher" style="color:#ccc;">Yes</a> | 
+			<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]" style="color:#ccc;">No</a>
+			</center>
+		[/then][else]
+		[doc_no] contain journal entries. (<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" style="color:[theme_link];">view</a>)<br>
+		[/else][/if]
+		
+
+		</h1>
+		</div>
+		<p></p>
+        </td></tr>
+        </table>	
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+
+[showif "[action]"="uncancel_voucher"]
+[flushcache][flushdatabases]
+[replace db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]]cancel=[/replace]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&doc=[doc][/url]]
+[/showif]
+
+
+[showif "[modal]"="del_voucher"]
+	<div style="z-index:3;display:block;padding-top:180px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	 <div style="width:800px;;padding-left:20px;padding-right:20px;" class="modal_bg">
+		<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>Delete [uppercase][doc][/uppercase]-[doc_no]</td><td align=right>
+        <span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]" style="text-decoration:none;" class="printable">&times;</a></span>
+        </td></tr>
+        <tr><td colspan=2 style="padding:10px;" class="top">
+        [hideif [math][search table=img_attachment&bwfilenamedata=[doc_no]][numfound][/search]+[!]
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&neamountdata=[blank]][numfound][/search]+[!]
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]][numfound][/search]+[!]
+		[/!][if "[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]][founditems][cancel][/founditems][/search]"="yes"][!]
+		[/!][then]1[/then][else]0[/else][/if][!]
+		[/!][/math]=0]
+		[uppercase][doc][/uppercase]-[doc_no] cannot be deleted, due to the following<p>
+		[/hideif]
+		
+		[search table=img_attachment&bwfilenamedata=[doc_no]]
+		[showif [numfound]>0][doc_no] contain [numfound] attachments 
+		(<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" style="color:[theme_link];">view</a>)<br>[/showif]
+		[/search]
+		
+		[search db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&neamountdata=[blank]]
+		[showif [numfound]>0][doc_no] contain data amounts 
+		(<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" style="color:[theme_link];">view</a>)<br>[/showif][/search]
+		
+		
+		[showif "[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]][founditems][cancel][/founditems][/search]"="yes"]
+		[doc_no] has a check cancelled 
+		(<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" style="color:[theme_link];">view</a>)<br>[/showif]
+		
+		[showif [search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]][numfound][/search]>0]
+		[doc_no] contain journal entries. (<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" style="color:[theme_link];">view</a>)<br>
+		[/showif]
+		
+		<p>
+		<div style="border:1px solid #ddd;background-color:#000;border-radius:50px;color:#ccc;padding:14px;">
+		<h1> &nbsp; 
+		[if [math][search table=img_attachment&bwfilenamedata=[doc_no]][numfound][/search]+[!]
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/ledger/[doc_no].db&neamountdata=[blank]][numfound][/search]+[!]
+		[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqdoc_nodata=[doc_no]][numfound][/search]+[!]
+		[/!][if "[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]][founditems][cancel][/founditems][/search]"="yes"][!]
+		[/!][then]1[/then][else]0[/else][/if][!]
+		[/!][/math]=0][then]<i class="fa">&#xf071;</i> &nbsp; Are you sure to delete this document now? 
+		<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]&action=remove_voucher" style="color:#ccc;">Yes</a> | 
+		<a href="[thispage]?[security]&theyear=[theyear]&doc=[doc]" style="color:#ccc;">No</a>.[/then][else]
+		<i class="fa">&#xf023;</i> &nbsp; This document cannot be deleted. 
+		(<a href="acctg_form.tpl?[security]&theyear=[theyear]&doc=[doc]&doc_no=[doc_no]" style="color:#ccc;">view</a>)[/else][/if]
+		</h1>
+		</div>
+		<p></p>
+        </td></tr>
+        </table>	
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+[showif "[action]"="remove_voucher"]
+[delete db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodata=[doc_no]]
+[redirect url=[url][thispage]?[security]&theyear=[theyear]&doc=[doc][/url]]
+[/showif]

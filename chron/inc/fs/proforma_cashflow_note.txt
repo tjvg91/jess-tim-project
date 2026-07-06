@@ -1,0 +1,805 @@
+
+
+
+
+
+
+
+
+[text]date_end=[!]
+[/!][if "[themonth]"="[raw][themonth][/raw]"][then]nedoc_nodata=[blank][!]
+[/!][/then][else][search table=calendar&eqbuwandata=[themonth]][founditems][!]
+[/!][cal_end][/founditems][/search][!]
+[/!][/else][/if][!]
+[/!][/text]
+[!][parameter][/!]
+
+[!]======CANCELL =========
+[text]cashflow_db=cashflow_[!]
+[/!][if [themonth]=[format days_to_date %m][math]{[date]}[/math][/format]][!]
+[/!][then][format days_to_date %m][math]{[last_entry_date]}[/math][/format][!]
+[/!][/then][else][format days_to_date %m][math]{[lastdate]}[/math][/format][!]
+[/!][/else][/if][!]
+[/!].db[/text]
+
+[text]cashflow_db=cashflow.db[/text]
+============[/!]
+
+
+
+
+[!]=====
+	<table border=1>
+	[search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&neseqdata=[blank]&cash_flow_acctsumm=t&seqsort=1&seqtype=number]
+	[founditems]
+	<tr><td>[index]</td><td>[cash_flow_acct]</td><td>
+	[search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&eqsectiondatarq=oper_plus&eqfund_columndatarq=unrestricted&rnentry_datedatarq=01/01/[theyear] [!]
+	[/!][date_end]&entrydatetype=date&eqcash_flow_acctdatarq=[url][cash_flow_acct][/url]][!]
+	[/!][founditems]
+	[if [countchars][until][/countchars]=0][then]+[amount][/then][else]
+	[hideif [until]<[lastdate]]+[amount][/hideif][/else]
+	[/if]
+	<br>
+	[/founditems][!]
+	[/!][/search]
+	</td></tr>
+	[/founditems]
+	[/search]
+	</table>
+
+
+	[search table=cash_flow&eqsectiondatarq=oper_plus&leend_date=[lastdate]&lastdatetype=date&RankSort=1&RankType=number]
+	[founditems]
+	[if [countchars][end_date][/countchars]=0][then]
+	[entry_date] -	[unurl][Cash_Flow_acct][/unurl] - ([end_date]) = [unrest]
+	[/then][else]
+	c
+	[entry_date] -	[unurl][Cash_Flow_acct][/unurl] - ([end_date]) = [unrest]
+	[/hideif]
+	[/else][/if]
+	<br>
+	[/founditems]
+	[/search]
+[Seq]	[entry_date]	[url][cash_flow_acct][/url]	[Desc]	[indirect]	[Until]	[Amount]	[Section]	[Fund_column]<br>
+
+============[/!]
+
+
+
+	
+	
+
+
+[!]==========filter out cashflow.db=======@ table_trial_balance=============[/!]
+[!]==========reformat cashflow.db as RECASHED table======@ table_trial_balance==============[/!]
+[!]==========compounding the RECASHED table=====@ table_trial_balance===============[/!]
+
+
+
+[!]===============================CASH BALANCE STARTS===================[/!]
+
+
+
+
+
+
+[table name=cib&fields=line,acct_id][!]
+[/!][search db=[fldr]/client/[theclient]/cash.db&neacct_iddata=[blank]][founditems]
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][!]
+[/!][founditems][line][/founditems][/search]	[!]
+[/!][acct_id]
+[/founditems][/search][!]
+[/!][/table]
+
+
+
+[!]===============OBSOLETE, REPLACED WITH BELOW================
+[text]cash_beginning=[search table=cib&neacct_iddata=[blank]][!]
+[/!][math][founditems]+[math][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr&eqcoldatarq=utb][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr&eqcoldatarq=utb][!]
+[/!][founditems]-[amount][/founditems][/search][!]
+[/!][/math][/founditems][/math][!]
+[/!][/search][/text]
+==============================================================[/!]
+
+
+
+[text]cash_beginning=[!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/cashflow.db&eqsectiondata=beg_bal][!]
+[/!][if [numfound]=0][then][!]
+[/!][search table=cib&neacct_iddata=[blank]][!]
+[/!][math][founditems]+[math][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr&eqcoldatarq=utb][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr&eqcoldatarq=utb][!]
+[/!][founditems]-[amount][/founditems][/search][!]
+[/!][/math][/founditems][/math][!]
+[/!][/search][!]
+[/!][/then][else][!]
+[/!][math][founditems]+[amount][/founditems][/math][!]
+[/!][/else][/if][!]
+[/!][/search][/text]
+
+
+
+
+[!]===============================hide============================
+Cash in bank, beginning
+[search table=cib&nelinedata=[blank]&acct_idsort=1&acct_idtype=number]
+<table border=1>
+[founditems]
+<tr><td>[acct_id]</td><td>
+[search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]]
+[founditems][Acct_Title] [Sub_Ledger][/founditems][/search]
+</td></tr>
+[/founditems]
+</table>
+[/search]
+===================================hide========================[/!]
+
+[table name=restricted_bal&fields=acct_id]
+100021
+100100
+100101
+[/table]
+
+
+[text]restricted=[math]([search table=restricted_bal&neacct_iddata=[blank]][!]
+[/!][founditems][math][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr&eqcoldatarq=utb][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr&eqcoldatarq=utb][!]
+[/!][founditems]-[amount][/founditems][/search][!]
+[/!][/math][/founditems][!]
+[/!][/search])*-1[/math][/text]
+
+
+[!]===
+pax=
+([search table=restricted_bal&neacct_iddata=[blank]][!]
+[/!][founditems][math][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=dr&eqcoldatarq=utb][!]
+[/!][founditems]+[amount][/founditems][/search][!]
+[/!][search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&eqacct_iddatarq=[acct_id]&eqsidedatarq=cr&eqcoldatarq=utb][!]
+[/!][founditems]-[amount][/founditems][/search][!]
+[/!][/math][/founditems][!]
+[/!][/search])*-1
+====[/!]
+
+[table name=cash_end&Fields=acct_id,Line,default_bal,acct_title,sub_ledger]
+[search table=cib&neacct_iddata=[blank]][founditems][acct_id]	[!]
+[/!][search db=[fldr]/client/[theclient]/acct_chart.db&eqacct_iddata=[acct_id]][!]
+[/!][founditems][!]
+[/!][line]	[default_bal]	[acct_title]	[url][sub_ledger][/url]
+[/founditems][/search][!]
+[/!][/founditems][/search]
+[/table]
+
+
+
+[table name=dated_journal&fields=acct_id,side,amount,entry_date]
+[search db=[fldr]/client/[theclient]/[theyear]/journal_entry.db&neacct_iddata=[blank]][founditems]
+[acct_id]	[side]	[amount]	[math date]{[search db=[fldr]/client/[theclient]/[theyear]/voucher.db&eqdoc_nodatarq=[doc_no]][founditems][entry_date][/founditems][/search]}[/math]
+[/founditems][/search]
+[/table]
+
+
+[text]cash_end=[math][!]
+[/!][search table=cIB&neacct_idData=[blank]][!]
+[/!][founditems][!]
+[/!]+[search table=dated_journal&eqacct_iddatarq=[acct_id]&rnEntry_dateDatarq=01/01/[THEYEAR] [DATE_END]&EntryDateType=date][!]
+[/!][math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][!]
+[/!][founditems][showif "[side]"="cr"]-[amount][/showif][/founditems][/math][!]
+[/!][/search][!]
+[/!][/founditems][!]
+[/!][/search][!]
+[/!][/math][/text]
+
+
+[!]===============================CASH BALANCE ENDS===================[/!]
+
+
+
+
+
+
+[text]zero=<span style="padding-right:10px;">&#151;</span>[/text]
+
+
+[text]indent_1=padding-left:10px;[/text]
+[text]indent_2=padding-left:20px;[/text]
+[text]indent_right=padding-right:10px;[/text]
+
+[text]positive=padding-right:7px;[/text]
+
+
+
+
+<div style="text-align:left;">
+
+
+oper
+[search table=cash_flow&eqsectiondatarq=oper_plus&lastdatetype=date&ranksort=1&ranktype=number]
+[founditems]
+** [unurl][cash_flow_acct][/unurl]<br>
+[/founditems]
+[/search]
+Total Cash Inflows<br>
+
+[search table=cash_flow&eqsectiondata=oper_minus&ranksort=1&ranktype=number]
+[founditems]
+** [unurl][cash_flow_acct][/unurl]<br>
+[/founditems]
+[/search]
+Total Cash Outflows<br>
+
+
+
+[search table=cash_flow&eqsectiondata=invest_plus&ranksort=1&ranktype=number]
+[founditems]
+** [unurl][cash_flow_acct][/unurl]<br>
+[/founditems]
+[/search]
+Total Cash Inflows<br>
+
+[search table=cash_flow&eqsectiondata=invest_minus&ranksort=1&ranktype=number]
+[founditems]
+** [unurl][cash_flow_acct][/unurl]<br>
+[/founditems]
+[/search]
+Total Cash Outflows<br>
+
+[search table=cash_flow&eqsectiondata=finance_plus&ranksort=1&RankType=number]
+[founditems]
+** [unurl][cash_flow_acct][/unurl]<br>
+[/founditems]
+[/search]
+Total Cash Inflows<br>
+
+[search table=cash_flow&eqsectiondata=finance_minus&ranksort=1&RankType=number]
+[founditems]
+** [unurl][cash_flow_acct][/unurl]<br>
+[/founditems]
+[/search]
+Total Cash Outflows<br>
+</div>
+
+
+
+
+
+[showif "[assign_note]"="yes"]
+	<div style="z-index:3;display:block;padding-top:80px;position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;[!]
+	[/!]background-color:rgb(0,0,0);background-color:rgba(0,0,0,0.2);text-align:center;">
+	<center>
+	<div style="max-width:90%;">
+	 <div style="max-width:800px;padding-left:20px;padding-right:20px;" class="modal_bg">
+		 <div style="overflow-x:auto;">
+			<table width=100% cellpadding=0 cellspacing=0><tr><td style="font-size:24px;" valign=center>
+			Notes Cross Reference</td><td align=right>
+			<span style="font-size:48px;cursor:pointer;"><a href="[thispage]?[security]&theyear=[theyear]&display=[display]" [!]
+			[/!]style="text-decoration:none;" class="printable">&times;</a></span>
+			</td></tr>
+			<tr><td colspan=2 style="padding:10px;" class="top">
+
+			<div style="height:350px;overflow-y:auto;">
+[!]=========Notes management start======[/!]
+[search table=footnote&eqfs_tagdata=cf&fs_linesort=1&fs_linetype=number]
+<table border=1>
+[founditems]
+<tr><td>[fs_line]</td><td>[unurl][unurl][acct_title][/unurl][/unurl]</td><td>
+	[search table=footnoted&eqfs_linedata=[fs_line]&note_seqsort=1&note_seqtype=number][founditems]
+		[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[file_id]][founditems]
+		<span title="[custom_title]"]>[note_seq]-[file_id]</span>
+		[/founditems][/search]
+		
+	(<a href="[thispage]?[security]&theyear=[theyear]&delete_tag[fs_line]=yes&display=[display]&del_ref=[ref]" claSS="printable" title="Quick Delete">[!]
+	[/!]<i class="fa">&#xf00d;</i></a>)
+	[hideif [index]=[numfound]]<br>[/hideif]
+	[/founditems][/search]
+	[showif "[interpret][delete_tag[fs_line]][/interpret]"="yes"]
+	[delete db=[fldr]/client/[theclient]/[theyear]/footnote.db&eqrefdata=[del_ref]]
+	[redirect url=[url][thispage]?[security]&theyear=[theyear]&display=[display][/url]]
+	[/showif]
+</td><td>[fs_tag]</td><td>
+	<form method="post" action="[thispage]?[security]&theyear=[theyear]&tag_this[index]=yes&display=[display]&assign_note=yes">
+	<select name="file_id" required>
+		<option>Tag</option>
+		[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&nenote_seqdata=[blank]&note_seqsort=1&note_seqtype=number]
+		[founditems]
+		<option value="[file_id]"[!]
+		[/!][hideif [search db=[fldr]/client/[theclient]/[theyear]/footnote.db&eqfs_linedatarq=[fs_line]&eqfile_iddatarq=[file_id]][numfound][/search]=0][!]
+		[/!] disabled style="color:red;"[/hideif][!]
+		[/!]>[note_seq] 
+		[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[file_id]][founditems]
+		[getchars start=1&end=20][custom_title][/getchars] 
+		[/founditems][/search]
+		</option>
+		[/founditems]
+		[/search]
+	</select>
+	<button>Save</button>
+	</form>
+	[showif "[interpret][tag_this[index]][/interpret]"="yes"]
+		[append db=[fldr]/client/[theclient]/[theyear]/footnote.db][!]
+		[/!]ref=[search db=[fldr]/client/[theclient]/[theyear]/footnote.db&nerefdata=[blank]][!]
+		[/!][if [numfound]=0][then]1[/then][else][math][max field=ref]+1[/math][/else][/if][!]
+		[/!][/search]&fs_line=[fs_line]&file_id=[file_id][!]
+		[/!][/append]
+		[redirect url=[url][thispage]?[security]&theyear=[theyear]&display=[display]&assign_note=yes[/url]]
+	[/showif]
+</td></tr>
+[/founditems]
+</table>
+[/search]
+[!]=========Notes management ends======[/!]
+			</div>
+			</td></tr></table>
+		 </div>
+	 </div>
+	</div>
+	</center>
+	</div>
+[/showif]
+
+
+[!]========================FINAL REPORT STARTS============================[/!]
+
+
+
+<table border=0 cellpadding=3 cellspacing=0 width=90% class="top" style="font-size:12px;margin-top:10px;">
+<tr><td colspan=5 class="bottom" style="font-size:16px;">
+<p>
+REDEEMER'S COVENANT BAPTIST CHURCH OF CEBU INC.<BR>
+(A Non-stock, Non-profit Organization)<br>
+<b>CASH FLOW STATEMENT (Unaudited)</b><br>
+
+
+
+
+
+
+
+
+
+[if [theyear]<[format days_to_date %Y][math]{[date]}[/math][/format]][then]
+	[if [themonth]=12]
+	[then]
+	Ending [format days_to_date %B %d, %Y][math]{[last_entry_date]}[/math][/format]
+	[/then][else]
+	For the month ended [Format Days_To_Date %B %d, %Y][math]{[lastdate]}[/math][/format]
+	[/else][/if]
+[/then][else]
+	[if [themonth]=[format days_to_date %m][math]{[date]}[/math][/format]][then]
+	Ending [format days_to_date %B %d, %Y][math]{[last_entry_date]}[/math][/format]
+	[/then][else]For the month ended [format days_to_date %B %d, %Y][math]{[lastdate]}[/math][/format]
+	[/else][/if]
+[/else][/if]
+
+
+<br>
+(Amounts expressed in Philippine Pesos)
+
+<p>
+</td></tr>
+
+<tr><td>&nbsp</td><td align==right>
+<a href="[thispage]?[security]&theyear=[theyear]&display=[display]&assign_note=yes" class="printable"><b>Notes</b></a>
+</td><td align=center colspan=3><b style="letter-spacing:3px;">FUND BALANCES</b></td></tr>
+
+<tr><td class="bottom">&nbsp</td><td class="bottom">&nbsp</td><td align=right class="bottom"><b>UNRESTRICTED</b></td>
+<td align=right class="bottom"><b>RESTRICTED</b></td><td align=right class="bottom"><b style="letter-spacing:3px;">TOTAL</b>
+</td></tr>
+
+<tr><td colspan=5><b>CASH FLOW FROM OPERATING ACTIVITIES</b></td></tr>
+<tr><td colspan=5 style="[indent_1]"><b>Cash Inflows</b></td></tr>
+
+[!]===============OPERATING ACTIVIES================[/!]
+[search table=cash_flow&eqsectiondatarq=oper_plus&lastdatetype=date&ranksort=1&ranktype=number]
+[founditems]
+
+[hideif [math][hideif [countchars][unrest][/countchars]=0]+[unrest][/hideif][!]
+[/!][hideif [countchars][rest][/countchars]=0]+[rest][/hideif][/math]=0]
+	<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]">
+	<td style="[indent_2]">
+	[unurl][cash_flow_acct][/unurl]</td>
+	<td align=right>
+	"[cash_flow_acct]"<br>"[search table=footnote&eqfs_linedata=38][founditems][cash_flow_acct][/founditems][/search]"
+		[search table=footnote&eqacct_titledata=Cash%20Receipts%20from%20Tithes%2C%20Offerings]"[numfound]"
+	[founditems]
+		[search table=footnoted&eqfs_linedata=[fs_line]&note_seqsort=1&note_seqtype=number][founditems]
+			[search db=[fldr]/client/[theclient]/[theyear]/notes_no.db&eqfile_iddata=[file_id]][founditems]
+			<span title="[custom_title]"]>[note_seq]</span>
+			[/founditems][/search]
+		[!]<a href="[thispage]?[security]&theyear=[theyear]&delete_tag[fs_line]=yes&display=[display]&del_ref=[ref]">x</a>[/!]
+		[hideif [index]=[numfound]], [/hideif]
+		[/founditems][/search]
+	[/founditems]
+	[/search]
+	
+	</td>
+	<td align=right valign=top style="[positive]">[if [math][unrest][/math]=0][then][zero][/then][else][format thousands .2f][unrest][/format][/else][/if]</td>
+	<td align=right valign=top>[if [math][rest][/math]=0][then][zero][/then][else][format thousands .2f][rest][/format][/else][/if]</td>
+	<td align=right valign=top style="[indent_right]">
+	[format thousands .2f][math][hideif [countchars][unrest][/countchars]=0]+[unrest][/hideif][!]
+	[/!][hideif [countchars][rest][/countchars]=0]+[rest][/hideif][/math][/format]
+	</td></tr>
+[/hideif]
+
+[/founditems]
+
+<tr><td style="[indent_2]" class="top bottom"><b>Total Cash Inflows</b></td><td align=right class="top bottom">note</td>
+<td class="top bottom" align=right style="[positive]">
+[text]oper_plus_unrest=[math][founditems][hideif [countchars][unrest][/countchars]=0]+[unrest][/hideif][/founditems][/math][/text]
+[format thousands .2f][oper_plus_unrest][/format]
+</td><td class="top bottom" align=right>
+
+
+
+[text]oper_plus_rest=[math][founditems][hideif [countchars][rest][/countchars]=0]+[rest][/hideif][/founditems][/math][/text]
+[format thousands .2f][oper_plus_rest][/format]
+</td><td class="top bottom" align=right style="[indent_right]">
+[format thousands .2f][math][oper_plus_unrest]+[oper_plus_rest][/math][/format]
+</td></tr>
+[/search]
+
+<tr><td colspan=5 style="[indent_1]"><b>Cash Outflows</b></td></tr>
+
+[search table=cash_flow&eqsectiondata=oper_minus&ranksort=1&ranktype=number][founditems]
+
+[hideif [math][hideif [countchars][unrest][/countchars]=0]+[unrest][/hideif][!]
+[/!][hideif [countchars][rest][/countchars]=0]+[rest][/hideif][/math]=0]
+	<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]">
+	<td style="[indent_2]">
+	[unurl][cash_flow_acct][/unurl]</td><td align=right>note</td>
+	<td align=right valign=top style="[positive]">[if [math][unrest][/math]=0][then][zero][/then][else][format thousands .2f][unrest][/format][/else][/if]</td>
+	<td align=right valign=top>[if [math][rest][/math]=0][then][zero][/then][else][format thousands .2f][rest][/format][/else][/if]</td>
+	<td align=right valign=top style="[indent_right]">[format thousands .2f]
+	[math][hideif [countchars][unrest][/countchars]=0]+[unrest][/hideif][!]
+	[/!][hideif [countchars][rest][/countchars]=0]+[rest][/hideif][/math]
+	[/format]
+	</td></tr>
+[/hideif]
+[/founditems]
+
+<tr><td class="top bottom" style="[indent_2]"><b>Total Cash Outflows</b></td><td align=right class="top bottom">note</td>
+<td align=right valign=top class="top bottom" style="[positive]">
+[text]oper_minus_unrest=[math][founditems][hideif [countchars][unrest][/countchars]=0]+[unrest][/hideif][/founditems][/math][/text]
+[format thousands .2f][oper_minus_unrest][/format]
+</td><td align=right valign=top class="top bottom">
+[text]oper_minus_rest=[math][founditems][hideif [countchars][rest][/countchars]=0]+[rest][/hideif][/founditems][/math][/text]
+[format thousands .2f][oper_minus_rest][/format]
+</td><td align=right valign=top class="top bottom" style="[indent_right]">
+[format thousands .2f][oper_minus_unrest]+[oper_minus_rest][/format]
+</td></tr>
+[/search]
+
+<tr><td class="bottom"><b>Total Cash Provided (Used) by Operating Activities</b></td><td align=right class="bottom">note</td>
+<td align=right class="bottom"[hideif [math][oper_plus_unrest]-[oper_minus_unrest][/math]<0] style="[positive]"[/hideif]>
+
+[if [math][oper_plus_unrest]-[oper_minus_unrest][/math]<0][then]
+<q class="neg">[format thousands .2f][math]([oper_plus_unrest]-[oper_minus_unrest])*-1[/math][/format]</q>
+[/then][else]
+[format thousands .2f][math][oper_plus_unrest]-[oper_minus_unrest][/math][/format]
+[/else][/if]
+
+
+
+
+
+</td><td class="bottom" align=right class="bottom">
+[format thousands .2f][math][oper_plus_rest]-[oper_minus_rest][/math][/format]
+</td><td align=right class="bottom" style="[indent_right]">
+[format thousands .2f][math]([oper_plus_unrest]-[oper_minus_unrest])+[!]
+[/!]([oper_plus_rest]-[oper_minus_rest])[/math][/format]
+</td></tr>
+
+
+
+
+
+
+<tr><td colspan=5><b>CASH FLOW FROM INVESTING ACTIVITIES</b></td></tr>
+<tr><td colspan=5 style="[indent_1]"><b>Cash Inflows</b></td></tr>
+
+<tr><td colspan=4 style="[indent_1]"><b>Cash Outflows</b></td></tr>
+
+[!]===============INVESTING ACTIVIES================[/!]
+[search table=cash_flow&eqsectiondata=invest_minus&ranksort=1&ranktype=number][founditems]
+
+[hideif [math][hideif [countchars][unrest][/countchars]=0]+[unrest][/hideif][!]
+[/!][hideif [countchars][rest][/countchars]=0]+[rest][/hideif][/math]=0]
+	<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]">
+	<td style="[indent_2]">[unurl][cash_flow_acct][/unurl]</td><td align=right>note</td>
+	<td align=right valign=top style="[positive]">[if [math][unrest][/math]=0][then][zero][/then][else][format thousands .2f][unrest][/format][/else][/if]</td>
+	<td align=right valign=top>[if [math][rest][/math]=0][then][zero][/then][else][format thousands .2f][rest][/format][/else][/if]</td>
+	<td align=right valign=top style="[indent_right]">
+	[format thousands .2f][math][hideif [countchars][unrest][/countchars]=0]+[unrest][/hideif][!]
+	[/!][hideif [countchars][rest][/countchars]=0]+[rest][/hideif][/math][/format]
+	</td></tr>
+[/hideif]
+[/founditems]
+
+
+<tr><td class="bottom top" style="[indent_2]"><b>Total Cash Outflows</b></td><td align=right class="top bottom">note</td>
+<td class="bottom top" align="right" style="[positive]">
+[text]invest_minus_unrest=[math][founditems][hideif [countchars][unrest][/countchars]=0]+[unrest][/hideif][/founditems][/math][/text]
+[format thousands .2f][invest_minus_unrest][/format]
+</td><td class="bottom top" align="right">
+[text]invest_minus_rest=[math][founditems][hideif [countchars][rest][/countchars]=0]+[rest][/hideif][/founditems][/math][/text]
+[format thousands .2f][invest_minus_rest][/format]
+</td><td class="bottom top" align="right" style="[indent_right]">
+[format thousands .2f][math][invest_minus_unrest]+[invest_minus_rest][/math][/format]
+</td></tr>
+[/search]
+
+<tr><td class="bottom"><b>Total Cash Provided (Used) by Investing Activities</b></td><td align=right class="bottom">note</td>
+<td align="right" class="bottom">
+
+<q class="neg">[format thousands .2f][math](0-[invest_minus_unrest])*-1[/math][/format]</q>
+
+</td><td align="right" class="bottom">
+[format thousands .2f][math]0-[invest_minus_rest][/math][/format]
+</td><td align="right" class="bottom">
+<q class="neg">[format thousands .2f][math]((0-[invest_minus_unrest])+[!]
+[/!](0-[invest_minus_rest]))*-1[/math][/format]</q>&nbsp;
+</td></tr>
+
+
+<tr><td colspan=5><b>CASH FLOW FROM FINANCING ACTIVITIES</b></td></tr>
+<tr><td colspan=5 style="[indent_1]"><b>Cash Inflows</b></td></tr>
+
+[!]===============FINANCING ACTIVIES================[/!]
+[search table=cash_flow&eqSECTIONdata=finance_plus&RankSort=1&RankType=number][founditems]
+<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]">
+<td style="[indent_2]">[unurl][cash_flow_acct][/unurl]</td><td align=right>note</td>
+<td align=right valign=top style="[positive]">[if [math][unrest][/math]=0][then][zero][/then][else][format thousands .2f][unrest][/format][/else][/if]</td>
+<td align=right valign=top>[if [math][rest][/math]=0][then][zero][/then][else][format thousands .2f][rest][/format][/else][/if]</td>
+<td align="right" valign="top" style="[indent_right]">
+[format thousands .2f][math][hideif [countchars][unrest][/countchars]=0]+[unrest][/hideif][!]
+[/!][hideif [countchars][rest][/countchars]=0]+[rest][/hideif][/math][/format]
+</td></tr>
+[/founditems]
+
+<tr><td class="top bottom" style="[indent_2]"><b>Total Cash Inflows</b></td><td align=right class="top bottom">note</td>
+<td align="right" valign="top" class="top bottom" style="[positive]">
+[text]finance_plus_unrest=[math][founditems][hideif [countchars][unrest][/countchars]=0]+[unrest][/hideif][/founditems][/math][/text]
+[format thousands .2f][finance_plus_unrest][/format]
+</td><td align="right" valign="top" class="top bottom">
+
+[founditems][rest][/founditems]
+
+[text]finance_plus_rest=[math][founditems][hideif [countchars][rest][/countchars]=0]+[rest][/hideif][/founditems][/math][/text]
+[format thousands .2f][finance_plus_rest][/format]
+</td><td align="right" valign="top" class="top bottom" style="[indent_right]">
+[format thousands .2f][math][finance_plus_unrest]+[finance_plus_rest][/math][/format]
+</td></tr>
+[/search]
+
+<tr><td colspan=5 style="[indent_1]"><b>Cash Outflows</b></td></tr>
+
+<tr><td class="top bottom"><b>Total Cash Provided (Used) by Financing Activities</b></td><td align=right class="top bottom">note</td>
+<td align="right" valign="top" class="top bottom" style="[positive]">
+[format thousands .2f][finance_plus_unrest][/format]
+</td><td align="right" valign="top" class="top bottom">
+[format thousands .2f]0[/format]
+</td><td align="right" valign="top" class="top bottom" style="[indent_right]">
+[format thousands .2f][finance_plus_unrest][/format]
+</td></tr>
+
+
+
+
+<tr><td><b>Net Increase in Cash</b></td><td align=right>note</td><td align="right" style="[positive]">
+[text]Cash_change_unrestricted=[math][!]
+[/!]([oper_plus_unrest]-[oper_minus_unrest])+[!]
+[/!](0-[invest_minus_unrest])+[!]
+[/!][finance_plus_unrest][!]
+[/!][/math][/text]
+[format thousands .2f][Cash_change_unrestricted][/format]
+</td><td align="right">
+[text]Cash_change_restricted=[math][!]
+[/!]([oper_plus_rest]-[oper_minus_rest])+[!]
+[/!](0-[invest_minus_rest])+[!]
+[/!]0[!]
+[/!][/math][/text]
+[format thousands .2f][Cash_change_restricted][/format]
+</td><td align="right" style="[indent_right]">
+[text]total_cash_change=[math][!]
+[/!]([oper_plus_unrest]-[oper_minus_unrest])+[!]
+[/!](0-[invest_minus_unrest])+[!]
+[/!][finance_plus_unrest][!]
+[/!]+[!]
+[/!]([oper_plus_rest]-[oper_minus_rest])+[!]
+[/!](0-[invest_minus_rest])+[!]
+[/!]0[!]
+[/!][/math][/text]
+[format thousands .2f][total_cash_change][/format]
+</td></tr>
+
+
+<tr><td class="bottom">ADD: Cash & Cash in Bank, Beginning</td><td align=right class="bottom">note</td><td align="right" class="bottom" style="[positive]">
+[format thousands .2f][math][cash_beginning]-[restricted][/math][/format]
+</td><td align="right" class="bottom">
+[format thousands .2f][restricted][/format]
+</td><td align="right" class="bottom" style="[indent_right]">
+[format thousands .2f][cash_beginning][/format]
+</td></tr>
+
+
+<tr [hideif [math][total_cash_change]+[cash_beginning][/math]=[!]
+[/!][math][cash_end][/math]] id="error"[/hideif]>
+<td class="thick"><b>Cash & Cash in Bank, ending balance</b></td><td align=right class="thick">note</td>
+<td align="right" style="[positive]" class="thick">
+[format thousands .2f][math][cash_change_unrestricted]+[cash_beginning]-[restricted][/math][/format]
+</td><td align="right" class="thick">
+[format thousands .2f][math][cash_change_restricted]+[restricted][/math][/format]
+
+
+
+</td><td align="right" style="[indent_right]" class="thick">
+[format thousands .2f][math][total_cash_change]+[cash_beginning][/math][/format]
+
+
+</td></tr>
+
+<tr class="noprint"><td colspan=4>&nbsp;</td><td align=right style="">
+[if [math][total_cash_change]+[cash_beginning][/math]=[!]
+[/!][math][cash_end][/math]][then]<i style="color:#4caf50;font-size:24px;padding-right:25px;text-align:right;" class="fa">&#xf00c;</i>[/then]
+[else]
+
+[!]<i id="error" class="fa" style="color:red;">&#xf00d;</i>[/!]
+
+<i id="error" class="fa" style="color:red;padding:5px;">[!]
+[/!][showif [math][total_cash_change]+[cash_beginning]-[cash_end][/math]<0]&#xf063;[/showif][!]
+[/!][showif [math][total_cash_change]+[cash_beginning]-[cash_end][/math]>0]&#xf062;[/showif][!]
+[/!]</span> <span style="font-family:sans-serif;">[format thousands .2f][math][total_cash_change]+[cash_beginning]-[cash_end][/math][/format]</span>
+
+[/else][/if]
+</td></tr>
+</table>
+
+
+
+
+<div class="noprint">
+
+
+
+
+
+[!]=================
+
+http://localhost/rcbcci/acctg_report.tpl?key=r8g@JgGfV**XwCZ8dJK2gVxtkUYfceaaUVxgTxT2BhyQZKYG&session=73841430052&theyear=2021&display=PCF&themonth=09
+
+[showif "[rank]"="adm"]
+[format thousands .2f][math][total_cash_change]+[cash_beginning][/math][/format] - 
+[cash_end] = [math][total_cash_change]+[cash_beginning]-[cash_end][/math]<p>
+[/showif]
+
+[math][total_cash_change]+[cash_beginning][/math]-[cash_end]=
+[math][total_cash_change]+[cash_beginning]-[cash_end][/math]
+
+[if [math][total_cash_change]+[cash_beginning][/math]=[!]
+[/!][math][cash_end][/math]][then]yes[/then][else]error[/else][/if]
+
+[hideif [math][total_cash_change]+[cash_beginning][/math]=[!]
+[/!][math][cash_end][/math]]error[/hideif]
+
+[math][total_cash_change]+[cash_beginning][/math]-[cash_end]=
+[math][total_cash_change]+[cash_beginning]-[cash_end][/math]
+<p>
+Cash balance end = <br>
+
+[total_cash_change]+[cash_beginning]
+
+==========[/!]
+
+
+
+
+
+<div id="close">
+<table border=0 cellpadding=3 cellspacing=0 width=90% style="font-size:12px;margin-top:10px;padding:5px;text-align:left;" class="left top right bottom">
+<tr><td>
+<a href="javascript:ReverseContentDisplay('close'); ReverseContentDisplay('open');" style="text-decoration:none;" class="printable">Show Cash Balance</a> 
+<i class="fa">&#xf078;</i>
+</td><td align=right>
+[if [themonth]=01][then]� prev[/then][else]
+<a href="acctg_report.tpl?[security]&theyear=[theyear]&display=[display]&themonth=[format .2d][math][themonth]-1[/math][/format]" class="printable">� prev</a>
+[/else][/if]
+[themonth]
+[if "[themonth]_[theyear]"="[format days_to_date %m][math]{[date]}[/math][/format]_[format days_to_date %Y][math]{[date]}[/math][/format]"]
+[then]next �[/then][else]
+<a href="acctg_report.tpl?[security]&theyear=[theyear]&display=[display]&themonth=[format .2d][math][themonth]+1[/math][/format]" class="printable">next �</a>
+[/else][/if]
+
+</td></tr></table>
+
+</div>
+
+<div id="open" style="display:none;">
+
+<table border=0 cellpadding=3 cellspacing=0 width=90% style="font-size:12px;margin-top:10px;padding:5px;text-align:left;" class="left top right bottom">
+<tr><td>
+<a href="javascript:ReverseContentDisplay('close'); ReverseContentDisplay('open');" style="text-decoration:none;" class="printable">Hide Cash Balance</a> 
+<i class="fa">&#xf077;</i>
+</td><td align=right>
+[if [themonth]=01][then]� prev[/then][else]
+<a href="acctg_report.tpl?[security]&theyear=[theyear]&display=[display]&themonth=[format .2d][math][themonth]-1[/math][/format]" class="printable">� prev</a>
+[/else][/if]
+[themonth]
+[if "[themonth]_[theyear]"="[format days_to_date %m][math]{[date]}[/math][/format]_[format days_to_date %Y][math]{[date]}[/math][/format]"]
+[then]next �[/then][else]
+<a href="acctg_report.tpl?[security]&theyear=[theyear]&display=[display]&themonth=[format .2d][math][themonth]+1[/math][/format]" class="printable">next �</a>
+[/else][/if]
+
+</td></tr><tr><td colspan=2>
+
+
+
+	[search table=cash_end&nelinedata=[blank]&linesort=1&linetype=number]
+	<table border=0 cellpadding=7 cellspacing=0 width=90%>
+	<tr><td colspan=2 class="top bottom"><b>Composition of Cash Balance, end</b></td></tr>
+	[founditems]
+	[hideif [search table=dated_journal&eqacct_iddatarq=[acct_id]&rnentry_datedatarq=01/01/[theyear] [date_end]&entrydatetype=date][!]
+	[/!][math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][!]
+	[/!][founditems][showif "[side]"="cr"]-[amount][/showif][/founditems][/math][!]
+	[/!][/search]=0]
+[!]
+[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]
+[showif [math]([index]/2)-((floor(([math][index]/2[/math])*1))/1)[/math]=0]bgcolor=#eee[/showif]
+[/!]
+	<tr class="[if "[t]"="d"][then]zebra_d[/then][else]zebra[/else][/if]"><td style="padding-left:25px;">
+			[if "[acctg_t_account.tpl]"=""][then]
+			[acct_title][hideif [countchars][sub_ledger][/countchars]=0],[/hideif] [unurl][sub_ledger][/unurl]
+			[/then][else]
+			<a href="acctg_ledger.tpl?[security]&theyear=[theyear]&acct_id=[acct_id]" style="text-decoration:none;" class="printable">
+			[acct_title][hideif [countchars][sub_ledger][/countchars]=0],[/hideif] [unurl][sub_ledger][/unurl]</a>
+			[/else][/if]
+	</td><td align=right style="padding-right:25px;">
+	[format thousands .2f][!]
+	[/!][search table=dated_journal&eqacct_iddatarq=[acct_id]&rnentry_datedatarq=01/01/[theyear] [date_end]&entrydatetype=date][!]
+	[/!][math][founditems][showif "[side]"="dr"]+[amount][/showif][/founditems][!]
+	[/!][founditems][showif "[side]"="cr"]-[amount][/showif][/founditems][/math][!]
+	[/!][/search][!]
+	[/!][/format]
+	</td></tr>
+	[/hideif]
+	[/founditems]
+	<tr><td class="top thick" style="padding-left:25px;">TOTAL</td>
+	<td align=right class="top thick" style="padding-right:25px;">
+	[format thousands .2f][cash_end][/format]
+	</td></tr>
+	</table>
+	[/search]
+</td></tr></table>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,82 @@
+seq	entry_date	cash_flow_acct	doc	doc_no	indirect	until	amount	section	fund_column
+1	01/31/2020	Cash Receipts from Tithes, Offerings & Donations					210760.38	oper_plus	unrestricted
+2	02/29/2020	Cash Receipts from Tithes, Offerings & Donations					182885	oper_plus	unrestricted
+3	03/31/2020	Cash Receipts from Tithes, Offerings & Donations					191941.64	oper_plus	unrestricted
+4	04/30/2020	Cash Receipts from Tithes, Offerings & Donations					84132.73	oper_plus	unrestricted
+5	05/31/2020	Cash Receipts from Tithes, Offerings & Donations					199231	oper_plus	unrestricted
+6	06/30/2020	Cash Receipts from Tithes, Offerings & Donations					158860	oper_plus	unrestricted
+7	07/31/2020	Cash Receipts from Tithes, Offerings & Donations					111440	oper_plus	unrestricted
+8	08/31/2020	Cash Receipts from Tithes, Offerings & Donations					245827.01	oper_plus	unrestricted
+9	09/30/2020	Cash Receipts from Tithes, Offerings & Donations					172756.11	oper_plus	unrestricted
+10	10/31/2020	Cash Receipts from Tithes, Offerings & Donations					131791	oper_plus	unrestricted
+11	11/30/2020	Cash Receipts from Tithes, Offerings & Donations					248624	oper_plus	unrestricted
+12	12/06/2020	Cash Receipts from Tithes, Offerings & Donations					95851	oper_plus	unrestricted
+13	12/13/2020	Cash Receipts from Tithes, Offerings & Donations					66291	oper_plus	unrestricted
+14	12/20/2020	Cash Receipts from Tithes, Offerings & Donations					58460	oper_plus	unrestricted
+15	12/27/2020	Cash Receipts from Tithes, Offerings & Donations					48600	oper_plus	unrestricted
+16	09/29/2020	Cash Receipts from Tithes, Offerings & Donations					248084.43	oper_plus	restricted
+17	01/27/2020	Collection from Loans released last year			yes		6000	oper_plus	unrestricted
+18	09/06/2020	Collection from Loans released last year			yes		4000	oper_plus	unrestricted
+19	01/27/2020	Cash Returned from last year's purchase of keyboard			yes		9900	oper_plus	unrestricted
+20	03/12/2020	Refund of travel to US from Trinity Baptist Church NJ			yes		44052.52	oper_plus	unrestricted
+21	01/31/2020	Payment of Cash Operating Expenses					88337.44	oper_minus	unrestricted
+22	02/29/2020	Payment of Cash Operating Expenses					84220.92	oper_minus	unrestricted
+23	03/31/2020	Payment of Cash Operating Expenses					93956.55	oper_minus	unrestricted
+24	04/30/2020	Payment of Cash Operating Expenses					69095.09	oper_minus	unrestricted
+25	05/31/2020	Payment of Cash Operating Expenses					135014.11	oper_minus	unrestricted
+26	06/30/2020	Payment of Cash Operating Expenses					82746.58	oper_minus	unrestricted
+27	07/31/2020	Payment of Cash Operating Expenses					106672.84	oper_minus	unrestricted
+28	08/31/2020	Payment of Cash Operating Expenses					81372.57	oper_minus	unrestricted
+29	09/30/2020	Payment of Cash Operating Expenses					85454.88	oper_minus	unrestricted
+30	10/31/2020	Payment of Cash Operating Expenses					116581.18	oper_minus	unrestricted
+31	11/30/2020	Payment of Cash Operating Expenses					146246.34	oper_minus	unrestricted
+32	12/17/2020	Payment of Cash Operating Expenses					60000	oper_minus	unrestricted
+33	12/29/2020	Payment of Cash Operating Expenses					1000	oper_minus	unrestricted
+34	12/31/2020	Payment of Cash Operating Expenses					5445.26	oper_minus	unrestricted
+35	12/31/2020	Payment of Cash Operating Expenses					25292.81	oper_minus	unrestricted
+36	12/31/2020	Payment of Cash Operating Expenses					7472.27	oper_minus	unrestricted
+37	12/31/2020	Payment of Cash Operating Expenses					3676.26	oper_minus	unrestricted
+38	01/31/2020	Payment of 2019 Accrued Expenses			yes		40856.06	oper_minus	unrestricted
+39	02/28/2020	Payment of 2019 Accrued Expenses			yes		21424	oper_minus	unrestricted
+40	02/17/2020	Payment of Accounts Payable to Ptr Nene			yes		24850	oper_minus	unrestricted
+41	12/31/2020	Payment of Cash Operating Expenses					10800	oper_minus	unrestricted
+42	12/31/2020	Advances, excess of Realty Tax			yes		170.74	oper_minus	unrestricted
+43	05/02/2020	Advance to Nicole for Realty Tax				11/30/2020	3847	oper_minus	unrestricted
+44	04/20/2020	Shopee Credits			yes		2002.33	oper_minus	unrestricted
+45	12/31/2020	Payment of Cash Operating Expenses					1995.73	oper_minus	unrestricted
+46	05/31/2020	Prepaid PLDT				05/31/2020	4011.82	oper_minus	unrestricted
+47	06/30/2020	Prepaid PLDT				06/30/2020	2005.91	oper_minus	unrestricted
+48	08/31/2020	Prepaid PLDT				08/31/2020	8013.46	oper_minus	unrestricted
+49	09/30/2020	Prepaid PLDT				09/30/2020	6007.55	oper_minus	unrestricted
+50	10/31/2020	Prepaid PLDT				10/31/2020	4001.64	oper_minus	unrestricted
+51	11/30/2020	Prepaid PLDT				11/30/2020	1995.73	oper_minus	unrestricted
+52	12/31/2020	Prepaid PLDT			yes		189.82	oper_minus	unrestricted
+53	03/04/2020	Purchase of Convection Oven					6837	invest_minus	unrestricted
+54	03/03/2020	Renovation of Comfort Rooms					29866	invest_minus	unrestricted
+55	11/30/2020	Construction work for Concrete Fence					195889	invest_minus	unrestricted
+56	04/17/2020	Purchase of Plastic Folding Tables					7020	invest_minus	unrestricted
+57	04/20/2020	Purchase of Infrared Thermometer					3484	invest_minus	unrestricted
+58	05/18/2020	Processing of Land Title (Lot 3)					8000	invest_minus	unrestricted
+59	07/11/2020	Purchase of Sound Mixer					4359	invest_minus	unrestricted
+60	09/05/2020	Purchase of OliveTree e-books					5102.05	invest_minus	unrestricted
+61	09/29/2020	Purchase of OliveTree e-books					6018.56	invest_minus	unrestricted
+62	11/02/2020	Purchase of OliveTree e-books					5543.99	invest_minus	unrestricted
+63	10/20/2020	Installation of HDMI (Video/Audio) Extender					17328	invest_minus	unrestricted
+64	11/02/2020	Installation of HDMI (Video/Audio) Extender					475	invest_minus	unrestricted
+65	01/31/2020	Interest from bank deposits, net of tax					289.77	finance_plus	unrestricted
+66	02/06/2020	Advances to Manette for Modular Class				11/30/2020	10800	oper_minus	unrestricted
+67	02/28/2020	Advances to Jeffrey for Fence Construction				04/01/2020	40000	oper_minus	unrestricted
+68	03/31/2020	Advances to Jeffrey for Fence Construction				04/01/2020	200000	oper_minus	unrestricted
+69	04/30/2020	Advances to Jeffrey for Fence Construction				10/31/2020	217000	oper_minus	unrestricted
+70	04/30/2020	Racky Ulie Loan, net				07/31/2020	23000	oper_minus	unrestricted
+71	08/31/2020	Racky Ulie Loan, net				09/30/2020	18000	oper_minus	unrestricted
+72	10/31/2020	Racky Ulie Loan, net				10/31/2020	13000	oper_minus	unrestricted
+73	11/30/2020	Net loans released this year			yes	11/30/2020	13000	oper_minus	unrestricted
+74	11/30/2020	Net loans released this year			yes		7000	oper_minus	unrestricted
+75	03/31/2020	Interest from bank deposits, net of tax					1071.81	finance_plus	unrestricted
+76	06/30/2020	Interest from bank deposits, net of tax					970.7	finance_plus	unrestricted
+77	09/30/2020	Interest from bank deposits, net of tax					712.82	finance_plus	unrestricted
+78	12/31/2020	Interest from bank deposits, net of tax					612.49	finance_plus	unrestricted
+79	12/31/2020	Interest from bank deposits, net of tax					547.27	finance_plus	unrestricted
+80	01/01/2020	Beginning Balances	JV	2020300001			3271631.79	beg_bal	unrestricted
+81	01/01/2020	Beginning Balances	JV	2020300001			340606.46	beg_bal	restricted

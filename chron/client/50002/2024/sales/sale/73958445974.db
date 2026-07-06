@@ -1,0 +1,6 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958445974	11/29/2024	12:46:14	T10			walk-in												
+2	73958445974	11/29/2024	12:46:32							Tuna Omelette	10064	1	150						
+3	73958445974	11/29/2024	12:46:46							Bintana Roast Beef, with rice, mash 	10061	1	230						
+4	73958445974	11/29/2024	12:46:55							Cheese Sticks	10068	1	80						
+5	73958445974	11/29/2024	12:47:04							Four Seasons Glass	10013	2	60						

@@ -1,0 +1,9 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73948758068	08/24/2024	16:07:48	G3 185			walk-in												
+2	73948758068	08/24/2024	16:08:26							Chicken Curry	10055	1	190						
+3	73948758068	08/24/2024	16:08:34							Wings 	10057	1	280						
+4	73948758068	08/24/2024	16:08:46							Pork Sinigang	10054	1	290						
+8	73948758068	08/24/2024	16:09:57							Iced Mocha	10001	1	100						
+9									y	Garlic rice		1	45						
+10	73948758068	08/24/2024	16:14:20							Canned Soda	10029	1	80						
+11	73948758068	08/24/2024	16:14:44							Plain Rice	10041	1	25						

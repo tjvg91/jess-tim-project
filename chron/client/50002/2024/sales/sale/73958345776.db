@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958345776	11/28/2024	12:42:56	T5			walk-in												
+2	73958345776	11/28/2024	14:13:33							Thick Bestek	10050	4	190						
+3	73958345776	11/28/2024	14:13:41							Cheese Sticks	10068	1	80						
+4	73958345776	11/28/2024	14:13:49							Thick Fries	10069	1	120						
+5	73958345776	11/28/2024	14:14:09							Mango Shake	10022	1	120						
+6	73958345776	11/28/2024	14:14:19							Four Seasons Pitcher	10015	1	160						

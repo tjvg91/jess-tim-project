@@ -1,0 +1,1 @@
+The local time is [showif [time %I]~0][format 1.0f][time %I][/format][/showif][hideif [time %I]~0][time %I][/hideif]:[time %M %p] on [date %A %B] [showif [date %d]~0][format 1.0f][date %d][/format][/showif][hideif [date %d]~0][date %d][/hideif], [date %Y].

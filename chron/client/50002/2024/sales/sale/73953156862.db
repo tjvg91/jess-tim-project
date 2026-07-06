@@ -1,0 +1,7 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73953156862	10/07/2024	15:47:42	T10 168			walk-in												
+2	73953156862	10/07/2024	15:48:26							Thick Fries	10069	1	120						
+3									y	Cappucino 		1	150						
+4									y	Americano		1	150						
+5									y	Spanish SS.		4	170						
+6									y	Lola P.		1	100						

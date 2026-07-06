@@ -1,0 +1,8 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73951446906	09/20/2024	13:01:46	T1 215			walk-in												
+2	73951446906	09/20/2024	13:02:11							Cheese Sticks	10068	1	80						
+3	73951446906	09/20/2024	13:02:22							Thick Fries	10069	1	120						
+4	73951446906	09/20/2024	13:02:39							Iced Calamansi	10019	1	120						
+5	73951446906	09/20/2024	13:35:32							Four Seasons Glass	10013	1	60						
+6	73951446906	09/20/2024	13:35:40							Bottled Water	10028	1	50						
+7	73951446906	09/20/2024	13:35:53							Thick Fries	10069	1	120						

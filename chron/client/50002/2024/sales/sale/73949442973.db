@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73949442973	08/31/2024	11:56:13	G4 100			walk-in												
+2	73949442973	08/31/2024	11:56:34							Pork Sinigang	10054	1	290						
+3	73949442973	08/31/2024	11:56:44							Bintana Roast Beef, with mash 	10059	1	210						
+4	73949442973	08/31/2024	11:56:53							Bottled Water	10028	1	50						

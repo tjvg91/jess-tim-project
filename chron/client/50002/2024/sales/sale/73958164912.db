@@ -1,0 +1,4 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73958164912	11/26/2024	18:01:52	T2			walk-in												
+2	73958164912	11/26/2024	18:02:05							Canned Soda	10029	1	80						
+3	73958164912	11/26/2024	18:02:27							Iced Coffee	10002	1	100						

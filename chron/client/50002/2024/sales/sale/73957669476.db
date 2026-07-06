@@ -1,0 +1,5 @@
+seq	order_no	order_date	order_time	ref_name	pay_mode	pay_ref	order_mode	qr_locate	custom	prod_name	sku	qty	price	cust_amt	discount	tax	tip	surcharge	remarks
+1	73957669476	11/21/2024	19:17:56	T3			walk-in												
+2	73957669476	11/21/2024	19:18:13							Chicken Curry	10055	2	190						
+3	73957669476	11/21/2024	19:18:20							Canned Soda	10029	1	80						
+4	73957669476	11/21/2024	19:18:32							Iced Tea Glass	10012	1	60						
